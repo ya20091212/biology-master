@@ -57,3 +57,8 @@ body.bm-dark #bm5-3d .bm6-models button,body.bm-dark #bm5-3d .bm6-tools button{b
 body.bm-dark #bm5-3d .bm6-models button.active,body.bm-dark #bm5-3d .bm6-tools button.active{background:#668b63;color:white}
 body.bm-dark #bm5-3d .bm6-part-list button{background:#202d23;color:#e8f1e7;border-color:#405342}
 @media(max-width:640px){#bm5-3d .bm6-view{height:390px}#bm5-3d .bm6-bottom{grid-template-columns:1fr}#bm5-3d .bm6-info{align-items:flex-start;flex-direction:column}}
+
+/* Bilingual label rendering: prevent mixed-script fallback and overflow. */
+#bm5-3d .bm6-status,#bm5-3d .bm6-info,#bm5-3d .bm6-part-list,#bm5-3d .bm6-source{font-family:"Noto Sans TC","DM Sans",system-ui,sans-serif;unicode-bidi:plaintext;overflow-wrap:anywhere;word-break:normal}
+#bm5-3d .bm6-part-list button{font-family:inherit;line-height:1.55;max-width:100%;white-space:normal}
+#bm5-3d .bm6-info p{line-height:1.7;overflow-wrap:anywhere}

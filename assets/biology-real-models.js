@@ -242,8 +242,6 @@ if (root) {
       description.textContent = '真實解剖模型來源暫時無法連線；此處不會以幾何圖形或卡通模型替代。';
     });
   }
-  const raycaster    });
-  }
   const raycaster = new THREE.Raycaster(), pointer = new THREE.Vector2();
   let down = null;
   renderer.domElement.addEventListener('pointerdown', e => { down = { x: e.clientX, y: e.clientY }; });

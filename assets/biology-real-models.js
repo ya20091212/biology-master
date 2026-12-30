@@ -54,6 +54,7 @@ if (root) {
   camera.position.set(0, 0, 6);
   // No camera-orbit/pan controls: rotate the model group around its own fixed origin.
   let cameraDistance = 6;
+  let baseCameraDistance = 6;
   let minCameraDistance = 2;
   let maxCameraDistance = 24;
   let autoRotate = false;
@@ -128,6 +129,11 @@ if (root) {
     current = null; meshItems = []; selectedMesh = null; list.innerHTML = '';
   }
   function fitModel(object) {
+    // Always refit from the original group transform, including when Reset is pressed.
+    object.position.set(0, 0, 0);
+    object.scale.set(1, 1, 1);
+    object.rotation.set(0, 0, 0);
+    object.quaternion.identity();
     const box = new THREE.Box3().setFromObject(object);
     const size = box.getSize(new THREE.Vector3());
     const center = box.getCenter(new THREE.Vector3());
@@ -141,6 +147,7 @@ if (root) {
     // looking straight at that origin. Only camera distance changes during zoom.
     const distance = Math.max(4.2, sphere.radius / Math.sin(THREE.MathUtils.degToRad(camera.fov * 0.5)) * 1.18);
     cameraDistance = distance;
+    baseCameraDistance = distance;
     minCameraDistance = Math.max(2.2, sphere.radius * 1.25);
     maxCameraDistance = Math.max(distance * 2.8, minCameraDistance + 2);
     camera.position.set(0, 0, cameraDistance);

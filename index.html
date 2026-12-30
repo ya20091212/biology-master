@@ -61,6 +61,12 @@ body.bm-dark .bm4-card,body.bm-dark .bm4-tab,body.bm-dark .bm4-btn,body.bm-dark 
 body.bm-dark .bm4-stage{background:linear-gradient(145deg,#26382a,#1c2b20);color:#e6eee5}
 body.bm-dark .bm4-fact{background:#26382a}
 @media(max-width:760px){.bm4-panel{grid-template-columns:1fr}.bm4-checks{grid-template-columns:1fr}.bm4-stage{min-height:160px}}
+#bm5-3d .bm6-digest-legend{display:none;gap:9px 15px;align-items:center;flex-wrap:wrap;margin:12px 0 16px;padding:13px 15px;border:1px solid var(--line,#d7e0d5);border-radius:13px;background:var(--card,#fff);font-size:13px;color:var(--ink,#203126)}
+#bm5-3d.bm6-digest-active .bm6-digest-legend{display:flex}
+#bm5-3d .bm6-digest-legend strong{width:100%;font-size:14px}
+#bm5-3d .bm6-digest-legend span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+#bm5-3d .bm6-digest-legend i{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--organ);box-shadow:0 0 0 1px #0002}
+#bm5-3d .bm6-digest-legend small{width:100%;opacity:.72;line-height:1.5}
 </style>
 <section id="bm4-lab">
 <div class="bm4-wrap">
@@ -78,6 +84,19 @@ body.bm-dark .bm4-fact{background:#26382a}
     <div class="bm6-status" id="bm6-status" role="status">正在準備 3D 檢視器…</div>
     <div class="bm6-progress"><span id="bm6-progress"></span></div>
     <div class="bm6-hint">單指拖曳只旋轉 · 雙指縮放 · 模型固定中央不平移 · 點選構造查看名稱</div>
+  </div>
+  <div class="bm6-digest-legend" aria-label="消化系統器官配色圖例">
+    <strong>消化系統解剖配色 Digestive anatomy key</strong>
+    <span><i style="--organ:#d98b78"></i>口腔／咽</span>
+    <span><i style="--organ:#c97868"></i>食道</span>
+    <span><i style="--organ:#963f36"></i>肝臟</span>
+    <span><i style="--organ:#39834b"></i>膽囊</span>
+    <span><i style="--organ:#d77e83"></i>胃</span>
+    <span><i style="--organ:#e5bd62"></i>胰臟</span>
+    <span><i style="--organ:#d98f91"></i>小腸</span>
+    <span><i style="--organ:#c87843"></i>大腸</span>
+    <span><i style="--organ:#a94e50"></i>直腸／肛門</span>
+    <small>顏色依解剖構造名稱分類；未能辨識的支持組織保留中性組織色。</small>
   </div>
   <div class="bm6-tools">
     <button type="button" id="bm6-reset">↺ 重設視角</button>
@@ -946,6 +965,6 @@ if("IntersectionObserver" in window){const io=new IntersectionObserver(entries=>
 })();
 </script>
 
-<script type="module" src="assets/biology-real-models.js?v=20261231-anatomy13"></script>
+<script type="module" src="assets/biology-real-models.js?v=20261231-digest14"></script>
 <script src="assets/notability-export.js?v=1"></script>
 </body></html>

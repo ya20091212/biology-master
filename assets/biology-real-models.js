@@ -147,17 +147,38 @@ if (root) {
     object.rotation.set(0, 0, 0);
     object.quaternion.identity();
     object.updateMatrixWorld(true);
-    const box = new THREE.Box3().setFromObject(object);
-    const size = box.getSize(new THREE.Vector3());
-    const center = box.getCenter(new THREE.Vector3());
-    const maxDim = Math.max(size.x, size.y, size.z) || 1;
+    // Center the anatomical organ itself, not the combined bounds of every
+    // attached vessel/connector mesh. In this source GLB, long vessel meshes can
+    // extend far from the heart and pull a whole-scene bounding-box center away
+    // from the myocardium. Use the largest mesh bounds as the organ anchor.
+    let anchorBox = null;
+    let anchorScore = -1;
+    object.updateMatrixWorld(true);
+    object.traverse(child => {
+      if (!child.isMesh || !child.geometry) return;
+      if (!child.geometry.boundingBox) child.geometry.computeBoundingBox();
+      if (!child.geometry.boundingBox) return;
+      const meshBox = new THREE.Box3().setFromObject(child);
+      if (meshBox.isEmpty()) return;
+      const meshSize = meshBox.getSize(new THREE.Vector3());
+      const score = meshSize.x * meshSize.y * meshSize.z;
+      if (Number.isFinite(score) && score > anchorScore) {
+        anchorScore = score;
+        anchorBox = meshBox.clone();
+      }
+    });
+    // Fall back to the complete model bounds for sources without usable mesh bounds.
+    if (!anchorBox) anchorBox = new THREE.Box3().setFromObject(object);
+    const anchorSize = anchorBox.getSize(new THREE.Vector3());
+    const anchorCenter = anchorBox.getCenter(new THREE.Vector3());
+    const maxDim = Math.max(anchorSize.x, anchorSize.y, anchorSize.z) || 1;
     const scale = 3.6 / maxDim;
     object.scale.setScalar(scale);
-    object.position.copy(center).multiplyScalar(-scale);
+    object.position.copy(anchorCenter).multiplyScalar(-scale);
     object.updateMatrixWorld(true);
-    const fitted = new THREE.Box3().setFromObject(object);
-    const sphere = fitted.getBoundingSphere(new THREE.Sphere());
-    fitRadius = Math.max(0.1, sphere.radius);
+    // Frame the anchor organ, not remote vessel tips, so the heart body starts
+    // centered and large enough to see on a portrait phone viewport.
+    fitRadius = Math.max(0.1, anchorSize.length() * scale * 0.5);
     cameraDistance = Math.max(4.5, fitRadius * 3.4);
     updateCameraFit();
   }

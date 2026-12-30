@@ -396,10 +396,11 @@ if (root) {
         if (!o.isMesh) return;
         o.frustumCulled = false;
         o.visible = !o.userData.ivcTrimFailed && !o.userData.omittedSystemicContinuation;
-        if (key === 'digest' && /^greater omentum$/i.test(o.name || '')) {
-          // The greater omentum is a real apron-like peritoneal fold, but it
-          // obscures the stomach and intestines in the default teaching view.
-          // Keep it in the part list so it can be revealed with Show all.
+        if (key === 'digest' && /^(greater omentum|lesser omentum|mesocolon|meso-appendix|free taenia|mesocolic taenia|omental taenia|mucosa of stomach)$/i.test(o.name || '')) {
+          // These are genuine source meshes, but the peritoneal folds and
+          // taeniae obscure the organ overview. Gastric mucosa is an inner
+          // lining mesh and is hidden beside the external stomach shell to
+          // avoid a doubled/cutaway-looking stomach in the default view.
           o.visible = false;
           o.userData.hiddenForDigestiveOverview = true;
         }
@@ -513,7 +514,14 @@ if (root) {
   });
   root.querySelector('#bm6-showall').addEventListener('click', () => {
     if (!current) return;
-    current.traverse(o => { if (o.isMesh) o.visible = true; }); showSelected(null);
+    current.traverse(o => {
+      if (!o.isMesh) return;
+      // "Show all" reveals anatomical parts but never restores known source
+      // artefacts or the long systemic IVC continuation excluded from this view.
+      o.visible = !o.userData.omittedSystemicContinuation;
+      if (currentKey === 'digest' && o.userData.hiddenForDigestiveOverview) o.visible = true;
+    });
+    showSelected(null);
     root.querySelector('#bm6-hide-selected').textContent = '隱藏選取構造';
   });
   root.querySelector('#bm6-hide-selected').addEventListener('click', () => {

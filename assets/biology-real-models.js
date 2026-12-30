@@ -124,13 +124,13 @@ if (root) {
       [/gall.?bladder|vesica biliar|膽囊/, 0x39834b],
       [/bile duct|ductus choledochus|膽管/, 0x4f9a63],
       [/stomach|gaster|gastric|胃/, 0xd77e83],
-      [/pancreas|胰/, 0xe5bd62],
       [/pancreatic duct|胰管/, 0xb68b45],
+      [/pancreas|胰/, 0xe5bd62],
       [/duodenum|jejunum|ileum|small intestine|intestinum tenue|十二指腸|空腸|迴腸|小腸/, 0xd98f91],
       [/ascending colon|descending colon|transverse colon|sigmoid colon|large intestine|colon|caecum|cecum|appendix|大腸|結腸|盲腸|闌尾/, 0xc87843],
       [/rectum|anal canal|anus|直腸|肛門/, 0xa94e50],
+      [/parotid duct|submandibular duct|salivary duct/, 0x8c73b0],
       [/parotid|submandibular|sublingual|salivary gland|唾液腺/, 0xb78bca],
-      [/salivary duct|parotid duct|submandibular duct/, 0x8c73b0],
       [/omentum|mesocolon|meso.?appendix|taenia/, 0xd2b78c]
     ];
     for (const [pattern, color] of palette) if (pattern.test(label)) return color;

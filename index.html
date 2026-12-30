@@ -784,4 +784,132 @@ const sections=[...document.querySelectorAll(".reader h3,.reader h4,.reader .dia
 if("IntersectionObserver" in window){const io=new IntersectionObserver(entries=>entries.forEach(en=>{if(en.isIntersecting)en.target.classList.add("bm-appear")}),{threshold:.08});sections.forEach(el=>io.observe(el))}
 })();
 </script>
+
+<!-- Biology Master 4.0: Interactive Physiology Lab -->
+<style id="bm4-style">
+#bm4-lab{padding:clamp(28px,5vw,68px) 5%;background:var(--soft,#f1f5ee);color:var(--ink,#203126)}
+#bm4-lab .bm4-wrap{max-width:1120px;margin:auto}
+#bm4-lab .bm4-kicker{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--green,#477b52);font-weight:800}
+#bm4-lab h2{font-size:clamp(27px,4vw,42px);margin:8px 0}
+#bm4-lab .bm4-lead{max-width:720px;color:var(--muted,#66756a);line-height:1.75}
+.bm4-tabs{display:flex;gap:9px;flex-wrap:wrap;margin:24px 0 16px}
+.bm4-tab,.bm4-btn{border:1px solid var(--line,#d7e0d5);background:var(--card,#fff);color:var(--ink,#203126);padding:10px 15px;border-radius:12px;font:inherit;font-weight:700;cursor:pointer}
+.bm4-tab[aria-selected=true],.bm4-btn.primary{background:var(--green,#477b52);color:white;border-color:var(--green,#477b52)}
+.bm4-panel{display:none;grid-template-columns:1.1fr .9fr;gap:18px;align-items:stretch}
+.bm4-panel.active{display:grid}
+.bm4-card{background:var(--card,#fff);border:1px solid var(--line,#d7e0d5);border-radius:18px;padding:clamp(17px,3vw,27px);min-width:0}
+.bm4-card h3{margin:0 0 10px;font-size:21px}
+.bm4-stage{min-height:190px;display:grid;place-items:center;background:linear-gradient(145deg,#e8f1e5,#f7faf5);border-radius:15px;padding:20px;text-align:center;color:#203126}
+.bm4-stage .big{font-size:clamp(25px,4vw,38px);font-weight:850;letter-spacing:-.03em}
+.bm4-stage .sub{font-size:14px;line-height:1.6;margin-top:9px;max-width:440px}
+.bm4-step{font-size:12px;color:var(--muted,#66756a);font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin:17px 0 6px}
+.bm4-controls{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}
+.bm4-explain{line-height:1.75;color:var(--muted,#66756a);margin:12px 0 0}
+.bm4-meter{height:9px;background:var(--soft,#edf1eb);border-radius:99px;overflow:hidden;margin:14px 0}
+.bm4-meter span{display:block;height:100%;width:0;background:var(--green,#477b52);transition:width .25s}
+.bm4-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:15px}
+.bm4-fact{padding:12px;border-radius:12px;background:var(--soft,#f1f5ee);font-size:13px;line-height:1.5}
+.bm4-fact b{display:block;margin-bottom:3px}
+.bm4-dashboard{margin-top:20px}
+.bm4-checks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:13px}
+.bm4-check{display:flex;gap:9px;align-items:flex-start;padding:13px;background:var(--card,#fff);border:1px solid var(--line,#d7e0d5);border-radius:12px;font-size:13px;line-height:1.5}
+.bm4-check input{accent-color:var(--green,#477b52);margin-top:3px}
+.bm4-score{font-size:13px;color:var(--muted,#66756a);margin-top:9px}
+body.bm-dark #bm4-lab{background:#17231b;color:var(--ink)}
+body.bm-dark .bm4-card,body.bm-dark .bm4-tab,body.bm-dark .bm4-btn,body.bm-dark .bm4-check{background:#202d23;color:var(--ink);border-color:var(--line)}
+body.bm-dark .bm4-stage{background:linear-gradient(145deg,#26382a,#1c2b20);color:#e6eee5}
+body.bm-dark .bm4-fact{background:#26382a}
+@media(max-width:760px){.bm4-panel{grid-template-columns:1fr}.bm4-checks{grid-template-columns:1fr}.bm4-stage{min-height:160px}}
+</style>
+<section id="bm4-lab">
+<div class="bm4-wrap">
+<div class="bm4-kicker">Biology Master · Upgrade 4.0</div>
+<h2>互動生理實驗室</h2>
+<p class="bm4-lead">把生理流程拆成可操作的階段。逐步觀察心臟週期、神經動作電位與消化作用，理解「發生了什麼」以及「為什麼會發生」。</p>
+<div class="bm4-tabs" role="tablist" aria-label="生理模擬主題">
+<button class="bm4-tab" role="tab" aria-selected="true" data-bm4="heart">心臟週期 Cardiac Cycle</button>
+<button class="bm4-tab" role="tab" aria-selected="false" data-bm4="neuron">動作電位 Action Potential</button>
+<button class="bm4-tab" role="tab" aria-selected="false" data-bm4="digest">消化作用 Digestion</button>
+</div>
+<div class="bm4-panel active" data-bm4-panel="heart">
+<div class="bm4-card">
+<h3>心臟週期模擬</h3>
+<div class="bm4-stage"><div><div class="big" id="bm4-heart-name">心房收縮</div><div class="sub" id="bm4-heart-desc">心房收縮，將血液推入心室。</div></div></div>
+<div class="bm4-step" id="bm4-heart-step">PHASE 1 / 5</div><div class="bm4-meter"><span id="bm4-heart-meter" style="width:20%"></span></div>
+<div class="bm4-controls"><button class="bm4-btn" id="bm4-heart-prev">上一步</button><button class="bm4-btn primary" id="bm4-heart-next">下一步</button><button class="bm4-btn" id="bm4-heart-reset">重設</button></div>
+</div>
+<div class="bm4-card"><h3>這個階段要看什麼？</h3><p class="bm4-explain" id="bm4-heart-note">房室瓣開啟，半月瓣關閉；心室接收來自心房的血液。</p><div class="bm4-facts"><div class="bm4-fact"><b>房室瓣 AV valves</b><span id="bm4-heart-av">開啟</span></div><div class="bm4-fact"><b>半月瓣 Semilunar valves</b><span id="bm4-heart-sl">關閉</span></div><div class="bm4-fact"><b>心室壓力</b><span id="bm4-heart-pressure">低</span></div><div class="bm4-fact"><b>主要事件</b><span id="bm4-heart-event">心室充填</span></div></div></div>
+</div>
+<div class="bm4-panel" data-bm4-panel="neuron">
+<div class="bm4-card"><h3>神經元動作電位</h3><div class="bm4-stage"><div><div class="big" id="bm4-neuron-name">靜止電位</div><div class="sub" id="bm4-neuron-desc">神經元尚未受到足夠刺激，膜電位約為 −70 mV。</div></div></div><div class="bm4-step" id="bm4-neuron-step">STAGE 1 / 5</div><div class="bm4-meter"><span id="bm4-neuron-meter" style="width:20%"></span></div><div class="bm4-controls"><button class="bm4-btn" id="bm4-neuron-prev">上一步</button><button class="bm4-btn primary" id="bm4-neuron-next">下一步</button><button class="bm4-btn" id="bm4-neuron-reset">重設</button></div></div>
+<div class="bm4-card"><h3>離子通道與膜電位</h3><p class="bm4-explain" id="bm4-neuron-note">主要由 K⁺ 漏出通道與 Na⁺/K⁺ pump 維持離子梯度；細胞內相對負電。</p><div class="bm4-facts"><div class="bm4-fact"><b>膜電位</b><span id="bm4-neuron-v">−70 mV</span></div><div class="bm4-fact"><b>Na⁺ voltage-gated channel</b><span id="bm4-neuron-na">關閉</span></div><div class="bm4-fact"><b>K⁺ voltage-gated channel</b><span id="bm4-neuron-k">關閉</span></div><div class="bm4-fact"><b>關鍵概念</b><span id="bm4-neuron-key">靜止電位</span></div></div></div>
+</div>
+<div class="bm4-panel" data-bm4-panel="digest">
+<div class="bm4-card"><h3>消化流程探索</h3><div class="bm4-stage"><div><div class="big" id="bm4-digest-name">口腔 Mouth</div><div class="sub" id="bm4-digest-desc">食物經咀嚼形成食團；唾液澱粉酶開始分解澱粉。</div></div></div><div class="bm4-step" id="bm4-digest-step">LOCATION 1 / 6</div><div class="bm4-meter"><span id="bm4-digest-meter" style="width:16.7%"></span></div><div class="bm4-controls"><button class="bm4-btn" id="bm4-digest-prev">上一站</button><button class="bm4-btn primary" id="bm4-digest-next">下一站</button><button class="bm4-btn" id="bm4-digest-reset">重設</button></div></div>
+<div class="bm4-card"><h3>消化重點</h3><p class="bm4-explain" id="bm4-digest-note">消化包含機械性消化與化學性消化。澱粉酶將澱粉分解成較短的醣鏈與麥芽糖。</p><div class="bm4-facts"><div class="bm4-fact"><b>主要作用</b><span id="bm4-digest-action">咀嚼、澱粉初步分解</span></div><div class="bm4-fact"><b>重要分泌物</b><span id="bm4-digest-secretion">唾液、salivary amylase</span></div><div class="bm4-fact"><b>酸鹼環境</b><span id="bm4-digest-ph">近中性</span></div><div class="bm4-fact"><b>考試提醒</b><span id="bm4-digest-exam">澱粉消化從口腔開始</span></div></div></div>
+</div>
+<div class="bm4-card bm4-dashboard"><h3>學習進度自我檢核</h3><p class="bm4-explain">完成一個主題後勾選。紀錄只保存在目前使用的瀏覽器，不會上傳個人資料。</p><div class="bm4-checks"><label class="bm4-check"><input type="checkbox" data-bm4-check="heart">我能說明心臟週期中瓣膜的開關與血流方向。</label><label class="bm4-check"><input type="checkbox" data-bm4-check="neuron">我能解釋去極化、再極化與不反應期。</label><label class="bm4-check"><input type="checkbox" data-bm4-check="digest">我能比較口腔、胃與小腸的消化作用。</label></div><div class="bm4-score" id="bm4-score">完成 0 / 3 個學習目標</div></div>
+</div>
+</section>
+<script id="bm4-script">
+(function(){
+const $=s=>document.querySelector(s);
+const data={
+heart:[
+["心房收縮","心房收縮，將血液推入心室。","房室瓣開啟，半月瓣關閉；心室接收來自心房的血液。","開啟","關閉","低","心室充填"],
+["心室收縮初期","心室開始收縮，壓力上升；當心室壓力高於心房時，房室瓣關閉。","兩組瓣膜短暫皆關閉，心室容積不變、壓力快速上升，稱等容收縮。","關閉","關閉","上升","等容收縮"],
+["心室射血","心室壓力高於動脈壓，半月瓣開啟，血液射入主動脈與肺動脈。","房室瓣維持關閉；左右心室分別將血液送往體循環與肺循環。","關閉","開啟","高","血液射出"],
+["心室舒張初期","心室開始舒張，壓力下降；動脈血液短暫回流使半月瓣關閉。","兩組瓣膜皆關閉，進入等容舒張；心室容積暫時不變。","關閉","關閉","下降","等容舒張"],
+["心室充填","心室壓力低於心房，房室瓣再次開啟，血液流入心室。","大部分心室充填發生在舒張期；接著進入下一輪心房收縮。","開啟","關閉","低","被動充填"]
+],
+neuron:[
+["靜止電位","神經元尚未受到足夠刺激，膜電位約為 −70 mV。","主要由 K⁺ 漏出通道與 Na⁺/K⁺ pump 維持離子梯度；細胞內相對負電。","−70 mV","關閉","關閉","靜止電位"],
+["達到閾值","刺激使膜電位上升；達到閾值後，動作電位會以全有全無方式產生。","閾值常約 −55 mV（依細胞而異）；未達閾值通常不會觸發完整動作電位。","−55 mV","開始開啟","關閉","閾值"],
+["去極化","電壓閘控 Na⁺ 通道大量開啟，Na⁺ 快速流入，膜電位迅速上升。","膜內電位轉正；Na⁺ 通道隨後失活，限制持續去極化。","+30 mV","開啟／失活","延遲開啟","Na⁺ 內流"],
+["再極化","Na⁺ 通道失活，電壓閘控 K⁺ 通道開啟，K⁺ 外流使膜電位下降。","K⁺ 外流使膜內重新變負；K⁺ 通道關閉較慢，可能造成過極化。","下降中","失活","開啟","K⁺ 外流"],
+["過極化與恢復","K⁺ 通道逐漸關閉，膜電位回到靜止狀態；不反應期降低訊號重複觸發機率。","絕對不反應期與相對不反應期有助於限制動作電位方向並影響發放頻率。","低於 −70 mV 後恢復","關閉","逐漸關閉","不反應期"]
+],
+digest:[
+["口腔 Mouth","食物經咀嚼形成食團；唾液澱粉酶開始分解澱粉。","消化包含機械性消化與化學性消化。澱粉酶將澱粉分解成較短的醣鏈與麥芽糖。","咀嚼、澱粉初步分解","唾液、salivary amylase","近中性","澱粉消化從口腔開始"],
+["食道 Esophagus","食團經蠕動（peristalsis）推送至胃。","食道主要負責運送，不是主要化學消化場所。","蠕動運送","黏液","近中性","蠕動不等於重力作用"],
+["胃 Stomach","胃攪拌食物形成食糜；胃蛋白酶開始蛋白質消化。","胃酸提供低 pH 環境並使蛋白質變性，也有助於活化胃蛋白酶原。","攪拌、蛋白質初步消化","HCl、pepsin、mucus","強酸性","胃不負責大部分營養吸收"],
+["十二指腸 Duodenum","食糜與膽汁、胰液混合，進行大量化學消化。","膽汁乳化脂肪（非酵素）；胰液含 amylase、lipase、proteases 與 bicarbonate。","中和酸性、分解醣脂蛋白","膽汁、胰液","逐漸轉為鹼性","膽汁不是消化酵素"],
+["小腸 Small intestine","刷狀緣酵素完成消化，單醣、胺基酸等被吸收。","絨毛與微絨毛增加表面積；脂質消化產物多經微膠粒運送至上皮細胞後再組裝。","完成消化、主要吸收","disaccharidases、peptidases","微鹼性","小腸是主要吸收場所"],
+["大腸 Large intestine","回收水分與電解質，腸道菌參與部分物質代謝。","大腸主要形成與儲存糞便；不是人體消化酵素作用的主要場所。","水分與電解質吸收","黏液、腸道菌代謝物","近中性至微酸性區域","不要把大腸當成主要養分吸收處"]
+]
+};
+const indices={heart:0,neuron:0,digest:0};
+const fields={
+heart:["name","desc","note","av","sl","pressure","event"],
+neuron:["name","desc","note","v","na","k","key"],
+digest:["name","desc","note","action","secretion","ph","exam"]
+};
+function render(type){
+const d=data[type][indices[type]],n=indices[type]+1,total=data[type].length;
+const prefix=type==="heart"?"心臟":type==="neuron"?"神經元":"消化";
+const ids=fields[type];
+const map=type==="heart"?["name","desc","note","av","sl","pressure","event"]:type==="neuron"?["name","desc","note","v","na","k","key"]:["name","desc","note","action","secretion","ph","exam"];
+const labels=type==="heart"?["bm4-heart-name","bm4-heart-desc","bm4-heart-note","bm4-heart-av","bm4-heart-sl","bm4-heart-pressure","bm4-heart-event"]:type==="neuron"?["bm4-neuron-name","bm4-neuron-desc","bm4-neuron-note","bm4-neuron-v","bm4-neuron-na","bm4-neuron-k","bm4-neuron-key"]:["bm4-digest-name","bm4-digest-desc","bm4-digest-note","bm4-digest-action","bm4-digest-secretion","bm4-digest-ph","bm4-digest-exam"];
+labels.forEach((id,i)=>{const el=$("#"+id);if(el)el.textContent=d[i]});
+$("#bm4-"+type+"-step").textContent=(type==="digest"?"LOCATION ":"PHASE ")+n+" / "+total;
+$("#bm4-"+type+"-meter").style.width=(n/total*100)+"%";
+}
+function move(type,delta){indices[type]=(indices[type]+delta+data[type].length)%data[type].length;render(type)}
+["heart","neuron","digest"].forEach(type=>{
+$("#bm4-"+type+"-next").addEventListener("click",()=>move(type,1));
+$("#bm4-"+type+"-prev").addEventListener("click",()=>move(type,-1));
+$("#bm4-"+type+"-reset").addEventListener("click",()=>{indices[type]=0;render(type)});
+render(type);
+});
+document.querySelectorAll(".bm4-tab").forEach(btn=>btn.addEventListener("click",()=>{
+document.querySelectorAll(".bm4-tab").forEach(b=>b.setAttribute("aria-selected",String(b===btn)));
+document.querySelectorAll(".bm4-panel").forEach(p=>p.classList.toggle("active",p.dataset.bm4Panel===btn.dataset.bm4));
+}));
+const checks=[...document.querySelectorAll("[data-bm4-check]")];
+checks.forEach(c=>{try{c.checked=localStorage.getItem("bm4-"+c.dataset.bm4Check)==="1"}catch(e){}c.addEventListener("change",()=>{try{localStorage.setItem("bm4-"+c.dataset.bm4Check,c.checked?"1":"0")}catch(e){}score()})});
+function score(){$("#bm4-score").textContent="完成 "+checks.filter(c=>c.checked).length+" / 3 個學習目標"}
+score();
+})();
+</script>
+
 </body></html>

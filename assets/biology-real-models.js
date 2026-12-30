@@ -54,11 +54,14 @@ if (root) {
   const camera = new THREE.PerspectiveCamera(38, 1, 0.01, 1000);
   camera.position.set(0, 0, 6);
   const controls = new OrbitControls(camera, renderer.domElement);
-  controls.enableDamping = true;
-  controls.dampingFactor = 0.07;
+  controls.enableDamping = false;
+  controls.enablePan = false;
+  controls.rotateSpeed = 0.55;
+  controls.zoomSpeed = 0.8;
+  controls.panSpeed = 0.45;
   controls.minDistance = 0.05;
   controls.maxDistance = 80;
-  controls.autoRotate = true;
+  controls.autoRotate = false;
   controls.autoRotateSpeed = 0.75;
   scene.add(new THREE.HemisphereLight(0xdceeff, 0x25302c, 2.0));
   const key = new THREE.DirectionalLight(0xffffff, 2.8);
@@ -259,7 +262,9 @@ if (root) {
   root.querySelectorAll('[data-real-model]').forEach(b => b.addEventListener('click', () => loadModel(b.dataset.realModel)));
   root.querySelector('#bm6-reset').addEventListener('click', () => { if (current) fitModel(current); });
   root.querySelector('#bm6-rotate').addEventListener('click', e => {
-    controls.autoRotate = !controls.autoRotate; e.currentTarget.classList.toggle('active', controls.autoRotate);
+    controls.autoRotate = !controls.autoRotate;
+    e.currentTarget.classList.toggle('active', controls.autoRotate);
+    e.currentTarget.textContent = controls.autoRotate ? '⟳ 自動旋轉：開啟' : '⟳ 自動旋轉：關閉';
   });
   root.querySelector('#bm6-wire').addEventListener('click', e => {
     wireframe = !wireframe; e.currentTarget.classList.toggle('active', wireframe); applyOpacity();

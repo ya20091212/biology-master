@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Biology Master | Learn. Practice. Excel.</title>
+<style>
+:root{--bg:#0b1220;--panel:#121d30;--panel2:#17243a;--text:#edf4ff;--muted:#9fb0c8;--accent:#6ee7b7;--line:#263650}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:42px 22px 30px;background:linear-gradient(130deg,#102b3b,#14213a 65%,#203653);border-bottom:1px solid var(--line)}
+.wrap{max-width:1050px;margin:auto;padding:0 18px}h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.1;margin:8px 0}.eyebrow{color:var(--accent);font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.78rem}
+p{color:var(--muted)}.topline{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+button,input{font:inherit}button{background:var(--accent);color:#092019;border:0;border-radius:10px;padding:10px 15px;font-weight:700;cursor:pointer}
+button.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line)}
+nav{display:flex;gap:9px;flex-wrap:wrap;margin-top:22px}nav button{background:transparent;color:var(--muted);border:1px solid var(--line)}nav button.active{background:var(--accent);color:#092019;border-color:var(--accent)}
+main{padding:28px 0 60px}.toolbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:20px}.toolbar input{flex:1;min-width:220px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px;color:var(--text)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:15px}.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}.card h3{margin:4px 0 6px}.tag{font-size:.75rem;color:var(--accent);font-weight:700;text-transform:uppercase;letter-spacing:.06em}.progress{height:7px;background:#263650;border-radius:9px;overflow:hidden;margin:13px 0}.progress span{display:block;height:100%;background:var(--accent)}.muted{color:var(--muted);font-size:.9rem}
+.section{margin:28px 0}.section h2{margin-bottom:6px}.hidden{display:none}.lesson{white-space:pre-line;color:var(--muted)}.quiz-q{font-weight:650;color:var(--text);margin:16px 0 8px}.choice{display:block;width:100%;text-align:left;margin:7px 0;background:var(--panel2);color:var(--text);border:1px solid var(--line);font-weight:500}.choice.correct{border-color:#6ee7b7}.choice.wrong{border-color:#fb7185}.feedback{min-height:24px;color:var(--accent);font-size:.9rem}
+footer{border-top:1px solid var(--line);padding:20px;color:var(--muted);font-size:.85rem}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="topline"><div class="eyebrow">Advanced Biology • Olympiad preparation</div><div class="muted" id="progressText">0 / 8 modules completed</div></div>
+<h1>Biology Master</h1><p>Build deep understanding. Connect concepts. Practice scientific thinking.</p>
+<nav><button class="active" data-view="learn">Learn</button><button data-view="quiz">Practice quiz</button><button data-view="glossary">Glossary</button></nav>
+</div></header>
+<main class="wrap">
+<section id="learnView">
+<div class="toolbar"><input id="search" placeholder="Search modules or concepts…"><button class="secondary" id="reset">Reset progress</button></div>
+<div class="grid" id="modules"></div>
+<div class="section card hidden" id="lessonPanel"><div class="topline"><div><div class="tag" id="lessonTag"></div><h2 id="lessonTitle"></h2></div><button class="secondary" id="closeLesson">Close</button></div><div class="lesson" id="lessonBody"></div><p class="muted">Study tip: explain the concept aloud, then connect it to an example or experiment.</p><button id="completeBtn">Mark module complete</button></div>
+</section>
+<section id="quizView" class="hidden"><div class="card"><div class="tag">Knowledge check</div><h2>Biology practice</h2><p>Choose the best answer. Explanations appear after each response.</p><div id="quiz"></div><p class="muted" id="score"></p></div></section>
+<section id="glossaryView" class="hidden"><div class="card"><h2>Key terminology</h2><input id="termSearch" placeholder="Search a term…" style="width:100%;padding:12px;border-radius:10px;background:var(--panel2);border:1px solid var(--line);color:var(--text)"><div id="terms"></div></div></section>
+</main>
+<footer><div class="wrap">Biology Master · A study companion for advanced high-school biology. Keep practising, and verify details with your course materials.</div></footer>
+<script>
+const modules=[
+["Cell Biology","Cell structure, membranes, organelles, cell cycle","Cells are the basic structural and functional units of life. Prokaryotic cells lack a membrane-bound nucleus; eukaryotic cells contain one. Membranes are selectively permeable phospholipid bilayers with embedded proteins.\
+\
+Core connections: surface-area-to-volume ratio constrains cell size; membrane transport maintains homeostasis; organelles compartmentalize biochemical pathways.\
+\
+Review: compare diffusion, facilitated diffusion, osmosis, and active transport. Explain how checkpoints regulate the cell cycle."],
+["Molecular Biology","DNA, RNA, replication, transcription, translation","DNA stores hereditary information in a sequence of nucleotides. Complementary base pairing supports accurate replication. DNA polymerases synthesize new DNA in the 5′ to 3′ direction.\
+\
+Gene expression typically involves transcription of DNA into RNA and translation of an mRNA sequence into a polypeptide. Regulation can occur at multiple stages, including chromatin accessibility, transcription, RNA processing, and translation.\
+\
+Review: explain semiconservative replication and how a mutation may affect a protein."],
+["Genetics","Mendelian inheritance, linkage, population genetics","Alleles are alternative forms of a gene. Mendel’s principles describe segregation of alleles and, for unlinked genes, independent assortment. Dominance describes a relationship between alleles; it does not mean an allele is more common or advantageous.\
+\
+Linked genes tend to be inherited together. Recombination frequency can be used to estimate genetic distance. Hardy–Weinberg equilibrium provides a null model for allele-frequency stability under specified assumptions.\
+\
+Review: distinguish genotype from phenotype and identify assumptions of Hardy–Weinberg equilibrium."],
+["Plant Biology","Plant tissues, transport, photosynthesis, hormones","Plants use specialized tissues for transport and support. Xylem transports water and dissolved minerals; phloem distributes sugars and other organic compounds.\
+\
+Photosynthesis converts light energy into chemical energy. The light-dependent reactions generate ATP and NADPH; the Calvin cycle uses these products to fix carbon. Stomata balance CO₂ uptake with water loss.\
+\
+Review: connect transpiration, cohesion-tension, and stomatal regulation."],
+["Animal Biology","Animal diversity, tissues, development, homeostasis","Animal bodies show levels of organization from cells to tissues, organs, and organ systems. Epithelial, connective, muscle, and nervous tissues have distinct structures and functions.\
+\
+Homeostasis maintains internal conditions within functional ranges through feedback systems. Negative feedback counteracts deviations; positive feedback amplifies a process until a specific endpoint.\
+\
+Review: compare the roles of the four major animal tissue types."],
+["Human Physiology","Nervous, endocrine, circulatory, respiratory systems","The nervous system uses electrical and chemical signalling for rapid coordination. The endocrine system releases hormones that act on cells with appropriate receptors.\
+\
+The circulatory and respiratory systems work together to deliver oxygen and nutrients and remove carbon dioxide. Gas exchange occurs across thin, moist surfaces down partial-pressure gradients.\
+\
+Review: trace the path of blood through the heart and explain how alveoli support gas exchange."],
+["Ecology","Energy flow, populations, communities, ecosystems","Energy enters most ecosystems through photosynthesis and moves through trophic levels, with energy lost as heat at each transfer. Matter, unlike energy, is recycled through biogeochemical cycles.\
+\
+Population growth depends on birth, death, immigration, and emigration. Competition, predation, mutualism, and parasitism shape community interactions.\
+\
+Review: distinguish a food chain from a food web and explain carrying capacity."],
+["Evolution","Natural selection, speciation, phylogeny, evidence","Evolution is change in heritable characteristics of populations across generations. Natural selection acts on phenotypic variation when differences affect reproductive success. Mutation and recombination generate variation; drift and gene flow also change allele frequencies.\
+\
+Speciation involves the evolution of reproductive isolation. Phylogenies represent hypotheses about evolutionary relationships and are inferred from shared derived characters and molecular evidence.\
+\
+Review: distinguish natural selection from genetic drift."]
+];
+const questions=[
+["Which feature is shared by all cells?","A plasma membrane","A membrane-bound nucleus","Mitochondria","A cell wall",0,"All cells have a plasma membrane, cytoplasm, genetic material, and ribosomes."],
+["During DNA replication, DNA polymerase generally synthesizes DNA in which direction?","3′ to 5′","5′ to 3′","Both directions on the same strand","Direction does not matter",1,"New DNA is synthesized 5′ to 3′ by adding nucleotides to the 3′ end."],
+["A heterozygous individual has genotype Aa. Which statement is correct?","It has two identical alleles","It has two different alleles","It must show incomplete dominance","It cannot pass allele a on",1,"Heterozygous means the two alleles at a locus are different."],
+["Which plant tissue primarily transports water?","Phloem","Epidermis","Xylem","Cortex",2,"Xylem conducts water and dissolved minerals, mainly from roots toward aerial parts."],
+["Which is an example of negative feedback?","A response amplifies the initial change","A response counteracts a deviation","A process continues without regulation","A change always increases hormone release",1,"Negative feedback reduces the initial deviation and helps maintain homeostasis."],
+["Where does gas exchange occur in human lungs?","Trachea","Bronchi","Alveoli","Diaphragm",2,"Alveoli provide a large, thin, moist surface for diffusion of respiratory gases."],
+["What happens to available energy across trophic levels?","It increases at each level","It remains constant","It generally decreases","It is completely recycled",2,"Energy is transferred inefficiently and much is dissipated as heat."],
+["Which process can change allele frequencies by chance, especially in small populations?","Genetic drift","Translation","Osmosis","Stabilizing feedback",0,"Genetic drift is random change in allele frequencies and has stronger effects in small populations."]
+];
+const glossary=[["Allele","One of the alternative forms of a gene."],["ATP","A nucleotide that serves as a major energy-transfer molecule in cells."],["Diffusion","Net movement of particles down a concentration gradient."],["Enzyme","A biological catalyst that lowers activation energy."],["Genotype","The genetic constitution of an organism at one or more loci."],["Homeostasis","Regulation that maintains internal conditions within functional ranges."],["Meiosis","Cell division that produces haploid cells and contributes to genetic variation."],["Osmosis","Net movement of water across a selectively permeable membrane."],["Phenotype","Observable characteristics resulting from genotype and environment."],["Photosynthesis","Conversion of light energy into chemical energy, commonly with carbon fixation."],["Phylogeny","The evolutionary history and relationships of organisms or groups."],["Transcription","Synthesis of RNA using a DNA template."]];
+let completed=JSON.parse(localStorage.getItem("bioDone")||"[]"),current=0,score=0,answered=0;
+const $=id=>document.getElementById(id);
+function renderModules(filter=""){ $("modules").innerHTML="";modules.forEach((m,i)=>{if(!(m[0]+" "+m[1]).toLowerCase().includes(filter.toLowerCase()))return;let c=document.createElement("article");c.className="card";c.innerHTML=`<div class="tag">Module ${String(i+1).padStart(2,"0")}</div><h3>${m[0]}</h3><p>${m[1]}</p><div class="progress"><span style="width:${completed.includes(i)?100:0}%"></span></div><div class="topline"><span class="muted">${completed.includes(i)?"Completed":"Not completed"}</span><button class="secondary">Open</button></div>`;c.querySelector("button").onclick=()=>openLesson(i);$("modules").append(c)});$("progressText").textContent=`${completed.length} / 8 modules completed`}
+function openLesson(i){current=i;$("lessonTag").textContent="Module "+(i+1);$("lessonTitle").textContent=modules[i][0];$("lessonBody").textContent=modules[i][2];$("lessonPanel").classList.remove("hidden");$("completeBtn").textContent=completed.includes(i)?"Completed ✓":"Mark module complete";$("lessonPanel").scrollIntoView({behavior:"smooth",block:"start"})}
+$("completeBtn").onclick=()=>{if(!completed.includes(current))completed.push(current);localStorage.setItem("bioDone",JSON.stringify(completed));renderModules($("search").value);$("completeBtn").textContent="Completed ✓"};
+$("closeLesson").onclick=()=>$("lessonPanel").classList.add("hidden");
+$("search").oninput=e=>renderModules(e.target.value);
+$("reset").onclick=()=>{if(confirm("Reset all module progress on this device?")){completed=[];localStorage.removeItem("bioDone");renderModules($("search").value)}};
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("active",x===b));["learn","quiz","glossary"].forEach(v=>$(v+"View").classList.toggle("hidden",v!==b.dataset.view))});
+function renderQuiz(){let q=$("quiz");q.innerHTML="";questions.forEach((item,i)=>{let d=document.createElement("div");d.innerHTML=`<div class="quiz-q">${i+1}. ${item[0]}</div>`;item.slice(1,5).forEach((choice,j)=>{let btn=document.createElement("button");btn.className="choice";btn.textContent=String.fromCharCode(65+j)+". "+choice;btn.onclick=()=>{if(d.dataset.done)return;d.dataset.done="1";answered++;if(j===item[5]){score++;btn.classList.add("correct")}else{btn.classList.add("wrong");d.querySelectorAll("button")[item[5]].classList.add("correct")}let f=document.createElement("p");f.className="feedback";f.textContent=item[6];d.append(f);$("score").textContent=`Answered ${answered} / ${questions.length} · Correct ${score}`};d.append(btn)});q.append(d)})}
+renderQuiz();$("score").textContent="Answered 0 / 8 · Correct 0";
+function renderTerms(f=""){$("terms").innerHTML="";glossary.filter(t=>(t[0]+" "+t[1]).toLowerCase().includes(f.toLowerCase())).forEach(t=>{let p=document.createElement("p");p.innerHTML=`<strong style="color:var(--text)">${t[0]}</strong> — ${t[1]}`;$("terms").append(p)})}
+$("termSearch").oninput=e=>renderTerms(e.target.value);renderTerms();renderModules();
+</script>
+</body></html>

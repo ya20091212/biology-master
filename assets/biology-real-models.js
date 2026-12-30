@@ -41,6 +41,7 @@ if (root) {
 
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.8));
+  renderer.localClippingEnabled = true;
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.1;
@@ -188,6 +189,8 @@ if (root) {
     selected.textContent = meshLabel;
     const originalLabel = cleanMeshName(raw);
     description.textContent = '解剖構造：' + meshLabel + (originalLabel ? '。來源網格名稱：' + originalLabel + '。' : '。') + '名稱對照僅用於教學辨識，請以原始圖譜資料為準。';
+    // Materials are cloned per mesh during loading, so highlighting one
+    // chamber cannot affect other chambers that shared the source material.
     const mats = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
     mesh.userData.originalEmissive = mats.map(m => m.emissive ? m.emissive.clone() : null);
     mats.forEach(m => { if (m.emissive) m.emissive.set(0x2c9c83); });
@@ -259,6 +262,8 @@ if (root) {
       // the framing and make the heart itself appear tiny.
       if (key === 'heart' && gltfs[1]) {
         const vesselScene = gltfs[1].scene;
+        const heartBoundsForVessels = new THREE.Box3().setFromObject(currentHeartAnchor);
+        const heartCenterForVessels = heartBoundsForVessels.getCenter(new THREE.Vector3());
         const keepVessel = /ascending_aorta|aortic_arch|(^|_)aorta$|pulmonary|coronary|cardiac_(artery|vein)|superior_vena_cava|inferior_vena_cava/i;
         const discard = [];
         const nodeLabel = o => {
@@ -281,6 +286,9 @@ if (root) {
           const hadMaterialArray = Array.isArray(o.material);
           const sourceMaterials = hadMaterialArray ? o.material : [o.material];
           const isVein = /vein|vena_cava|coronary_sinus/i.test(label);
+          // Give every anatomical mesh its own material instance. Several source
+          // meshes may share one GLTF material; mutating a shared material made
+          // selecting one chamber illuminate the entire heart.
           const styledMaterials = sourceMaterials.map(source => {
             const m = source.clone();
             m.color?.set(isVein ? 0x398bd1 : 0xd94a55);
@@ -294,6 +302,28 @@ if (root) {
           });
           o.material = hadMaterialArray ? styledMaterials : styledMaterials[0];
           o.renderOrder = 2;
+          if (/inferior_vena_cava/i.test(label)) {
+            // Keep the proximal IVC segment near the right atrium. Clip the
+            // distal abdominal continuation instead of scaling the vein, which
+            // would distort its anatomical diameter. Determine the long axis
+            // from the source mesh bounds and retain the side facing the heart.
+            o.updateWorldMatrix(true, false);
+            const vesselBounds = new THREE.Box3().setFromObject(o);
+            const size = vesselBounds.getSize(new THREE.Vector3());
+            const axes = ['x', 'y', 'z'].sort((a, b) => size[b] - size[a]);
+            const axis = axes[0];
+            const min = vesselBounds.min[axis], max = vesselBounds.max[axis];
+            const heartCoord = heartCenterForVessels[axis];
+            const nearIsMin = Math.abs(heartCoord - min) <= Math.abs(heartCoord - max);
+            const cutCoord = nearIsMin ? min + (max - min) * 0.48 : max - (max - min) * 0.48;
+            const normal = new THREE.Vector3();
+            normal[axis] = nearIsMin ? -1 : 1;
+            const planePoint = new THREE.Vector3();
+            planePoint[axis] = cutCoord;
+            o.material.clippingPlanes = [new THREE.Plane().setFromNormalAndCoplanarPoint(normal, planePoint)];
+            o.material.clipShadows = true;
+            o.material.needsUpdate = true;
+          }
         });
         discard.forEach(o => o.parent?.remove(o));
       }

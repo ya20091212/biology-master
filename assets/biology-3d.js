@@ -61,7 +61,7 @@ if (root) {
 
   function buildHeart(){
     clear();
-    const shell=sphere(group,[0,0,0],[1.35,1.75,.72],mats.red,48);shell.rotation.z=-.12;
+    const shellMat=new THREE.MeshPhysicalMaterial({color:0xc94b59,roughness:.34,transparent:true,opacity:.24,depthWrite:false,side:THREE.DoubleSide});\n    const shell=sphere(group,[0,0,0],[1.35,1.75,.72],shellMat,48);shell.rotation.z=-.12;
     sphere(group,[-.62,.82,.04],[.61,.52,.58],mats.blue);
     sphere(group,[.62,.82,.04],[.61,.52,.58],mats.red2);
     const lv=sphere(group,[-.58,-.65,.06],[.62,.9,.58],mats.red);

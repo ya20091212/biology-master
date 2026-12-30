@@ -2,6 +2,7 @@ import * as THREE from 'https://esm.sh/three@0.170.0';
 import { OrbitControls } from 'https://esm.sh/three@0.170.0/examples/jsm/controls/OrbitControls.js';
 import { GLTFLoader } from 'https://esm.sh/three@0.170.0/examples/jsm/loaders/GLTFLoader.js';
 import { DRACOLoader } from 'https://esm.sh/three@0.170.0/examples/jsm/loaders/DRACOLoader.js';
+import { MeshoptDecoder } from 'https://esm.sh/three@0.170.0/examples/jsm/libs/meshopt_decoder.module.js';
 
 const root = document.querySelector('#bm5-3d');
 if (root) {
@@ -18,10 +19,13 @@ if (root) {
   const sources = {
     heart: {
       title: '人體心臟 · Human heart',
-      url: 'https://raw.githubusercontent.com/ChouariZaineb/Inside-Human-VR/main/src/assets/models/heart.glb',
-      credit: '模型：「Human Heart 3d Model」，Sourav Pan，參考 Biology Notes Online；NIH 3D 條目 3DPX-022787。來源專案標示 CC0 1.0，但其紀錄亦註明 NIH 條目頁面的授權文字未能獨立確認。模型檔由 Inside-Human-VR 專案重新置中與調整方向。',
-      source: 'https://3d.nih.gov/entries/3DPX-022787',
-      note: '真實心臟表面網格。這份模型適合觀察心臟外形與大血管；內部瓣膜／腔室是否可獨立拆件，取決於來源網格本身。'
+      urls: [
+        'https://raw.githubusercontent.com/hubmapconsortium/ccf-3d-reference-object-library/main/VH_Male/v1.2/VH_M_Heart.glb',
+        'https://raw.githubusercontent.com/hubmapconsortium/ccf-3d-reference-object-library/main/VH_Male/v1.2/VH_M_Blood_Vasculature_Heart.glb'
+      ],
+      credit: 'NIH Human Reference Atlas（HRA）Visible Human Male，心臟與心臟血管參考模型。採用 CC BY 4.0；包含分件的心房、心室、瓣膜、心室中膈、乳突肌，以及冠狀血管與主要心臟血管網格。',
+      source: 'https://3d.nih.gov/collections/hra',
+      note: '高解析度人體解剖參考資料：心臟本體與血管網格分開載入並合併顯示。可獨立選取腔室、瓣膜、中膈、乳突肌及血管結構；此為解剖參考模型，不會假裝呈現心肌真實收縮變形。'
     },
     neuron: {
       title: '多極神經元 · Multipolar neuron',
@@ -67,17 +71,27 @@ if (root) {
   draco.setDecoderPath('https://www.gstatic.com/draco/versioned/decoders/1.5.7/');
   const loader = new GLTFLoader();
   loader.setDRACOLoader(draco);
+  loader.setMeshoptDecoder(MeshoptDecoder);
 
   let current = null, currentKey = '', meshItems = [], selectedMesh = null;
   let wireframe = false, modelOpacity = 1, last = 0;
 
+  const cleanMeshName = raw => (raw || 'Unnamed mesh').replace(/^VH_M_/i, '').replace(/_/g, ' ').replace(/\s+/g, ' ').trim();
   const chineseName = raw => {
-    const s = (raw || '').toLowerCase();
+    const s = (raw || '').toLowerCase().replace(/[_-]+/g, ' ');
     const map = [
-      [/right atrium|atrium dextrum/, '右心房 Right atrium'], [/left atrium|atrium sinistrum/, '左心房 Left atrium'],
+      [/right cardiac atrium|right atrium|atrium dextrum/, '右心房 Right atrium'], [/left cardiac atrium|left atrium|atrium sinistrum/, '左心房 Left atrium'],
       [/right ventricle|ventriculus dexter/, '右心室 Right ventricle'], [/left ventricle|ventriculus sinister/, '左心室 Left ventricle'],
-      [/aorta|aortic/, '主動脈 Aorta'], [/vena cava|caval vein/, '腔靜脈 Vena cava'],
+      [/tricuspid valve/, '三尖瓣 Tricuspid valve'], [/mitral valve|bicuspid valve/, '二尖瓣 Mitral valve'],
+      [/pulmonary valve/, '肺動脈瓣 Pulmonary valve'], [/aortic valve/, '主動脈瓣 Aortic valve'],
+      [/interventricular septum/, '心室中膈 Interventricular septum'], [/papillary muscle.*anterior/, '前乳突肌 Anterior papillary muscle'],
+      [/papillary muscle.*anterolateral/, '前外側乳突肌 Anterolateral papillary muscle'], [/papillary muscle.*posteromedial/, '後內側乳突肌 Posteromedial papillary muscle'],
+      [/papillary muscle.*posterior/, '後乳突肌 Posterior papillary muscle'], [/papillary muscle.*medial/, '中隔乳突肌 Septal papillary muscle'],
+      [/ascending aorta/, '升主動脈 Ascending aorta'], [/aortic arch/, '主動脈弓 Aortic arch'], [/pulmonary trunk/, '肺動脈幹 Pulmonary trunk'],
       [/pulmonary artery/, '肺動脈 Pulmonary artery'], [/pulmonary vein/, '肺靜脈 Pulmonary vein'],
+      [/superior vena cava/, '上腔靜脈 Superior vena cava'], [/inferior vena cava/, '下腔靜脈 Inferior vena cava'],
+      [/coronary artery|left anterior descending|right marginal artery/, '冠狀動脈 Coronary artery'],
+      [/coronary sinus|cardiac vein/, '冠狀靜脈 Coronary vein'], [/aorta|aortic/, '主動脈 Aorta'], [/vena cava|caval vein/, '腔靜脈 Vena cava'],
       [/heart|cor/, '心臟 Heart'], [/dendrit/, '樹突 Dendrite'], [/soma|cell body/, '細胞體 Soma'],
       [/axon terminal|terminal/, '軸突末梢 Axon terminal'], [/axon/, '軸突 Axon'], [/myelin/, '髓鞘 Myelin sheath'],
       [/synap/, '突觸 Synapse'], [/neuron/, '神經元 Neuron'], [/oesoph|esoph/, '食道 Esophagus'],
@@ -88,7 +102,8 @@ if (root) {
       [/pharynx/, '咽 Pharynx'], [/oral cavity|mouth/, '口腔 Oral cavity']
     ];
     const found = map.find(([re]) => re.test(s));
-    return found ? found[1] : raw || '未命名構造 Unnamed mesh';
+    const readable = cleanMeshName(raw);
+    return found ? found[1] : readable.replace(/\b\w/g, ch => ch.toUpperCase()) + '（解剖網格）';
   };
 
   function clearModel() {
@@ -139,7 +154,7 @@ if (root) {
     }
     const raw = mesh.name || 'Unnamed mesh';
     selected.textContent = chineseName(raw);
-    description.textContent = '來源網格名稱：' + raw + '。中文名稱為依解剖名詞對照的輔助翻譯，請以英文／拉丁原名為準。';
+    description.textContent = '解剖構造：' + chineseName(raw) + '。原始網格名稱：' + cleanMeshName(raw) + '。中文名稱為解剖名詞對照，英文原名保留供核對。';
     const mats = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
     mesh.userData.originalEmissive = mats.map(m => m.emissive ? m.emissive.clone() : null);
     mats.forEach(m => { if (m.emissive) m.emissive.set(0x2c9c83); });
@@ -191,27 +206,24 @@ if (root) {
     const p = document.createElement('span'); p.textContent = item.credit + ' ';
     const a = document.createElement('a'); a.href = item.source; a.target = '_blank'; a.rel = 'noopener'; a.textContent = '原始來源';
     credit.append(p, a);
-    loader.load(item.url, gltf => {
+    const urls = item.urls || [item.url];
+    Promise.all(urls.map(url => loader.loadAsync(url))).then(gltfs => {
       if (currentKey !== key) return;
-      current = gltf.scene; scene.add(current); meshItems = [];
+      current = new THREE.Group();
+      gltfs.forEach(gltf => current.add(gltf.scene));
+      scene.add(current); meshItems = [];
       current.traverse(o => { if (o.isMesh) { o.frustumCulled = true; meshItems.push(o); } });
       fitModel(current); applyOpacity(); renderPartList(search.value);
-      status.textContent = '已載入真實 3D 網格：' + item.title; progress.style.width = '100%';
+      status.textContent = '已載入真實解剖網格：' + item.title; progress.style.width = '100%';
       count.textContent = meshItems.length + ' 個可選取網格';
       selected.textContent = '模型已載入'; description.textContent = item.note + ' 點選模型或清單中的構造以查看名稱。';
-    }, event => {
-      if (currentKey !== key) return;
-      if (event.total) {
-        const pct = Math.round(event.loaded / event.total * 100);
-        progress.style.width = pct + '%'; status.textContent = '載入 ' + item.title + ' · ' + pct + '%';
-      } else status.textContent = '載入 ' + item.title + ' · ' + (event.loaded / 1048576).toFixed(1) + ' MB';
-    }, error => {
+    }).catch(error => {
       if (currentKey !== key) return;
       console.error('Anatomy model load failed:', error);
       status.textContent = '模型載入失敗。請確認網路連線，或稍後重試。';
       progress.style.width = '0%'; count.textContent = '載入失敗';
       selected.textContent = '無法載入模型';
-      description.textContent = '此模型由外部來源提供，若來源暫時無法連線，3D 畫面不會以假模型替代。';
+      description.textContent = '此模型由 NIH Human Reference Atlas 外部來源提供；若來源暫時無法連線，3D 畫面不會以假模型替代。';
     });
   }
   const raycaster = new THREE.Raycaster(), pointer = new THREE.Vector2();
@@ -237,6 +249,12 @@ if (root) {
   root.querySelector('#bm6-showall').addEventListener('click', () => {
     if (!current) return;
     current.traverse(o => { if (o.isMesh) o.visible = true; }); showSelected(null);
+    root.querySelector('#bm6-hide-selected').textContent = '隱藏選取構造';
+  });
+  root.querySelector('#bm6-hide-selected').addEventListener('click', () => {
+    if (!selectedMesh) { description.textContent = '請先點選模型中的構造，或從下方清單選取。'; return; }
+    selectedMesh.visible = !selectedMesh.visible;
+    root.querySelector('#bm6-hide-selected').textContent = selectedMesh.visible ? '隱藏選取構造' : '顯示選取構造';
   });
   opacity.addEventListener('input', () => { modelOpacity = Number(opacity.value) / 100; applyOpacity(); });
   search.addEventListener('input', () => renderPartList(search.value));

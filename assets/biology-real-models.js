@@ -350,31 +350,76 @@ if (root) {
           o.material = hadMaterialArray ? styledMaterials : styledMaterials[0];
           o.renderOrder = 2;
           if (/inferior_vena_cava/i.test(label)) {
-            // Keep the proximal IVC segment near the right atrium. Clip the
-            // distal abdominal continuation instead of scaling the vein, which
-            // would distort its anatomical diameter. Determine the long axis
-            // from the source mesh bounds and retain the side facing the heart.
-            o.updateWorldMatrix(true, false);
-            const vesselBounds = new THREE.Box3().setFromObject(o);
-            const size = vesselBounds.getSize(new THREE.Vector3());
-            const axes = ['x', 'y', 'z'].sort((a, b) => size[b] - size[a]);
+            // ROOT FIX: physically trim the source mesh. GPU clipping planes
+            // only hide pixels and are fragile under nested GLTF transforms.
+            // Work in the mesh's own geometry coordinates, using the heart
+            // center transformed into that same coordinate system.
+            const sourceGeometry = o.geometry;
+            const position = sourceGeometry.getAttribute('position');
+            if (!position || position.count < 3) {
+              o.visible = false;
+              return;
+            }
+            sourceGeometry.computeBoundingBox();
+            const localBox = sourceGeometry.boundingBox.clone();
+            const localSize = localBox.getSize(new THREE.Vector3());
+            const axes = ['x', 'y', 'z'].sort((a, b) => localSize[b] - localSize[a]);
             const axis = axes[0];
-            const min = vesselBounds.min[axis], max = vesselBounds.max[axis];
-            const heartCoord = heartCenterForVessels[axis];
-            const nearIsMin = Math.abs(heartCoord - min) <= Math.abs(heartCoord - max);
-            const heartAxisSize = heartBoundsForVessels.getSize(new THREE.Vector3())[axis];
-            // Retain a short proximal segment sized against the heart itself,
-            // not an arbitrary percentage of the full abdominal vessel.
-            const retainedLength = Math.min(max - min, Math.max(heartAxisSize * 0.42, (max - min) * 0.18));
-            const cutCoord = nearIsMin ? min + retainedLength : max - retainedLength;
-            const normal = new THREE.Vector3();
-            normal[axis] = nearIsMin ? -1 : 1;
-            const planePoint = new THREE.Vector3();
-            planePoint[axis] = cutCoord;
-            const clipPlane = new THREE.Plane().setFromNormalAndCoplanarPoint(normal, planePoint);
-            const clipMaterials = Array.isArray(o.material) ? o.material : [o.material];
-            o.userData.ivcClipPlaneBase = clipPlane.clone();
-            clipMaterials.forEach(m => { m.clippingPlanes = [clipPlane.clone()]; m.clipShadows = true; m.needsUpdate = true; });
+            o.updateWorldMatrix(true, false);
+            const heartInMesh = o.worldToLocal(heartCenterForVessels.clone());
+            const nearIsMin = Math.abs(heartInMesh[axis] - localBox.min[axis]) <= Math.abs(heartInMesh[axis] - localBox.max[axis]);
+            const heartSize = heartBoundsForVessels.getSize(new THREE.Vector3());
+            const maxHeartDimension = Math.max(heartSize.x, heartSize.y, heartSize.z);
+            const retain = Math.min(localSize[axis], maxHeartDimension * 0.48);
+            const cut = nearIsMin ? localBox.min[axis] + retain : localBox.max[axis] - retain;
+            const keep = p => nearIsMin ? p[axis] <= cut : p[axis] >= cut;
+            const clippedPositions = [];
+            const a = new THREE.Vector3(), b = new THREE.Vector3(), c = new THREE.Vector3();
+            const interpolate = (p1, p2) => {
+              const denominator = p2[axis] - p1[axis];
+              const t = Math.abs(denominator) < 1e-9 ? 0 : THREE.MathUtils.clamp((cut - p1[axis]) / denominator, 0, 1);
+              return p1.clone().lerp(p2, t);
+            };
+            const clipTriangle = tri => {
+              let polygon = tri;
+              const output = [];
+              for (let i = 0; i < polygon.length; i++) {
+                const p1 = polygon[i], p2 = polygon[(i + 1) % polygon.length];
+                const in1 = keep(p1), in2 = keep(p2);
+                if (in1 && in2) output.push(p2);
+                else if (in1 && !in2) output.push(interpolate(p1, p2));
+                else if (!in1 && in2) output.push(interpolate(p1, p2), p2);
+              }
+              if (output.length >= 3) {
+                for (let i = 1; i < output.length - 1; i++) {
+                  for (const p of [output[0], output[i], output[i + 1]]) clippedPositions.push(p.x, p.y, p.z);
+                }
+              }
+            };
+            const index = sourceGeometry.index;
+            const triangleCount = index ? index.count / 3 : position.count / 3;
+            for (let t = 0; t < triangleCount; t++) {
+              const ia = index ? index.getX(t * 3) : t * 3;
+              const ib = index ? index.getX(t * 3 + 1) : t * 3 + 1;
+              const ic = index ? index.getX(t * 3 + 2) : t * 3 + 2;
+              a.fromBufferAttribute(position, ia);
+              b.fromBufferAttribute(position, ib);
+              c.fromBufferAttribute(position, ic);
+              clipTriangle([a.clone(), b.clone(), c.clone()]);
+            }
+            if (clippedPositions.length < 9) {
+              o.visible = false;
+            } else {
+              const trimmed = new THREE.BufferGeometry();
+              trimmed.setAttribute('position', new THREE.Float32BufferAttribute(clippedPositions, 3));
+              trimmed.computeVertexNormals();
+              trimmed.computeBoundingBox();
+              trimmed.computeBoundingSphere();
+              o.geometry = trimmed;
+              sourceGeometry.dispose();
+              o.userData.ivcPhysicallyTrimmed = true;
+              o.userData.ivcRetainedLength = retain;
+            }
           }
         });
         discard.forEach(o => o.parent?.remove(o));

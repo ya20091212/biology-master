@@ -490,4 +490,133 @@ function showQ(){const q=qs[qi];answered=false;$("#qtopic").textContent=q[0]+" �
 $("#choices").onclick=e=>{const b=e.target.closest("button[data-i]");if(!b||answered)return;answered=true;const q=qs[qi],pick=+b.dataset.i;if(pick===q[3])score++;[...$("#choices").children].forEach((x,i)=>{x.disabled=true;if(i===q[3])x.classList.add("correct");else if(i===pick)x.classList.add("wrong")});$("#explain").textContent=(pick===q[3]?"Correct! 答對了。":"Review the concept. 再複習一次。")+q[4];$("#explain").hidden=false;$("#next").disabled=false;$("#qscore").textContent="答對 "+score+" 題"};
 $("#next").onclick=()=>{if(qi===qs.length-1){$("#question").textContent="測驗完成！ Score: "+score+" / "+qs.length;$("#choices").innerHTML="";$("#explain").hidden=true;$("#next").disabled=true}else{qi++;showQ()}};
 $("#restart").onclick=()=>{qi=0;score=0;showQ()};showQ();
-</script></body></html>
+</script>
+<style>
+/* BIOLOGY MASTER 2.0 — study workflow */
+.study-toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:14px 0;padding:13px;background:#f2f6ef;border:1px solid #dce7d7;border-radius:10px}
+.study-toolbar label{font-size:12px;color:#49614f;font-weight:700}
+.study-toolbar select,.study-toolbar button{font:inherit;font-size:12px;border:1px solid #cad9c5;border-radius:7px;padding:8px 10px;background:#fff;color:#294b35}
+.study-progress{height:7px;background:#e4ebe0;border-radius:99px;overflow:hidden;margin:10px 0 16px}
+.study-progress>span{display:block;height:100%;background:#71975f;width:0;transition:width .2s}
+.quiz-hint{font-size:12px;color:#718077;margin:8px 0}
+.quiz .explain{line-height:1.85}
+.vocab-toolbar{display:flex;gap:9px;flex-wrap:wrap;margin:14px 0}
+.vocab-toolbar select,.vocab-toolbar button{font:inherit;font-size:12px;border:1px solid var(--line);border-radius:7px;padding:9px 11px;background:#fff;color:#31533d}
+.vocab-summary{font-size:12px;color:#6e7e73;margin:8px 0 14px}
+.vocab-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.vocab-card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:13px;min-width:0}
+.vocab-card h4{margin:0 0 4px;color:#28533d;font-size:14px;overflow-wrap:anywhere}
+.vocab-card .vocab-zh{font-weight:700;color:#526257;font-size:12px}
+.vocab-card .vocab-def{font-size:12px;color:#718077;margin:8px 0;line-height:1.65}
+.vocab-card .vocab-actions{display:flex;gap:6px;flex-wrap:wrap}
+.vocab-card button{font:inherit;font-size:11px;padding:5px 8px;border-radius:6px;border:1px solid var(--line);background:#f7faf5;color:#31533d;cursor:pointer}
+.vocab-card button.active{background:#e5efdf;border-color:#9db794;font-weight:700}
+@media(max-width:800px){.vocab-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.vocab-grid{grid-template-columns:1fr}.study-toolbar{align-items:stretch}.study-toolbar select{width:100%}}
+</style>
+<script>
+(function(){
+  const $ = (s,root=document)=>root.querySelector(s);
+  const quiz=$(".quiz"), choices=$("#choices"), question=$("#question");
+  if(quiz && Array.isArray(qs)){
+    const allQuestions=qs.slice();
+    const toolbar=document.createElement("div");
+    toolbar.className="study-toolbar";
+    toolbar.innerHTML='<label>題目範圍 <select id="quizTopic"><option value="ALL">全部單元</option></select></label><label><input id="quizShuffle" type="checkbox"> 隨機出題</label><span class="quiz-hint">英文作答 · 中文詳解 · 每題即時回饋</span>';
+    $(".quizmeta",quiz).insertAdjacentElement("afterend",toolbar);
+    const progress=document.createElement("div");
+    progress.className="study-progress";
+    progress.innerHTML="<span></span>";
+    toolbar.insertAdjacentElement("afterend",progress);
+    const topicSelect=$("#quizTopic",toolbar), shuffle=$("#quizShuffle",toolbar);
+    const topics=[...new Set(allQuestions.map(q=>q[0]))].sort();
+    topics.forEach(t=>{const o=document.createElement("option");o.value=t;o.textContent=t;topicSelect.appendChild(o)});
+    let activeQuestions=allQuestions.slice();
+    const originalShowQ=showQ;
+    function resetQuiz(){
+      const topic=topicSelect.value;
+      activeQuestions=allQuestions.filter(q=>topic==="ALL"||q[0]===topic);
+      if(shuffle.checked) activeQuestions.sort(()=>Math.random()-.5);
+      qs.splice(0,qs.length,...activeQuestions);
+      qi=0;score=0;originalShowQ();
+      $("#next").textContent="下一題";
+      progress.firstElementChild.style.width="0%";
+      $("#qtopic").textContent=(topic==="ALL"?"ALL UNITS":topic)+" · QUESTION 1 / "+qs.length;
+    }
+    topicSelect.addEventListener("change",resetQuiz);
+    shuffle.addEventListener("change",resetQuiz);
+    const originalChoiceHandler=choices.onclick;
+    choices.onclick=function(e){
+      originalChoiceHandler.call(this,e);
+      const answeredNow=!!$("#explain")&&!$("#explain").hidden;
+      if(answeredNow){
+        const pct=Math.round((qi+1)/Math.max(qs.length,1)*100);
+        progress.firstElementChild.style.width=pct+"%";
+        const ex=$("#explain");
+        if(!ex.dataset.labelled){ex.dataset.labelled="1";ex.insertAdjacentHTML("afterbegin",'<strong style="display:block;margin-bottom:5px">中文詳解｜Concept Explanation</strong>')}
+      }
+    };
+    const originalNext=$("#next").onclick;
+    $("#next").onclick=function(){
+      originalNext.call(this);
+      if(qi<qs.length) progress.firstElementChild.style.width=Math.round(qi/Math.max(qs.length,1)*100)+"%";
+      if($("#question").textContent.startsWith("測驗完成")) {
+        progress.firstElementChild.style.width="100%";
+        $("#next").textContent="已完成";
+      }
+    };
+    $("#restart").addEventListener("click",()=>{progress.firstElementChild.style.width="0%";});
+    resetQuiz();
+  }
+
+  const oldGroups=$("#termGroups");
+  if(oldGroups && Array.isArray(termsFlat)){
+    oldGroups.hidden=true;
+    const host=document.createElement("div");
+    host.id="glossaryEnhanced";
+    oldGroups.insertAdjacentElement("afterend",host);
+    const toolbar=document.createElement("div");
+    toolbar.className="vocab-toolbar";
+    toolbar.innerHTML='<select id="vocabUnit"><option value="ALL">全部單元</option></select><select id="vocabStatus"><option value="ALL">全部詞彙</option><option value="NEW">尚未熟悉</option><option value="KNOWN">已熟悉</option><option value="SAVED">收藏詞彙</option></select><button id="vocabReset" type="button">重設學習標記</button>';
+    host.appendChild(toolbar);
+    const summary=document.createElement("div");summary.className="vocab-summary";host.appendChild(summary);
+    const grid=document.createElement("div");grid.className="vocab-grid";host.appendChild(grid);
+    const unitSelect=$("#vocabUnit",host),statusSelect=$("#vocabStatus",host);
+    const units=[...new Set(termsFlat.map(t=>t.unit))];
+    units.forEach(u=>{const o=document.createElement("option");o.value=u;o.textContent=u;unitSelect.appendChild(o)});
+    const readStore=(key)=>{try{return JSON.parse(localStorage.getItem(key)||"[]")}catch(e){return []}};
+    let known=new Set(readStore("bm2-known")),saved=new Set(readStore("bm2-saved"));
+    const persist=()=>{try{localStorage.setItem("bm2-known",JSON.stringify([...known]));localStorage.setItem("bm2-saved",JSON.stringify([...saved]))}catch(e){}};
+    const keyOf=t=>t.unit+"::"+t.en;
+    function drawVocab(){
+      const q=($("#termSearch")?.value||"").trim().toLowerCase();
+      const unit=unitSelect.value,status=statusSelect.value;
+      const items=termsFlat.filter(t=>{
+        const k=keyOf(t), matchText=(t.unit+" "+t.en+" "+t.zh+" "+t.def).toLowerCase().includes(q);
+        return matchText&&(unit==="ALL"||t.unit===unit)&&(status==="ALL"||(status==="NEW"&&!known.has(k))||(status==="KNOWN"&&known.has(k))||(status==="SAVED"&&saved.has(k)));
+      });
+      grid.innerHTML="";
+      items.forEach(t=>{
+        const k=keyOf(t),card=document.createElement("article");card.className="vocab-card";
+        const h=document.createElement("h4");h.textContent=t.en;
+        const zh=document.createElement("div");zh.className="vocab-zh";zh.textContent=t.zh;
+        const unitLabel=document.createElement("div");unitLabel.className="caption";unitLabel.textContent=t.unit;
+        const def=document.createElement("p");def.className="vocab-def";def.textContent=t.def;
+        const actions=document.createElement("div");actions.className="vocab-actions";
+        const knownBtn=document.createElement("button");knownBtn.type="button";knownBtn.textContent=known.has(k)?"✓ 已熟悉":"標記已熟悉";knownBtn.className=known.has(k)?"active":"";
+        knownBtn.onclick=()=>{known.has(k)?known.delete(k):known.add(k);persist();drawVocab()};
+        const saveBtn=document.createElement("button");saveBtn.type="button";saveBtn.textContent=saved.has(k)?"★ 已收藏":"☆ 收藏";saveBtn.className=saved.has(k)?"active":"";
+        saveBtn.onclick=()=>{saved.has(k)?saved.delete(k):saved.add(k);persist();drawVocab()};
+        actions.append(knownBtn,saveBtn);card.append(h,zh,unitLabel,def,actions);grid.appendChild(card);
+      });
+      summary.textContent="顯示 "+items.length+" / "+termsFlat.length+" 個詞彙 · 已熟悉 "+known.size+" · 收藏 "+saved.size;
+      if(!items.length){const empty=document.createElement("p");empty.textContent="沒有符合條件的詞彙，請調整搜尋或篩選條件。";grid.appendChild(empty)}
+    }
+    unitSelect.addEventListener("change",drawVocab);statusSelect.addEventListener("change",drawVocab);
+    $("#termSearch").addEventListener("input",drawVocab);
+    $("#vocabReset").addEventListener("click",()=>{if(confirm("確定清除所有已熟悉與收藏標記？")){known.clear();saved.clear();persist();drawVocab()}});
+    drawVocab();
+  }
+})();
+</script>
+</body></html>

@@ -258,25 +258,6 @@ if (root) {
     });
     opacityValue.textContent = Math.round(modelOpacity * 100) + '%';
   }
-  function updateIVCClipPlanes() {
-    if (!current || !currentContent) return;
-    // Clipping planes are evaluated in world space by Three.js. Transform the
-    // original plane with the model's complete matrix on every frame so the
-    // cut stays attached to the IVC while the heart is rotated or zoomed.
-    // Update the pivot first; otherwise child matrices can lag one frame
-    // behind a drag rotation and the clipping plane appears to slide.
-    current.updateMatrixWorld(true);
-    currentContent.updateMatrixWorld(true);
-    current.traverse(o => {
-      const basePlane = o.userData.ivcClipPlaneBase;
-      if (!basePlane || !o.material) return;
-      const materials = Array.isArray(o.material) ? o.material : [o.material];
-      materials.forEach(m => {
-        if (!m?.clippingPlanes?.length) return;
-        m.clippingPlanes[0].copy(basePlane).applyMatrix4(currentContent.matrixWorld);
-      });
-    });
-  }
   function loadModel(key) {
     if (key === currentKey && current) return;
     currentKey = key;
@@ -357,6 +338,7 @@ if (root) {
             const sourceGeometry = o.geometry;
             const position = sourceGeometry.getAttribute('position');
             if (!position || position.count < 3) {
+              o.userData.ivcTrimFailed = true;
               o.visible = false;
               return;
             }
@@ -408,6 +390,7 @@ if (root) {
               clipTriangle([a.clone(), b.clone(), c.clone()]);
             }
             if (clippedPositions.length < 9) {
+              o.userData.ivcTrimFailed = true;
               o.visible = false;
             } else {
               const trimmed = new THREE.BufferGeometry();
@@ -432,14 +415,14 @@ if (root) {
       current.traverse(o => {
         if (!o.isMesh) return;
         o.frustumCulled = false;
-        o.visible = true;
+        o.visible = !o.userData.ivcTrimFailed;
         const sourceMaterials = Array.isArray(o.material) ? o.material : [o.material];
         const isolatedMaterials = sourceMaterials.map(m => m ? m.clone() : m);
         o.material = Array.isArray(o.material) ? isolatedMaterials : isolatedMaterials[0];
         meshItems.push(o);
       });
       if (!meshItems.length) throw new Error('Loaded model contains no renderable meshes');
-      fitModel(current, currentContent, currentHeartAnchor); updateIVCClipPlanes(); applyOpacity(); renderPartList(search.value);
+      fitModel(current, currentContent, currentHeartAnchor); applyOpacity(); renderPartList(search.value);
       status.textContent = (failed ? '部分載入完成（' + failed + ' 個來源暫時無法連線，請確認血管模型是否完整）：' : '已載入真實解剖網格：') + item.title;
       progress.style.width = '100%';
       count.textContent = meshItems.length + ' 個可選取網格';
@@ -565,10 +548,7 @@ if (root) {
     last = now;
     // Hard-lock the model pivot and camera target to the viewport center.
     // Drag input may change rotation only; no translation or auto-motion.
-    if (current) {
-      current.position.set(0, 0, 0);
-      updateIVCClipPlanes();
-    }
+    if (current) current.position.set(0, 0, 0);
     autoRotate = false;
     camera.position.set(0, 0, cameraDistance);
     camera.lookAt(0, 0, 0);

@@ -161,8 +161,7 @@ Object.values(glossary).flat().forEach(([en,zh])=>{if(zh&&!zhEn.has(zh))zhEn.set
 const bilingual = value => {
   let out=String(value);
   [...zhEn.entries()].sort((a,b)=>b[0].length-a[0].length).forEach(([zh,en])=>{
-    const escaped=zh.replace(/[.*+?^${}()|[\]\\]/g,"\\const $=s=>document.querySelector(s);let current=0;");
-    out=out.replace(new RegExp(escaped,"g"),m=>m+"（"+en+"）");
+    out=out.split(zh).join(zh+"（"+en+"）");
   });
   return out;
 };

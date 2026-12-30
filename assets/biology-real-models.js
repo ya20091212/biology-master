@@ -72,7 +72,7 @@ if (root) {
   loader.setDRACOLoader(draco);
   loader.setMeshoptDecoder(MeshoptDecoder);
 
-  let current = null, currentKey = '', meshItems = [], selectedMesh = null;
+  let current = null, currentKey = '', meshItems = [], selectedMesh = null, currentHeartAnchor = null;
   let wireframe = false, modelOpacity = 1, last = 0;
 
   const cleanMeshName = raw => {
@@ -124,7 +124,7 @@ if (root) {
         materials.forEach(m => { if (m.map) m.map.dispose(); });
       }
     });
-    current = null; meshItems = []; selectedMesh = null; list.innerHTML = '';
+    current = null; currentHeartAnchor = null; meshItems = []; selectedMesh = null; list.innerHTML = '';
   }
   function updateCameraFit() {
     const aspect = Math.max(0.35, camera.aspect || 1);
@@ -239,12 +239,14 @@ if (root) {
       const gltfs = results.filter(result => result.status === 'fulfilled').map(result => result.value);
       const failed = results.length - gltfs.length;
       if (!gltfs.length) throw new Error('All source meshes failed to load');
+      if (key === 'heart' && results[0]?.status !== 'fulfilled') throw new Error('Heart body mesh failed to load');
       current = new THREE.Group();
+      currentHeartAnchor = key === 'heart' ? results[0].value.scene : gltfs[0].scene;
       gltfs.forEach(gltf => current.add(gltf.scene));
       scene.add(current); meshItems = [];
       current.traverse(o => { if (o.isMesh) { o.frustumCulled = true; meshItems.push(o); } });
       if (!meshItems.length) throw new Error('Loaded model contains no renderable meshes');
-      fitModel(current, gltfs[0].scene); applyOpacity(); renderPartList(search.value);
+      fitModel(current, currentHeartAnchor); applyOpacity(); renderPartList(search.value);
       status.textContent = (failed ? '部分載入完成（' + failed + ' 個來源暫時無法連線）：' : '已載入真實解剖網格：') + item.title;
       progress.style.width = '100%';
       count.textContent = meshItems.length + ' 個可選取網格';
@@ -319,7 +321,7 @@ if (root) {
   }, { passive: false });
   canvas.addEventListener('touchend', e => { if (e.touches.length < 2) lastPinchDistance = null; });
   root.querySelectorAll('[data-real-model]').forEach(b => b.addEventListener('click', () => loadModel(b.dataset.realModel)));
-  root.querySelector('#bm6-reset').addEventListener('click', () => { if (current) fitModel(current); });
+  root.querySelector('#bm6-reset').addEventListener('click', () => { if (current) fitModel(current, currentHeartAnchor || current); });
   root.querySelector('#bm6-rotate').addEventListener('click', e => {
     autoRotate = !autoRotate;
     e.currentTarget.classList.toggle('active', autoRotate);

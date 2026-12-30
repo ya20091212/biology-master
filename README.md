@@ -1,20 +1,23 @@
-# Biology Master
+# Biology Master｜高中生物雙語複習
 
-A responsive, English-first biology learning starter site for advanced high-school biology and Biology Olympiad preparation.
+以中文建立高中進階與科學班程度的生物觀念，再透過英文術語、定義與選擇題訓練英文考試閱讀力。
 
-## Included
-- 8 topic modules with concise review notes
-- Searchable module list
-- 8-question practice quiz with explanations
-- Searchable glossary
-- Local browser progress tracking (does not sync between devices)
+## 網站內容
+- 8 個核心單元：細胞生物學、細胞代謝、遺傳學、分子生物學、植物生理學、動物生理學、生態學、演化生物學
+- 中文觀念說明與 English key terms
+- 8 題英文選擇題，附即時作答回饋與中文解析
+- 20 個常見生物學術語中英對照
+- 響應式版面，支援手機、平板與桌面瀏覽
 
-## Publish with GitHub Pages
-1. Extract this ZIP file.
-2. Upload `index.html` and `README.md` to the root of your GitHub repository.
-3. Open repository **Settings → Pages**.
-4. Under **Build and deployment**, choose **Deploy from a branch**.
-5. Select branch **main** and folder **/(root)**, then save.
-6. Wait for deployment. Your site address will usually be `https://YOUR-USERNAME.github.io/biology-master/`.
+## 使用方式
+開啟網站後，可從核心單元展開複習內容、搜尋單元與術語，並完成英文測驗。
 
-This is a starter learning resource; check course materials and trusted references for detailed scientific study.
+## GitHub Pages 部署
+1. 開啟 repository 的 **Settings → Pages**。
+2. 在 **Build and deployment** 中，Source 選 **Deploy from a branch**。
+3. Branch 選 **main**，資料夾選 **/(root)**，按 **Save**。
+4. 等待 GitHub Pages 完成部署。
+
+網站網址： https://ya20091212.github.io/biology-master/
+
+本網站為學習輔助教材，請搭配課本、課堂內容及可信賴的學術資料複習。內容持續增修中。

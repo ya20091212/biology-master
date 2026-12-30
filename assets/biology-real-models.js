@@ -250,10 +250,10 @@ if (root) {
       currentHeartAnchor = key === 'heart' ? results[0].value.scene : gltfs[0].scene;
       gltfs.forEach(gltf => currentContent.add(gltf.scene));
       scene.add(current); meshItems = [];
-      current.traverse(o => { if (o.isMesh) { o.frustumCulled = true; meshItems.push(o); } });
+      current.traverse(o => { if (o.isMesh) { o.frustumCulled = false; meshItems.push(o); } });
       if (!meshItems.length) throw new Error('Loaded model contains no renderable meshes');
       fitModel(current, currentContent, currentHeartAnchor); applyOpacity(); renderPartList(search.value);
-      status.textContent = (failed ? '部分載入完成（' + failed + ' 個來源暫時無法連線）：' : '已載入真實解剖網格：') + item.title;
+      status.textContent = (failed ? '部分載入完成（' + failed + ' 個來源暫時無法連線，請確認血管模型是否完整）：' : '已載入真實解剖網格：') + item.title;
       progress.style.width = '100%';
       count.textContent = meshItems.length + ' 個可選取網格';
       selected.textContent = '模型已載入';

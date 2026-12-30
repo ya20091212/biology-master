@@ -132,8 +132,10 @@ if (root) {
     const horizontalFov = 2 * Math.atan(Math.tan(verticalFov / 2) * aspect);
     const limitingHalfFov = Math.min(verticalFov, horizontalFov) / 2;
     fitDistance = (fitRadius / Math.sin(limitingHalfFov)) * 1.28;
-    minCameraDistance = Math.max(fitRadius * 1.12, fitDistance * 0.78);
-    maxCameraDistance = Math.max(fitDistance * 2.8, minCameraDistance + 2);
+    // Permit close inspection: the previous lower bound was almost the
+    // fitted distance, so pinch zoom had very little usable range.
+    minCameraDistance = Math.max(fitRadius * 0.28, fitDistance * 0.16);
+    maxCameraDistance = Math.max(fitDistance * 5.5, minCameraDistance + 2);
     cameraDistance = THREE.MathUtils.clamp(cameraDistance, minCameraDistance, maxCameraDistance);
     camera.position.set(0, 0, cameraDistance);
     camera.lookAt(0, 0, 0);
@@ -257,11 +259,22 @@ if (root) {
       // the framing and make the heart itself appear tiny.
       if (key === 'heart' && gltfs[1]) {
         const vesselScene = gltfs[1].scene;
-        const keepVessel = /ascending_aorta|aortic_arch|(^|_)aorta$|pulmonary|coronary|cardiac_(artery|vein)|vena_cava/i;
+        const keepVessel = /ascending_aorta|aortic_arch|(^|_)aorta$|pulmonary|coronary|cardiac_(artery|vein)|superior_vena_cava|inferior_vena_cava/i;
         const discard = [];
+        const nodeLabel = o => {
+          // Some atlas GLBs store the anatomical label on a parent node
+          // rather than on the renderable mesh itself.
+          let node = o;
+          while (node && node !== vesselScene) {
+            const name = String(node.name || '').trim();
+            if (name) return name;
+            node = node.parent;
+          }
+          return '';
+        };
         vesselScene.traverse(o => {
           if (!o.isMesh) return;
-          const label = String(o.name || o.parent?.name || '');
+          const label = nodeLabel(o);
           if (!keepVessel.test(label)) { discard.push(o); return; }
           o.visible = true;
           o.frustumCulled = false;
@@ -344,9 +357,12 @@ if (root) {
     const dx = e.clientX - previous.x, dy = e.clientY - previous.y;
     if (Math.abs(dx) + Math.abs(dy) > 0.5) {
       if (down) down.moved = true;
-      // Only rotate the outer pivot. It is permanently located at (0,0,0).
-      current.rotation.y += dx * 0.008;
-      current.rotation.x = THREE.MathUtils.clamp(current.rotation.x + dy * 0.008, -Math.PI * 0.48, Math.PI * 0.48);
+      // Unrestricted quaternion rotation: unlike the old clamped Euler
+      // pitch, this allows repeated full turns without hitting an angle stop.
+      const yaw = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), dx * 0.008);
+      const pitch = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), dy * 0.008);
+      current.quaternion.premultiply(yaw);
+      current.quaternion.multiply(pitch);
     }
     dragState.x = e.clientX; dragState.y = e.clientY;
   }, { passive: false });

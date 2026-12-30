@@ -162,8 +162,12 @@ if (root) {
     content.scale.setScalar(scale);
     content.position.copy(heartCenter).multiplyScalar(-scale);
     pivot.updateMatrixWorld(true);
-    // Camera framing uses all geometry, while the pivot remains at the heart center.
-    const fullBox = new THREE.Box3().setFromObject(pivot);
+    // Frame the visible anatomy, not the untrimmed abdominal continuation
+    // of the IVC (the GPU clipping plane does not alter geometry bounds).
+    const fullBox = new THREE.Box3();
+    pivot.traverse(o => {
+      if (o.isMesh && o.visible && !o.userData.ivcClipPlaneBase) fullBox.expandByObject(o);
+    });
     const fullSphere = fullBox.getBoundingSphere(new THREE.Sphere());
     fitRadius = Math.max(0.1, fullSphere.radius);
     cameraDistance = Math.max(4.5, fitRadius * 3.4);
@@ -259,6 +263,9 @@ if (root) {
     // Clipping planes are evaluated in world space by Three.js. Transform the
     // original plane with the model's complete matrix on every frame so the
     // cut stays attached to the IVC while the heart is rotated or zoomed.
+    // Update the pivot first; otherwise child matrices can lag one frame
+    // behind a drag rotation and the clipping plane appears to slide.
+    current.updateMatrixWorld(true);
     currentContent.updateMatrixWorld(true);
     current.traverse(o => {
       const basePlane = o.userData.ivcClipPlaneBase;

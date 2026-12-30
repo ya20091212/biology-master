@@ -55,10 +55,15 @@ if (root) {
   camera.position.set(0, 0, 6);
   const controls = new OrbitControls(camera, renderer.domElement);
   controls.enableDamping = false;
+  // Keep the model's orbit pivot locked at the viewport center: rotation and zoom only.
   controls.enablePan = false;
+  controls.enableKeys = false;
+  controls.zoomToCursor = false;
+  controls.screenSpacePanning = false;
+  controls.mouseButtons = { LEFT: THREE.MOUSE.ROTATE, MIDDLE: THREE.MOUSE.DOLLY, RIGHT: THREE.MOUSE.DOLLY };
+  controls.touches = { ONE: THREE.TOUCH.ROTATE, TWO: THREE.TOUCH.DOLLY_ROTATE };
   controls.rotateSpeed = 0.55;
   controls.zoomSpeed = 0.8;
-  controls.panSpeed = 0.45;
   controls.minDistance = 0.05;
   controls.maxDistance = 80;
   controls.autoRotate = false;
@@ -146,8 +151,10 @@ if (root) {
     camera.near = Math.max(0.001, distance / 2000);
     camera.far = distance * 100;
     camera.updateProjectionMatrix();
-    controls.minDistance = Math.max(0.03, distance * 0.12);
-    controls.maxDistance = distance * 8;
+    // Limit zoom so the model remains usefully framed instead of disappearing off-screen.
+    controls.minDistance = Math.max(0.35, sphere.radius * 0.55);
+    controls.maxDistance = Math.max(distance * 3, controls.minDistance + 1);
+    controls.target.set(0, 0, 0);
     controls.update();
   }
   function showSelected(mesh) {
@@ -287,7 +294,12 @@ if (root) {
   }
   new ResizeObserver(resize).observe(host); resize();
   function animate(now) {
-    requestAnimationFrame(animate); last = now; controls.update(); renderer.render(scene, camera);
+    requestAnimationFrame(animate);
+    last = now;
+    // Reassert the fixed pivot every frame; the camera can orbit/zoom but never pan.
+    controls.target.set(0, 0, 0);
+    controls.update();
+    renderer.render(scene, camera);
   }
   requestAnimationFrame(animate);
   loadModel('heart');

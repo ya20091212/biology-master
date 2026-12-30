@@ -18,7 +18,8 @@
 @media(max-width:650px){.bio-figures.digestive-gallery{grid-template-columns:1fr}}
 
 .interactive-intestine,.reference-panel{margin:26px 0;padding:22px;border:1px solid #d8e2d4;border-radius:16px;background:#f8faf6}.interactive-intestine>p,.reference-panel>p{color:#5d6e62}.atlas-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}.atlas-tab{border:1px solid #b8cbb3;border-radius:999px;padding:9px 14px;background:#fff;color:#294d35;cursor:pointer;font:inherit}.atlas-tab.active{background:#315b3d;color:white;border-color:#315b3d}.atlas-panel{padding:18px;border-radius:12px;background:#fff;border:1px solid #d8e2d4;min-height:170px}.atlas-kicker{font-size:11px;letter-spacing:1.5px;color:#7b907c;font-weight:700}.atlas-panel h4{margin:8px 0;color:#294d35;font-size:20px}.atlas-panel p{line-height:1.85}.atlas-key{margin-top:14px;padding:10px 12px;border-left:4px solid #8baa7d;background:#edf4e9;color:#31533d;font-weight:600}.reference-panel li{margin:10px 0;line-height:1.65}.reference-panel a{color:#315b3d;text-decoration:underline}.reference-note{font-size:13px;color:#65766a}
-</style></head><body>
+</style><link rel="stylesheet" href="assets/biology-3d.css">
+</head><body>
 <header class="top"><a class="brand" href="#">biology<span>master</span></a><nav><a href="#course">完整課程</a><a href="#quiz">英文題庫</a><a href="#glossary">術語庫</a><a href="#bm4-lab">互動模擬</a></nav></header>
 <section class="hero"><div class="eyebrow">COMPLETE HIGH SCHOOL BIOLOGY · ADVANCED EXTENSIONS</div><h1>完整理解生命科學，<br><em>從基礎到科學班。</em></h1><p>以中文建立完整概念，搭配必要英文術語、英文閱讀與原創學測／分科風格題。涵蓋細胞、代謝、遺傳、分子生物學、植物生理與生殖、人體生理、免疫、演化與生態，並以圖表整理重要機制。</p><p><a class="btn" href="#course">開始學習 ↗</a> <a class="btn alt" href="#quiz">練習英文題</a> <a class="btn alt" href="#bm4-lab">開啟互動生理實驗室 ↗</a></p></section>
 <div class="exam-focus"><div><b>本次考試範圍（Exam Focus）</b><span>直接進入消化吸收與恆定，不必在單元列表中尋找。</span></div><button class="btn" type="button" onclick="jumpToChapter(11)">消化與吸收 · Unit 12</button><button class="btn alt" type="button" onclick="jumpToChapter(14)">體內恆定 · Unit 15</button></div><div class="stats"><div><b>25</b><span>完整主題單元</span></div><div><b>圖表化</b><span>流程與比較表</span></div><div><b>中英術語</b><span>依單元分類</span></div><div><b>英文題庫</b><span>附詳解與考點</span></div></div>
@@ -66,6 +67,25 @@ body.bm-dark .bm4-fact{background:#26382a}
 <div class="bm4-kicker">Biology Master · Upgrade 4.0</div>
 <h2>互動生理實驗室</h2>
 <p class="bm4-lead">把生理流程拆成可操作的階段。逐步觀察心臟週期、神經動作電位與消化作用，理解「發生了什麼」以及「為什麼會發生」。</p>
+<section id="bm5-3d" aria-label="Interactive 3D Biology Studio">
+  <div class="bm5-head"><div><h3>互動 3D 生物實驗室</h3><p class="bm5-sub">Interactive 3D Biology Studio · 可拖曳旋轉、滾輪／雙指縮放，並操作生理流程。</p></div></div>
+  <div class="bm5-tools" aria-label="3D 模型選擇">
+    <button type="button" data-bm5-scene="heart" class="active">♥ 心臟循環</button>
+    <button type="button" data-bm5-scene="neuron">⌁ 神經元</button>
+    <button type="button" data-bm5-scene="digest">◉ 消化系統</button>
+  </div>
+  <div class="bm5-view">
+    <div class="bm5-overlay"><b id="bm5-title">心臟與血液循環</b><span id="bm5-sub">Cardiac cycle</span></div>
+    <div class="bm5-hint">拖曳旋轉 · 滾輪／雙指縮放</div>
+  </div>
+  <div class="bm5-tools">
+    <button type="button" id="bm5-play" class="primary">Ⅱ 暫停</button>
+    <button type="button" id="bm5-reset">↺ 重設流程</button>
+    <button type="button" id="bm5-rotate" class="active">⟳ 自動旋轉</button>
+  </div>
+  <div class="bm5-range"><span>流程進度</span><input id="bm5-range" type="range" min="0" max="100" value="0" aria-label="生理流程進度"><span>100%</span></div>
+  <div class="bm5-caption"><div><strong id="bm5-stage">心房收縮</strong><p id="bm5-desc">心房將血液推入心室；房室瓣開啟。</p></div><span class="bm5-stage">LIVE 3D MODEL</span></div>
+</section>
 <div class="bm4-tabs" role="tablist" aria-label="生理模擬主題">
 <button class="bm4-tab" role="tab" aria-selected="true" data-bm4="heart">心臟週期 Cardiac Cycle</button>
 <button class="bm4-tab" role="tab" aria-selected="false" data-bm4="neuron">動作電位 Action Potential</button>
@@ -911,4 +931,5 @@ if("IntersectionObserver" in window){const io=new IntersectionObserver(entries=>
 })();
 </script>
 
+<script type="module" src="assets/biology-3d.js"></script>
 </body></html>

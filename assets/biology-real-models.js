@@ -18,13 +18,10 @@ if (root) {
   const sources = {
     heart: {
       title: '人體心臟 · Human heart',
-      urls: [
-        'https://raw.githubusercontent.com/hubmapconsortium/ccf-3d-reference-object-library/main/VH_Male/v1.2/VH_M_Heart.glb',
-        'https://raw.githubusercontent.com/hubmapconsortium/ccf-3d-reference-object-library/main/VH_Male/v1.2/VH_M_Blood_Vasculature_Heart.glb'
-      ],
-      credit: 'NIH Human Reference Atlas（HRA）Visible Human Male，心臟與心臟血管參考模型。採用 CC BY 4.0；包含分件的心房、心室、瓣膜、心室中膈、乳突肌，以及冠狀血管與主要心臟血管網格。',
+      url: 'https://raw.githubusercontent.com/hubmapconsortium/ccf-3d-reference-object-library/main/VH_Male/v1.2/VH_M_Heart.glb',
+      credit: 'NIH Human Reference Atlas（HRA）Visible Human Male 心臟解剖參考模型，採用 CC BY 4.0。這個檢視器先顯示心臟本體，避免額外血管網格的巨大範圍把心臟擠出畫面。',
       source: 'https://3d.nih.gov/collections/hra',
-      note: '高解析度人體解剖參考資料：心臟本體與血管網格分開載入並合併顯示。可獨立選取腔室、瓣膜、中膈、乳突肌及血管結構；此為解剖參考模型，不會假裝呈現心肌真實收縮變形。'
+      note: '高解析度人體心臟解剖網格，可選取模型中的心臟構造；此為解剖參考模型，不會假裝呈現心肌真實收縮變形。'
     },
     neuron: {
       title: '多極神經元 · Multipolar neuron',
@@ -54,7 +51,8 @@ if (root) {
   camera.position.set(0, 0, 6);
   // No camera-orbit/pan controls: rotate the model group around its own fixed origin.
   let cameraDistance = 6;
-  let baseCameraDistance = 6;
+  let fitDistance = 6;
+  let fitRadius = 2;
   let minCameraDistance = 2;
   let maxCameraDistance = 24;
   let autoRotate = false;
@@ -128,35 +126,40 @@ if (root) {
     });
     current = null; meshItems = []; selectedMesh = null; list.innerHTML = '';
   }
+  function updateCameraFit() {
+    const aspect = Math.max(0.35, camera.aspect || 1);
+    const verticalFov = THREE.MathUtils.degToRad(camera.fov);
+    const horizontalFov = 2 * Math.atan(Math.tan(verticalFov / 2) * aspect);
+    const limitingHalfFov = Math.min(verticalFov, horizontalFov) / 2;
+    fitDistance = (fitRadius / Math.sin(limitingHalfFov)) * 1.28;
+    minCameraDistance = Math.max(fitRadius * 1.12, fitDistance * 0.78);
+    maxCameraDistance = Math.max(fitDistance * 2.8, minCameraDistance + 2);
+    cameraDistance = THREE.MathUtils.clamp(cameraDistance, minCameraDistance, maxCameraDistance);
+    camera.position.set(0, 0, cameraDistance);
+    camera.lookAt(0, 0, 0);
+    camera.updateProjectionMatrix();
+  }
   function fitModel(object) {
-    // Always refit from the original group transform, including when Reset is pressed.
+    // Reset every transform before measuring, then apply a mathematically correct
+    // center offset AFTER scale so the model's bounding-box center is exactly (0,0,0).
     object.position.set(0, 0, 0);
     object.scale.set(1, 1, 1);
     object.rotation.set(0, 0, 0);
     object.quaternion.identity();
+    object.updateMatrixWorld(true);
     const box = new THREE.Box3().setFromObject(object);
     const size = box.getSize(new THREE.Vector3());
     const center = box.getCenter(new THREE.Vector3());
     const maxDim = Math.max(size.x, size.y, size.z) || 1;
-    object.position.sub(center);
-    object.scale.setScalar(4.2 / maxDim);
+    const scale = 3.6 / maxDim;
+    object.scale.setScalar(scale);
+    object.position.copy(center).multiplyScalar(-scale);
     object.updateMatrixWorld(true);
     const fitted = new THREE.Box3().setFromObject(object);
     const sphere = fitted.getBoundingSphere(new THREE.Sphere());
-    // Center the model's bounding sphere at the world origin and keep the camera
-    // looking straight at that origin. Only camera distance changes during zoom.
-    const distance = Math.max(4.2, sphere.radius / Math.sin(THREE.MathUtils.degToRad(camera.fov * 0.5)) * 1.18);
-    cameraDistance = distance;
-    baseCameraDistance = distance;
-    minCameraDistance = Math.max(2.2, sphere.radius * 1.25);
-    maxCameraDistance = Math.max(distance * 2.8, minCameraDistance + 2);
-    camera.position.set(0, 0, cameraDistance);
-    camera.lookAt(0, 0, 0);
-    camera.near = Math.max(0.001, distance / 2000);
-    camera.far = distance * 100;
-    camera.updateProjectionMatrix();
-    object.rotation.set(0, 0, 0);
-    object.quaternion.identity();
+    fitRadius = Math.max(0.1, sphere.radius);
+    cameraDistance = Math.max(4.5, fitRadius * 3.4);
+    updateCameraFit();
   }
   function showSelected(mesh) {
     if (selectedMesh?.userData?.originalEmissive) {
@@ -329,7 +332,10 @@ if (root) {
   search.addEventListener('input', () => renderPartList(search.value));
   function resize() {
     const w = Math.max(1, host.clientWidth), h = Math.max(1, host.clientHeight);
-    renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+    if (current) updateCameraFit();
   }
   new ResizeObserver(resize).observe(host); resize();
   function animate(now) {

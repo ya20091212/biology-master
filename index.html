@@ -67,24 +67,30 @@ body.bm-dark .bm4-fact{background:#26382a}
 <div class="bm4-kicker">Biology Master · Upgrade 4.0</div>
 <h2>互動生理實驗室</h2>
 <p class="bm4-lead">把生理流程拆成可操作的階段。逐步觀察心臟週期、神經動作電位與消化作用，理解「發生了什麼」以及「為什麼會發生」。</p>
-<section id="bm5-3d" aria-label="Interactive 3D Biology Studio">
-  <div class="bm5-head"><div><h3>互動 3D 生物實驗室</h3><p class="bm5-sub">Interactive 3D Biology Studio · 可拖曳旋轉、滾輪／雙指縮放，並操作生理流程。</p></div></div>
-  <div class="bm5-tools" aria-label="3D 模型選擇">
-    <button type="button" data-bm5-scene="heart" class="active">♥ 心臟循環</button>
-    <button type="button" data-bm5-scene="neuron">⌁ 神經元</button>
-    <button type="button" data-bm5-scene="digest">◉ 消化系統</button>
+<section id="bm5-3d" aria-label="Real human anatomy 3D models">
+  <div class="bm5-head"><div><h3>真實人體解剖 3D 模型</h3><p class="bm5-sub">Real anatomical meshes · 使用真實解剖網格，不以幾何圖形代替器官。</p></div></div>
+  <div class="bm6-models" role="group" aria-label="選擇解剖模型">
+    <button type="button" data-real-model="heart" class="active">♥ 心臟 Heart</button>
+    <button type="button" data-real-model="neuron">⌁ 多極神經元 Multipolar neuron</button>
+    <button type="button" data-real-model="digest">◉ 消化系統 Digestive system</button>
   </div>
-  <div class="bm5-view">
-    <div class="bm5-overlay"><b id="bm5-title">心臟與血液循環</b><span id="bm5-sub">Cardiac cycle</span></div>
-    <div class="bm5-hint">拖曳旋轉 · 滾輪／雙指縮放</div>
+  <div class="bm6-view">
+    <div class="bm6-status" id="bm6-status" role="status">正在準備 3D 檢視器…</div>
+    <div class="bm6-progress"><span id="bm6-progress"></span></div>
+    <div class="bm6-hint">拖曳旋轉 · 滾輪／雙指縮放 · 點選構造查看名稱</div>
   </div>
-  <div class="bm5-tools">
-    <button type="button" id="bm5-play" class="primary">Ⅱ 暫停</button>
-    <button type="button" id="bm5-reset">↺ 重設流程</button>
-    <button type="button" id="bm5-rotate" class="active">⟳ 自動旋轉</button>
+  <div class="bm6-tools">
+    <button type="button" id="bm6-reset">↺ 重設視角</button>
+    <button type="button" id="bm6-rotate" class="active">⟳ 自動旋轉</button>
+    <button type="button" id="bm6-wire">線框模式</button>
+    <button type="button" id="bm6-showall">顯示全部構造</button>
+    <label class="bm6-opacity">模型透明度 <input id="bm6-opacity" type="range" min="20" max="100" value="100"><span id="bm6-opacity-value">100%</span></label>
   </div>
-  <div class="bm5-range"><span>流程進度</span><input id="bm5-range" type="range" min="0" max="100" value="0" aria-label="生理流程進度"><span>100%</span></div>
-  <div class="bm5-caption"><div><strong id="bm5-stage">心房收縮</strong><p id="bm5-desc">心房將血液推入心室；房室瓣開啟。</p></div><span class="bm5-stage">LIVE 3D MODEL</span></div>
+  <div class="bm6-info"><div><span class="bm6-kicker">SELECTED STRUCTURE</span><strong id="bm6-selected">尚未選取構造</strong><p id="bm6-description">載入完成後，可點選模型中的構造；若來源模型有分件，亦可從下方清單選取。</p></div><span id="bm6-count" class="bm6-count">等待載入</span></div>
+  <div class="bm6-bottom">
+    <div class="bm6-parts"><h4>模型構造清單 <span id="bm6-part-total"></span></h4><input id="bm6-search" type="search" placeholder="搜尋構造名稱（英文／中文）" aria-label="搜尋構造名稱"><div id="bm6-part-list" class="bm6-part-list"><p>模型載入後會列出可獨立選取的網格。</p></div></div>
+    <div class="bm6-source"><h4>模型來源與授權</h4><p id="bm6-credit">模型來源與授權資訊會依選取的模型顯示。</p><p class="bm6-disclaimer">教學用途的解剖參考模型，並非個人醫療影像重建，也不能用於臨床診斷。不同模型的分件程度與細節不同。</p><a href="https://github.com/ya20091212/biology-master/blob/main/assets/MODEL-CREDITS.md" target="_blank" rel="noopener">完整模型來源與授權紀錄 ↗</a></div>
+  </div>
 </section>
 <div class="bm4-tabs" role="tablist" aria-label="生理模擬主題">
 <button class="bm4-tab" role="tab" aria-selected="true" data-bm4="heart">心臟週期 Cardiac Cycle</button>
@@ -931,5 +937,5 @@ if("IntersectionObserver" in window){const io=new IntersectionObserver(entries=>
 })();
 </script>
 
-<script type="module" src="assets/biology-3d.js"></script>
+<script type="module" src="assets/biology-real-models.js"></script>
 </body></html>

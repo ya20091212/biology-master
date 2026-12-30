@@ -1,0 +1,22 @@
+<!-- Biology Master 5.0: Interactive 3D Physiology Studio -->
+<section id="bm5-3d" aria-label="Interactive 3D Biology Studio">
+  <div class="bm5-head">
+    <div><h3>互動 3D 生物實驗室</h3><p class="bm5-sub">Interactive 3D Biology Studio · 可拖曳旋轉、滾輪／雙指縮放，並操作生理流程。</p></div>
+  </div>
+  <div class="bm5-tools" aria-label="3D 模型選擇">
+    <button type="button" data-bm5-scene="heart" class="active">♥ 心臟循環</button>
+    <button type="button" data-bm5-scene="neuron">⌁ 神經元</button>
+    <button type="button" data-bm5-scene="digest">◉ 消化系統</button>
+  </div>
+  <div class="bm5-view">
+    <div class="bm5-overlay"><b id="bm5-title">心臟與血液循環</b><span id="bm5-sub">Cardiac cycle</span></div>
+    <div class="bm5-hint">拖曳旋轉 · 滾輪／雙指縮放</div>
+  </div>
+  <div class="bm5-tools">
+    <button type="button" id="bm5-play" class="primary">Ⅱ 暫停</button>
+    <button type="button" id="bm5-reset">↺ 重設流程</button>
+    <button type="button" id="bm5-rotate" class="active">⟳ 自動旋轉</button>
+  </div>
+  <div class="bm5-range"><span>流程進度</span><input id="bm5-range" type="range" min="0" max="100" value="0" aria-label="生理流程進度"><span>100%</span></div>
+  <div class="bm5-caption"><div><strong id="bm5-stage">心房收縮</strong><p id="bm5-desc">心房將血液推入心室；房室瓣開啟。</p></div><span class="bm5-stage">LIVE 3D MODEL</span></div>
+</section>

@@ -202,6 +202,8 @@ if (root) {
         color: 0x36e0bd,
         transparent: true,
         opacity: 0.48,
+        // The highlight must obey the same IVC clipping plane as its source mesh.
+        clippingPlanes: mesh.userData.ivcClipPlaneBase ? [mesh.userData.ivcClipPlaneBase.clone()] : [],
         depthTest: true,
         depthWrite: false,
         side: THREE.DoubleSide,
@@ -212,6 +214,7 @@ if (root) {
     );
     overlay.name = '__selection_highlight_overlay__';
     overlay.userData.isSelectionOverlay = true;
+    if (mesh.userData.ivcClipPlaneBase) overlay.userData.ivcClipPlaneBase = mesh.userData.ivcClipPlaneBase.clone();
     overlay.renderOrder = 20;
     mesh.add(overlay);
     mesh.userData.selectionOverlay = overlay;

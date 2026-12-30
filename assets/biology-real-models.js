@@ -248,9 +248,43 @@ if (root) {
       currentContent = new THREE.Group();
       current.add(currentContent);
       currentHeartAnchor = key === 'heart' ? results[0].value.scene : gltfs[0].scene;
-      gltfs.forEach(gltf => currentContent.add(gltf.scene));
+      gltfs.forEach((gltf, index) => {
+        gltf.scene.userData.modelSource = index === 1 && key === 'heart' ? 'heart-vessels' : key;
+        currentContent.add(gltf.scene);
+      });
+      // Keep only the vessels that directly belong to the heart. The source
+      // atlas also contains long systemic branches which otherwise dominate
+      // the framing and make the heart itself appear tiny.
+      if (key === 'heart' && gltfs[1]) {
+        const vesselScene = gltfs[1].scene;
+        const keepVessel = /aorta|ascending|aortic arch|pulmonary|coronary|cardiac (artery|vein)|vena cava|coronary sinus/i;
+        const discard = [];
+        vesselScene.traverse(o => {
+          if (!o.isMesh) return;
+          const label = String(o.name || o.parent?.name || '');
+          if (!keepVessel.test(label)) { discard.push(o); return; }
+          o.visible = true;
+          o.frustumCulled = false;
+          const sourceMaterials = Array.isArray(o.material) ? o.material : [o.material];
+          const isVein = /vein|vena cava|coronary sinus/i.test(label);
+          o.material = sourceMaterials.map(source => {
+            const m = source.clone();
+            m.color?.set(isVein ? 0x398bd1 : 0xd94a55);
+            if (m.emissive) m.emissive.set(isVein ? 0x071c35 : 0x35070b);
+            m.transparent = false;
+            m.opacity = 1;
+            m.depthWrite = true;
+            m.side = THREE.DoubleSide;
+            m.needsUpdate = true;
+            return m;
+          });
+          if (!Array.isArray(o.material)) o.material = o.material[0];
+          o.renderOrder = 2;
+        });
+        discard.forEach(o => o.parent?.remove(o));
+      }
       scene.add(current); meshItems = [];
-      current.traverse(o => { if (o.isMesh) { o.frustumCulled = false; meshItems.push(o); } });
+      current.traverse(o => { if (o.isMesh) { o.frustumCulled = false; o.visible = true; meshItems.push(o); } });
       if (!meshItems.length) throw new Error('Loaded model contains no renderable meshes');
       fitModel(current, currentContent, currentHeartAnchor); applyOpacity(); renderPartList(search.value);
       status.textContent = (failed ? '部分載入完成（' + failed + ' 個來源暫時無法連線，請確認血管模型是否完整）：' : '已載入真實解剖網格：') + item.title;
@@ -339,10 +373,12 @@ if (root) {
   canvas.addEventListener('wheel', e => { e.preventDefault(); zoomBy(e.deltaY); }, { passive: false });
   root.querySelectorAll('[data-real-model]').forEach(b => b.addEventListener('click', () => loadModel(b.dataset.realModel)));
   root.querySelector('#bm6-reset').addEventListener('click', () => { if (current && currentContent) fitModel(current, currentContent, currentHeartAnchor || currentContent); });
+  root.querySelector('#bm6-rotate').disabled = true;
+  root.querySelector('#bm6-rotate').textContent = '⟳ 自動旋轉：已停用';
   root.querySelector('#bm6-rotate').addEventListener('click', e => {
-    autoRotate = !autoRotate;
-    e.currentTarget.classList.toggle('active', autoRotate);
-    e.currentTarget.textContent = autoRotate ? '⟳ 自動旋轉：開啟' : '⟳ 自動旋轉：關閉';
+    autoRotate = false;
+    e.currentTarget.classList.remove('active');
+    e.currentTarget.textContent = '⟳ 自動旋轉：已停用';
   });
   root.querySelector('#bm6-wire').addEventListener('click', e => {
     wireframe = !wireframe; e.currentTarget.classList.toggle('active', wireframe); applyOpacity();
@@ -371,8 +407,10 @@ if (root) {
     requestAnimationFrame(animate);
     const delta = Math.min(0.05, (now - (last || now)) / 1000);
     last = now;
-    if (autoRotate && current) current.rotation.y += delta * 0.45;
-    // Camera never moves laterally: the model itself spins around the screen center.
+    // Hard-lock the model pivot and camera target to the viewport center.
+    // Drag input may change rotation only; no translation or auto-motion.
+    if (current) current.position.set(0, 0, 0);
+    autoRotate = false;
     camera.position.set(0, 0, cameraDistance);
     camera.lookAt(0, 0, 0);
     renderer.render(scene, camera);

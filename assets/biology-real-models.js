@@ -328,7 +328,19 @@ if (root) {
         discard.forEach(o => o.parent?.remove(o));
       }
       scene.add(current); meshItems = [];
-      current.traverse(o => { if (o.isMesh) { o.frustumCulled = false; o.visible = true; meshItems.push(o); } });
+      // GLTFLoader may reuse one material instance across many anatomical
+      // meshes. Clone materials for EVERY mesh (including the heart body,
+      // not only the separately loaded vessel model) so emissive selection
+      // never leaks to other chambers or valves.
+      current.traverse(o => {
+        if (!o.isMesh) return;
+        o.frustumCulled = false;
+        o.visible = true;
+        const sourceMaterials = Array.isArray(o.material) ? o.material : [o.material];
+        const isolatedMaterials = sourceMaterials.map(m => m ? m.clone() : m);
+        o.material = Array.isArray(o.material) ? isolatedMaterials : isolatedMaterials[0];
+        meshItems.push(o);
+      });
       if (!meshItems.length) throw new Error('Loaded model contains no renderable meshes');
       fitModel(current, currentContent, currentHeartAnchor); applyOpacity(); renderPartList(search.value);
       status.textContent = (failed ? '部分載入完成（' + failed + ' 個來源暫時無法連線，請確認血管模型是否完整）：' : '已載入真實解剖網格：') + item.title;

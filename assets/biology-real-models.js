@@ -77,7 +77,7 @@ if (root) {
   let wireframe = false, modelOpacity = 1, last = 0;
 
   const cleanMeshName = raw => {
-    const value = String(raw || '').replace(/^VH_M_/i, '').replace(/[_-]+/g, ' ').replace(/[\\u0000-\\u001f\\u007f-\\u009f]/g, ' ').replace(/\\s+/g, ' ').trim();
+    const value = String(raw || '').replace(/^VH_M_/i, '').replace(/[_-]+/g, ' ').replace(/[\u0000-\u001f\u007f-\u009f]/g, ' ').replace(/\s+/g, ' ').trim();
     return value && /[a-z0-9]/i.test(value) && !/[�]/.test(value) ? value : '';
   };
   const chineseName = (raw, index = -1) => {
@@ -110,7 +110,9 @@ if (root) {
     ];
     const found = map.find(([re]) => re.test(s));
     const readable = cleanMeshName(raw);
-    return found ? found[1] : readable.replace(/\b\w/g, ch => ch.toUpperCase()) + '（解剖網格）';
+    if (found) return found[1];
+    if (!readable) return index >= 0 ? '未命名解剖網格 Anatomical mesh ' + (index + 1) : '未命名解剖網格 Anatomical mesh';
+    return readable.replace(/\b\w/g, ch => ch.toUpperCase()) + '（解剖網格 / anatomical mesh）';
   };
 
   function clearModel() {

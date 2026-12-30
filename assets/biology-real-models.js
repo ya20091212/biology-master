@@ -72,7 +72,7 @@ if (root) {
   loader.setDRACOLoader(draco);
   loader.setMeshoptDecoder(MeshoptDecoder);
 
-  let current = null, currentKey = '', meshItems = [], selectedMesh = null, currentHeartAnchor = null;
+  let current = null, currentContent = null, currentKey = '', meshItems = [], selectedMesh = null, currentHeartAnchor = null;
   let wireframe = false, modelOpacity = 1, last = 0;
 
   const cleanMeshName = raw => {
@@ -124,7 +124,7 @@ if (root) {
         materials.forEach(m => { if (m.map) m.map.dispose(); });
       }
     });
-    current = null; currentHeartAnchor = null; meshItems = []; selectedMesh = null; list.innerHTML = '';
+    current = null; currentContent = null; currentHeartAnchor = null; meshItems = []; selectedMesh = null; list.innerHTML = '';
   }
   function updateCameraFit() {
     const aspect = Math.max(0.35, camera.aspect || 1);
@@ -139,24 +139,28 @@ if (root) {
     camera.lookAt(0, 0, 0);
     camera.updateProjectionMatrix();
   }
-  function fitModel(object, heartScene = object) {
-    object.position.set(0, 0, 0);
-    object.scale.set(1, 1, 1);
-    object.rotation.set(0, 0, 0);
-    object.quaternion.identity();
-    object.updateMatrixWorld(true);
-    // The heart GLB is the pivot reference. The separate vascular GLB is
-    // retained, but never allowed to move the heart's rotation center.
+  function fitModel(pivot, content, heartScene = content) {
+    // Keep rotation and centering in separate transforms:
+    // pivot stays at the viewport origin; content alone is scaled and offset.
+    pivot.position.set(0, 0, 0);
+    pivot.scale.set(1, 1, 1);
+    pivot.rotation.set(0, 0, 0);
+    pivot.quaternion.identity();
+    content.position.set(0, 0, 0);
+    content.scale.set(1, 1, 1);
+    content.rotation.set(0, 0, 0);
+    content.quaternion.identity();
+    pivot.updateMatrixWorld(true);
     const heartBox = new THREE.Box3().setFromObject(heartScene);
     if (heartBox.isEmpty()) throw new Error('Heart mesh has empty bounds');
     const heartSize = heartBox.getSize(new THREE.Vector3());
     const heartCenter = heartBox.getCenter(new THREE.Vector3());
     const scale = 3.6 / (Math.max(heartSize.x, heartSize.y, heartSize.z) || 1);
-    object.scale.setScalar(scale);
-    object.position.copy(heartCenter).multiplyScalar(-scale);
-    object.updateMatrixWorld(true);
-    // Frame the complete heart + vessel assembly so no attached vessel is cropped.
-    const fullBox = new THREE.Box3().setFromObject(object);
+    content.scale.setScalar(scale);
+    content.position.copy(heartCenter).multiplyScalar(-scale);
+    pivot.updateMatrixWorld(true);
+    // Camera framing uses all geometry, while the pivot remains at the heart center.
+    const fullBox = new THREE.Box3().setFromObject(pivot);
     const fullSphere = fullBox.getBoundingSphere(new THREE.Sphere());
     fitRadius = Math.max(0.1, fullSphere.radius);
     cameraDistance = Math.max(4.5, fitRadius * 3.4);
@@ -241,12 +245,14 @@ if (root) {
       if (!gltfs.length) throw new Error('All source meshes failed to load');
       if (key === 'heart' && results[0]?.status !== 'fulfilled') throw new Error('Heart body mesh failed to load');
       current = new THREE.Group();
+      currentContent = new THREE.Group();
+      current.add(currentContent);
       currentHeartAnchor = key === 'heart' ? results[0].value.scene : gltfs[0].scene;
-      gltfs.forEach(gltf => current.add(gltf.scene));
+      gltfs.forEach(gltf => currentContent.add(gltf.scene));
       scene.add(current); meshItems = [];
       current.traverse(o => { if (o.isMesh) { o.frustumCulled = true; meshItems.push(o); } });
       if (!meshItems.length) throw new Error('Loaded model contains no renderable meshes');
-      fitModel(current, currentHeartAnchor); applyOpacity(); renderPartList(search.value);
+      fitModel(current, currentContent, currentHeartAnchor); applyOpacity(); renderPartList(search.value);
       status.textContent = (failed ? '部分載入完成（' + failed + ' 個來源暫時無法連線）：' : '已載入真實解剖網格：') + item.title;
       progress.style.width = '100%';
       count.textContent = meshItems.length + ' 個可選取網格';
@@ -263,38 +269,54 @@ if (root) {
   }
   const raycaster = new THREE.Raycaster(), pointer = new THREE.Vector2();
   let down = null;
-  const activePointers = new Set();
+  const pointers = new Map();
+  let pinchStart = null;
   const canvas = renderer.domElement;
-  const pinchDistance = (touches) => Math.hypot(touches[0].clientX - touches[1].clientX, touches[0].clientY - touches[1].clientY);
   function zoomBy(delta) {
     cameraDistance = THREE.MathUtils.clamp(cameraDistance * Math.exp(delta * 0.001), minCameraDistance, maxCameraDistance);
     camera.position.set(0, 0, cameraDistance);
     camera.lookAt(0, 0, 0);
   }
+  function pointerGap() {
+    const pts = [...pointers.values()];
+    return pts.length < 2 ? 0 : Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+  }
   canvas.addEventListener('pointerdown', e => {
-    activePointers.add(e.pointerId);
-    if (activePointers.size === 1) {
+    e.preventDefault();
+    pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (canvas.setPointerCapture) canvas.setPointerCapture(e.pointerId);
+    if (pointers.size === 1) {
       down = { x: e.clientX, y: e.clientY, moved: false, pointerId: e.pointerId };
       dragState = { x: e.clientX, y: e.clientY, pointerId: e.pointerId };
-    } else {
-      // Multi-touch never translates or rotates the model; pinch is zoom-only.
+    } else if (pointers.size === 2) {
+      down = null;
       dragState = null;
-      if (down) down.moved = true;
+      pinchStart = pointerGap();
     }
-    if (canvas.setPointerCapture) canvas.setPointerCapture(e.pointerId);
-  });
+  }, { passive: false });
   canvas.addEventListener('pointermove', e => {
-    if (!dragState || !current || activePointers.size !== 1 || dragState.pointerId !== e.pointerId || (e.pointerType === 'touch' && lastPinchDistance !== null)) return;
-    const dx = e.clientX - dragState.x, dy = e.clientY - dragState.y;
-    if (Math.abs(dx) + Math.abs(dy) > 1) {
+    if (!pointers.has(e.pointerId)) return;
+    e.preventDefault();
+    const previous = pointers.get(e.pointerId);
+    pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pointers.size === 2) {
+      const gap = pointerGap();
+      if (pinchStart && gap) zoomBy((pinchStart - gap) * 2);
+      pinchStart = gap;
+      return;
+    }
+    if (pointers.size !== 1 || !dragState || dragState.pointerId !== e.pointerId || !current) return;
+    const dx = e.clientX - previous.x, dy = e.clientY - previous.y;
+    if (Math.abs(dx) + Math.abs(dy) > 0.5) {
       if (down) down.moved = true;
+      // Only rotate the outer pivot. It is permanently located at (0,0,0).
       current.rotation.y += dx * 0.008;
       current.rotation.x = THREE.MathUtils.clamp(current.rotation.x + dy * 0.008, -Math.PI * 0.48, Math.PI * 0.48);
     }
     dragState.x = e.clientX; dragState.y = e.clientY;
-  });
-  canvas.addEventListener('pointerup', e => {
-    if (down && !down.moved && current) {
+  }, { passive: false });
+  function finishPointer(e) {
+    if (down && !down.moved && pointers.size === 1 && current) {
       const rect = canvas.getBoundingClientRect();
       pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
       pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
@@ -302,26 +324,21 @@ if (root) {
       const hits = raycaster.intersectObject(current, true).filter(h => h.object.isMesh);
       if (hits.length) showSelected(hits[0].object);
     }
-    activePointers.delete(e.pointerId);
-    down = null; dragState = null;
-    if (canvas.releasePointerCapture && canvas.hasPointerCapture?.(e.pointerId)) canvas.releasePointerCapture(e.pointerId);
-  });
-  canvas.addEventListener('pointercancel', e => { activePointers.delete(e.pointerId); down = null; dragState = null; lastPinchDistance = null; });
-  canvas.addEventListener('wheel', e => { e.preventDefault(); zoomBy(e.deltaY); }, { passive: false });
-  canvas.addEventListener('touchstart', e => {
-    if (e.touches.length === 2) { lastPinchDistance = pinchDistance(e.touches); dragState = null; }
-  }, { passive: true });
-  canvas.addEventListener('touchmove', e => {
-    if (e.touches.length === 2 && lastPinchDistance !== null) {
-      const next = pinchDistance(e.touches);
-      zoomBy((lastPinchDistance - next) * 2);
-      lastPinchDistance = next;
-      e.preventDefault();
+    pointers.delete(e.pointerId);
+    down = null;
+    dragState = null;
+    pinchStart = pointers.size === 2 ? pointerGap() : null;
+    if (pointers.size === 1) {
+      const [id, point] = [...pointers.entries()][0];
+      dragState = { x: point.x, y: point.y, pointerId: id };
     }
-  }, { passive: false });
-  canvas.addEventListener('touchend', e => { if (e.touches.length < 2) lastPinchDistance = null; });
+    if (canvas.releasePointerCapture && canvas.hasPointerCapture?.(e.pointerId)) canvas.releasePointerCapture(e.pointerId);
+  }
+  canvas.addEventListener('pointerup', finishPointer, { passive: false });
+  canvas.addEventListener('pointercancel', finishPointer, { passive: false });
+  canvas.addEventListener('wheel', e => { e.preventDefault(); zoomBy(e.deltaY); }, { passive: false });
   root.querySelectorAll('[data-real-model]').forEach(b => b.addEventListener('click', () => loadModel(b.dataset.realModel)));
-  root.querySelector('#bm6-reset').addEventListener('click', () => { if (current) fitModel(current, currentHeartAnchor || current); });
+  root.querySelector('#bm6-reset').addEventListener('click', () => { if (current && currentContent) fitModel(current, currentContent, currentHeartAnchor || currentContent); });
   root.querySelector('#bm6-rotate').addEventListener('click', e => {
     autoRotate = !autoRotate;
     e.currentTarget.classList.toggle('active', autoRotate);

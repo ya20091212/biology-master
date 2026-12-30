@@ -22,3 +22,38 @@ body.bm-dark #bm5-3d h3,body.bm-dark #bm5-3d .bm5-caption strong{color:#e8f1e7}
 body.bm-dark #bm5-3d button{background:#26382a;color:#e8f1e7;border-color:#405342}
 body.bm-dark #bm5-3d button.active,body.bm-dark #bm5-3d button.primary{background:#668b63;color:white}
 @media(max-width:600px){#bm5-3d{padding:12px}#bm5-3d .bm5-view{height:360px}#bm5-3d .bm5-caption{grid-template-columns:1fr}#bm5-3d .bm5-stage{justify-self:start}}
+
+/* 6.0 real anatomical mesh viewer */
+#bm5-3d .bm6-models,#bm5-3d .bm6-tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0}
+#bm5-3d .bm6-models button,#bm5-3d .bm6-tools button{border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:9px;padding:8px 12px;font:inherit;font-size:12px;font-weight:700;cursor:pointer}
+#bm5-3d .bm6-models button.active,#bm5-3d .bm6-tools button.active{background:var(--green);border-color:var(--green);color:#fff}
+#bm5-3d .bm6-view{position:relative;height:clamp(340px,52vw,590px);min-height:320px;overflow:hidden;border-radius:14px;background:radial-gradient(ellipse at 50% 42%,#31444a 0%,#17272e 56%,#09151d 100%);touch-action:pan-y}
+#bm5-3d .bm6-view canvas{display:block;width:100%;height:100%;outline:none}
+#bm5-3d .bm6-status{position:absolute;z-index:2;left:14px;top:12px;max-width:calc(100% - 28px);padding:7px 10px;border-radius:8px;background:#07151dc9;color:#eaf5f0;font-size:12px}
+#bm5-3d .bm6-progress{position:absolute;z-index:2;left:14px;right:14px;top:48px;height:3px;background:#ffffff30;border-radius:9px;overflow:hidden}
+#bm5-3d .bm6-progress span{display:block;width:0;height:100%;background:#8fd4a3;transition:width .15s}
+#bm5-3d .bm6-hint{position:absolute;right:12px;bottom:10px;color:#d2e5e1;background:#07151dbb;padding:5px 9px;border-radius:7px;font-size:10px;pointer-events:none}
+#bm5-3d .bm6-opacity{display:flex;gap:8px;align-items:center;color:var(--muted);font-size:12px}
+#bm5-3d .bm6-opacity input{width:110px;accent-color:var(--green)}
+#bm5-3d .bm6-info{display:flex;justify-content:space-between;gap:14px;align-items:center;margin-top:12px;padding:13px 15px;border:1px solid var(--line);border-radius:10px;background:var(--soft)}
+#bm5-3d .bm6-info strong{display:block;color:var(--green);font-size:16px}
+#bm5-3d .bm6-info p{margin:3px 0 0;color:var(--muted);font-size:12px}
+#bm5-3d .bm6-kicker{display:block;font-size:9px;letter-spacing:1.5px;color:var(--muted);font-weight:800}
+#bm5-3d .bm6-count{font-size:11px;color:var(--muted);white-space:nowrap}
+#bm5-3d .bm6-bottom{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(220px,.85fr);gap:12px;margin-top:12px}
+#bm5-3d .bm6-parts,#bm5-3d .bm6-source{border:1px solid var(--line);border-radius:10px;padding:13px;min-width:0}
+#bm5-3d .bm6-parts h4,#bm5-3d .bm6-source h4{margin:0 0 8px;color:var(--green);font-size:13px}
+#bm5-3d .bm6-parts h4 span{font-weight:400;color:var(--muted)}
+#bm5-3d .bm6-parts input{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:7px;background:var(--card);color:var(--ink);font:inherit;font-size:12px}
+#bm5-3d .bm6-part-list{display:flex;flex-wrap:wrap;gap:6px;max-height:190px;overflow:auto;margin-top:9px}
+#bm5-3d .bm6-part-list button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:7px;padding:5px 8px;font-size:11px;cursor:pointer}
+#bm5-3d .bm6-part-list button.active{background:var(--green);color:white}
+#bm5-3d .bm6-part-list p,#bm5-3d .bm6-source p{font-size:11px;color:var(--muted);margin:5px 0;line-height:1.65}
+#bm5-3d .bm6-source a{font-size:11px;color:var(--green);text-decoration:underline}
+#bm5-3d .bm6-source .bm6-disclaimer{padding:8px;background:#f5f2e9;border-radius:7px;color:#776a4b}
+body.bm-dark #bm5-3d .bm6-info,body.bm-dark #bm5-3d .bm6-parts,body.bm-dark #bm5-3d .bm6-source{background:#26352a;border-color:#405342}
+body.bm-dark #bm5-3d .bm6-info strong,body.bm-dark #bm5-3d .bm6-parts h4,body.bm-dark #bm5-3d .bm6-source h4{color:#b8d7ad}
+body.bm-dark #bm5-3d .bm6-models button,body.bm-dark #bm5-3d .bm6-tools button{background:#26382a;color:#e8f1e7;border-color:#405342}
+body.bm-dark #bm5-3d .bm6-models button.active,body.bm-dark #bm5-3d .bm6-tools button.active{background:#668b63;color:white}
+body.bm-dark #bm5-3d .bm6-part-list button{background:#202d23;color:#e8f1e7;border-color:#405342}
+@media(max-width:640px){#bm5-3d .bm6-view{height:390px}#bm5-3d .bm6-bottom{grid-template-columns:1fr}#bm5-3d .bm6-info{align-items:flex-start;flex-direction:column}}

@@ -469,12 +469,15 @@ if (root) {
     const dx = e.clientX - previous.x, dy = e.clientY - previous.y;
     if (Math.abs(dx) + Math.abs(dy) > 0.5) {
       if (down) down.moved = true;
-      // Unrestricted quaternion rotation: unlike the old clamped Euler
-      // pitch, this allows repeated full turns without hitting an angle stop.
-      const yaw = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), dx * 0.008);
-      const pitch = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), dy * 0.008);
-      current.quaternion.premultiply(yaw);
-      current.quaternion.multiply(pitch);
+      // Stable virtual-trackball rotation. Build ONE normalized axis-angle
+      // delta per pointer event in screen space; this avoids mixed world/local
+      // yaw-pitch multiplication and prevents apparent stops near steep angles.
+      const distance = Math.hypot(dx, dy);
+      if (distance > 0) {
+        const axis = new THREE.Vector3(dy / distance, dx / distance, 0).normalize();
+        const deltaRotation = new THREE.Quaternion().setFromAxisAngle(axis, distance * 0.008);
+        current.quaternion.premultiply(deltaRotation).normalize();
+      }
     }
     dragState.x = e.clientX; dragState.y = e.clientY;
   }, { passive: false });
@@ -498,7 +501,22 @@ if (root) {
     if (canvas.releasePointerCapture && canvas.hasPointerCapture?.(e.pointerId)) canvas.releasePointerCapture(e.pointerId);
   }
   canvas.addEventListener('pointerup', finishPointer, { passive: false });
-  canvas.addEventListener('pointercancel', finishPointer, { passive: false });
+  canvas.addEventListener('pointercancel', e => {
+    pointers.delete(e.pointerId);
+    down = null;
+    dragState = null;
+    pinchStart = pointers.size === 2 ? pointerGap() : null;
+    if (pointers.size === 1) {
+      const [id, point] = [...pointers.entries()][0];
+      dragState = { x: point.x, y: point.y, pointerId: id };
+    }
+  }, { passive: false });
+  canvas.addEventListener('lostpointercapture', e => {
+    pointers.delete(e.pointerId);
+    down = null;
+    dragState = null;
+    pinchStart = pointers.size === 2 ? pointerGap() : null;
+  });
   canvas.addEventListener('wheel', e => { e.preventDefault(); zoomBy(e.deltaY); }, { passive: false });
   root.querySelectorAll('[data-real-model]').forEach(b => b.addEventListener('click', () => loadModel(b.dataset.realModel)));
   root.querySelector('#bm6-reset').addEventListener('click', () => { if (current && currentContent) fitModel(current, currentContent, currentHeartAnchor || currentContent); });

@@ -17,9 +17,12 @@ if (root) {
   const controls = new OrbitControls(camera, renderer.domElement);
   controls.enableDamping = true;
   controls.dampingFactor = 0.06;
+  // All 3D scenes stay anchored to the viewport center: rotation only, never pan.
+  controls.enablePan = false;
+  controls.screenSpacePanning = false;
   controls.minDistance = 4;
   controls.maxDistance = 15;
-  controls.autoRotate = true;
+  controls.autoRotate = false;
   controls.autoRotateSpeed = 0.8;
 
   scene.add(new THREE.HemisphereLight(0xc9efff, 0x15222a, 2.0));

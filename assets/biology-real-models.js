@@ -1,5 +1,4 @@
 import * as THREE from 'https://esm.sh/three@0.170.0';
-import { OrbitControls } from 'https://esm.sh/three@0.170.0/examples/jsm/controls/OrbitControls.js';
 import { GLTFLoader } from 'https://esm.sh/three@0.170.0/examples/jsm/loaders/GLTFLoader.js';
 import { DRACOLoader } from 'https://esm.sh/three@0.170.0/examples/jsm/loaders/DRACOLoader.js';
 import { MeshoptDecoder } from 'https://esm.sh/three@0.170.0/examples/jsm/libs/meshopt_decoder.module.js';
@@ -53,21 +52,14 @@ if (root) {
   scene.background = new THREE.Color(0x101d24);
   const camera = new THREE.PerspectiveCamera(38, 1, 0.01, 1000);
   camera.position.set(0, 0, 6);
-  const controls = new OrbitControls(camera, renderer.domElement);
-  controls.enableDamping = false;
-  // Keep the model's orbit pivot locked at the viewport center: rotation and zoom only.
-  controls.enablePan = false;
-  controls.enableKeys = false;
-  controls.zoomToCursor = false;
-  controls.screenSpacePanning = false;
-  controls.mouseButtons = { LEFT: THREE.MOUSE.ROTATE, MIDDLE: THREE.MOUSE.DOLLY, RIGHT: THREE.MOUSE.DOLLY };
-  controls.touches = { ONE: THREE.TOUCH.ROTATE, TWO: THREE.TOUCH.DOLLY_ROTATE };
-  controls.rotateSpeed = 0.55;
-  controls.zoomSpeed = 0.8;
-  controls.minDistance = 0.05;
-  controls.maxDistance = 80;
-  controls.autoRotate = false;
-  controls.autoRotateSpeed = 0.75;
+  // No camera-orbit/pan controls: rotate the model group around its own fixed origin.
+  let cameraDistance = 6;
+  let minCameraDistance = 2;
+  let maxCameraDistance = 24;
+  let autoRotate = false;
+  let dragState = null;
+  let lastPinchDistance = null;
+  renderer.domElement.style.touchAction = 'none';
   scene.add(new THREE.HemisphereLight(0xdceeff, 0x25302c, 2.0));
   const key = new THREE.DirectionalLight(0xffffff, 2.8);
   key.position.set(4, 6, 8); scene.add(key);
@@ -145,17 +137,19 @@ if (root) {
     object.updateMatrixWorld(true);
     const fitted = new THREE.Box3().setFromObject(object);
     const sphere = fitted.getBoundingSphere(new THREE.Sphere());
-    controls.target.set(0, 0, 0);
-    const distance = Math.max(3.8, sphere.radius / Math.sin(THREE.MathUtils.degToRad(camera.fov * 0.5)) * 1.15);
-    camera.position.set(distance * 0.12, distance * 0.1, distance);
+    // Center the model's bounding sphere at the world origin and keep the camera
+    // looking straight at that origin. Only camera distance changes during zoom.
+    const distance = Math.max(4.2, sphere.radius / Math.sin(THREE.MathUtils.degToRad(camera.fov * 0.5)) * 1.18);
+    cameraDistance = distance;
+    minCameraDistance = Math.max(2.2, sphere.radius * 1.25);
+    maxCameraDistance = Math.max(distance * 2.8, minCameraDistance + 2);
+    camera.position.set(0, 0, cameraDistance);
+    camera.lookAt(0, 0, 0);
     camera.near = Math.max(0.001, distance / 2000);
     camera.far = distance * 100;
     camera.updateProjectionMatrix();
-    // Limit zoom so the model remains usefully framed instead of disappearing off-screen.
-    controls.minDistance = Math.max(0.35, sphere.radius * 0.55);
-    controls.maxDistance = Math.max(distance * 3, controls.minDistance + 1);
-    controls.target.set(0, 0, 0);
-    controls.update();
+    object.rotation.set(0, 0, 0);
+    object.quaternion.identity();
   }
   function showSelected(mesh) {
     if (selectedMesh?.userData?.originalEmissive) {
@@ -256,22 +250,60 @@ if (root) {
   }
   const raycaster = new THREE.Raycaster(), pointer = new THREE.Vector2();
   let down = null;
-  renderer.domElement.addEventListener('pointerdown', e => { down = { x: e.clientX, y: e.clientY }; });
-  renderer.domElement.addEventListener('pointerup', e => {
-    if (!down || Math.hypot(e.clientX - down.x, e.clientY - down.y) > 5 || !current) return;
-    const rect = renderer.domElement.getBoundingClientRect();
-    pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
-    pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
-    raycaster.setFromCamera(pointer, camera);
-    const hits = raycaster.intersectObject(current, true).filter(h => h.object.isMesh);
-    if (hits.length) showSelected(hits[0].object);
+  const canvas = renderer.domElement;
+  const pinchDistance = (touches) => Math.hypot(touches[0].clientX - touches[1].clientX, touches[0].clientY - touches[1].clientY);
+  function zoomBy(delta) {
+    cameraDistance = THREE.MathUtils.clamp(cameraDistance * Math.exp(delta * 0.001), minCameraDistance, maxCameraDistance);
+    camera.position.set(0, 0, cameraDistance);
+    camera.lookAt(0, 0, 0);
+  }
+  canvas.addEventListener('pointerdown', e => {
+    down = { x: e.clientX, y: e.clientY, moved: false, pointerId: e.pointerId };
+    dragState = { x: e.clientX, y: e.clientY };
+    if (canvas.setPointerCapture) canvas.setPointerCapture(e.pointerId);
   });
+  canvas.addEventListener('pointermove', e => {
+    if (!dragState || !current || (e.pointerType === 'touch' && lastPinchDistance !== null)) return;
+    const dx = e.clientX - dragState.x, dy = e.clientY - dragState.y;
+    if (Math.abs(dx) + Math.abs(dy) > 1) {
+      if (down) down.moved = true;
+      current.rotation.y += dx * 0.008;
+      current.rotation.x = THREE.MathUtils.clamp(current.rotation.x + dy * 0.008, -Math.PI * 0.48, Math.PI * 0.48);
+    }
+    dragState.x = e.clientX; dragState.y = e.clientY;
+  });
+  canvas.addEventListener('pointerup', e => {
+    if (down && !down.moved && current) {
+      const rect = canvas.getBoundingClientRect();
+      pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+      pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+      raycaster.setFromCamera(pointer, camera);
+      const hits = raycaster.intersectObject(current, true).filter(h => h.object.isMesh);
+      if (hits.length) showSelected(hits[0].object);
+    }
+    down = null; dragState = null;
+    if (canvas.releasePointerCapture && canvas.hasPointerCapture?.(e.pointerId)) canvas.releasePointerCapture(e.pointerId);
+  });
+  canvas.addEventListener('pointercancel', () => { down = null; dragState = null; lastPinchDistance = null; });
+  canvas.addEventListener('wheel', e => { e.preventDefault(); zoomBy(e.deltaY); }, { passive: false });
+  canvas.addEventListener('touchstart', e => {
+    if (e.touches.length === 2) { lastPinchDistance = pinchDistance(e.touches); dragState = null; }
+  }, { passive: true });
+  canvas.addEventListener('touchmove', e => {
+    if (e.touches.length === 2 && lastPinchDistance !== null) {
+      const next = pinchDistance(e.touches);
+      zoomBy((lastPinchDistance - next) * 2);
+      lastPinchDistance = next;
+      e.preventDefault();
+    }
+  }, { passive: false });
+  canvas.addEventListener('touchend', e => { if (e.touches.length < 2) lastPinchDistance = null; });
   root.querySelectorAll('[data-real-model]').forEach(b => b.addEventListener('click', () => loadModel(b.dataset.realModel)));
   root.querySelector('#bm6-reset').addEventListener('click', () => { if (current) fitModel(current); });
   root.querySelector('#bm6-rotate').addEventListener('click', e => {
-    controls.autoRotate = !controls.autoRotate;
-    e.currentTarget.classList.toggle('active', controls.autoRotate);
-    e.currentTarget.textContent = controls.autoRotate ? '⟳ 自動旋轉：開啟' : '⟳ 自動旋轉：關閉';
+    autoRotate = !autoRotate;
+    e.currentTarget.classList.toggle('active', autoRotate);
+    e.currentTarget.textContent = autoRotate ? '⟳ 自動旋轉：開啟' : '⟳ 自動旋轉：關閉';
   });
   root.querySelector('#bm6-wire').addEventListener('click', e => {
     wireframe = !wireframe; e.currentTarget.classList.toggle('active', wireframe); applyOpacity();
@@ -295,10 +327,12 @@ if (root) {
   new ResizeObserver(resize).observe(host); resize();
   function animate(now) {
     requestAnimationFrame(animate);
+    const delta = Math.min(0.05, (now - (last || now)) / 1000);
     last = now;
-    // Reassert the fixed pivot every frame; the camera can orbit/zoom but never pan.
-    controls.target.set(0, 0, 0);
-    controls.update();
+    if (autoRotate && current) current.rotation.y += delta * 0.45;
+    // Camera never moves laterally: the model itself spins around the screen center.
+    camera.position.set(0, 0, cameraDistance);
+    camera.lookAt(0, 0, 0);
     renderer.render(scene, camera);
   }
   requestAnimationFrame(animate);

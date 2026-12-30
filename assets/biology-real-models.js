@@ -169,14 +169,18 @@ if (root) {
     cameraDistance = Math.max(4.5, fitRadius * 3.4);
     updateCameraFit();
   }
-  function showSelected(mesh) {
-    if (selectedMesh?.userData?.originalEmissive) {
-      const prev = Array.isArray(selectedMesh.material) ? selectedMesh.material : [selectedMesh.material];
-      prev.forEach((m, i) => {
-        const original = selectedMesh.userData.originalEmissive[i];
-        if (m.emissive && original) m.emissive.copy(original);
-      });
+  function clearSelectionOverlay() {
+    if (!selectedMesh) return;
+    const overlay = selectedMesh.userData.selectionOverlay;
+    if (overlay) {
+      selectedMesh.remove(overlay);
+      overlay.geometry = null; // The source geometry is shared; do not dispose it.
+      overlay.material?.dispose();
+      selectedMesh.userData.selectionOverlay = null;
     }
+  }
+  function showSelected(mesh) {
+    clearSelectionOverlay();
     selectedMesh = mesh || null;
     root.querySelector('#bm6-hide-selected').textContent = mesh && !mesh.visible ? '顯示選取構造' : '隱藏選取構造';
     if (!mesh) {
@@ -189,11 +193,28 @@ if (root) {
     selected.textContent = meshLabel;
     const originalLabel = cleanMeshName(raw);
     description.textContent = '解剖構造：' + meshLabel + (originalLabel ? '。來源網格名稱：' + originalLabel + '。' : '。') + '名稱對照僅用於教學辨識，請以原始圖譜資料為準。';
-    // Materials are cloned per mesh during loading, so highlighting one
-    // chamber cannot affect other chambers that shared the source material.
-    const mats = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
-    mesh.userData.originalEmissive = mats.map(m => m.emissive ? m.emissive.clone() : null);
-    mats.forEach(m => { if (m.emissive) m.emissive.set(0x2c9c83); });
+    // Highlight with a dedicated child overlay, never by mutating the
+    // source mesh material. This guarantees that only the exact selected
+    // anatomical mesh is highlighted, even when the GLB shares one material.
+    const overlay = new THREE.Mesh(
+      mesh.geometry,
+      new THREE.MeshBasicMaterial({
+        color: 0x36e0bd,
+        transparent: true,
+        opacity: 0.48,
+        depthTest: true,
+        depthWrite: false,
+        side: THREE.DoubleSide,
+        polygonOffset: true,
+        polygonOffsetFactor: -2,
+        polygonOffsetUnits: -2
+      })
+    );
+    overlay.name = '__selection_highlight_overlay__';
+    overlay.userData.isSelectionOverlay = true;
+    overlay.renderOrder = 20;
+    mesh.add(overlay);
+    mesh.userData.selectionOverlay = overlay;
     list.querySelectorAll('button').forEach(b => b.classList.toggle('active', b.dataset.meshIndex === String(meshItems.indexOf(mesh))));
   }
   function renderPartList(query = '') {
@@ -414,7 +435,7 @@ if (root) {
       pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
       pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
       raycaster.setFromCamera(pointer, camera);
-      const hits = raycaster.intersectObject(current, true).filter(h => h.object.isMesh);
+      const hits = raycaster.intersectObject(current, true).filter(h => h.object.isMesh && !h.object.userData.isSelectionOverlay);
       if (hits.length) showSelected(hits[0].object);
     }
     pointers.delete(e.pointerId);

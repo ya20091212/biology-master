@@ -145,8 +145,9 @@ if (root) {
   };
   const title=root.querySelector('#bm5-title'),sub=root.querySelector('#bm5-sub'),stage=root.querySelector('#bm5-stage'),desc=root.querySelector('#bm5-desc'),range=root.querySelector('#bm5-range'),playBtn=root.querySelector('#bm5-play');
   function show(p){progress=p;range.value=Math.round(p*100);const c=configs[active],idx=Math.min(c.stages.length-1,Math.floor(p*c.stages.length));stage.textContent=c.stages[idx];desc.textContent=c.desc[idx];updateScene(p,elapsed)}
-  function select(name){active=name;root.querySelectorAll('[data-bm5-scene]').forEach(b=>b.classList.toggle('active',b.dataset.bm5Scene===name));title.textContent=configs[name].title;sub.textContent=configs[name].sub;({heart:buildHeart,neuron:buildNeuron,digest:buildDigest}[name])();show(0)}
+  function select(name){active=name;root.querySelectorAll('[data-bm5-scene]').forEach(b=>b.classList.toggle('active',b.dataset.bm5Scene===name));title.textContent=configs[name].title;sub.textContent=configs[name].sub;({heart:buildHeart,neuron:buildNeuron,digest:buildDigest}[name])();show(0);const detailTab=document.querySelector('.bm4-tab[data-bm4="'+name+'"]');if(detailTab&&detailTab.getAttribute('aria-selected')!=='true')detailTab.click()}
   root.querySelectorAll('[data-bm5-scene]').forEach(b=>b.addEventListener('click',()=>select(b.dataset.bm5Scene)));
+  document.querySelectorAll('.bm4-tab[data-bm4]').forEach(b=>b.addEventListener('click',()=>{if(active!==b.dataset.bm4)select(b.dataset.bm4)}));
   range.addEventListener('input',()=>{playing=false;playBtn.textContent='▶ 播放';show(Number(range.value)/100)});
   playBtn.addEventListener('click',()=>{playing=!playing;playBtn.textContent=playing?'Ⅱ 暫停':'▶ 播放'});
   root.querySelector('#bm5-reset').addEventListener('click',()=>{playing=false;playBtn.textContent='▶ 播放';show(0)});

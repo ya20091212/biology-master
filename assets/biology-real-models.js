@@ -78,7 +78,7 @@ if (root) {
 
   const cleanMeshName = raw => {
     const value = String(raw || '').replace(/^VH_M_/i, '').replace(/[_-]+/g, ' ').replace(/[\u0000-\u001f\u007f-\u009f]/g, ' ').replace(/\s+/g, ' ').trim();
-    return value && /[a-z0-9]/i.test(value) && !/[�]/.test(value) ? value : '';
+    return value && /[a-z0-9]/i.test(value) && !/[�]/.test(value) && !/[ÃÂæåäçèéï¿½]/.test(value) ? value : '';
   };
   const chineseName = (raw, index = -1) => {
     const s = (raw || '').toLowerCase().replace(/[_-]+/g, ' ');

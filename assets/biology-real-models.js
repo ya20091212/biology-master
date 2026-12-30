@@ -265,9 +265,10 @@ if (root) {
           if (!keepVessel.test(label)) { discard.push(o); return; }
           o.visible = true;
           o.frustumCulled = false;
-          const sourceMaterials = Array.isArray(o.material) ? o.material : [o.material];
+          const hadMaterialArray = Array.isArray(o.material);
+          const sourceMaterials = hadMaterialArray ? o.material : [o.material];
           const isVein = /vein|vena cava|coronary sinus/i.test(label);
-          o.material = sourceMaterials.map(source => {
+          const styledMaterials = sourceMaterials.map(source => {
             const m = source.clone();
             m.color?.set(isVein ? 0x398bd1 : 0xd94a55);
             if (m.emissive) m.emissive.set(isVein ? 0x071c35 : 0x35070b);
@@ -278,7 +279,7 @@ if (root) {
             m.needsUpdate = true;
             return m;
           });
-          if (!Array.isArray(o.material)) o.material = o.material[0];
+          o.material = hadMaterialArray ? styledMaterials : styledMaterials[0];
           o.renderOrder = 2;
         });
         discard.forEach(o => o.parent?.remove(o));

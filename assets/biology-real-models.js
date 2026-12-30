@@ -257,7 +257,7 @@ if (root) {
       // the framing and make the heart itself appear tiny.
       if (key === 'heart' && gltfs[1]) {
         const vesselScene = gltfs[1].scene;
-        const keepVessel = /aorta|ascending|aortic arch|pulmonary|coronary|cardiac (artery|vein)|vena cava|coronary sinus/i;
+        const keepVessel = /ascending_aorta|aortic_arch|(^|_)aorta$|pulmonary|coronary|cardiac_(artery|vein)|vena_cava/i;
         const discard = [];
         vesselScene.traverse(o => {
           if (!o.isMesh) return;
@@ -267,7 +267,7 @@ if (root) {
           o.frustumCulled = false;
           const hadMaterialArray = Array.isArray(o.material);
           const sourceMaterials = hadMaterialArray ? o.material : [o.material];
-          const isVein = /vein|vena cava|coronary sinus/i.test(label);
+          const isVein = /vein|vena_cava|coronary_sinus/i.test(label);
           const styledMaterials = sourceMaterials.map(source => {
             const m = source.clone();
             m.color?.set(isVein ? 0x398bd1 : 0xd94a55);

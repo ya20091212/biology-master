@@ -884,6 +884,21 @@ body.bm-dark .atlas-stage svg .hotspot text{fill:#eef5eb}
 @keyframes bmAppear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 @media(max-width:560px){.bm-tools{right:10px;bottom:12px}.bm-tool{width:42px;height:42px;border-radius:13px}.hero:before{right:-20%}}
+
+@media print{
+  body.bm-print-notes{background:#fff!important;color:#111!important}
+  body.bm-print-notes>*{visibility:hidden!important}
+  body.bm-print-notes #course,body.bm-print-notes #course *{visibility:visible!important}
+  body.bm-print-notes #course{display:block!important;position:absolute!important;inset:0!important;width:100%!important;margin:0!important;padding:0!important;background:#fff!important}
+  body.bm-print-notes #course .head,body.bm-print-notes #course .sidebar{display:none!important}
+  body.bm-print-notes #course .layout{display:block!important;margin:0!important}
+  body.bm-print-notes #reader{display:block!important;position:static!important;width:100%!important;max-width:none!important;min-height:0!important;padding:8mm!important;border:0!important;box-shadow:none!important;background:#fff!important;color:#111!important}
+  body.bm-print-notes #reader h2,body.bm-print-notes #reader h3,body.bm-print-notes #reader h4,body.bm-print-notes #reader p,body.bm-print-notes #reader li,body.bm-print-notes #reader td,body.bm-print-notes #reader th{color:#111!important;break-inside:avoid}
+  body.bm-print-notes #reader table{font-size:10pt!important}
+  body.bm-print-notes #reader .diagram,body.bm-print-notes #reader table,body.bm-print-notes #reader figure{break-inside:avoid}
+  body.bm-print-notes .bm-appear{animation:none!important;opacity:1!important;transform:none!important}
+  @page{size:auto;margin:12mm}
+}
 </style>
 <div class="bm-progress" id="bmProgress"></div>
 <div class="bm-tools" aria-label="快速工具">
@@ -891,6 +906,7 @@ body.bm-dark .atlas-stage svg .hotspot text{fill:#eef5eb}
 <button class="bm-tool" id="bmTheme" title="切換深色模式" aria-label="切換深色模式">☾</button>
 <button class="bm-tool" id="bmFocus" title="專注閱讀模式" aria-label="切換專注閱讀">◫</button>
 <button class="bm-tool" id="bmTop" title="回到頂端" aria-label="回到頂端">↑</button>
+<button class="bm-tool" id="bmNotabilityExport" title="匯出目前章節 PDF，接著可用分享功能開啟 Notability" aria-label="匯出目前章節至 Notability">N<small>筆記</small></button>
 </div>
 <div class="bm-command-backdrop" id="bmCommandBackdrop" role="dialog" aria-modal="true" aria-label="快速搜尋">
 <div class="bm-command"><input id="bmCommandInput" type="search" placeholder="搜尋單元、功能或快速跳轉…" autocomplete="off"><div class="bm-command-list" id="bmCommandList"></div><div class="bm-command-hint">↑ ↓ 選擇 · Enter 開啟 · Esc 關閉 · Ctrl/⌘ K 快速開啟</div></div>
@@ -931,4 +947,5 @@ if("IntersectionObserver" in window){const io=new IntersectionObserver(entries=>
 </script>
 
 <script type="module" src="assets/biology-real-models.js?v=20261230-anatomy8"></script>
+<script src="assets/notability-export.js?v=1"></script>
 </body></html>

@@ -251,6 +251,22 @@ if (root) {
     });
     opacityValue.textContent = Math.round(modelOpacity * 100) + '%';
   }
+  function updateIVCClipPlanes() {
+    if (!current || !currentContent) return;
+    // Clipping planes are evaluated in world space by Three.js. Transform the
+    // original plane with the model's complete matrix on every frame so the
+    // cut stays attached to the IVC while the heart is rotated or zoomed.
+    currentContent.updateMatrixWorld(true);
+    current.traverse(o => {
+      const basePlane = o.userData.ivcClipPlaneBase;
+      if (!basePlane || !o.material) return;
+      const materials = Array.isArray(o.material) ? o.material : [o.material];
+      materials.forEach(m => {
+        if (!m?.clippingPlanes?.length) return;
+        m.clippingPlanes[0].copy(basePlane).applyMatrix4(currentContent.matrixWorld);
+      });
+    });
+  }
   function loadModel(key) {
     if (key === currentKey && current) return;
     currentKey = key;
@@ -336,14 +352,19 @@ if (root) {
             const min = vesselBounds.min[axis], max = vesselBounds.max[axis];
             const heartCoord = heartCenterForVessels[axis];
             const nearIsMin = Math.abs(heartCoord - min) <= Math.abs(heartCoord - max);
-            const cutCoord = nearIsMin ? min + (max - min) * 0.48 : max - (max - min) * 0.48;
+            const heartAxisSize = heartBoundsForVessels.getSize(new THREE.Vector3())[axis];
+            // Retain a short proximal segment sized against the heart itself,
+            // not an arbitrary percentage of the full abdominal vessel.
+            const retainedLength = Math.min(max - min, Math.max(heartAxisSize * 0.42, (max - min) * 0.18));
+            const cutCoord = nearIsMin ? min + retainedLength : max - retainedLength;
             const normal = new THREE.Vector3();
             normal[axis] = nearIsMin ? -1 : 1;
             const planePoint = new THREE.Vector3();
             planePoint[axis] = cutCoord;
             const clipPlane = new THREE.Plane().setFromNormalAndCoplanarPoint(normal, planePoint);
             const clipMaterials = Array.isArray(o.material) ? o.material : [o.material];
-            clipMaterials.forEach(m => { m.clippingPlanes = [clipPlane]; m.clipShadows = true; m.needsUpdate = true; });
+            o.userData.ivcClipPlaneBase = clipPlane.clone();
+            clipMaterials.forEach(m => { m.clippingPlanes = [clipPlane.clone()]; m.clipShadows = true; m.needsUpdate = true; });
           }
         });
         discard.forEach(o => o.parent?.remove(o));
@@ -363,7 +384,7 @@ if (root) {
         meshItems.push(o);
       });
       if (!meshItems.length) throw new Error('Loaded model contains no renderable meshes');
-      fitModel(current, currentContent, currentHeartAnchor); applyOpacity(); renderPartList(search.value);
+      fitModel(current, currentContent, currentHeartAnchor); updateIVCClipPlanes(); applyOpacity(); renderPartList(search.value);
       status.textContent = (failed ? '部分載入完成（' + failed + ' 個來源暫時無法連線，請確認血管模型是否完整）：' : '已載入真實解剖網格：') + item.title;
       progress.style.width = '100%';
       count.textContent = meshItems.length + ' 個可選取網格';
@@ -489,7 +510,10 @@ if (root) {
     last = now;
     // Hard-lock the model pivot and camera target to the viewport center.
     // Drag input may change rotation only; no translation or auto-motion.
-    if (current) current.position.set(0, 0, 0);
+    if (current) {
+      current.position.set(0, 0, 0);
+      updateIVCClipPlanes();
+    }
     autoRotate = false;
     camera.position.set(0, 0, cameraDistance);
     camera.lookAt(0, 0, 0);

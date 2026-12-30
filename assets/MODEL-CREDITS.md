@@ -10,11 +10,11 @@
 - 授權：CC BY 4.0。再散布或改作時，應依原始資料集要求標示來源及授權。
 - 心臟網格包含分件的左右心房、左右心室、四個心臟瓣膜、心室中膈與乳突肌；血管網格補充冠狀血管及心臟周邊血管結構。網格名稱保留英文原名，介面提供中英對照。
 
-## 2. 多極神經元（Multipolar neuron）
-- 作者：Alain Sorazu。
-- 原始模型：[Sketchfab — Multipolar neuron](https://sketchfab.com/3d-models/multipolar-neuron-6834b20a2bc6473d85737587a20ff84f)。
-- 網站採用檔案：[Inside-Human-VR / neuron.glb](https://github.com/ChouariZaineb/Inside-Human-VR/blob/main/src/assets/models/neuron.glb)。
-- 採用中介專案所記錄的授權：Creative Commons Attribution-ShareAlike 4.0 International（CC BY-SA 4.0）。
+## 2. 人類大腦皮質錐體神經元（Human cortical pyramidal neuron）
+- 原始資料：H01 人類大腦皮質體積電子顯微鏡重建資料，Shapson-Coe et al., *Science* 384 (2024)，Lichtman Lab at Harvard 與 Connectomics at Google。
+- 論文：[A petavoxel fragment of human cerebral cortex reconstructed at nanoscale resolution](https://doi.org/10.1126/science.adk4858)。
+- 網站採用衍生模型：[pyramidal-neuron.glb](https://github.com/jessicaNono/anatomia/blob/main/public/assets/anatomy/cells/pyramidal-neuron.glb)。此版本合併 LOD 1 網格片段、將 nm 轉為 µm、置中、簡化並轉為 GLB；不是完整單一神經元全長重建。
+- 授權：CC BY 4.0。
 
 ## 3. 人體消化系統（Digestive system）
 - 原始圖譜：Z-Anatomy — The libre 3D atlas of anatomy。

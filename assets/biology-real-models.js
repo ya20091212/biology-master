@@ -21,7 +21,7 @@ if (root) {
       urls: ['https://raw.githubusercontent.com/hubmapconsortium/ccf-3d-reference-object-library/main/VH_Male/v1.2/VH_M_Heart.glb', 'https://raw.githubusercontent.com/hubmapconsortium/ccf-3d-reference-object-library/main/VH_Male/v1.2/VH_M_Blood_Vasculature_Heart.glb'],
       credit: 'NIH Human Reference Atlas（HRA）Visible Human Male 心臟與心臟血管解剖參考模型，採用 CC BY 4.0。以心臟本體作旋轉中心，並完整顯示相連血管。',
       source: 'https://3d.nih.gov/collections/hra',
-      note: '高解析度人體心臟及相連血管解剖網格，可選取模型中的構造；此為解剖參考模型，不會假裝呈現心肌真實收縮變形。'
+      note: 'NIH Visible Human Male 分件解剖網格：包含左右心房、左右心室、心室中膈、瓣膜及乳突肌，另接合心臟血管網格。這是分割後的解剖參考模型，不是完整外表面心臟攝影重建；部分網格呈現腔室／切面結構，且不模擬心肌收縮。'
     },
     neuron: {
       title: '多極神經元 · Multipolar neuron',
@@ -361,6 +361,10 @@ if (root) {
           const styledMaterials = sourceMaterials.map(source => {
             const m = source.clone();
             m.color?.set(isVein ? 0x398bd1 : 0xd94a55);
+            // Some NIH chamber meshes carry COLOR_0 vertex attributes.
+            // Disable them so the intended arterial/venous material colors
+            // are not multiplied by stale vertex colors from the source.
+            m.vertexColors = false;
             if (m.emissive) m.emissive.set(isVein ? 0x071c35 : 0x35070b);
             m.transparent = false;
             m.opacity = 1;
@@ -371,88 +375,14 @@ if (root) {
           });
           o.material = hadMaterialArray ? styledMaterials : styledMaterials[0];
           o.renderOrder = 2;
-          if (/inferior_vena_cava/i.test(label)) {
-            // ROOT FIX: physically trim the source mesh. GPU clipping planes
-            // only hide pixels and are fragile under nested GLTF transforms.
-            // Work in the mesh's own geometry coordinates, using the heart
-            // center transformed into that same coordinate system.
-            const sourceGeometry = o.geometry;
-            const position = sourceGeometry.getAttribute('position');
-            if (!position || position.count < 3) {
-              o.userData.ivcTrimFailed = true;
-              o.visible = false;
-              return;
-            }
-            sourceGeometry.computeBoundingBox();
-            const localBox = sourceGeometry.boundingBox.clone();
-            const localSize = localBox.getSize(new THREE.Vector3());
-            const axes = ['x', 'y', 'z'].sort((a, b) => localSize[b] - localSize[a]);
-            const axis = axes[0];
-            o.updateWorldMatrix(true, false);
-            const heartInMesh = o.worldToLocal(heartCenterForVessels.clone());
-            const nearIsMin = Math.abs(heartInMesh[axis] - localBox.min[axis]) <= Math.abs(heartInMesh[axis] - localBox.max[axis]);
-            // Convert all eight heart-bounds corners into this vessel mesh's
-            // local coordinate system before measuring. The two NIH GLBs can
-            // carry different node transforms; mixing world-space heart units
-            // with local-space vessel units was the source of the bad trim.
-            const heartLocalBox = new THREE.Box3();
-            for (const x of [heartBoundsForVessels.min.x, heartBoundsForVessels.max.x])
-              for (const y of [heartBoundsForVessels.min.y, heartBoundsForVessels.max.y])
-                for (const z of [heartBoundsForVessels.min.z, heartBoundsForVessels.max.z])
-                  heartLocalBox.expandByPoint(o.worldToLocal(new THREE.Vector3(x, y, z)));
-            const heartLocalSize = heartLocalBox.getSize(new THREE.Vector3());
-            const heartLocalDimension = Math.max(heartLocalSize.x, heartLocalSize.y, heartLocalSize.z);
-            const retain = Math.min(localSize[axis], heartLocalDimension * 0.48);
-            const cut = nearIsMin ? localBox.min[axis] + retain : localBox.max[axis] - retain;
-            const keep = p => nearIsMin ? p[axis] <= cut : p[axis] >= cut;
-            const clippedPositions = [];
-            const a = new THREE.Vector3(), b = new THREE.Vector3(), c = new THREE.Vector3();
-            const interpolate = (p1, p2) => {
-              const denominator = p2[axis] - p1[axis];
-              const t = Math.abs(denominator) < 1e-9 ? 0 : THREE.MathUtils.clamp((cut - p1[axis]) / denominator, 0, 1);
-              return p1.clone().lerp(p2, t);
-            };
-            const clipTriangle = tri => {
-              let polygon = tri;
-              const output = [];
-              for (let i = 0; i < polygon.length; i++) {
-                const p1 = polygon[i], p2 = polygon[(i + 1) % polygon.length];
-                const in1 = keep(p1), in2 = keep(p2);
-                if (in1 && in2) output.push(p2);
-                else if (in1 && !in2) output.push(interpolate(p1, p2));
-                else if (!in1 && in2) output.push(interpolate(p1, p2), p2);
-              }
-              if (output.length >= 3) {
-                for (let i = 1; i < output.length - 1; i++) {
-                  for (const p of [output[0], output[i], output[i + 1]]) clippedPositions.push(p.x, p.y, p.z);
-                }
-              }
-            };
-            const index = sourceGeometry.index;
-            const triangleCount = index ? index.count / 3 : position.count / 3;
-            for (let t = 0; t < triangleCount; t++) {
-              const ia = index ? index.getX(t * 3) : t * 3;
-              const ib = index ? index.getX(t * 3 + 1) : t * 3 + 1;
-              const ic = index ? index.getX(t * 3 + 2) : t * 3 + 2;
-              a.fromBufferAttribute(position, ia);
-              b.fromBufferAttribute(position, ib);
-              c.fromBufferAttribute(position, ic);
-              clipTriangle([a.clone(), b.clone(), c.clone()]);
-            }
-            if (clippedPositions.length < 9) {
-              o.userData.ivcTrimFailed = true;
-              o.visible = false;
-            } else {
-              const trimmed = new THREE.BufferGeometry();
-              trimmed.setAttribute('position', new THREE.Float32BufferAttribute(clippedPositions, 3));
-              trimmed.computeVertexNormals();
-              trimmed.computeBoundingBox();
-              trimmed.computeBoundingSphere();
-              o.geometry = trimmed;
-              sourceGeometry.dispose();
-              o.userData.ivcPhysicallyTrimmed = true;
-              o.userData.ivcRetainedLength = retain;
-            }
+          // The atlas splits the IVC into two meshes: proximal segment "a"
+          // and long inferior continuation "b". Keep the proximal anatomical
+          // segment and omit the distant continuation from this heart view.
+          // Do not geometrically cut the source mesh: that produced an
+          // artificial stump and angle-dependent proportions.
+          if (/inferior_vena_cava_b/i.test(label)) {
+            o.visible = false;
+            o.userData.omittedSystemicContinuation = true;
           }
         });
         discard.forEach(o => o.parent?.remove(o));
@@ -465,7 +395,14 @@ if (root) {
       current.traverse(o => {
         if (!o.isMesh) return;
         o.frustumCulled = false;
-        o.visible = !o.userData.ivcTrimFailed;
+        o.visible = !o.userData.ivcTrimFailed && !o.userData.omittedSystemicContinuation;
+        if (key === 'digest' && /^greater omentum$/i.test(o.name || '')) {
+          // The greater omentum is a real apron-like peritoneal fold, but it
+          // obscures the stomach and intestines in the default teaching view.
+          // Keep it in the part list so it can be revealed with Show all.
+          o.visible = false;
+          o.userData.hiddenForDigestiveOverview = true;
+        }
         const sourceMaterials = Array.isArray(o.material) ? o.material : [o.material];
         const isolatedMaterials = sourceMaterials.map(m => m ? m.clone() : m);
         o.material = Array.isArray(o.material) ? isolatedMaterials : isolatedMaterials[0];

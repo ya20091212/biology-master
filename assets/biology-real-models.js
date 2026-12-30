@@ -391,9 +391,18 @@ if (root) {
             o.updateWorldMatrix(true, false);
             const heartInMesh = o.worldToLocal(heartCenterForVessels.clone());
             const nearIsMin = Math.abs(heartInMesh[axis] - localBox.min[axis]) <= Math.abs(heartInMesh[axis] - localBox.max[axis]);
-            const heartSize = heartBoundsForVessels.getSize(new THREE.Vector3());
-            const maxHeartDimension = Math.max(heartSize.x, heartSize.y, heartSize.z);
-            const retain = Math.min(localSize[axis], maxHeartDimension * 0.48);
+            // Convert all eight heart-bounds corners into this vessel mesh's
+            // local coordinate system before measuring. The two NIH GLBs can
+            // carry different node transforms; mixing world-space heart units
+            // with local-space vessel units was the source of the bad trim.
+            const heartLocalBox = new THREE.Box3();
+            for (const x of [heartBoundsForVessels.min.x, heartBoundsForVessels.max.x])
+              for (const y of [heartBoundsForVessels.min.y, heartBoundsForVessels.max.y])
+                for (const z of [heartBoundsForVessels.min.z, heartBoundsForVessels.max.z])
+                  heartLocalBox.expandByPoint(o.worldToLocal(new THREE.Vector3(x, y, z)));
+            const heartLocalSize = heartLocalBox.getSize(new THREE.Vector3());
+            const heartLocalDimension = Math.max(heartLocalSize.x, heartLocalSize.y, heartLocalSize.z);
+            const retain = Math.min(localSize[axis], heartLocalDimension * 0.48);
             const cut = nearIsMin ? localBox.min[axis] + retain : localBox.max[axis] - retain;
             const keep = p => nearIsMin ? p[axis] <= cut : p[axis] >= cut;
             const clippedPositions = [];

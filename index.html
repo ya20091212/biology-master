@@ -81,7 +81,7 @@ body.bm-dark .bm4-fact{background:#26382a}
   </div>
   <div class="bm6-tools">
     <button type="button" id="bm6-reset">↺ 重設視角</button>
-    <button type="button" id="bm6-rotate" class="active">⟳ 自動旋轉</button>
+    <button type="button" id="bm6-rotate" aria-pressed="false">⟳ 自動旋轉：關閉</button>
     <button type="button" id="bm6-wire">線框模式</button>
     <button type="button" id="bm6-showall">顯示全部構造</button>
     <button type="button" id="bm6-hide-selected">隱藏選取構造</button>
@@ -796,20 +796,12 @@ $("#restart").onclick=()=>{qi=0;score=0;showQ()};showQ();
 </style>
 <section class="section" id="interactiveAtlas">
   <div class="head"><div><div class="eyebrow">INTERACTIVE BIOLOGY ATLAS</div><h2>互動式生物圖鑑</h2><p>點選圖中的構造，查看中英文名稱、功能與考試重點。</p></div></div>
-  <div class="atlas-pick" role="group" aria-label="選擇互動圖"><button class="active" data-atlas="cell">動物細胞 Animal Cell</button><button data-atlas="digestive">消化系統 Digestive System</button><button data-atlas="heart">心臟與循環 Heart & Circulation</button></div>
+  <div class="atlas-pick" role="group" aria-label="選擇互動圖"><button data-atlas="digestive">消化系統 Digestive System</button><button data-atlas="heart">心臟與循環 Heart & Circulation</button></div>
   <div class="atlas-shell"><div><div class="atlas-stage" id="atlasStage" aria-label="互動生物示意圖"></div><div class="atlas-caption">選取圖上的編號，或使用下方構造清單進行探索。</div><div class="atlas-pick" id="atlasHotspots" role="group" aria-label="圖中構造清單"></div></div><aside class="atlas-info" id="atlasInfo" aria-live="polite"><div class="atlas-en">SELECT A STRUCTURE</div><h3>選擇圖中的構造</h3><p>點選編號即可查看構造名稱、位置與功能。</p></aside></div>
 </section>
 <script>
 (function(){
 const atlasData={
-cell:{items:[
-["Nucleus","細胞核","儲存主要遺傳資訊，並透過基因表現調控細胞活動。","核膜具有核孔，控制 RNA 與蛋白質等物質進出。",38,35],
-["Mitochondrion","粒線體","進行有氧呼吸，將有機分子的能量轉移至 ATP。","內膜摺疊形成嵴（cristae），增加電子傳遞與 ATP 合成的表面積。",70,56],
-["Rough ER","粗糙內質網","表面附著核糖體，參與分泌蛋白與膜蛋白的合成及初步處理。","核糖體負責轉譯；蛋白質可經囊泡送往高基氏體。",28,61],
-["Golgi apparatus","高基氏體","修飾、分類及包裝蛋白質與脂質，形成運輸囊泡。","可視為細胞內物流分揀中心。",53,77],
-["Lysosome","溶體","含水解酵素，分解大分子、老舊胞器與吞入的物質。","溶體內部維持酸性環境，有利水解酵素作用。",78,28],
-["Ribosome","核糖體","依照 mRNA 的密碼子序列合成多肽。","游離核糖體常合成留在細胞質的蛋白質；附著型常合成分泌或膜蛋白。",16,44]
-],svg:'<svg viewBox="0 0 520 360" role="img" aria-label="動物細胞示意圖"><defs><linearGradient id="cellfill" x2="1" y2="1"><stop stop-color="#e7f0df"/><stop offset="1" stop-color="#c8dfc1"/></linearGradient></defs><path d="M55 175 C35 90 115 35 220 48 C320 10 450 70 465 165 C490 270 375 325 255 310 C130 335 60 270 55 175Z" fill="url(#cellfill)" stroke="#46734d" stroke-width="5"/><ellipse cx="195" cy="165" rx="82" ry="72" fill="#d7d5ef" stroke="#716a9e" stroke-width="4"/><circle cx="195" cy="165" r="26" fill="#9188b8"/><path d="M270 105q45 -35 76 2q20 30 -10 44q-45 20 -72 -10q-15 -20 6 -36" fill="#e8aa7d" stroke="#a96b43" stroke-width="4"/><path d="M268 220q65 -25 91 12q-25 45 -75 31q-35 -10 -16 -43" fill="#e8aa7d" stroke="#a96b43" stroke-width="4"/><path d="M105 112q55 -28 85 2m-90 12q48 -24 74 -1m-76 14q40 -18 65 0" fill="none" stroke="#729c78" stroke-width="7" stroke-linecap="round"/><path d="M270 260q40 -28 72 -6m-66 15q32 -18 57 -5" fill="none" stroke="#b77e50" stroke-width="6" stroke-linecap="round"/><g fill="#456b4d"><circle cx="112" cy="208" r="4"/><circle cx="128" cy="218" r="4"/><circle cx="143" cy="229" r="4"/><circle cx="325" cy="180" r="4"/><circle cx="341" cy="190" r="4"/></g></svg>'},
 digestive:{items:[
 ["Mouth","口腔","牙齒進行機械性磨碎，唾液中的唾液澱粉酶開始澱粉消化。","舌頭協助混合食物並形成食團。",18,17],
 ["Esophagus","食道","以蠕動將食團送往胃部。","食道主要負責運輸，不是主要消化與吸收場所。",35,33],
@@ -830,10 +822,10 @@ heart:{items:[
 ],svg:'<svg viewBox="0 0 520 360" role="img" aria-label="心臟與循環示意圖"><path d="M260 65 C210 25 125 70 150 160 C165 230 225 285 260 320 C295 285 355 230 370 160 C395 70 310 25 260 65Z" fill="#f0b5a9" stroke="#a45b52" stroke-width="5"/><path d="M260 68v238" stroke="#fff" stroke-width="7"/><path d="M160 150q45 -25 94 0v95q-40 20 -74 -10q-26 -30 -20 -85" fill="#8db4d2" stroke="#527e9d" stroke-width="4"/><path d="M266 150q46 -25 94 0q7 55 -20 85q-34 30 -74 10Z" fill="#d97868" stroke="#a45b52" stroke-width="4"/><path d="M185 75v-35q0 -20 20 -20h38" fill="none" stroke="#6d9ab7" stroke-width="17" stroke-linecap="round"/><path d="M335 75v-35q0 -20 -20 -20h-38" fill="none" stroke="#bf665b" stroke-width="17" stroke-linecap="round"/><path d="M185 245v50q0 18 20 18h28" fill="none" stroke="#6d9ab7" stroke-width="14" stroke-linecap="round"/><path d="M335 245v50q0 18 -20 18h-28" fill="none" stroke="#bf665b" stroke-width="14" stroke-linecap="round"/><path d="M260 70q-12 -35 -12 -48" stroke="#6d9ab7" stroke-width="13" fill="none"/><path d="M272 70q12 -35 12 -48" stroke="#bf665b" stroke-width="13" fill="none"/></svg>'}
 };
 const stage=document.getElementById("atlasStage"),info=document.getElementById("atlasInfo"),list=document.getElementById("atlasHotspots"),tabs=[...document.querySelectorAll("[data-atlas]")];
-let current="cell",selected=0;
+let current="digestive",selected=0;
 function selectItem(i){selected=i;const item=atlasData[current].items[i];[...stage.querySelectorAll(".hotspot")].forEach((el,j)=>el.classList.toggle("active",j===i));[...list.querySelectorAll("button")].forEach((el,j)=>el.classList.toggle("active",j===i));info.innerHTML='<div class="atlas-en">'+item[0]+'</div><h3>'+item[1]+'</h3><p>'+item[2]+'</p><div class="atlas-fact"><b>考試重點：</b>'+item[3]+'</div>'}
 function render(key){current=key;selected=0;tabs.forEach(t=>t.classList.toggle("active",t.dataset.atlas===key));stage.innerHTML=atlasData[key].svg;const svg=stage.querySelector("svg");atlasData[key].items.forEach((it,i)=>{const g=document.createElementNS("http://www.w3.org/2000/svg","g");g.setAttribute("class","hotspot");g.setAttribute("role","button");g.setAttribute("tabindex","0");g.setAttribute("aria-label",it[1]);g.innerHTML='<circle cx="'+(it[4]*5.2)+'" cy="'+(it[5]*3.6)+'" r="15"></circle><text x="'+(it[4]*5.2)+'" y="'+(it[5]*3.6)+'">'+(i+1)+'</text>';g.addEventListener("click",()=>selectItem(i));g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();selectItem(i)}});svg.appendChild(g)});list.innerHTML="";atlasData[key].items.forEach((it,i)=>{const b=document.createElement("button");b.type="button";b.textContent=(i+1)+". "+it[1];b.addEventListener("click",()=>selectItem(i));list.appendChild(b)});selectItem(0)}
-tabs.forEach(t=>t.addEventListener("click",()=>render(t.dataset.atlas)));render("cell");
+tabs.forEach(t=>t.addEventListener("click",()=>render(t.dataset.atlas)));render("digestive");
 })();
 </script>
 

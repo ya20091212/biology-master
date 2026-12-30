@@ -115,6 +115,51 @@ if (root) {
     return readable.replace(/\b\w/g, ch => ch.toUpperCase()) + '（解剖網格 / anatomical mesh）';
   };
 
+  function digestiveOrganColor(mesh) {
+    // Resolve labels from the mesh and its parents: some exported GLBs keep
+    // the anatomical name on a group rather than on the renderable child.
+    const labels = [];
+    let node = mesh;
+    while (node) {
+      if (node.name) labels.push(String(node.name));
+      node = node.parent;
+    }
+    const label = labels.join(' ').toLowerCase().replace(/[_-]+/g, ' ');
+    const palette = [
+      [/oral cavity|mouth|tongue|pharynx|咽|口腔|舌/, 0xd98b78],
+      [/oesoph|esoph|食道/, 0xc97868],
+      [/liver|hepar|肝臟|肝/, 0x963f36],
+      [/gall.?bladder|vesica biliar|膽囊/, 0x39834b],
+      [/stomach|gaster|胃/, 0xd77e83],
+      [/pancreas|胰臟/, 0xe5bd62],
+      [/duodenum|jejunum|ileum|small intestine|intestinum tenue|十二指腸|空腸|迴腸|小腸/, 0xd98f91],
+      [/large intestine|colon|caecum|cecum|appendix|大腸|結腸|盲腸|闌尾/, 0xc87843],
+      [/rectum|anal canal|anus|直腸|肛門/, 0xa94e50]
+    ];
+    for (const [pattern, color] of palette) if (pattern.test(label)) return color;
+    return 0xb9a994; // neutral tissue tone for unclassified supporting anatomy
+  }
+  function styleDigestiveModel() {
+    if (!current || currentKey !== 'digest') return;
+    current.traverse(o => {
+      if (!o.isMesh) return;
+      const source = Array.isArray(o.material) ? o.material : [o.material];
+      const styled = source.map(original => {
+        const m = original.clone();
+        if (m.color) m.color.setHex(digestiveOrganColor(o));
+        if (m.emissive) m.emissive.setHex(0x120806);
+        m.roughness = 0.78;
+        m.metalness = 0.02;
+        m.side = THREE.DoubleSide;
+        m.transparent = false;
+        m.opacity = 1;
+        m.needsUpdate = true;
+        return m;
+      });
+      o.material = Array.isArray(o.material) ? styled : styled[0];
+    });
+    root.classList.add('bm6-digest-active');
+  }
   function clearModel() {
     if (!current) return;
     scene.remove(current);
@@ -125,7 +170,7 @@ if (root) {
         materials.forEach(m => { if (m.map) m.map.dispose(); });
       }
     });
-    current = null; currentContent = null; currentHeartAnchor = null; meshItems = []; selectedMesh = null; list.innerHTML = '';
+    current = null; currentContent = null; currentHeartAnchor = null; meshItems = []; selectedMesh = null; list.innerHTML = ''; root.classList.remove('bm6-digest-active');
   }
   function updateCameraFit() {
     const aspect = Math.max(0.35, camera.aspect || 1);
@@ -418,6 +463,8 @@ if (root) {
         o.material = Array.isArray(o.material) ? isolatedMaterials : isolatedMaterials[0];
         meshItems.push(o);
       });
+      if (key === 'digest') styleDigestiveModel();
+      else root.classList.remove('bm6-digest-active');
       if (!meshItems.length) throw new Error('Loaded model contains no renderable meshes');
       fitModel(current, currentContent, currentHeartAnchor); applyOpacity(); renderPartList(search.value);
       status.textContent = (failed ? '部分載入完成（' + failed + ' 個來源暫時無法連線，請確認血管模型是否完整）：' : '已載入真實解剖網格：') + item.title;

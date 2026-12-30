@@ -18,10 +18,10 @@ if (root) {
   const sources = {
     heart: {
       title: '人體心臟 · Human heart',
-      url: 'https://raw.githubusercontent.com/hubmapconsortium/ccf-3d-reference-object-library/main/VH_Male/v1.2/VH_M_Heart.glb',
-      credit: 'NIH Human Reference Atlas（HRA）Visible Human Male 心臟解剖參考模型，採用 CC BY 4.0。這個檢視器先顯示心臟本體，避免額外血管網格的巨大範圍把心臟擠出畫面。',
+      urls: ['https://raw.githubusercontent.com/hubmapconsortium/ccf-3d-reference-object-library/main/VH_Male/v1.2/VH_M_Heart.glb', 'https://raw.githubusercontent.com/hubmapconsortium/ccf-3d-reference-object-library/main/VH_Male/v1.2/VH_M_Blood_Vasculature_Heart.glb'],
+      credit: 'NIH Human Reference Atlas（HRA）Visible Human Male 心臟與心臟血管解剖參考模型，採用 CC BY 4.0。以心臟本體作旋轉中心，並完整顯示相連血管。',
       source: 'https://3d.nih.gov/collections/hra',
-      note: '高解析度人體心臟解剖網格，可選取模型中的心臟構造；此為解剖參考模型，不會假裝呈現心肌真實收縮變形。'
+      note: '高解析度人體心臟及相連血管解剖網格，可選取模型中的構造；此為解剖參考模型，不會假裝呈現心肌真實收縮變形。'
     },
     neuron: {
       title: '多極神經元 · Multipolar neuron',
@@ -139,43 +139,26 @@ if (root) {
     camera.lookAt(0, 0, 0);
     camera.updateProjectionMatrix();
   }
-  function fitModel(object) {
-    // Reset every transform before measuring, then apply a mathematically correct
-    // center offset AFTER scale so the model's bounding-box center is exactly (0,0,0).
+  function fitModel(object, heartScene = object) {
     object.position.set(0, 0, 0);
     object.scale.set(1, 1, 1);
     object.rotation.set(0, 0, 0);
     object.quaternion.identity();
     object.updateMatrixWorld(true);
-    // Build a robust heart-core bound. Long, thin vessel meshes can have
-    // extreme endpoints and must not determine the organ's center or camera fit.
-    const meshBoxes = [];
-    object.updateMatrixWorld(true);
-    object.traverse(child => {
-      if (!child.isMesh || !child.geometry) return;
-      if (!child.geometry.boundingBox) child.geometry.computeBoundingBox();
-      if (!child.geometry.boundingBox) return;
-      const box = new THREE.Box3().setFromObject(child);
-      if (box.isEmpty()) return;
-      const size = box.getSize(new THREE.Vector3());
-      const dims = [size.x, size.y, size.z].filter(v => v > 1e-6).sort((a, b) => b - a);
-      const aspect = dims.length > 1 ? dims[0] / dims[dims.length - 1] : Infinity;
-      meshBoxes.push({ box, aspect, center: box.getCenter(new THREE.Vector3()) });
-    });
-    if (!meshBoxes.length) throw new Error('No measurable anatomical meshes');
-    const compact = meshBoxes.filter(item => item.aspect <= 3.0);
-    const coreMeshes = compact.length ? compact : meshBoxes;
-    const coreBox = new THREE.Box3();
-    coreMeshes.forEach(item => coreBox.union(item.box));
-    const coreCenter = coreBox.getCenter(new THREE.Vector3());
-    const coreSize = coreBox.getSize(new THREE.Vector3());
-    const maxDim = Math.max(coreSize.x, coreSize.y, coreSize.z) || 1;
-    const scale = 3.6 / maxDim;
+    // The heart GLB is the pivot reference. The separate vascular GLB is
+    // retained, but never allowed to move the heart's rotation center.
+    const heartBox = new THREE.Box3().setFromObject(heartScene);
+    if (heartBox.isEmpty()) throw new Error('Heart mesh has empty bounds');
+    const heartSize = heartBox.getSize(new THREE.Vector3());
+    const heartCenter = heartBox.getCenter(new THREE.Vector3());
+    const scale = 3.6 / (Math.max(heartSize.x, heartSize.y, heartSize.z) || 1);
     object.scale.setScalar(scale);
-    object.position.copy(coreCenter).multiplyScalar(-scale);
+    object.position.copy(heartCenter).multiplyScalar(-scale);
     object.updateMatrixWorld(true);
-    // Use the compact heart-core bounds for portrait framing, not remote vessel tips.
-    fitRadius = Math.max(0.1, coreSize.length() * scale * 0.5);
+    // Frame the complete heart + vessel assembly so no attached vessel is cropped.
+    const fullBox = new THREE.Box3().setFromObject(object);
+    const fullSphere = fullBox.getBoundingSphere(new THREE.Sphere());
+    fitRadius = Math.max(0.1, fullSphere.radius);
     cameraDistance = Math.max(4.5, fitRadius * 3.4);
     updateCameraFit();
   }
@@ -261,7 +244,7 @@ if (root) {
       scene.add(current); meshItems = [];
       current.traverse(o => { if (o.isMesh) { o.frustumCulled = true; meshItems.push(o); } });
       if (!meshItems.length) throw new Error('Loaded model contains no renderable meshes');
-      fitModel(current); applyOpacity(); renderPartList(search.value);
+      fitModel(current, gltfs[0].scene); applyOpacity(); renderPartList(search.value);
       status.textContent = (failed ? '部分載入完成（' + failed + ' 個來源暫時無法連線）：' : '已載入真實解剖網格：') + item.title;
       progress.style.width = '100%';
       count.textContent = meshItems.length + ' 個可選取網格';
@@ -278,6 +261,7 @@ if (root) {
   }
   const raycaster = new THREE.Raycaster(), pointer = new THREE.Vector2();
   let down = null;
+  const activePointers = new Set();
   const canvas = renderer.domElement;
   const pinchDistance = (touches) => Math.hypot(touches[0].clientX - touches[1].clientX, touches[0].clientY - touches[1].clientY);
   function zoomBy(delta) {
@@ -286,12 +270,19 @@ if (root) {
     camera.lookAt(0, 0, 0);
   }
   canvas.addEventListener('pointerdown', e => {
-    down = { x: e.clientX, y: e.clientY, moved: false, pointerId: e.pointerId };
-    dragState = { x: e.clientX, y: e.clientY };
+    activePointers.add(e.pointerId);
+    if (activePointers.size === 1) {
+      down = { x: e.clientX, y: e.clientY, moved: false, pointerId: e.pointerId };
+      dragState = { x: e.clientX, y: e.clientY, pointerId: e.pointerId };
+    } else {
+      // Multi-touch never translates or rotates the model; pinch is zoom-only.
+      dragState = null;
+      if (down) down.moved = true;
+    }
     if (canvas.setPointerCapture) canvas.setPointerCapture(e.pointerId);
   });
   canvas.addEventListener('pointermove', e => {
-    if (!dragState || !current || (e.pointerType === 'touch' && lastPinchDistance !== null)) return;
+    if (!dragState || !current || activePointers.size !== 1 || dragState.pointerId !== e.pointerId || (e.pointerType === 'touch' && lastPinchDistance !== null)) return;
     const dx = e.clientX - dragState.x, dy = e.clientY - dragState.y;
     if (Math.abs(dx) + Math.abs(dy) > 1) {
       if (down) down.moved = true;
@@ -309,10 +300,11 @@ if (root) {
       const hits = raycaster.intersectObject(current, true).filter(h => h.object.isMesh);
       if (hits.length) showSelected(hits[0].object);
     }
+    activePointers.delete(e.pointerId);
     down = null; dragState = null;
     if (canvas.releasePointerCapture && canvas.hasPointerCapture?.(e.pointerId)) canvas.releasePointerCapture(e.pointerId);
   });
-  canvas.addEventListener('pointercancel', () => { down = null; dragState = null; lastPinchDistance = null; });
+  canvas.addEventListener('pointercancel', e => { activePointers.delete(e.pointerId); down = null; dragState = null; lastPinchDistance = null; });
   canvas.addEventListener('wheel', e => { e.preventDefault(); zoomBy(e.deltaY); }, { passive: false });
   canvas.addEventListener('touchstart', e => {
     if (e.touches.length === 2) { lastPinchDistance = pinchDistance(e.touches); dragState = null; }

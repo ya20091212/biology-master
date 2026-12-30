@@ -25,10 +25,10 @@ if (root) {
     },
     neuron: {
       title: '多極神經元 · Multipolar neuron',
-      url: 'https://raw.githubusercontent.com/ChouariZaineb/Inside-Human-VR/main/src/assets/models/neuron.glb',
-      credit: '模型：「Multipolar neuron」，Alain Sorazu，Sketchfab；由 Inside-Human-VR 專案簡化及壓縮。Creative Commons Attribution-ShareAlike 4.0 International（CC BY-SA 4.0）。',
-      source: 'https://sketchfab.com/3d-models/multipolar-neuron-6834b20a2bc6473d85737587a20ff84f',
-      note: '真實多極神經元形態模型，可觀察胞體、樹突與軸突的整體形態；它不是顯示離子通道或動作電位的分子級模型。'
+      url: 'https://raw.githubusercontent.com/jessicaNono/anatomia/main/public/assets/anatomy/cells/pyramidal-neuron.glb',
+      credit: '模型：人類大腦皮質錐體神經元（pyramidal neuron），源自 H01 人腦皮質體積電子顯微鏡重建資料；Shapson-Coe et al., Science 384 (2024)，Lichtman Lab at Harvard 與 Connectomics at Google。此 GLB 為 LOD 1 片段合併、單位轉換、簡化及格式轉換衍生模型，CC BY 4.0。',
+      source: 'https://doi.org/10.1126/science.adk4858',
+      note: '人類大腦皮質錐體神經元的電子顯微鏡重建衍生網格，保留真實神經突起的三維形態；來源是皮質體積中的重建片段，並非完整單一神經元全長，也不是離子通道或動作電位的分子級模型。'
     },
     digest: {
       title: '人體消化系統 · Digestive system',

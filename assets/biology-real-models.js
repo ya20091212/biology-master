@@ -147,38 +147,35 @@ if (root) {
     object.rotation.set(0, 0, 0);
     object.quaternion.identity();
     object.updateMatrixWorld(true);
-    // Center the anatomical organ itself, not the combined bounds of every
-    // attached vessel/connector mesh. In this source GLB, long vessel meshes can
-    // extend far from the heart and pull a whole-scene bounding-box center away
-    // from the myocardium. Use the largest mesh bounds as the organ anchor.
-    let anchorBox = null;
-    let anchorScore = -1;
+    // Build a robust heart-core bound. Long, thin vessel meshes can have
+    // extreme endpoints and must not determine the organ's center or camera fit.
+    const meshBoxes = [];
     object.updateMatrixWorld(true);
     object.traverse(child => {
       if (!child.isMesh || !child.geometry) return;
       if (!child.geometry.boundingBox) child.geometry.computeBoundingBox();
       if (!child.geometry.boundingBox) return;
-      const meshBox = new THREE.Box3().setFromObject(child);
-      if (meshBox.isEmpty()) return;
-      const meshSize = meshBox.getSize(new THREE.Vector3());
-      const score = meshSize.x * meshSize.y * meshSize.z;
-      if (Number.isFinite(score) && score > anchorScore) {
-        anchorScore = score;
-        anchorBox = meshBox.clone();
-      }
+      const box = new THREE.Box3().setFromObject(child);
+      if (box.isEmpty()) return;
+      const size = box.getSize(new THREE.Vector3());
+      const dims = [size.x, size.y, size.z].filter(v => v > 1e-6).sort((a, b) => b - a);
+      const aspect = dims.length > 1 ? dims[0] / dims[dims.length - 1] : Infinity;
+      meshBoxes.push({ box, aspect, center: box.getCenter(new THREE.Vector3()) });
     });
-    // Fall back to the complete model bounds for sources without usable mesh bounds.
-    if (!anchorBox) anchorBox = new THREE.Box3().setFromObject(object);
-    const anchorSize = anchorBox.getSize(new THREE.Vector3());
-    const anchorCenter = anchorBox.getCenter(new THREE.Vector3());
-    const maxDim = Math.max(anchorSize.x, anchorSize.y, anchorSize.z) || 1;
+    if (!meshBoxes.length) throw new Error('No measurable anatomical meshes');
+    const compact = meshBoxes.filter(item => item.aspect <= 3.0);
+    const coreMeshes = compact.length ? compact : meshBoxes;
+    const coreBox = new THREE.Box3();
+    coreMeshes.forEach(item => coreBox.union(item.box));
+    const coreCenter = coreBox.getCenter(new THREE.Vector3());
+    const coreSize = coreBox.getSize(new THREE.Vector3());
+    const maxDim = Math.max(coreSize.x, coreSize.y, coreSize.z) || 1;
     const scale = 3.6 / maxDim;
     object.scale.setScalar(scale);
-    object.position.copy(anchorCenter).multiplyScalar(-scale);
+    object.position.copy(coreCenter).multiplyScalar(-scale);
     object.updateMatrixWorld(true);
-    // Frame the anchor organ, not remote vessel tips, so the heart body starts
-    // centered and large enough to see on a portrait phone viewport.
-    fitRadius = Math.max(0.1, anchorSize.length() * scale * 0.5);
+    // Use the compact heart-core bounds for portrait framing, not remote vessel tips.
+    fitRadius = Math.max(0.1, coreSize.length() * scale * 0.5);
     cameraDistance = Math.max(4.5, fitRadius * 3.4);
     updateCameraFit();
   }

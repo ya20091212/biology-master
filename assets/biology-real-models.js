@@ -147,6 +147,7 @@ if (root) {
       });
     }
     selectedMesh = mesh || null;
+    root.querySelector('#bm6-hide-selected').textContent = mesh && !mesh.visible ? '顯示選取構造' : '隱藏選取構造';
     if (!mesh) {
       selected.textContent = '尚未選取構造';
       description.textContent = '點選 3D 模型或下方構造清單，查看來源模型中的網格名稱。';

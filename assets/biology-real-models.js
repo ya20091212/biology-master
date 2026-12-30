@@ -116,47 +116,46 @@ if (root) {
   };
 
   function digestiveOrganColor(mesh) {
-    // Resolve labels from the mesh and its parents: some exported GLBs keep
-    // the anatomical name on a group rather than on the renderable child.
-    const labels = [];
-    let node = mesh;
-    while (node) {
-      if (node.name) labels.push(String(node.name));
-      node = node.parent;
-    }
-    const label = labels.join(' ').toLowerCase().replace(/[_-]+/g, ' ');
+    const label = String(mesh.name || '').toLowerCase().replace(/[_-]+/g, ' ');
     const palette = [
-      [/oral cavity|mouth|tongue|pharynx|咽|口腔|舌/, 0xd98b78],
+      [/oral cavity|mouth|tongue|gingiva|soft palate|uvula|pharynx|咽|口腔|舌/, 0xd98b78],
       [/oesoph|esoph|食道/, 0xc97868],
-      [/liver|hepar|肝臟|肝/, 0x963f36],
+      [/liver|hepatic|hepar|肝/, 0x963f36],
       [/gall.?bladder|vesica biliar|膽囊/, 0x39834b],
-      [/stomach|gaster|胃/, 0xd77e83],
-      [/pancreas|胰臟/, 0xe5bd62],
+      [/bile duct|ductus choledochus|膽管/, 0x4f9a63],
+      [/stomach|gaster|gastric|胃/, 0xd77e83],
+      [/pancreas|胰/, 0xe5bd62],
+      [/pancreatic duct|胰管/, 0xb68b45],
       [/duodenum|jejunum|ileum|small intestine|intestinum tenue|十二指腸|空腸|迴腸|小腸/, 0xd98f91],
-      [/large intestine|colon|caecum|cecum|appendix|大腸|結腸|盲腸|闌尾/, 0xc87843],
-      [/rectum|anal canal|anus|直腸|肛門/, 0xa94e50]
+      [/ascending colon|descending colon|transverse colon|sigmoid colon|large intestine|colon|caecum|cecum|appendix|大腸|結腸|盲腸|闌尾/, 0xc87843],
+      [/rectum|anal canal|anus|直腸|肛門/, 0xa94e50],
+      [/parotid|submandibular|sublingual|salivary gland|唾液腺/, 0xb78bca],
+      [/salivary duct|parotid duct|submandibular duct/, 0x8c73b0],
+      [/omentum|mesocolon|meso.?appendix|taenia/, 0xd2b78c]
     ];
     for (const [pattern, color] of palette) if (pattern.test(label)) return color;
-    return 0xb9a994; // neutral tissue tone for unclassified supporting anatomy
+    return 0xb9a994;
   }
   function styleDigestiveModel() {
     if (!current || currentKey !== 'digest') return;
     current.traverse(o => {
       if (!o.isMesh) return;
-      const source = Array.isArray(o.material) ? o.material : [o.material];
-      const styled = source.map(original => {
-        const m = original.clone();
-        if (m.color) m.color.setHex(digestiveOrganColor(o));
-        if (m.emissive) m.emissive.setHex(0x120806);
-        m.roughness = 0.78;
-        m.metalness = 0.02;
-        m.side = THREE.DoubleSide;
-        m.transparent = false;
-        m.opacity = 1;
-        m.needsUpdate = true;
-        return m;
+      const color = digestiveOrganColor(o);
+      const oldMaterials = Array.isArray(o.material) ? o.material : [o.material];
+      const makeMaterial = () => new THREE.MeshStandardMaterial({
+        color,
+        roughness: 0.82,
+        metalness: 0,
+        side: THREE.DoubleSide,
+        vertexColors: false,
+        transparent: false,
+        opacity: 1
       });
-      o.material = Array.isArray(o.material) ? styled : styled[0];
+      const nextMaterials = oldMaterials.map(() => makeMaterial());
+      oldMaterials.forEach(m => m?.dispose?.());
+      o.material = Array.isArray(o.material) ? nextMaterials : nextMaterials[0];
+      o.userData.digestiveColor = '#' + color.toString(16).padStart(6, '0');
+      o.frustumCulled = false;
     });
     root.classList.add('bm6-digest-active');
   }

@@ -76,14 +76,21 @@ if (root) {
   let current = null, currentKey = '', meshItems = [], selectedMesh = null;
   let wireframe = false, modelOpacity = 1, last = 0;
 
-  const cleanMeshName = raw => (raw || 'Unnamed mesh').replace(/^VH_M_/i, '').replace(/_/g, ' ').replace(/\s+/g, ' ').trim();
-  const chineseName = raw => {
+  const cleanMeshName = raw => {
+    const value = String(raw || '').replace(/^VH_M_/i, '').replace(/[_-]+/g, ' ').replace(/[\\u0000-\\u001f\\u007f-\\u009f]/g, ' ').replace(/\\s+/g, ' ').trim();
+    return value && /[a-z0-9]/i.test(value) && !/[�]/.test(value) ? value : '';
+  };
+  const chineseName = (raw, index = -1) => {
     const s = (raw || '').toLowerCase().replace(/[_-]+/g, ' ');
     const map = [
       [/right cardiac atrium|right atrium|atrium dextrum/, '右心房 Right atrium'], [/left cardiac atrium|left atrium|atrium sinistrum/, '左心房 Left atrium'],
       [/right ventricle|ventriculus dexter/, '右心室 Right ventricle'], [/left ventricle|ventriculus sinister/, '左心室 Left ventricle'],
       [/tricuspid valve/, '三尖瓣 Tricuspid valve'], [/mitral valve|bicuspid valve/, '二尖瓣 Mitral valve'],
       [/pulmonary valve/, '肺動脈瓣 Pulmonary valve'], [/aortic valve/, '主動脈瓣 Aortic valve'],
+      [/chordae tendineae/, '腱索 Chordae tendineae'], [/papillary muscle/, '乳突肌 Papillary muscle'],
+      [/trabeculae carneae|trabecula/, '肉柱 Trabeculae carneae'], [/pectinate muscle/, '梳狀肌 Pectinate muscles'],
+      [/myocardium|myocardial/, '心肌層 Myocardium'], [/endocardium|endocardial/, '心內膜 Endocardium'],
+      [/epicardium|epicardial/, '心外膜 Epicardium'], [/interatrial septum/, '心房中膈 Interatrial septum'],
       [/interventricular septum/, '心室中膈 Interventricular septum'], [/papillary muscle.*anterior/, '前乳突肌 Anterior papillary muscle'],
       [/papillary muscle.*anterolateral/, '前外側乳突肌 Anterolateral papillary muscle'], [/papillary muscle.*posteromedial/, '後內側乳突肌 Posteromedial papillary muscle'],
       [/papillary muscle.*posterior/, '後乳突肌 Posterior papillary muscle'], [/papillary muscle.*medial/, '中隔乳突肌 Septal papillary muscle'],
@@ -154,8 +161,10 @@ if (root) {
       return;
     }
     const raw = mesh.name || 'Unnamed mesh';
-    selected.textContent = chineseName(raw);
-    description.textContent = '解剖構造：' + chineseName(raw) + '。原始網格名稱：' + cleanMeshName(raw) + '。中文名稱為解剖名詞對照，英文原名保留供核對。';
+    const meshLabel = chineseName(raw, meshItems.indexOf(mesh));
+    selected.textContent = meshLabel;
+    const originalLabel = cleanMeshName(raw);
+    description.textContent = '解剖構造：' + meshLabel + (originalLabel ? '。來源網格名稱：' + originalLabel + '。' : '。') + '名稱對照僅用於教學辨識，請以原始圖譜資料為準。';
     const mats = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
     mesh.userData.originalEmissive = mats.map(m => m.emissive ? m.emissive.clone() : null);
     mats.forEach(m => { if (m.emissive) m.emissive.set(0x2c9c83); });
@@ -172,7 +181,7 @@ if (root) {
     filtered.slice(0, 160).forEach(mesh => {
       const index = meshItems.indexOf(mesh), b = document.createElement('button');
       b.type = 'button'; b.dataset.meshIndex = String(index);
-      b.textContent = chineseName(mesh.name || 'Unnamed mesh');
+      b.textContent = chineseName(mesh.name || '', index);
       b.title = mesh.name || 'Unnamed mesh';
       b.addEventListener('click', () => showSelected(mesh));
       list.appendChild(b);
@@ -208,24 +217,32 @@ if (root) {
     const a = document.createElement('a'); a.href = item.source; a.target = '_blank'; a.rel = 'noopener'; a.textContent = '原始來源';
     credit.append(p, a);
     const urls = item.urls || [item.url];
-    Promise.all(urls.map(url => loader.loadAsync(url))).then(gltfs => {
+    Promise.allSettled(urls.map(url => loader.loadAsync(url))).then(results => {
       if (currentKey !== key) return;
+      const gltfs = results.filter(result => result.status === 'fulfilled').map(result => result.value);
+      const failed = results.length - gltfs.length;
+      if (!gltfs.length) throw new Error('All source meshes failed to load');
       current = new THREE.Group();
       gltfs.forEach(gltf => current.add(gltf.scene));
       scene.add(current); meshItems = [];
       current.traverse(o => { if (o.isMesh) { o.frustumCulled = true; meshItems.push(o); } });
+      if (!meshItems.length) throw new Error('Loaded model contains no renderable meshes');
       fitModel(current); applyOpacity(); renderPartList(search.value);
-      status.textContent = '已載入真實解剖網格：' + item.title; progress.style.width = '100%';
+      status.textContent = (failed ? '部分載入完成（' + failed + ' 個來源暫時無法連線）：' : '已載入真實解剖網格：') + item.title;
+      progress.style.width = '100%';
       count.textContent = meshItems.length + ' 個可選取網格';
-      selected.textContent = '模型已載入'; description.textContent = item.note + ' 點選模型或清單中的構造以查看名稱。';
+      selected.textContent = '模型已載入';
+      description.textContent = item.note + ' 點選模型或清單中的構造以查看名稱。' + (failed ? ' 部分附加網格未載入；已顯示成功載入的真實模型。' : '');
     }).catch(error => {
       if (currentKey !== key) return;
       console.error('Anatomy model load failed:', error);
       status.textContent = '模型載入失敗。請確認網路連線，或稍後重試。';
       progress.style.width = '0%'; count.textContent = '載入失敗';
       selected.textContent = '無法載入模型';
-      description.textContent = '此模型由 NIH Human Reference Atlas 外部來源提供；若來源暫時無法連線，3D 畫面不會以假模型替代。';
+      description.textContent = '真實解剖模型來源暫時無法連線；此處不會以幾何圖形或卡通模型替代。';
     });
+  }
+  const raycaster    });
   }
   const raycaster = new THREE.Raycaster(), pointer = new THREE.Vector2();
   let down = null;

@@ -320,9 +320,9 @@ if (root) {
             normal[axis] = nearIsMin ? -1 : 1;
             const planePoint = new THREE.Vector3();
             planePoint[axis] = cutCoord;
-            o.material.clippingPlanes = [new THREE.Plane().setFromNormalAndCoplanarPoint(normal, planePoint)];
-            o.material.clipShadows = true;
-            o.material.needsUpdate = true;
+            const clipPlane = new THREE.Plane().setFromNormalAndCoplanarPoint(normal, planePoint);
+            const clipMaterials = Array.isArray(o.material) ? o.material : [o.material];
+            clipMaterials.forEach(m => { m.clippingPlanes = [clipPlane]; m.clipShadows = true; m.needsUpdate = true; });
           }
         });
         discard.forEach(o => o.parent?.remove(o));

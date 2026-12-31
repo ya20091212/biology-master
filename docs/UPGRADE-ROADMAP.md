@@ -50,3 +50,11 @@
 ## Release gate
 
 A phase is not ready to merge into `main` until the existing core content and workflows have been checked, the changed files have been reviewed, and the deployment path has been verified. Secrets and API keys must never be committed to the repository.
+
+
+## High-school-first learning experience (2026-12-31)
+
+- The primary audience is senior-high-school biology learners; university-level detail is supplementary rather than the default learning path.
+- Course reader now derives a unit learning-goal list from its actual section headings, labels lesson sections as high-school core, and gives a clear concept-first / terminology-second study sequence.
+- Responsive styling keeps the learning guide readable on phones and tablets.
+- This is a learning-orientation and reading-hierarchy improvement, not a claim that every existing paragraph has already been audited against every local curriculum edition. Content-level curriculum mapping and exam-item review remain subsequent work.

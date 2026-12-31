@@ -694,7 +694,7 @@ body.bm-dark .bm-reader-progress,body.bm-dark #course .lesson-insight{background
 <link rel="stylesheet" href="assets/biology-design-system.css?v=20261231-v5-ui1">
 <link rel="stylesheet" href="assets/biology-interface-v8.css?v=20261231-v8-foundation">
 <link rel="stylesheet" href="assets/homepage-premium-v9.css?v=20261231-premium-v9">
-<link rel="stylesheet" href="assets/biology-interface-v10.css?v=20261231-v10-2-glass">
+<link rel="stylesheet" href="assets/biology-interface-v10.css?v=20261231-v10-3-assistive">
 </head><body>
 <nav class="bm-global-nav" aria-label="主要導覽">
   <a class="bm-nav-brand" href="#bm-home-menu"><span>BM</span> BIOLOGY MASTER</a>
@@ -1766,7 +1766,7 @@ function initQuickTermLookup(){
     root=document.createElement("aside");
     root.id="bm-quick-term-lookup";
     root.className="bm-quick-term";
-    root.innerHTML='<button class="bm-quick-term-launch" type="button" aria-expanded="false" aria-controls="bm-quick-term-panel"><span aria-hidden="true">⌕</span> 術語即查</button><section class="bm-quick-term-panel" id="bm-quick-term-panel" hidden aria-label="即時專有名詞查詢"><div class="bm-quick-term-head"><div><span>INSTANT BIOLOGY LOOKUP</span><h3>專有名詞即時查詢</h3></div><button class="bm-quick-term-close" type="button" aria-label="關閉查詢">×</button></div><label for="bm-quick-term-input">輸入中文、英文或縮寫</label><div class="bm-quick-term-search"><input id="bm-quick-term-input" type="search" autocomplete="off" placeholder="例如：Lacteal、乳糜管、SGLT1"><button class="bm-quick-term-selection" type="button">查詢反白文字</button></div><div class="bm-quick-term-hint">輸入時即時搜尋本站生物術語庫；可點選結果查看定義。</div><div class="bm-quick-term-results" id="bm-quick-term-results" aria-live="polite"></div><a class="bm-quick-term-web" id="bm-quick-term-web" href="https://www.google.com/search?q=biology+term" target="_blank" rel="noopener noreferrer">延伸網路查詢 ↗</a></section>';
+    root.innerHTML='<button class="bm-quick-term-launch" type="button" aria-label="開啟生物術語即時查詢" title="術語即查" aria-expanded="false" aria-controls="bm-quick-term-panel"><span aria-hidden="true">⌕</span></button><section class="bm-quick-term-panel" id="bm-quick-term-panel" hidden aria-label="即時專有名詞查詢"><div class="bm-quick-term-head"><div><span>INSTANT BIOLOGY LOOKUP</span><h3>專有名詞即時查詢</h3></div><button class="bm-quick-term-close" type="button" aria-label="關閉查詢">×</button></div><label for="bm-quick-term-input">輸入中文、英文或縮寫</label><div class="bm-quick-term-search"><input id="bm-quick-term-input" type="search" autocomplete="off" placeholder="例如：Lacteal、乳糜管、SGLT1"><button class="bm-quick-term-selection" type="button">查詢反白文字</button></div><div class="bm-quick-term-hint">輸入時即時搜尋本站生物術語庫；可點選結果查看定義。</div><div class="bm-quick-term-results" id="bm-quick-term-results" aria-live="polite"></div><a class="bm-quick-term-web" id="bm-quick-term-web" href="https://www.google.com/search?q=biology+term" target="_blank" rel="noopener noreferrer">延伸網路查詢 ↗</a></section>';
     document.body.appendChild(root);
     const launch=root.querySelector(".bm-quick-term-launch"),panel=root.querySelector(".bm-quick-term-panel"),input=root.querySelector("#bm-quick-term-input"),results=root.querySelector("#bm-quick-term-results"),web=root.querySelector("#bm-quick-term-web");
     const all=Object.entries(glossary).flatMap(([unit,items])=>items.map(item=>({unit,en:item[0],zh:item[1],def:item[2]})));
@@ -1791,7 +1791,28 @@ function initQuickTermLookup(){
       if(matches.length)showTerm(matches[0]);
       web.href="https://www.google.com/search?q="+encodeURIComponent(query+" biology definition");
     }
-    launch.addEventListener("click",()=>panel.hidden?open():close());
+    let moved=false,drag=null;
+    launch.addEventListener("pointerdown",e=>{
+      if(e.button!==undefined&&e.button!==0)return;
+      moved=false;
+      const rect=root.getBoundingClientRect();
+      drag={id:e.pointerId,startX:e.clientX,startY:e.clientY,left:rect.left,top:rect.top};
+      launch.setPointerCapture?.(e.pointerId);
+    });
+    launch.addEventListener("pointermove",e=>{
+      if(!drag||drag.id!==e.pointerId)return;
+      const dx=e.clientX-drag.startX,dy=e.clientY-drag.startY;
+      if(!moved&&Math.hypot(dx,dy)<7)return;
+      moved=true;
+      const x=Math.max(8,Math.min(window.innerWidth-root.offsetWidth-8,drag.left+dx));
+      const y=Math.max(8,Math.min(window.innerHeight-root.offsetHeight-8,drag.top+dy));
+      root.style.left=x+"px";root.style.top=y+"px";root.style.right="auto";root.style.bottom="auto";root.style.transform="none";
+      root.classList.toggle("bm-quick-term-left",x<window.innerWidth/2);
+    });
+    const finishDrag=e=>{if(drag&&drag.id===e.pointerId){drag=null;if(moved){e.preventDefault();setTimeout(()=>{moved=false},0)}}};
+    launch.addEventListener("pointerup",finishDrag);
+    launch.addEventListener("pointercancel",finishDrag);
+    launch.addEventListener("click",e=>{if(moved){e.preventDefault();moved=false;return}panel.hidden?open():close()});
     root.querySelector(".bm-quick-term-close").addEventListener("click",close);
     input.addEventListener("input",()=>draw(input.value));
     root.querySelector(".bm-quick-term-selection").addEventListener("click",()=>{

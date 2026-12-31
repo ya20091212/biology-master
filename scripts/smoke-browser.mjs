@@ -546,10 +546,14 @@ try {
     }
   }
 
+  // Close floating utilities before navigating away so they cannot intercept the back control.
+  const lookupClose = page.locator(".bm-quick-term-close");
+  if (await lookupClose.isVisible()) await lookupClose.evaluate(el => el.click());
+  if (await page.locator("#bm-study-timer").evaluate(el => el.classList.contains("open"))) {
+    await timerButton.evaluate(el => el.click());
+  }
   await page.locator("#course .bm-app-back").click();
   await page.waitForFunction(() => document.querySelector("#bm-home-menu")?.classList.contains("bm-panel-active"));
-  const lookupClose = page.locator(".bm-quick-term-close");
-  if (await lookupClose.isVisible()) await lookupClose.click();
   await page.locator('#bm-home-menu a.bm-home-tile[href="#bm-exam-cram"]').click();
   await page.waitForFunction(() => document.querySelector("#bm-exam-cram")?.classList.contains("bm-panel-active"));
   for (const width of [390,360]) {

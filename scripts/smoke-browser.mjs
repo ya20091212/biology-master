@@ -114,8 +114,10 @@ try {
     throw new Error("Learning Center quiz selector should contain 25 units plus the all-units option.");
   }
   await page.locator("#bmLcUnitFilter").selectOption("11");
-  if (!(await page.locator("#bmLcQuestionCount").innerText()).includes("152")) {
-    throw new Error("Digestive unit should report its actual 152 questions.");
+  const digestiveQuestionCountText = await page.locator("#bmLcQuestionCount").innerText();
+  const digestiveQuestionCount = Number(digestiveQuestionCountText.match(/本單元：(\\d+) 題/)?.[1] || 0);
+  if (digestiveQuestionCount < 100) {
+    throw new Error("Digestive unit should expose its actual question count and meet the 100-question target; found: " + digestiveQuestionCountText);
   }
   await page.locator("#bmLcUnitFilter").selectOption("2");
   if (!(await page.locator("#bmLcQuestionCount").innerText()).includes("1 題")) {

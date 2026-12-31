@@ -429,7 +429,7 @@ try {
   if (lookupPosition.position !== "fixed" || lookupPosition.right > 25 ||
       Math.abs(lookupPosition.right-lookupPosition.penRight) > 1 ||
       Math.abs((lookupPosition.centerY-lookupPosition.penCenterY)-60) > 3 ||
-      !(Number(lookupPosition.background.match(/rgba\\([^,]+,[^,]+,[^,]+,\\s*([0-9.]+)\\)/)?.[1]) < 1) || lookupPosition.blur === "none") {
+      !(Number(lookupPosition.background.match(/rgba\([^,]+,[^,]+,[^,]+,\s*([0-9.]+)\)/)?.[1]) < 1) || lookupPosition.blur === "none") {
     throw new Error("Instant lookup must be right-aligned with the pen, directly below it: " + JSON.stringify(lookupPosition));
   }
   const lookupBefore = await lookupRoot.boundingBox();

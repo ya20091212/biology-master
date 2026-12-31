@@ -52,6 +52,56 @@ try {
     throw new Error("Digestive reader styling did not activate for Unit 10.");
   }
 
+  // Exercise the main study workflows without relying on external APIs or user files.
+  const quizTile = page.locator('#bm-home-menu a.bm-home-tile[href="#quiz"]');
+  await page.locator("#course .bm-app-back").click();
+  await page.waitForFunction(() => document.querySelector("#bm-home-menu")?.classList.contains("bm-panel-active"));
+  await quizTile.click();
+  await page.waitForFunction(() => document.querySelector("#quiz")?.classList.contains("bm-panel-active"));
+  await page.waitForFunction(() => document.querySelector("#question")?.textContent?.trim().length > 0);
+  const quizChoice = page.locator("#choices button").first();
+  if (!(await quizChoice.count())) throw new Error("Quiz choices did not render.");
+  await quizChoice.click();
+  await page.waitForFunction(() => !document.querySelector("#explain")?.hidden);
+  if (await page.locator("#next").isDisabled()) throw new Error("Quiz did not enable the next-question control after answering.");
+
+  await page.locator("#quiz .bm-app-back").click();
+  await page.waitForFunction(() => document.querySelector("#bm-home-menu")?.classList.contains("bm-panel-active"));
+  await page.locator('#bm-home-menu a.bm-home-tile[href="#glossary"]').click();
+  await page.waitForFunction(() => document.querySelector("#glossary")?.classList.contains("bm-panel-active"));
+  await page.waitForFunction(() => document.querySelector("#termGroups")?.children.length > 0);
+  const glossaryBefore = await page.locator("#termGroups").innerText();
+  await page.locator("#termSearch").fill("ATP");
+  await page.waitForTimeout(150);
+  const glossaryAfter = await page.locator("#termGroups").innerText();
+  if (glossaryAfter === glossaryBefore) throw new Error("Glossary search did not update the results.");
+
+  await page.locator("#glossary .bm-app-back").click();
+  await page.waitForFunction(() => document.querySelector("#bm-home-menu")?.classList.contains("bm-panel-active"));
+  await page.locator('#bm-home-menu a.bm-home-tile[href="#bm-study-desk"]').click();
+  await page.waitForFunction(() => document.querySelector("#bm-study-desk")?.classList.contains("bm-panel-active"));
+  await page.locator("#bmStudyNote").fill("Browser QA note: cell membranes regulate selective transport.");
+  if (!(await page.locator("#bmStudyNote").inputValue()).includes("selective transport")) {
+    throw new Error("Study Desk note editor did not retain entered text.");
+  }
+
+  await page.locator("#bm-study-desk .bm-app-back").click();
+  await page.waitForFunction(() => document.querySelector("#bm-home-menu")?.classList.contains("bm-panel-active"));
+  await page.locator('#bm-home-menu a.bm-home-tile[href="#bm-learning-center"]').click();
+  await page.waitForFunction(() => document.querySelector("#bm-learning-center")?.classList.contains("bm-panel-active"));
+  await page.locator("#bmLcFlip").click();
+  const flashcardStatus = await page.locator("#bmLcCardStatus").innerText();
+  if (!flashcardStatus.trim()) throw new Error("Learning-center flashcard did not respond to flip.");
+
+  await page.locator("#bm-learning-center .bm-app-back").click();
+  await page.waitForFunction(() => document.querySelector("#bm-home-menu")?.classList.contains("bm-panel-active"));
+  await page.locator('#bm-home-menu a.bm-home-tile[href="#bm4-lab"]').click();
+  await page.waitForFunction(() => document.querySelector("#bm4-lab")?.classList.contains("bm-panel-active"));
+  await page.locator('#bm4-lab [data-bm4="neuron"]').click();
+  if (await page.locator('#bm4-lab [data-bm4-panel="neuron"]').evaluate(el => !el.classList.contains("active"))) {
+    throw new Error("Physiology lab did not switch to the neuron simulation.");
+  }
+
   await page.setViewportSize({ width: 390, height: 844 });
   await page.waitForTimeout(250);
   const mobileWidth = await page.evaluate(() => ({
@@ -65,7 +115,7 @@ try {
   await page.locator("#course .bm-app-back").click();
   await page.waitForFunction(() => document.querySelector("#bm-home-menu")?.classList.contains("bm-panel-active"));
   if (pageErrors.length) throw new Error("Browser runtime errors: " + pageErrors.join(" | "));
-  console.log("Browser smoke test passed: homepage, core sections, 23-unit navigation, Unit 10 digestion, panel navigation, and 390px layout.");
+  console.log("Browser regression passed: homepage, 23-unit navigation, Unit 10 digestion, quiz feedback, glossary search, Study Desk editing, flashcards, physiology tabs, panel navigation, and 390px layout.");
 } finally {
   await browser.close();
 }

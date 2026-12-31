@@ -46,7 +46,8 @@
     return pages.join('\n\n');
   }
   async function readDocx(file) {
-    const mammoth = await import('https://esm.sh/mammoth@1.9.0');
+    const mammothModule = await import('https://esm.sh/mammoth@1.9.0');
+    const mammoth = mammothModule.default || mammothModule;
     const result = await mammoth.extractRawText({ arrayBuffer: await file.arrayBuffer() });
     return result.value || '';
   }
@@ -136,6 +137,8 @@
 
   function renderQuestions() {
     questionList.innerHTML = '';
+    const printQuestions = $('#bmStudyQuestionListPrint');
+    printQuestions.innerHTML = '';
     const answerKey = $('#bmStudyAnswerKey');
     answerKey.innerHTML = '';
     if (!questions.length) { questionList.textContent = '尚未建立練習題。'; return; }
@@ -143,7 +146,9 @@
       const card = document.createElement('article'); card.className = 'bm-study-qcard';
       const h = document.createElement('h4'); h.textContent = (i+1) + '. ' + q.question;
       const p = document.createElement('p'); p.textContent = q.choices.map((c,j) => String.fromCharCode(65+j)+'. '+c).join('　');
-      card.append(h,p); questionList.append(card);
+      card.append(h,p);
+      questionList.append(card);
+      printQuestions.append(card.cloneNode(true));
       const key = document.createElement('article'); key.className = 'bm-study-qcard';
       key.textContent = (i+1) + '. 答案：' + String.fromCharCode(65+q.answer) + '｜解析：' + q.explain;
       answerKey.append(key);
@@ -158,6 +163,16 @@
     questions.push({ question:qText.value.trim(), choices, answer, explain:qExplain.value.trim() });
     qText.value=''; qChoices.value=''; qExplain.value='';
     renderQuestions(); setStatus('已加入題目。答案頁會獨立列印，方便在 Goodnotes 作答。');
+  });
+
+  note.addEventListener('input', () => {
+    notePreview.innerHTML = '<h1>' + escapeHtml(title.value.trim() || '複習筆記') + '</h1>' +
+      '<p class="bm-study-meta">Biology Master Study Desk · 個人編修筆記</p>' +
+      note.value.split(/\n{2,}/).map(p => '<p>' + escapeHtml(p).replace(/\n/g, '<br>') + '</p>').join('');
+  });
+  title.addEventListener('input', () => {
+    const first = notePreview.querySelector('h1');
+    if (first) first.textContent = title.value.trim() || '複習筆記';
   });
 
   function print(kind) {

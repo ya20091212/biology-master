@@ -98,15 +98,14 @@ assert.match(html, /if\(current===11\)\{h\+=`[\s\S]*?digestive-route-lab/, 'Nutr
 assert.match(html, /chapters\[11\]\.sections\.push/, 'Advanced digestion sections must extend the digestion chapter');
 assert.match(html, /chapters\[11\]\.visual\s*=/, 'Digestive visual atlas must attach to the digestion chapter');
 assert.match(html, /chapters\[11\]\.terms\.push\("Alimentary canal"/, 'Digestive terminology must attach to the digestion chapter');
-assert.match(html, /const advancedFocus = [\s*\[11,[/, 'Advanced digestion curriculum must attach to the digestion chapter');
+assert.match(html, /const advancedFocus = \[\s*\[11,\[/, 'Advanced digestion curriculum must attach to the digestion chapter');
 assert.doesNotMatch(html, /chapters\[13\]\.sections\.push/, 'Digestive sections must not leak into the circulatory chapter');
 console.log('Digestion unit index, learning content, interactive labs, and visual atlas mapping verified.');
 
 
 // Guard the legacy-to-canonical learning-center unit mapping.
-// Question records keep their historical 25-unit indices; unitMap translates
-// those indices to the current 23-unit curriculum. V2 backups use canonical
-// indices and are round-tripped through the legacy namespace before migration.
+// Question records and the learning center use the V8 25-unit canonical indices.
+// V4 backups are shifted by two units from the insertion point before loading.
 const learningCenterStart = html.indexOf('<script id="bm-learning-center-script">');
 assert.ok(learningCenterStart >= 0, 'Learning-center script was not found');
 const learningCenterEnd = html.indexOf('</script>', learningCenterStart);
@@ -150,7 +149,7 @@ for (const legacyIndex of questionUnitIndexes) {
   assert.ok(canonicalIndex >= 0 && canonicalIndex < 25,
     'Diagnostic question maps outside the canonical curriculum: ' + legacyIndex + ' -> ' + canonicalIndex);
 }
-const v3Migration = migrateIndexed({8:1,9:1,21:1,22:1});
+const v3Migration = migrateIndexed(remapUnitIndexes({8:1,9:1,21:1,22:1}));
 for (const [legacyIndex, canonicalIndex] of [[8,10],[9,11],[21,23],[22,24]]) {
   assert.equal(v3Migration[String(canonicalIndex)], 1,
     'V3 learning data must migrate legacy unit ' + legacyIndex + ' to ' + canonicalIndex);

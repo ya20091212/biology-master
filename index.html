@@ -2549,7 +2549,7 @@ inkRoot.innerHTML='<button class="bm-ink-launch" type="button" aria-label="é–‹å•
 document.body.appendChild(inkRoot);
 const courseSection=document.getElementById("course");
 const syncInkCourseVisibility=()=>{const r=courseSection.getBoundingClientRect();const visible=r.bottom>80&&r.top<window.innerHeight-80;inkRoot.hidden=!visible;if(!visible){inkPanel.hidden=true;inkLaunch.setAttribute("aria-expanded","false");if(enabled)setEnabled(false);}};
-window.addEventListener("scroll",syncInkCourseVisibility,{passive:true});window.addEventListener("resize",syncInkCourseVisibility,{passive:true});requestAnimationFrame(syncInkCourseVisibility);
+if(window.__bmInkVisibilitySync){window.removeEventListener("scroll",window.__bmInkVisibilitySync);window.removeEventListener("resize",window.__bmInkVisibilitySync);}window.__bmInkVisibilitySync=syncInkCourseVisibility;window.addEventListener("scroll",syncInkCourseVisibility,{passive:true});window.addEventListener("resize",syncInkCourseVisibility,{passive:true});requestAnimationFrame(syncInkCourseVisibility);
 const inkLaunch=inkRoot.querySelector(".bm-ink-launch"),inkPanel=inkRoot.querySelector(".bm-ink-panel");
 inkLaunch.addEventListener("click",()=>{inkPanel.hidden=!inkPanel.hidden;inkLaunch.setAttribute("aria-expanded",String(!inkPanel.hidden));});
 inkRoot.querySelector(".bm-ink-close").addEventListener("click",()=>{inkPanel.hidden=true;inkLaunch.setAttribute("aria-expanded","false");});
@@ -2570,7 +2570,7 @@ if(inkToggle&&inkStatus){
   const point=e=>{const r=canvas.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top};};
   canvas.addEventListener("touchstart",e=>{
    if(!enabled)return;
-   const broadContact=[...e.changedTouches].some(t=>Math.max(t.radiusX||0,t.radiusY||0)>=18);
+   const broadContact=Array.from(e.changedTouches||[]).some(t=>Math.max(t.radiusX||0,t.radiusY||0)>=18);
    if(broadContact)e.preventDefault();
   },{passive:false});
   canvas.addEventListener("pointerdown",e=>{

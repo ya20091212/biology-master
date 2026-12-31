@@ -2313,7 +2313,7 @@ body.bm-dark .bm-lc-wrong-item strong,body.bm-dark .bm-lc-wrong-item p{color:#d1
   const questionIndex=quiz.order[quiz.pos];
   if(correct){quiz.correct++;data.wrongQuestions=(data.wrongQuestions||[]).filter(x=>x.questionIndex!==questionIndex);}
   else{data.wrongQuestions=(data.wrongQuestions||[]).filter(x=>x.questionIndex!==questionIndex);data.wrongQuestions.unshift({questionIndex,chosen:choice,date:new Date().toISOString()});data.wrongQuestions=data.wrongQuestions.slice(0,100);}
-  const mappedUnit=unitMap(q.unit);const old=Math.max(0,Math.min(4,Number(data.mastery[mappedUnit]||0)));\n  const stat=data.unitStats[mappedUnit]||{correct:0,attempts:0,streak:0};const stat=data.unitStats[mappedUnit]||{correct:0,attempts:0,streak:0};stat.attempts++;
+  const mappedUnit=unitMap(q.unit);const old=Math.max(0,Math.min(4,Number(data.mastery[mappedUnit]||0)));\n  const stat=data.unitStats[mappedUnit]||{correct:0,attempts:0,streak:0};stat.attempts++;
   if(correct){stat.correct++;stat.streak++;const accuracy=stat.correct/stat.attempts;data.mastery[mappedUnit]=Math.max(old,stat.correct>=5&&accuracy>=.9?4:stat.correct>=3&&accuracy>=.8?3:2);}
   else{stat.streak=0;data.mastery[mappedUnit]=Math.max(1,Math.min(old,2));}
   data.unitStats[mappedUnit]=stat;

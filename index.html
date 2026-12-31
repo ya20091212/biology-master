@@ -4131,60 +4131,73 @@ body.bm-dark .bm-lc-wrong-item strong,body.bm-dark .bm-lc-wrong-item p{color:#d1
 </script>
 
 
-<script id="bm-unified-panel-navigation">
+<script>
 (function(){
-  "use strict";
   const ids=["bm-study-desk","bm-exam-cram","course","quiz","glossary","bm4-lab","bm-learning-center"];
   const menu=document.getElementById("bm-home-menu");
-  const panels=ids.map(id=>document.getElementById(id));
-  const missing=ids.filter((id,i)=>!panels[i]);
-  window.__bmPanelBoot={menuFound:!!menu,expected:ids.slice(),found:panels.filter(Boolean).map(p=>p.id),initialized:false,missing};
-  if(!menu||missing.length){console.error("[Biology Master] 導覽初始化失敗，缺少頁面：",missing);return;}
-  const all=[menu,...panels];
-  all.forEach(panel=>panel.classList.add("bm-app-panel"));
-  function activate(id,opts={}){
-    if(!ids.includes(id)&&id!=="bm-home-menu")id="bm-home-menu";
-    all.forEach(panel=>panel.classList.toggle("bm-panel-active",panel.id===id));
-    document.querySelectorAll(".bm-global-nav a[href^='#']").forEach(a=>{
-      const active=a.getAttribute("href")==="#"+id;
-      a.classList.toggle("active",active);
-      if(active)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");
-    });
-    if(opts.updateUrl!==false){
-      const query=id==="course"?(opts.search!==undefined?opts.search:location.search):"";
-      const next=location.pathname+query+"#"+id;
-      if(location.pathname+location.search+location.hash!==next)history.pushState({bmPanel:id},"",next);
+  const panels=ids.map(id=>document.getElementById(id)).filter(Boolean);
+  window.__bmPanelBoot={menuFound:Boolean(menu),expected:ids.slice(),found:panels.map(panel=>panel.id),initialized:false};
+  if(!menu||panels.length!==ids.length){window.__bmPanelBoot.guardFailed=true;return;}
+  menu.classList.add("bm-app-panel","bm-panel-active");
+  panels.forEach(panel=>{
+    panel.classList.add("bm-app-panel");
+    if(panel.id!=="bm-learning-center"){
+      const back=document.createElement("button");
+      back.type="button";back.className="bm-app-back";back.textContent="← 返回功能選單";
+      const head=panel.querySelector(":scope > .head, :scope > .bm4-wrap");
+      if(head)head.parentNode.insertBefore(back,head);
+      else panel.insertBefore(back,panel.firstChild);
+      back.addEventListener("click",()=>show("bm-home-menu"));
     }
-    if(opts.scroll!==false)window.scrollTo({top:0,behavior:opts.behavior||"auto"});
-    window.__bmPanelBoot.active=id;
-    if(id==="course"&&opts.unit){
-      const unit=Number(opts.unit);
-      requestAnimationFrame(()=>{const button=document.querySelectorAll("#chapterList .chapter")[unit-1];if(button)button.click();});
-    }
-  }
-  function routeFromLocation(){
-    const id=location.hash.slice(1),unit=new URLSearchParams(location.search).get("unit");
-    activate(ids.includes(id)?id:(unit?"course":"bm-home-menu"),{updateUrl:false,scroll:false,unit:unit||null});
-  }
-  document.addEventListener("click",event=>{
-    const link=event.target.closest("a[href]");if(!link)return;
-    let url;try{url=new URL(link.href,location.href);}catch(_){return;}
-    if(url.origin!==location.origin||url.pathname!==location.pathname)return;
-    const id=url.hash.slice(1);if(!ids.includes(id)&&id!=="bm-home-menu")return;
-    event.preventDefault();event.stopImmediatePropagation();
-    activate(id,{search:url.search,unit:url.searchParams.get("unit")});
-  },true);
-  all.slice(1).forEach(panel=>{
-    if(panel.id==="bm-learning-center"||panel.querySelector(":scope > .bm-app-back"))return;
-    const back=document.createElement("button");back.type="button";back.className="bm-app-back";back.textContent="← 返回功能選單";
-    const heading=panel.querySelector(":scope > .head, :scope > .bm4-wrap");
-    if(heading)heading.parentNode.insertBefore(back,heading);else panel.insertBefore(back,panel.firstChild);
-    back.addEventListener("click",()=>activate("bm-home-menu"));
   });
-  window.addEventListener("popstate",routeFromLocation);
-  window.addEventListener("hashchange",routeFromLocation);
-  window.addEventListener("pageshow",routeFromLocation);
-  routeFromLocation();window.__bmPanelBoot.initialized=true;
+  function show(id){
+    [menu,...panels].forEach(el=>el.classList.toggle("bm-panel-active",el.id===id));
+    document.querySelectorAll('nav a[href^="#"]').forEach(a=>a.classList.toggle("active",a.getAttribute("href")==="#"+id));
+    const routeQuery=id==="course"?location.search:"";
+    history.replaceState(null,"",location.pathname+routeQuery+"#"+id);
+    window.scrollTo({top:0,behavior:"smooth"});
+  }
+  document.querySelectorAll('a[href^="#"]').forEach(a=>{
+    const id=a.getAttribute("href").slice(1);
+    if([ "bm-home-menu",...ids ].includes(id))a.addEventListener("click",e=>{e.preventDefault();show(id)});
+  });
+  const learningCenterNav=document.querySelector('.bm-nav-links a[href="#bm-learning-center"]');
+  learningCenterNav?.addEventListener("click",event=>{
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    show("bm-learning-center");
+  },true);
+  document.addEventListener("click",event=>{
+    const link=event.target.closest("a.bm-lc-open-unit,a.bm-lc-unit-title-link");
+    if(!link)return;
+    const target=new URL(link.href,location.href),unit=Number(target.searchParams.get("unit"));
+    if(!Number.isInteger(unit)||unit<1||unit>25)return;
+    event.preventDefault();target.hash="course";history.replaceState(null,"",target.pathname+target.search+target.hash);
+    show("course");
+    const chapterButton=document.querySelectorAll("#chapterList .chapter")[unit-1];
+    if(chapterButton)chapterButton.click();
+  });
+  const activateFromRoute=()=>{
+    const initial=location.hash.slice(1);
+    const requestedUnit=new URLSearchParams(location.search).get("unit");
+    show(ids.includes(initial)?initial:(requestedUnit?"course":"bm-home-menu"));
+  };
+  activateFromRoute();
+  window.__bmPanelBoot.initialized=true;
+  window.addEventListener("pageshow",activateFromRoute);
+})();
+</script>
+<script id="bm-panel-route-fallback">
+(function(){
+ const ids=["bm-study-desk","bm-exam-cram","course","quiz","glossary","bm4-lab","bm-learning-center"];
+ function activate(){
+  const menu=document.getElementById("bm-home-menu");if(!menu)return;
+  const panels=ids.map(id=>document.getElementById(id)).filter(Boolean);
+  const hash=location.hash.slice(1),unit=new URLSearchParams(location.search).get("unit");
+  const target=ids.includes(hash)?hash:(unit?"course":"bm-home-menu");
+  [menu,...panels].forEach(el=>{el.classList.add("bm-app-panel");el.classList.toggle("bm-panel-active",el.id===target);});
+ }
+ activate();window.addEventListener("pageshow",activate);
 })();
 </script>
 

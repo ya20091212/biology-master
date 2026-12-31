@@ -62,11 +62,11 @@ assert.ok(html.includes('id="bmLcConceptMap"'), 'Concept map UI mount point was 
 
 
 assert.match(html, /THE BIOLOGY MASTER CURRICULUM · 01—23/, 'Visible curriculum range must match 23 units');
-assert.match(html, /id="bmCourseUnitCount">23<\\/b>/, 'Course overview must show 23 units');
+assert.match(html, /id="bmCourseUnitCount">23<\/b>/, 'Course overview must show 23 units');
 assert.match(html, /id="bmCurriculumBadge">23 UNITS/, 'Curriculum badge must show 23 units');
 assert.match(html, /id="bmCurriculumTotal">23 UNITS/, 'Curriculum total must show 23 units');
 assert.doesNotMatch(html, /25 UNITS|01—25|共 137 題/, 'Outdated hard-coded counts must not remain');
-const studyUnitSelect = html.match(/<select id="bmStudyUnit">([\\s\\S]*?)<\\/select>/);
+const studyUnitSelect = html.match(/<select id="bmStudyUnit">([\s\S]*?)<\/select>/);
 assert.ok(studyUnitSelect, 'Study Desk unit selector was not found');
 const studyUnitOptions = [...studyUnitSelect[1].matchAll(/<option value="([^"]+)">/g)].map(match => match[1]);
 assert.deepEqual(studyUnitOptions, curriculum.units.map(unit => unit.title), 'Study Desk unit selector must align with canonical curriculum');

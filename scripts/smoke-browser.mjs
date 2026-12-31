@@ -127,6 +127,16 @@ try {
   if (!(await page.locator("#reader").evaluate(el => el.classList.contains("digestive-reader")))) {
     throw new Error("Digestive reader styling did not activate for Unit 10.");
   }
+  for (const selector of [
+    "#reader .digestive-lab",
+    "#reader .digestive-hormone-lab",
+    "#reader .digestive-source-atlas",
+    "#reader .digestive-atlas"
+  ]) {
+    if (!(await page.locator(selector).count())) {
+      throw new Error("Unit 10 visual module was not rendered: " + selector);
+    }
+  }
 
   // Exercise the interactive digestion modules, not just the Unit 10 title.
   const bileChoice = page.locator('.digestive-choice[data-enzyme="bile"]');
@@ -158,10 +168,27 @@ try {
     throw new Error("Small-intestine atlas did not update the monosaccharide transport panel.");
   }
 
-  await page.locator('.digestive-hormone-tab[data-hormone="secretin"]').click();
-  if (!(await page.locator("#hormoneName").innerText()).includes("分泌素") ||
-      !(await page.locator("#hormoneAction").innerText()).includes("HCO₃⁻")) {
-    throw new Error("Secretin interaction did not update its bicarbonate-secretion explanation.");
+  const hormoneCases = [
+    ["gastrin", "胃泌素"],
+    ["secretin", "分泌素"],
+    ["cck", "膽囊收縮素"],
+    ["gip", "葡萄糖依賴性促胰島素多肽"],
+    ["glp1", "類升糖素胜肽-1"]
+  ];
+  if (await page.locator(".digestive-hormone-tab").count() !== hormoneCases.length) {
+    throw new Error("Digestive hormone lab did not render all five hormone choices.");
+  }
+  for (const [hormone, expectedName] of hormoneCases) {
+    const tab = page.locator('.digestive-hormone-tab[data-hormone="' + hormone + '"]');
+    await tab.click();
+    if (!(await page.locator("#hormoneName").innerText()).includes(expectedName) ||
+        await tab.getAttribute("aria-pressed") !== "true") {
+      throw new Error("Digestive hormone interaction failed for " + hormone + ".");
+    }
+  }
+  if (!(await page.locator("#hormoneAction").innerText()).includes("胃排空") &&
+      !(await page.locator("#hormoneAction").innerText()).includes("胰島素")) {
+    throw new Error("Digestive hormone action panel did not update.");
   }
 
 
@@ -247,6 +274,9 @@ try {
     }
     if (width === 820) {
       await page.screenshot({ path: screenshotDir + "/unit-10-tablet-820.png", fullPage: true });
+    }
+    if (width === 390) {
+      await page.screenshot({ path: screenshotDir + "/unit-10-mobile-390.png", fullPage: true });
     }
   }
 

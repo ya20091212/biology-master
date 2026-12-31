@@ -71,4 +71,9 @@ assert.ok(studyUnitSelect, 'Study Desk unit selector was not found');
 const studyUnitOptions = [...studyUnitSelect[1].matchAll(/<option value="([^"]+)">/g)].map(match => match[1]);
 assert.deepEqual(studyUnitOptions, curriculum.units.map(unit => unit.title), 'Study Desk unit selector must align with canonical curriculum');
 
-console.log('Curriculum map validated:', curriculum.units.length, 'units,', concepts.length, 'concepts; bilingual chapter alignment and prerequisite graph are valid.');
+
+assert.ok(html.includes('id="bmLcPathRecommendations"'), 'Learning path recommendation mount point was not found');
+assert.ok(learningScript.includes('function conceptReadiness('), 'Learning readiness calculation is missing');
+assert.ok(learningScript.includes('function renderLearningPath('), 'Learning path renderer is missing');
+assert.ok(learningScript.includes('先備缺口'), 'Learning path prerequisite-gap explanation is missing');
+\nconsole.log('Curriculum map validated:', curriculum.units.length, 'units,', concepts.length, 'concepts; bilingual chapter alignment and prerequisite graph are valid.');

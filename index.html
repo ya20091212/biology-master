@@ -700,26 +700,82 @@ body.bm-dark .bm-reader-progress,body.bm-dark #course .lesson-insight{background
   </div>
   <a class="bm-nav-home" href="#bm-home-menu" aria-label="回到首頁">↑</a>
 </nav>
-<section id="bm-home-menu" class="bm-home-menu">
+<section id="bm-home-menu" class="bm-home-menu bm-home-editorial">
   <header class="bm-masthead">
     <a class="bm-wordmark" href="#bm-home-menu" aria-label="Biology Master 首頁"><span class="bm-wordmark-symbol">B<span>M</span></span><span>BIOLOGY <i>MASTER</i></span></a>
     <div class="bm-masthead-meta"><span>AN ADVANCED BIOLOGY LEARNING PLATFORM</span><span class="bm-live-dot">BILINGUAL · ZH / EN</span></div>
   </header>
   <div class="bm-home-hero">
-    <div class="bm-home-intro"><span class="bm-home-kicker">A CLEARER WAY TO UNDERSTAND LIFE</span><h1>Study with<br><em>understanding.</em></h1><p>從分子機制到生態系統，以清晰的架構、雙語教材與主動練習，建立真正能運用的生物學理解。</p><div class="bm-hero-actions"><span class="bm-hero-index">01 — 06</span><span class="bm-hero-rule"></span><span class="bm-hero-caption">EXPLORE YOUR LEARNING SPACE</span></div></div>
-    <aside class="bm-hero-art" aria-label="生物學概念裝飾圖">
-      <div class="bm-art-orbit bm-orbit-one"></div><div class="bm-art-orbit bm-orbit-two"></div><div class="bm-art-core"><span>生命</span><small>生命系統</small></div>
-      <span class="bm-art-label bm-art-label-a">CELL / 細胞</span><span class="bm-art-label bm-art-label-b">GENE / 基因</span><span class="bm-art-label bm-art-label-c">SYSTEM / 系統</span>
-      <span class="bm-art-cross bm-cross-a">＋</span><span class="bm-art-cross bm-cross-b">＋</span>
+    <div class="bm-home-intro">
+      <span class="bm-home-kicker">BIOLOGY MASTER · HIGH SCHOOL FIRST</span>
+      <h1>把生命的運作，<br><em>學得清楚。</em></h1>
+      <p class="bm-home-lead-en">Understand the logic of life.</p>
+      <p>從細胞、遺傳到人體與生態系，循序建立高中生物核心概念。透過雙語教材、視覺化模型與主動練習，把知識連成真正能運用的理解。</p>
+      <div class="bm-home-cta">
+        <a class="bm-home-cta-primary" href="#course">探索高中課程 <span aria-hidden="true">↗</span></a>
+        <a class="bm-home-cta-secondary" href="#bm-study-desk">開啟學習工作台 <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="bm-hero-actions"><span class="bm-hero-index">LEARN · CONNECT · APPLY</span><span class="bm-hero-rule"></span><span class="bm-hero-caption">A MORE THOUGHTFUL WAY TO STUDY BIOLOGY</span></div>
+    </div>
+    <aside class="bm-hero-art bm-cell-art" aria-label="細胞結構的抽象科學插圖">
+      <div class="bm-cell-art-frame">
+        <div class="bm-cell-art-topline"><span>FIG. 01</span><span>THE LIVING CELL</span></div>
+        <svg class="bm-cell-illustration" viewBox="0 0 520 440" role="img" aria-labelledby="bmCellTitle bmCellDesc">
+          <title id="bmCellTitle">細胞結構示意插圖</title>
+          <desc id="bmCellDesc">以抽象科學插畫呈現細胞膜、細胞核、粒線體與細胞質。</desc>
+          <defs>
+            <linearGradient id="bmCellFill" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e6eddf"/><stop offset="1" stop-color="#cbd9c8"/></linearGradient>
+            <linearGradient id="bmNucleusFill" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#789477"/><stop offset="1" stop-color="#3e674d"/></linearGradient>
+            <linearGradient id="bmMitoFill" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e4cda0"/><stop offset="1" stop-color="#b78e59"/></linearGradient>
+            <filter id="bmCellShadow" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="12" stdDeviation="13" flood-color="#243c2c" flood-opacity=".12"/></filter>
+          </defs>
+          <circle cx="260" cy="215" r="174" fill="none" stroke="#9cad99" stroke-width="1" stroke-dasharray="3 8"/>
+          <circle cx="260" cy="215" r="151" fill="url(#bmCellFill)" stroke="#66836b" stroke-width="5" filter="url(#bmCellShadow)"/>
+          <circle cx="260" cy="215" r="140" fill="none" stroke="#f8f8ef" stroke-width="2" opacity=".9"/>
+          <path d="M150 128c26-31 71-49 113-47 59 2 111 42 126 95" fill="none" stroke="#fff" stroke-width="3" opacity=".55" stroke-linecap="round"/>
+          <ellipse cx="258" cy="211" rx="72" ry="67" fill="url(#bmNucleusFill)" stroke="#315b40" stroke-width="3"/>
+          <ellipse cx="258" cy="211" rx="54" ry="49" fill="none" stroke="#d9e5d4" stroke-width="2" opacity=".7"/>
+          <circle cx="278" cy="196" r="17" fill="#d5dfc8" opacity=".88"/>
+          <path d="M225 229c13-20 28-19 42-2 12 15 25 13 34-2" fill="none" stroke="#dbe6d5" stroke-width="3" stroke-linecap="round"/>
+          <g fill="url(#bmMitoFill)" stroke="#8f744d" stroke-width="2">
+            <ellipse cx="155" cy="218" rx="38" ry="19" transform="rotate(-25 155 218)"/>
+            <ellipse cx="342" cy="271" rx="38" ry="18" transform="rotate(24 342 271)"/>
+            <ellipse cx="321" cy="135" rx="29" ry="14" transform="rotate(-18 321 135)"/>
+          </g>
+          <g fill="none" stroke="#866d4c" stroke-width="2" stroke-linecap="round">
+            <path d="M128 218q12-19 22 0t22 0t16-1"/>
+            <path d="M315 270q13-18 25 0t24 0t16 0"/>
+            <path d="M301 135q10-13 19 0t18 0t12 0"/>
+          </g>
+          <g fill="#55765a">
+            <circle cx="196" cy="119" r="4"/><circle cx="211" cy="105" r="3"/><circle cx="365" cy="202" r="4"/><circle cx="370" cy="219" r="3"/><circle cx="205" cy="302" r="4"/><circle cx="224" cy="315" r="3"/><circle cx="295" cy="311" r="3"/>
+          </g>
+          <g fill="none" stroke="#7b9278" stroke-width="1.5">
+            <path d="M102 119H40v-26"/><path d="M330 87h83v-26"/><path d="M379 286h77v27"/>
+          </g>
+          <g fill="#365a40" font-family="DM Sans, sans-serif" font-size="11" letter-spacing="1.4">
+            <text x="35" y="82">MEMBRANE</text><text x="352" y="49">NUCLEUS</text><text x="395" y="333">ORGANELLES</text>
+          </g>
+          <g fill="#7e967b"><circle cx="102" cy="119" r="4"/><circle cx="330" cy="87" r="4"/><circle cx="379" cy="286" r="4"/></g>
+        </svg>
+        <div class="bm-cell-art-caption"><span>STRUCTURE</span><span>FUNCTION</span><span>CONNECTION</span></div>
+      </div>
+      <span class="bm-art-note bm-art-note-a">CELL / 細胞</span>
+      <span class="bm-art-note bm-art-note-b">SYSTEM / 系統</span>
     </aside>
   </div>
+  <div class="bm-home-proof" aria-label="平台學習架構">
+    <div><strong>23</strong><span>高中生物核心單元</span></div>
+    <div><strong>ZH ↔ EN</strong><span>雙語概念與專業術語</span></div>
+    <div><strong>MODEL → APPLY</strong><span>視覺化理解與主動練習</span></div>
+  </div>
   <div class="bm-home-grid">
-    <a class="bm-home-tile bm-home-feature" href="#bm-study-desk"><span class="bm-home-no">01 / WORKSPACE</span><span class="bm-home-title">學習工作台</span><span class="bm-home-desc">匯入講義、管理筆記、建立練習卷與匯出 PDF</span><span class="bm-home-arrow">↗</span></a>
-    <a class="bm-home-tile" href="#course"><span class="bm-home-no">02 / CURRICULUM</span><span class="bm-home-title">完整生物課程</span><span class="bm-home-desc">依單元閱讀高中生物教材</span><span class="bm-home-arrow">↗</span></a>
-    <a class="bm-home-tile" href="#quiz"><span class="bm-home-no">03 / PRACTICE</span><span class="bm-home-title">英文題庫</span><span class="bm-home-desc">英文題幹、圖表判讀與詳解</span><span class="bm-home-arrow">↗</span></a>
-    <a class="bm-home-tile" href="#glossary"><span class="bm-home-no">04 / GLOSSARY</span><span class="bm-home-title">專業術語庫</span><span class="bm-home-desc">中英對照、搜尋與單元分類</span><span class="bm-home-arrow">↗</span></a>
-    <a class="bm-home-tile" href="#bm-learning-center"><span class="bm-home-no">05 / LEARNING CENTER</span><span class="bm-home-title">個人學習中心</span><span class="bm-home-desc">雙語單字卡、學習進度追蹤與資料備份</span><span class="bm-home-arrow">↗</span></a>
-    <a class="bm-home-tile" href="#bm4-lab"><span class="bm-home-no">06 / LAB</span><span class="bm-home-title">互動生理實驗室</span><span class="bm-home-desc">探索器官模型與生理流程</span><span class="bm-home-arrow">↗</span></a>
+    <a class="bm-home-tile bm-home-feature" href="#course"><span class="bm-home-no">01 / CURRICULUM</span><span class="bm-home-title">高中生物完整課程</span><span class="bm-home-desc">以 23 個核心單元建立完整知識架構，從細胞與遺傳延伸至人體、生態與演化。</span><span class="bm-home-arrow">↗</span></a>
+    <a class="bm-home-tile" href="#bm-study-desk"><span class="bm-home-no">02 / WORKSPACE</span><span class="bm-home-title">學習工作台</span><span class="bm-home-desc">匯入教材、整理筆記、建立練習卷與匯出 PDF。</span><span class="bm-home-arrow">↗</span></a>
+    <a class="bm-home-tile" href="#quiz"><span class="bm-home-no">03 / PRACTICE</span><span class="bm-home-title">英文題庫</span><span class="bm-home-desc">英文題幹、圖表判讀與逐題解析。</span><span class="bm-home-arrow">↗</span></a>
+    <a class="bm-home-tile" href="#glossary"><span class="bm-home-no">04 / GLOSSARY</span><span class="bm-home-title">專業術語庫</span><span class="bm-home-desc">中英對照、搜尋與單元分類。</span><span class="bm-home-arrow">↗</span></a>
+    <a class="bm-home-tile" href="#bm-learning-center"><span class="bm-home-no">05 / LEARNING CENTER</span><span class="bm-home-title">個人學習中心</span><span class="bm-home-desc">雙語單字卡、學習進度追蹤與資料備份。</span><span class="bm-home-arrow">↗</span></a>
+    <a class="bm-home-tile" href="#bm4-lab"><span class="bm-home-no">06 / LAB</span><span class="bm-home-title">互動生理實驗室</span><span class="bm-home-desc">探索器官模型與生理流程。</span><span class="bm-home-arrow">↗</span></a>
   </div>
   <div class="bm-home-principles" aria-label="平台學習特色">
     <div class="bm-principle"><span class="bm-principle-no">01</span><div><strong>Understand deeply</strong><small>理解機制，而非只背誦名詞</small></div></div>

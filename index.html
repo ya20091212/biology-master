@@ -3843,7 +3843,8 @@ body.bm-dark .bm-lc-wrong-item strong,body.bm-dark .bm-lc-wrong-item p{color:#d1
   function show(id){
     [menu,...panels].forEach(el=>el.classList.toggle("bm-panel-active",el.id===id));
     document.querySelectorAll('nav a[href^="#"]').forEach(a=>a.classList.toggle("active",a.getAttribute("href")==="#"+id));
-    history.replaceState(null,"",location.pathname+location.search+"#"+id);
+    const routeQuery=id==="course"?location.search:"";
+    history.replaceState(null,"",location.pathname+routeQuery+"#"+id);
     window.scrollTo({top:0,behavior:"smooth"});
   }
   document.querySelectorAll('a[href^="#"]').forEach(a=>{

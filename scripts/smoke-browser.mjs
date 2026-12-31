@@ -488,6 +488,7 @@ try {
 
   await page.locator("#course .bm-app-back").click();
   await page.waitForFunction(() => document.querySelector("#bm-home-menu")?.classList.contains("bm-panel-active"));
+  await page.waitForFunction(() => document.querySelector("#bm-inline-ink-controls")?.hidden === true);
   if (await inkRoot.isVisible()) throw new Error("Writing launcher must be hidden outside the course panel.");
   if (pageErrors.length) throw new Error("Browser runtime errors: " + pageErrors.join(" | "));
   console.log("Browser smoke test passed: V8/V10 stylesheets, Study Desk import and persistence, Learning Center backup restore, real per-unit question counts, invalid-file protection, 330+ Chapter 12 glossary entries, cross-unit terminology lookup, course-only blue stylus controls, palm-aware touch filtering with finger scrolling, eraser and pen-tip double-tap switching, homepage, 25 units, Unit 9, Unit 10 and Unit 12, digestive image decoding and enzyme/absorption/hormone/intestinal-atlas interactions, panel navigation, 1024/820/768/390/360px layouts. Screenshots saved to artifacts/interface-review.");

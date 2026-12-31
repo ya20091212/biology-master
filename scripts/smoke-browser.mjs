@@ -144,7 +144,7 @@ try {
   );
   if (imageAudit.length !== 4) throw new Error("Unit 12 must include four sourced anatomy images; found " + imageAudit.length);
   for (const image of imageAudit) {
-    if (!/^https:\\/\\//.test(image.src) || !image.alt.trim() || image.sourceLink !== image.src) {
+    if (!image.src.startsWith("https://") || !image.alt.trim() || image.sourceLink !== image.src) {
       throw new Error("Unit 12 image source/alt-text metadata is incomplete: " + JSON.stringify(image));
     }
   }

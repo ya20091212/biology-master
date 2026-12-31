@@ -50,4 +50,13 @@ for (const match of html.matchAll(localScriptPattern)) {
   assert.ok(fs.existsSync(path.join(root, clean)), 'Missing local script asset: ' + clean);
 }
 console.log('Local script asset references verified.');
+const localStylePattern = /<link\\b[^>]*\\bhref=["']([^"']+\\.css(?:\\?[^"']*)?)["'][^>]*>/gi;
+for (const match of html.matchAll(localStylePattern)) {
+  const href = match[1];
+  if (/^(https?:)?\\/\\//i.test(href) || href.startsWith('data:')) continue;
+  const clean = href.split('?')[0].split('#')[0];
+  assert.ok(fs.existsSync(path.join(root, clean)), 'Missing local stylesheet asset: ' + clean);
+}
+assert.ok(html.includes('assets/biology-design-system.css'), 'V5 design system stylesheet must be linked');
+console.log('Local stylesheet asset references verified.');
 console.log('Core feature entry points verified.');

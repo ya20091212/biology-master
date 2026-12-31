@@ -106,7 +106,7 @@ assert.ok(learningCenterEnd > learningCenterStart, 'Learning-center script termi
 const learningCenterScript = html.slice(learningCenterStart, learningCenterEnd);
 const unitMapSource = learningCenterScript.match(/const unitMap=[^;]+;/)?.[0];
 const migrateSource = learningCenterScript.match(/const migrateIndexed=source=>\\{[\\s\\S]*?\\};/)?.[0];
-const remapSource = learningCenterScript.match(/const remapUnitIndexes=source=>[^;]+;/)?.[0];
+const remapSource = learningCenterScript.match(/const remapUnitIndexes=source=>Object\\.fromEntries\\([\\s\\S]*?\\}\\)\\);/)?.[0];
 assert.ok(unitMapSource && migrateSource && remapSource, 'Learning-center unit migration functions must be present');
 const migrationSandbox = {};
 vm.runInNewContext(

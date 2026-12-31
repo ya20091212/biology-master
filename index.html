@@ -1029,6 +1029,7 @@ function updateProgress(){const max=document.documentElement.scrollHeight-innerH
 addEventListener("scroll",updateProgress,{passive:true});addEventListener("resize",updateProgress);updateProgress();
 const backdrop=$("#bmCommandBackdrop"),input=$("#bmCommandInput"),list=$("#bmCommandList");
 const commands=[
+{label:"Study Desk｜教材匯入與 PDF",detail:"匯入教材、OCR、整理筆記與匯出 Goodnotes PDF",run:()=>$("#bm-study-desk").scrollIntoView({behavior:"smooth"})},
 {label:"完整課程｜Course",detail:"前往章節教材",run:()=>$("#course").scrollIntoView({behavior:"smooth"})},
 {label:"英文題庫｜Question Bank",detail:"開始英文生物練習",run:()=>$("#quiz").scrollIntoView({behavior:"smooth"})},
 {label:"英文術語庫｜Glossary",detail:"搜尋與複習術語",run:()=>$("#glossary").scrollIntoView({behavior:"smooth"})},

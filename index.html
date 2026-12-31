@@ -3698,4 +3698,54 @@ body.bm-dark .bm-lc-wrong-item strong,body.bm-dark .bm-lc-wrong-item p{color:#d1
   unitSelect.value=String(Math.min(chapters.length-1,initial));renderUnit(initial);
 })();
 </script>
+
+<style id="bm-whole-page-ink-v2">
+/* Whole-reader ink layer: same right rail geometry as instant lookup. */
+#bm-inline-ink-controls{position:fixed!important;right:18px!important;left:auto!important;top:calc(50% - 82px)!important;bottom:auto!important;z-index:1200!important;width: min(360px,calc(100vw - 36px))!important}
+#bm-inline-ink-controls .bm-ink-panel{width:100%!important;max-width:360px!important;min-height:0!important;box-sizing:border-box!important}
+#bm-quick-term-lookup{right:18px!important}
+#bm-inline-ink-controls .bm-ink-launch{width:48px!important;height:48px!important}
+#bm-whole-reader-ink{position:absolute;left:0;top:0;z-index:4;pointer-events:none;display:block;max-width:none!important;background:transparent}
+#reader{position:relative!important}
+#reader.bm-reader-ink-on{touch-action:pan-y!important}
+@media(max-width:560px){#bm-inline-ink-controls{right:10px!important;top:calc(50% - 76px)!important;width:min(340px,calc(100vw - 92px))!important}#bm-quick-term-lookup{right:10px!important}}
+</style>
+<script id="bm-whole-page-ink-v2-script">
+(function(){
+ const reader=document.getElementById('reader'),controls=document.getElementById('bm-inline-ink-controls');
+ if(!reader||!controls)return;
+ const toggle=document.getElementById('bmInlineInkToggle'),status=document.getElementById('bmInlineInkStatus');
+ const color=document.getElementById('bmInlineInkColor'),width=document.getElementById('bmInlineInkWidth');
+ const pen=document.getElementById('bmInlineInkPen'),high=document.getElementById('bmInlineInkHighlighter'),eraser=document.getElementById('bmInlineInkEraser');
+ if(!toggle||!status)return;
+ // Remove the old per-section overlays; the new layer covers the complete lesson reader.
+ reader.querySelectorAll('.bm-inline-ink-canvas').forEach(c=>c.remove());
+ const canvas=document.createElement('canvas');canvas.id='bm-whole-reader-ink';reader.appendChild(canvas);
+ const ctx=canvas.getContext('2d');let enabled=false,mode='pen',strokes=[],active=null;
+ const key=()=> 'biology-master-whole-ink-'+(typeof current!=='undefined'?current:0);
+ try{const saved=JSON.parse(localStorage.getItem(key())||'[]');if(Array.isArray(saved))strokes=saved;}catch(e){}
+ const interactive=t=>!!t.closest('button,a,input,select,textarea,summary,[contenteditable="true"],.bm-app-back,.bm-inline-ink-toolbar');
+ function persist(){try{localStorage.setItem(key(),JSON.stringify(strokes));status.textContent='整頁筆跡已自動儲存';}catch(e){status.textContent='儲存失敗：瀏覽器空間不足';}}
+ function resize(){const w=reader.clientWidth,h=Math.max(reader.scrollHeight,reader.clientHeight);const dpr=Math.max(1,window.devicePixelRatio||1);canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);canvas.style.width=w+'px';canvas.style.height=h+'px';canvas.style.position='absolute';canvas.style.left='0';canvas.style.top='0';ctx.setTransform(dpr,0,0,dpr,0,0);draw();}
+ function draw(){const w=reader.clientWidth,h=Math.max(reader.scrollHeight,reader.clientHeight);ctx.clearRect(0,0,w,h);strokes.forEach(st=>{if(!st.points||!st.points.length)return;ctx.save();ctx.globalCompositeOperation=st.mode==='eraser'?'destination-out':'source-over';ctx.globalAlpha=st.mode==='highlighter'?.3:1;ctx.strokeStyle=st.color||'#d14b36';ctx.lineWidth=st.width||3;ctx.lineCap='round';ctx.lineJoin='round';ctx.beginPath();ctx.moveTo(st.points[0].x,st.points[0].y);st.points.slice(1).forEach(p=>ctx.lineTo(p.x,p.y));if(st.points.length===1)ctx.lineTo(st.points[0].x+.1,st.points[0].y+.1);ctx.stroke();ctx.restore();});}
+ function pos(e){const r=reader.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top+window.scrollY-(window.scrollY)};}
+ function setMode(m){mode=m;[[pen,'pen'],[high,'highlighter'],[eraser,'eraser']].forEach(([b,v])=>{if(!b)return;b.classList.toggle('active',m===v);b.setAttribute('aria-pressed',String(m===v));});status.textContent=m==='pen'?'原子筆：整個教材區可書寫':m==='highlighter'?'螢光筆：整個教材區可標記':'橡皮擦：擦除手寫筆跡';}
+ function setEnabled(v){enabled=v;toggle.setAttribute('aria-pressed',String(v));toggle.textContent=v?'完成書寫':'開始書寫';reader.classList.toggle('bm-reader-ink-on',v);canvas.style.pointerEvents='none';status.textContent=v?'整頁書寫已開啟：觸控筆書寫，手指可捲動；按鈕與輸入框仍可操作。':'整個教材頁面均可書寫；筆跡依單元自動保存。';}
+ // Capture only stylus input. Finger gestures remain native page scrolling.
+ reader.addEventListener('pointerdown',e=>{if(!enabled||e.pointerType!=='pen'||interactive(e.target))return;e.preventDefault();const p=pos(e);active={mode,color:color?.value||'#d14b36',width:mode==='eraser'?Math.max(18,Number(width?.value||3)*5):mode==='highlighter'?Math.max(12,Number(width?.value||3)*5):Number(width?.value||3),points:[p]};strokes.push(active);try{reader.setPointerCapture(e.pointerId)}catch(_){}draw();},true);
+ reader.addEventListener('pointermove',e=>{if(!enabled||e.pointerType!=='pen'||!active)return;e.preventDefault();const evs=e.getCoalescedEvents?.()||[e];evs.forEach(ev=>active.points.push(pos(ev)));draw();},true);
+ const finish=e=>{if(active&&(!e||e.pointerType==='pen')){active=null;persist();}};
+ reader.addEventListener('pointerup',finish,true);reader.addEventListener('pointercancel',finish,true);reader.addEventListener('lostpointercapture',finish,true);
+ toggle.addEventListener('click',()=>setEnabled(!enabled));
+ pen?.addEventListener('click',()=>setMode('pen'));high?.addEventListener('click',()=>setMode('highlighter'));eraser?.addEventListener('click',()=>setMode('eraser'));
+ document.getElementById('bmInlineInkUndo')?.addEventListener('click',()=>{strokes.pop();draw();persist();});
+ document.getElementById('bmInlineInkClear')?.addEventListener('click',()=>{if(!confirm('確定清除本單元所有整頁手寫標註？'))return;strokes=[];draw();persist();});
+ if(typeof ResizeObserver!=='undefined')new ResizeObserver(()=>resize()).observe(reader);window.addEventListener('resize',resize);window.addEventListener('load',resize);window.addEventListener('scroll',()=>{}, {passive:true});
+ const home=document.getElementById('bm-home-menu');
+ function sync(){const active=reader.closest('.bm-app-panel')?.classList.contains('bm-panel-active')&&!home?.classList.contains('bm-panel-active');controls.hidden=!active;if(!active&&enabled)setEnabled(false);if(active)requestAnimationFrame(resize);}
+ new MutationObserver(sync).observe(document.body,{subtree:true,attributes:true,attributeFilter:['class','style']});
+ setMode('pen');setEnabled(false);resize();sync();
+})();
+</script>
+
 </body></html>

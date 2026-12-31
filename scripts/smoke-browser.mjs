@@ -311,7 +311,6 @@ try {
   await page.locator("#bmTimerBreakMinutes").dispatchEvent("change");
   await page.locator('#bm-study-timer [data-mode="break"]').click();
   if ((await page.locator("#bmTimerTime").innerText()) !== "08:00") throw new Error("Custom Pomodoro break duration was not applied.");
-  if ((await page.locator("#bmTimerTime").innerText()) !== "05:00") throw new Error("Pomodoro break mode should be five minutes.");
   await page.locator("#bmTimerStart").click();
   if ((await page.locator("#bmTimerStart").innerText()) !== "暫停") throw new Error("Pomodoro timer did not start.");
   await page.locator("#bmTimerStart").click();

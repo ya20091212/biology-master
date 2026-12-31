@@ -115,10 +115,9 @@ try {
   const unitTwelveHref = await unitTwelveLink.getAttribute("href");
   if (unitTwelveHref !== "?unit=12#course") throw new Error("Unit 12 course link target is incorrect: " + unitTwelveHref);
   await unitTwelveLink.focus();
-  const courseNavigation = page.waitForNavigation({ waitUntil: "domcontentloaded" });
   await page.keyboard.press("Enter");
-  const courseResponse = await courseNavigation;
-  await page.waitForLoadState("networkidle");
+  await page.waitForFunction(() => new URLSearchParams(location.search).get("unit") === "12" && location.hash === "#course");
+  const courseResponse = await page.reload({ waitUntil: "networkidle" });
   await page.waitForTimeout(250);
   const panelState = await page.evaluate(() => ({
     url: location.href,

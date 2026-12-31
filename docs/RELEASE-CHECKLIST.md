@@ -16,6 +16,9 @@
 
 ## Automated checks
 
+- [x] Production V8 syntax, curriculum-map and responsive browser smoke checks passed.
+- [ ] Follow-up browser assertion verifies all four externally hosted digestive anatomy images load with alt text.
+
 - [x] JavaScript syntax and project-structure checks pass on the release-candidate branch.
 - [x] Curriculum map and prerequisite-graph checks pass.
 - [x] Runtime course array reconciled to the canonical 25 units; advanced gene-regulation and plant-reproduction material retained within the matching units.
@@ -34,6 +37,7 @@ Run these checks on the release candidate in current desktop Chrome/Safari and m
 | Plant reproduction | Check alternation-of-generations flow, ploidy table, pollination and double fertilization | Terminology, ploidy and life-cycle stages are accurate | [ ] |
 | Gene regulation | Check operon, chromatin, DNA methylation, RNA regulation and bilingual glossary | Explanations distinguish prokaryotic and eukaryotic mechanisms | [ ] |
 | Digestion module | Use enzyme, nutrient-transport, intestinal-atlas, and hormone interactions in Unit 12 | Controls respond; explanations and labels match the selected state | [ ] |
+| Sourced anatomy images | Confirm all four Unit 12 external images load, have descriptive alt text and visible attribution | All four images render without broken-image placeholders | [ ] |
 | Quiz | Filter by topic, answer questions, and inspect explanations | Questions load; answer feedback and explanations are correct | [ ] |
 | Glossary | Search and filter terms | Results match the search and unit filters | [ ] |
 | Learning center | Open progress and concept-map views | All 25 units appear and links open the matching course unit | [ ] |

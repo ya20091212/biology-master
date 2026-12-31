@@ -135,6 +135,19 @@ try {
   await unitTwelveButton.click();
   const unitTitle = await page.locator("#reader h2").first().textContent();
   if (!unitTitle?.includes("消化與營養吸收")) throw new Error("Unit 12 did not open correctly: " + unitTitle);
+  const imageAudit = await page.locator("#reader .digestive-atlas img").evaluateAll(images =>
+    images.map(image => ({
+      src: image.getAttribute("src") || "",
+      alt: image.getAttribute("alt") || "",
+      sourceLink: image.closest("a")?.getAttribute("href") || ""
+    }))
+  );
+  if (imageAudit.length !== 4) throw new Error("Unit 12 must include four sourced anatomy images; found " + imageAudit.length);
+  for (const image of imageAudit) {
+    if (!image.src.startsWith("https://") || !image.alt.trim() || image.sourceLink !== image.src) {
+      throw new Error("Unit 12 image source/alt-text metadata is incomplete: " + JSON.stringify(image));
+    }
+  }
   if (!(await page.locator("#reader").evaluate(el => el.classList.contains("digestive-reader")))) {
     throw new Error("Digestive reader styling did not activate for Unit 12.");
   }

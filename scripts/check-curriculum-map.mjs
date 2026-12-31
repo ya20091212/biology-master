@@ -1,0 +1,49 @@
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+
+const curriculum = JSON.parse(fs.readFileSync('data/curriculum-map.json', 'utf8'));
+const html = fs.readFileSync('index.html', 'utf8');
+assert.equal(curriculum.schemaVersion, 1, 'Unsupported curriculum map schema');
+assert.ok(Array.isArray(curriculum.units) && curriculum.units.length > 0, 'Curriculum units are required');
+const chapterStart = html.indexOf('const chapters = [');
+assert.ok(chapterStart >= 0, 'Course chapter array was not found');
+const chapterEnd = html.indexOf('\\n];', chapterStart);
+assert.ok(chapterEnd > chapterStart, 'Course chapter array terminator was not found');
+const chapterSource = html.slice(chapterStart, chapterEnd);
+const chapters = [...chapterSource.matchAll(/\\{title:"([^"]+)",en:"([^"]+)",desc:"([^"]+)"/g)];
+assert.equal(curriculum.units.length, chapters.length, 'Curriculum map and course chapter counts differ');
+const unitIds = new Set();
+curriculum.units.forEach((unit, index) => {
+  assert.ok(unit.id && !unitIds.has(unit.id), 'Missing or duplicate unit id: ' + unit.id);
+  unitIds.add(unit.id);
+  assert.equal(unit.chapterIndex, index, 'Chapter index mismatch for ' + unit.id);
+  assert.equal(unit.title, chapters[index][1], 'Chinese title mismatch for ' + unit.id);
+  assert.equal(unit.titleEn, chapters[index][2], 'English title mismatch for ' + unit.id);
+  assert.equal(unit.scope, chapters[index][3], 'Scope mismatch for ' + unit.id);
+});
+const concepts = curriculum.concepts || [];
+const conceptIds = new Set();
+for (const concept of concepts) {
+  assert.ok(concept.id && !conceptIds.has(concept.id), 'Missing or duplicate concept id: ' + concept.id);
+  conceptIds.add(concept.id);
+  assert.ok(concept.label && concept.labelEn, 'Bilingual labels required for ' + concept.id);
+  for (const id of concept.unitIds || []) assert.ok(unitIds.has(id), 'Unknown unit ' + id + ' in ' + concept.id);
+}
+for (const concept of concepts) {
+  for (const prerequisite of concept.prerequisites || []) {
+    assert.ok(conceptIds.has(prerequisite), 'Unknown prerequisite ' + prerequisite + ' in ' + concept.id);
+    assert.notEqual(prerequisite, concept.id, 'A concept cannot require itself: ' + concept.id);
+  }
+}
+const visiting = new Set(), visited = new Set();
+function visit(id) {
+  if (visiting.has(id)) throw new Error('Prerequisite cycle detected at ' + id);
+  if (visited.has(id)) return;
+  visiting.add(id);
+  const node = concepts.find(item => item.id === id);
+  for (const prerequisite of node.prerequisites || []) visit(prerequisite);
+  visiting.delete(id);
+  visited.add(id);
+}
+for (const concept of concepts) visit(concept.id);
+console.log('Curriculum map validated:', curriculum.units.length, 'units,', concepts.length, 'concepts; bilingual chapter alignment and prerequisite graph are valid.');

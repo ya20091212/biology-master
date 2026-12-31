@@ -1,0 +1,324 @@
+{
+  "schemaVersion": 1,
+  "description": "Canonical bilingual curriculum index for future learning-path and concept-map features. Chapter content remains in index.html; this file adds stable IDs and explicit learning relationships.",
+  "units": [
+    {
+      "id": "unit-01",
+      "chapterIndex": 0,
+      "title": "生命科學與生物化學",
+      "titleEn": "Life Science & Biochemistry",
+      "scope": "生命特徵、科學方法、水與生物分子"
+    },
+    {
+      "id": "unit-02",
+      "chapterIndex": 1,
+      "title": "細胞學與胞器",
+      "titleEn": "Cell Biology & Organelles",
+      "scope": "細胞學說、原核與真核、胞器功能"
+    },
+    {
+      "id": "unit-03",
+      "chapterIndex": 2,
+      "title": "細胞膜與物質運輸",
+      "titleEn": "Cell Membranes & Transport",
+      "scope": "流動鑲嵌模型、擴散、滲透與主動運輸"
+    },
+    {
+      "id": "unit-04",
+      "chapterIndex": 3,
+      "title": "酵素、細胞呼吸與發酵",
+      "titleEn": "Enzymes, Cellular Respiration & Fermentation",
+      "scope": "酵素作用、糖解、有氧呼吸與無氧代謝"
+    },
+    {
+      "id": "unit-05",
+      "chapterIndex": 4,
+      "title": "光合作用與植物能量轉換",
+      "titleEn": "Photosynthesis",
+      "scope": "葉綠體、光反應、碳反應與環境因素"
+    },
+    {
+      "id": "unit-06",
+      "chapterIndex": 5,
+      "title": "細胞週期、分裂與生殖",
+      "titleEn": "Cell Cycle, Division & Reproduction",
+      "scope": "有絲分裂、減數分裂、配子與受精"
+    },
+    {
+      "id": "unit-07",
+      "chapterIndex": 6,
+      "title": "遺傳學與孟德爾定律",
+      "titleEn": "Genetics & Mendelian Inheritance",
+      "scope": "基因、等位基因、分離律、獨立分配與系譜"
+    },
+    {
+      "id": "unit-08",
+      "chapterIndex": 7,
+      "title": "分子生物學：DNA、RNA 與蛋白質",
+      "titleEn": "Molecular Biology",
+      "scope": "DNA 複製、轉錄、RNA 加工、轉譯與突變修復"
+    },
+    {
+      "id": "unit-09",
+      "chapterIndex": 8,
+      "title": "生物科技與基因工程",
+      "titleEn": "Biotechnology & Genetic Engineering",
+      "scope": "PCR、電泳、限制酶、重組 DNA 與基因編輯"
+    },
+    {
+      "id": "unit-10",
+      "chapterIndex": 9,
+      "title": "消化與營養吸收",
+      "titleEn": "Digestion & Nutrient Absorption",
+      "scope": "消化道、消化酵素、小腸吸收與肝胰功能"
+    },
+    {
+      "id": "unit-11",
+      "chapterIndex": 10,
+      "title": "呼吸與氣體交換",
+      "titleEn": "Respiration & Gas Exchange",
+      "scope": "呼吸道、肺泡、氣體分壓、血紅素與細胞呼吸區別"
+    },
+    {
+      "id": "unit-12",
+      "chapterIndex": 11,
+      "title": "循環系統與血液",
+      "titleEn": "Circulatory System & Blood",
+      "scope": "心臟構造、雙循環、血管、血液成分與凝血"
+    },
+    {
+      "id": "unit-13",
+      "chapterIndex": 12,
+      "title": "內分泌與體內恆定",
+      "titleEn": "Endocrine System & Homeostasis",
+      "scope": "激素、受器、負回饋、血糖與體溫調節"
+    },
+    {
+      "id": "unit-14",
+      "chapterIndex": 13,
+      "title": "排泄與滲透調節",
+      "titleEn": "Excretion & Osmoregulation",
+      "scope": "腎臟、腎元、尿液形成與水鹽平衡"
+    },
+    {
+      "id": "unit-15",
+      "chapterIndex": 14,
+      "title": "神經系統與感覺",
+      "titleEn": "Nervous System & Sensory Biology",
+      "scope": "神經元、動作電位、突觸、反射與感覺受器"
+    },
+    {
+      "id": "unit-16",
+      "chapterIndex": 15,
+      "title": "免疫系統與疾病防禦",
+      "titleEn": "Immune System",
+      "scope": "先天免疫、後天免疫、抗體、T 細胞與疫苗"
+    },
+    {
+      "id": "unit-17",
+      "chapterIndex": 16,
+      "title": "生殖、發育與生命史",
+      "titleEn": "Reproduction & Development",
+      "scope": "生殖方式、受精、胚胎發育與生殖策略"
+    },
+    {
+      "id": "unit-18",
+      "chapterIndex": 17,
+      "title": "植物構造與運輸",
+      "titleEn": "Plant Structure & Transport",
+      "scope": "植物組織、木質部、韌皮部、蒸散與氣孔"
+    },
+    {
+      "id": "unit-19",
+      "chapterIndex": 18,
+      "title": "植物生理與反應",
+      "titleEn": "Plant Physiology & Responses",
+      "scope": "植物激素、向性、光週期與開花"
+    },
+    {
+      "id": "unit-20",
+      "chapterIndex": 19,
+      "title": "演化與族群遺傳",
+      "titleEn": "Evolution & Population Genetics",
+      "scope": "天擇、突變、基因漂變、基因流與哈溫平衡"
+    },
+    {
+      "id": "unit-21",
+      "chapterIndex": 20,
+      "title": "生物多樣性與分類",
+      "titleEn": "Biodiversity & Classification",
+      "scope": "分類階層、系統發生、三域與植物動物演化"
+    },
+    {
+      "id": "unit-22",
+      "chapterIndex": 21,
+      "title": "生態學與環境",
+      "titleEn": "Ecology & Environment",
+      "scope": "族群、群集、生態系、能量流與物質循環"
+    },
+    {
+      "id": "unit-23",
+      "chapterIndex": 22,
+      "title": "實驗設計與科學探究",
+      "titleEn": "Experimental Design & Scientific Inquiry",
+      "scope": "變因、對照組、數據、統計與圖表判讀"
+    }
+  ],
+  "concepts": [
+    {
+      "id": "cell-structure",
+      "label": "細胞構造與胞器",
+      "labelEn": "Cell structure and organelles",
+      "unitIds": [
+        "unit-02"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "membrane-transport",
+      "label": "細胞膜與物質運輸",
+      "labelEn": "Membrane transport",
+      "unitIds": [
+        "unit-03"
+      ],
+      "prerequisites": [
+        "cell-structure"
+      ]
+    },
+    {
+      "id": "enzymes-metabolism",
+      "label": "酵素與代謝",
+      "labelEn": "Enzymes and metabolism",
+      "unitIds": [
+        "unit-04"
+      ],
+      "prerequisites": [
+        "cell-structure"
+      ]
+    },
+    {
+      "id": "cellular-respiration",
+      "label": "細胞呼吸與 ATP",
+      "labelEn": "Cellular respiration and ATP",
+      "unitIds": [
+        "unit-04"
+      ],
+      "prerequisites": [
+        "enzymes-metabolism",
+        "membrane-transport"
+      ]
+    },
+    {
+      "id": "photosynthesis",
+      "label": "光合作用與碳固定",
+      "labelEn": "Photosynthesis and carbon fixation",
+      "unitIds": [
+        "unit-05",
+        "unit-18"
+      ],
+      "prerequisites": [
+        "cell-structure",
+        "enzymes-metabolism"
+      ]
+    },
+    {
+      "id": "cell-division",
+      "label": "細胞分裂與染色體",
+      "labelEn": "Cell division and chromosomes",
+      "unitIds": [
+        "unit-06"
+      ],
+      "prerequisites": [
+        "cell-structure"
+      ]
+    },
+    {
+      "id": "inheritance",
+      "label": "孟德爾遺傳與基因型",
+      "labelEn": "Mendelian inheritance and genotype",
+      "unitIds": [
+        "unit-07"
+      ],
+      "prerequisites": [
+        "cell-division"
+      ]
+    },
+    {
+      "id": "molecular-genetics",
+      "label": "DNA、RNA 與基因表現",
+      "labelEn": "DNA, RNA and gene expression",
+      "unitIds": [
+        "unit-08",
+        "unit-09"
+      ],
+      "prerequisites": [
+        "cell-structure",
+        "inheritance"
+      ]
+    },
+    {
+      "id": "homeostasis",
+      "label": "體內恆定與回饋調節",
+      "labelEn": "Homeostasis and feedback regulation",
+      "unitIds": [
+        "unit-13",
+        "unit-14",
+        "unit-15"
+      ],
+      "prerequisites": [
+        "membrane-transport"
+      ]
+    },
+    {
+      "id": "organism-transport",
+      "label": "物質運輸與器官系統",
+      "labelEn": "Transport and organ systems",
+      "unitIds": [
+        "unit-10",
+        "unit-11",
+        "unit-12",
+        "unit-14",
+        "unit-18"
+      ],
+      "prerequisites": [
+        "cellular-respiration",
+        "membrane-transport"
+      ]
+    },
+    {
+      "id": "evolution",
+      "label": "演化與族群遺傳",
+      "labelEn": "Evolution and population genetics",
+      "unitIds": [
+        "unit-20",
+        "unit-21"
+      ],
+      "prerequisites": [
+        "inheritance",
+        "molecular-genetics"
+      ]
+    },
+    {
+      "id": "ecology",
+      "label": "生態系與能量流",
+      "labelEn": "Ecosystems and energy flow",
+      "unitIds": [
+        "unit-22"
+      ],
+      "prerequisites": [
+        "photosynthesis",
+        "cellular-respiration",
+        "evolution"
+      ]
+    },
+    {
+      "id": "scientific-inquiry",
+      "label": "實驗設計與證據推理",
+      "labelEn": "Experimental design and evidence-based reasoning",
+      "unitIds": [
+        "unit-23"
+      ],
+      "prerequisites": []
+    }
+  ]
+}

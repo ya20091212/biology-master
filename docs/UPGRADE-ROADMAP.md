@@ -38,7 +38,7 @@
 - Add versioned content validation and regression checks.
 
 ### Phase 3 — Learning experience
-- Improve learning progress, review flows, and question explanations.
+- Add explainable learning-path recommendations based on recorded mastery, quiz accuracy, and prerequisite gaps.\n- Improve learning progress, review flows, and question explanations.
 - Add bilingual terminology support and clearer learning objectives.
 - Expand interactive physiology and 3D learning only after reliability checks.
 

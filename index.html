@@ -703,6 +703,54 @@ body.bm-dark .bm-reader-progress,body.bm-dark #course .lesson-insight{background
   </div>
   <a class="bm-nav-home" href="#bm-home-menu" aria-label="回到首頁">↑</a>
 </nav>
+<style id="bm-exam-cram-style">
+.bm-exam-cram{background:#f2f3ed;padding:clamp(26px,5vw,66px) clamp(16px,5vw,72px)}
+.bm-exam-wrap{max-width:1240px;margin:auto}
+.bm-exam-heading{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:24px}
+.bm-exam-heading h2{font:600 clamp(28px,4vw,42px)/1.25 "Noto Serif TC",serif;margin:8px 0}
+.bm-exam-heading p,.bm-exam-unit-head p{color:#69776b;max-width:720px}
+.bm-exam-kpi{width:104px;height:104px;flex:0 0 auto;border:1px solid #d5ddcf;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#36533c}
+.bm-exam-kpi strong{font:600 38px/1 "DM Sans",sans-serif}.bm-exam-kpi span{font-size:9px;letter-spacing:.12em}
+.bm-exam-controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:15px;background:#fff;border:1px solid #e0e4dc;border-radius:12px;margin-bottom:17px}
+.bm-exam-controls label{font-size:12px;font-weight:700;color:#526253}
+.bm-exam-controls select{flex:1;min-width:240px;border:1px solid #dce2d8;border-radius:8px;padding:10px;background:#fbfcf9;color:#26382b}
+.bm-exam-layout{display:grid;grid-template-columns:minmax(230px,.72fr) minmax(0,1.8fr);gap:17px;align-items:start}
+.bm-exam-schedule,.bm-exam-content,.bm-exam-test{background:#fff;border:1px solid #e0e4dc;border-radius:13px;padding:clamp(16px,2.4vw,25px);min-width:0}
+.bm-exam-card-label{font:700 9px "DM Sans",sans-serif;letter-spacing:.14em;color:#83917d}
+.bm-exam-schedule h3,.bm-exam-test h3{font:600 21px "Noto Serif TC",serif;margin:9px 0 15px}
+.bm-exam-schedule ol{padding-left:22px;margin:0}.bm-exam-schedule li{padding:0 0 17px 4px;color:#4f5d51;font-size:12px;line-height:1.55}
+.bm-exam-schedule li b{display:block;color:#36543d;font:700 11px "DM Sans",sans-serif;margin-bottom:3px}
+.bm-exam-schedule li span{display:block}.bm-exam-note{border-top:1px solid #e7ebe3;padding-top:12px;color:#7c877b;font-size:11px;line-height:1.7}
+.bm-exam-unit-head{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:10px}
+.bm-exam-unit-head>div>span{font:700 9px "DM Sans",sans-serif;letter-spacing:.16em;color:#899783}
+.bm-exam-unit-head h3{font:600 clamp(21px,3vw,29px) "Noto Serif TC",serif;margin:6px 0}
+.bm-exam-unit-head p{font-size:12px;margin:0}
+.bm-exam-status{font-size:11px;color:#778476;padding:9px 0 13px}
+.bm-exam-concepts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:18px}
+.bm-exam-concept{border:1px solid #e4e9e1;border-radius:10px;padding:14px;background:#fbfcf9;min-width:0}
+.bm-exam-concept h4{font-size:14px;margin:0 0 7px;color:#2d4934}
+.bm-exam-concept p{font-size:12px;line-height:1.85;color:#4f5d51;margin:0 0 8px}
+.bm-exam-concept .trap{border-top:1px solid #e6ebe3;padding-top:8px;font-size:11px;color:#866c3e}
+.bm-exam-test{padding:17px;margin-top:5px}
+.bm-exam-test>p{font-size:12px;color:#7a8679}
+.bm-exam-question{padding:13px 0;border-top:1px solid #e8ece5}
+.bm-exam-question h4{font-size:13px;line-height:1.7;margin:0 0 9px}
+.bm-exam-option{display:flex;gap:9px;align-items:flex-start;width:100%;text-align:left;border:1px solid #e1e7de;background:#fff;border-radius:8px;padding:9px 11px;margin:5px 0;color:#3b4b3d;font-size:12px;cursor:pointer}
+.bm-exam-option:hover{background:#f5f8f2}.bm-exam-option.correct{border-color:#7da27a;background:#eff7ed}.bm-exam-option.incorrect{border-color:#c88a78;background:#fbf0ed}
+.bm-exam-explanation{font-size:11px;line-height:1.8;background:#f5f7f2;padding:10px;border-radius:7px;margin-top:8px;color:#526052}
+.bm-exam-test-actions{display:flex;align-items:center;gap:14px;margin-top:13px;flex-wrap:wrap}.bm-exam-test-actions span{font-size:12px;font-weight:700;color:#385a3d}
+.bm-teacher-analysis{margin-top:18px;padding:17px;border:1px solid #dfe6db;border-radius:11px;background:#f8faf6}
+.bm-teacher-analysis-head{display:flex;justify-content:space-between;gap:10px;color:#476348;font:700 10px "DM Sans",sans-serif;letter-spacing:.09em}
+.bm-teacher-analysis-head span{color:#84927e}
+.bm-teacher-analysis>p{font-size:12px;color:#687568;line-height:1.8}
+.bm-teacher-analysis-result{display:grid;gap:10px;margin-top:12px}
+.bm-teacher-analysis-result:empty{display:none}
+.bm-teacher-analysis-result article{background:#fff;border:1px solid #e2e8df;border-radius:9px;padding:12px}
+.bm-teacher-analysis-result h4{font-size:13px;margin:0 0 7px}
+.bm-teacher-analysis-result p,.bm-teacher-analysis-result li{font-size:12px;line-height:1.8;color:#536153}
+.bm-teacher-analysis-result .bm-ai-question-card{border-left:3px solid #8da17f}
+@media(max-width:760px){.bm-exam-layout{grid-template-columns:1fr}.bm-exam-heading{align-items:flex-start}.bm-exam-kpi{width:78px;height:78px}.bm-exam-kpi strong{font-size:30px}.bm-exam-unit-head{align-items:flex-start;flex-direction:column}.bm-exam-concepts{grid-template-columns:1fr}.bm-exam-controls select{min-width:100%}}
+</style>
 <section id="bm-home-menu" class="bm-home-menu bm-home-editorial">
   <header class="bm-masthead">
     <a class="bm-wordmark" href="#bm-home-menu" aria-label="Biology Master 首頁"><span class="bm-wordmark-symbol">B<span>M</span></span><span>BIOLOGY <i>MASTER</i></span></a>
@@ -3107,6 +3155,10 @@ timerStyle.textContent=`
 #bm-study-timer .bm-timer-switch button{flex:1;border:0;border-radius:8px;padding:8px;background:transparent;color:#758274;font-size:11px}
 #bm-study-timer .bm-timer-switch button.active{background:#e6eee2;color:#34543a;font-weight:700}
 #bm-study-timer .bm-timer-hint{text-align:center;color:#899589;font-size:10px;margin-top:11px}
+#bm-study-timer .bm-timer-custom{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+#bm-study-timer .bm-timer-custom label{display:flex;flex-direction:column;gap:4px;color:#728071;font-size:10px}
+#bm-study-timer .bm-timer-custom input{width:100%;min-width:0;border:1px solid #d8e0d5;border-radius:7px;padding:7px;background:#fff;color:#26382b;font:600 13px "DM Sans",sans-serif}
+
 body.bm-dark #bm-study-timer{background:rgba(29,43,33,.94);color:#e3ece1}
 @media(max-width:560px){#bm-study-timer{right:60px;bottom:12px;width:calc(100vw - 76px)}}
 `;
@@ -3114,16 +3166,21 @@ document.head.appendChild(timerStyle);
 const timerPanel=document.createElement("aside");timerPanel.id="bm-study-timer";timerPanel.setAttribute("aria-label","番茄鐘讀書計時器");
 timerPanel.innerHTML='<div class="bm-timer-head"><span>FOCUS TIMER · 番茄鐘</span><button class="bm-timer-close" type="button" aria-label="關閉計時器">×</button></div><div class="bm-timer-switch"><button type="button" data-mode="focus" class="active">專注 25 分鐘</button><button type="button" data-mode="break">休息 5 分鐘</button></div><div class="bm-timer-custom"><label>專注分鐘 <input id="bmTimerFocusMinutes" type="number" min="1" max="180" step="1" value="25"></label><label>休息分鐘 <input id="bmTimerBreakMinutes" type="number" min="1" max="60" step="1" value="5"></label></div><div class="bm-timer-mode" id="bmTimerModeLabel">專注時間 · 保持節奏</div><div class="bm-timer-time" id="bmTimerTime">25:00</div><div class="bm-timer-progress"><span id="bmTimerProgress"></span></div><div class="bm-timer-actions"><button class="primary" id="bmTimerStart" type="button">開始</button><button id="bmTimerReset" type="button">重設</button></div><div class="bm-timer-hint" id="bmTimerHint">完成一輪專注後，記得讓眼睛休息。</div>';
 document.body.appendChild(timerPanel);
-const timerButton=$("#bmStudyTimer"),timerTime=$("#bmTimerTime"),timerProgress=$("#bmTimerProgress"),timerStart=$("#bmTimerStart"),timerReset=$("#bmTimerReset"),timerModeLabel=$("#bmTimerModeLabel"),timerHint=$("#bmTimerHint");
-let timerMode="focus",timerDuration=25*60,timerRemaining=timerDuration,timerDeadline=0,timerInterval=null;
+const timerButton=$("#bmStudyTimer"),timerTime=$("#bmTimerTime"),timerProgress=$("#bmTimerProgress"),timerStart=$("#bmTimerStart"),timerReset=$("#bmTimerReset"),timerModeLabel=$("#bmTimerModeLabel"),timerHint=$("#bmTimerHint"),timerFocusInput=$("#bmTimerFocusMinutes"),timerBreakInput=$("#bmTimerBreakMinutes");
+let timerFocusMinutes=25,timerBreakMinutes=5;try{const saved=JSON.parse(localStorage.getItem("biology-master-timer-settings")||"{}");if(Number.isInteger(saved.focus)&&saved.focus>=1&&saved.focus<=180)timerFocusMinutes=saved.focus;if(Number.isInteger(saved.break)&&saved.break>=1&&saved.break<=60)timerBreakMinutes=saved.break;}catch(e){}
+timerFocusInput.value=timerFocusMinutes;timerBreakInput.value=timerBreakMinutes;
+let timerMode="focus",timerDuration=timerFocusMinutes*60,timerRemaining=timerDuration,timerDeadline=0,timerInterval=null;
 const fmtTimer=n=>String(Math.floor(n/60)).padStart(2,"0")+":"+String(n%60).padStart(2,"0");
-const renderTimer=()=>{timerTime.textContent=fmtTimer(timerRemaining);timerProgress.style.width=(timerRemaining/timerDuration*100)+"%";timerStart.textContent=timerInterval?"暫停":"開始";timerModeLabel.textContent=timerMode==="focus"?"專注時間 · 保持節奏":"休息時間 · 放鬆眼睛與肩頸";};
+const renderTimer=()=>{timerTime.textContent=fmtTimer(timerRemaining);timerProgress.style.width=(timerRemaining/timerDuration*100)+"%";timerStart.textContent=timerInterval?"暫停":"開始";timerModeLabel.textContent=timerMode==="focus"?"專注時間 · 自訂 "+timerFocusMinutes+" 分鐘":"休息時間 · 自訂 "+timerBreakMinutes+" 分鐘";};
 const stopTimer=()=>{if(timerInterval){clearInterval(timerInterval);timerInterval=null;}};
 const tickTimer=()=>{timerRemaining=Math.max(0,Math.ceil((timerDeadline-Date.now())/1000));if(timerRemaining<=0){stopTimer();timerHint.textContent=timerMode==="focus"?"專注完成！可以切換到 5 分鐘休息。":"休息結束！準備開始下一輪專注。";}renderTimer();};
 const resetTimer=()=>{stopTimer();timerRemaining=timerDuration;timerHint.textContent="完成一輪專注後，記得讓眼睛休息。";renderTimer();};
 timerButton.addEventListener("click",()=>timerPanel.classList.toggle("open"));
 timerPanel.querySelector(".bm-timer-close").addEventListener("click",()=>timerPanel.classList.remove("open"));
-timerPanel.querySelectorAll("[data-mode]").forEach(b=>b.addEventListener("click",()=>{timerMode=b.dataset.mode;timerDuration=(timerMode==="focus"?25:5)*60;timerPanel.querySelectorAll("[data-mode]").forEach(x=>x.classList.toggle("active",x===b));resetTimer();}));
+const updateTimerDuration=()=>{timerFocusMinutes=Math.max(1,Math.min(180,Math.round(Number(timerFocusInput.value)||25)));timerBreakMinutes=Math.max(1,Math.min(60,Math.round(Number(timerBreakInput.value)||5)));timerFocusInput.value=timerFocusMinutes;timerBreakInput.value=timerBreakMinutes;try{localStorage.setItem("biology-master-timer-settings",JSON.stringify({focus:timerFocusMinutes,break:timerBreakMinutes}));}catch(e){}timerPanel.querySelector('[data-mode="focus"]').textContent="專注 "+timerFocusMinutes+" 分鐘";timerPanel.querySelector('[data-mode="break"]').textContent="休息 "+timerBreakMinutes+" 分鐘";timerDuration=(timerMode==="focus"?timerFocusMinutes:timerBreakMinutes)*60;resetTimer();};
+timerFocusInput.addEventListener("change",updateTimerDuration);timerBreakInput.addEventListener("change",updateTimerDuration);
+timerPanel.querySelectorAll("[data-mode]").forEach(b=>b.addEventListener("click",()=>{timerMode=b.dataset.mode;timerPanel.querySelectorAll("[data-mode]").forEach(x=>x.classList.toggle("active",x===b));timerDuration=(timerMode==="focus"?timerFocusMinutes:timerBreakMinutes)*60;resetTimer();}));
+updateTimerDuration();
 timerStart.addEventListener("click",()=>{if(timerInterval){stopTimer();renderTimer();return;}if(timerRemaining<=0)timerRemaining=timerDuration;timerDeadline=Date.now()+timerRemaining*1000;timerInterval=setInterval(tickTimer,250);renderTimer();});
 timerReset.addEventListener("click",resetTimer);
 renderTimer();
@@ -3161,7 +3218,7 @@ let memoSaveTimer;
 memoText.addEventListener("input",()=>{clearTimeout(memoSaveTimer);memoStatus.textContent="正在儲存…";memoSaveTimer=setTimeout(()=>{try{localStorage.setItem("biology-master-quick-note",memoText.value);memoStatus.textContent="已自動儲存於此裝置"}catch(e){memoStatus.textContent="儲存失敗：瀏覽器空間不足"}},180);});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&memo.classList.contains("open"))closeMemo();});
 
-$("#bmFocus").addEventListener("click",()=>{body.classList.toggle("bm-focus");$("#bmFocus").textContent=body.classList.contains("bm-focus")?"⊞":"◫";if(body.classList.contains("bm-focus"))$("#course").scrollIntoView({behavior:"smooth"})});
+$("#bmExamQuickOpen").addEventListener("click",()=>document.querySelector('a[href="#bm-exam-cram"]')?.click());
 $("#bmTop").addEventListener("click",()=>window.scrollTo({top:0,behavior:"smooth"}));
 function updateProgress(){const max=document.documentElement.scrollHeight-innerHeight;progress.style.width=(max>0?Math.min(100,scrollY/max*100):0)+"%"}
 addEventListener("scroll",updateProgress,{passive:true});addEventListener("resize",updateProgress);updateProgress();
@@ -3172,7 +3229,7 @@ const commands=[
 {label:"英文題庫｜Question Bank",detail:"開始英文生物練習",run:()=>$("#quiz").scrollIntoView({behavior:"smooth"})},
 {label:"英文術語庫｜Glossary",detail:"搜尋與複習術語",run:()=>$("#glossary").scrollIntoView({behavior:"smooth"})},
 {label:"深色模式｜Dark Mode",detail:"切換介面主題",run:()=>$("#bmTheme").click()},
-{label:"專注閱讀｜Focus Mode",detail:"隱藏其他區塊",run:()=>$("#bmFocus").click()},
+{label:"考前重整｜Exam Cram",detail:"開啟 25 個單元的考前複習與測驗",run:()=>$("#bmExamQuickOpen").click()},
 {label:"回到頂端｜Back to top",detail:"返回首頁",run:()=>window.scrollTo({top:0,behavior:"smooth"})}
 ];
 function drawCommands(q=""){const filtered=commands.filter(c=>(c.label+" "+c.detail).toLowerCase().includes(q.toLowerCase()));list.innerHTML="";filtered.forEach((c,i)=>{const b=document.createElement("button");b.className="bm-command-item";b.type="button";b.innerHTML="<span></span><span></span>";b.children[0].textContent=c.label;b.children[1].textContent=c.detail;b.addEventListener("click",()=>{close();c.run()});list.appendChild(b)});if(!filtered.length){const p=document.createElement("p");p.textContent="沒有符合的功能。試試「課程」、「題庫」或「圖鑑」。";p.style.padding="12px";list.appendChild(p)}}

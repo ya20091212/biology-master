@@ -3851,7 +3851,8 @@ body.bm-dark .bm-lc-wrong-item strong,body.bm-dark .bm-lc-wrong-item p{color:#d1
     if([ "bm-home-menu",...ids ].includes(id))a.addEventListener("click",e=>{e.preventDefault();show(id)});
   });
   const initial=location.hash.slice(1);
-  show(ids.includes(initial)?initial:"bm-home-menu");
+  const requestedUnit=new URLSearchParams(location.search).get("unit");
+  show(ids.includes(initial)?initial:(requestedUnit?"course":"bm-home-menu"));
 })();
 </script>
 <script src="assets/study-workbench.js?v=20261231-importfirst6"></script>

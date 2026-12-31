@@ -119,6 +119,24 @@ try {
   await page.waitForFunction(() => document.querySelector("#course")?.classList.contains("bm-panel-active"));
   if (!page.url().endsWith("#course")) throw new Error("Homepage course CTA did not navigate to the course panel.");
 
+  // Open every course unit once so the smoke test catches empty or broken lesson renders,
+  // not only a correct chapter count and the representative Unit 10 lesson.
+  for (let unitIndex = 0; unitIndex < unitCount; unitIndex += 1) {
+    const unitButton = page.locator("#chapterList .chapter").nth(unitIndex);
+    const unitLabel = (await unitButton.innerText()).trim();
+    await unitButton.scrollIntoViewIfNeeded();
+    await unitButton.click();
+    await page.waitForFunction(() =>
+      Boolean(document.querySelector("#reader h2")?.textContent?.trim())
+    );
+    const renderedTitle = (await page.locator("#reader h2").first().innerText()).trim();
+    const renderedContent = (await page.locator("#reader").innerText()).trim();
+    if (!renderedTitle || renderedContent.length < 50) {
+      throw new Error("Course unit did not render usable lesson content: " +
+        (unitLabel || "unit " + (unitIndex + 1)) + " / " + renderedTitle);
+    }
+  }
+
   const unitTenButton = page.locator("#chapterList .chapter").nth(9);
   await unitTenButton.scrollIntoViewIfNeeded();
   await unitTenButton.click();

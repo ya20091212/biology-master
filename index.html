@@ -3727,8 +3727,8 @@ body.bm-dark .bm-lc-wrong-item strong,body.bm-dark .bm-lc-wrong-item p{color:#d1
    select.value=String(Math.max(0,Math.min(4,Number(data.mastery[i]||0))));
    select.addEventListener("change",()=>{data.mastery[i]=Number(select.value);save();drawOverview();renderLearningPath()});
    const open=document.createElement("a");open.className="bm-lc-open-unit";open.href="?unit="+(i+1)+"#course";open.textContent="進入課程 ↗";open.setAttribute("aria-label","直接開啟第 "+(i+1)+" 單元："+name);
-   const goToUnit=event=>{event.preventDefault();const target=new URL(location.href);target.searchParams.set("unit",String(i+1));target.hash="course";location.assign(target.href);};
-   label.addEventListener("click",goToUnit);open.addEventListener("click",goToUnit);
+   const goToUnit=event=>{event.preventDefault();const target=new URL(window.location.href);target.searchParams.set("unit",String(i+1));target.hash="course";window.__bmLastUnitNavigation=target.href;window.location.assign(target.href);};
+   label.addEventListener("click",goToUnit,true);open.addEventListener("click",goToUnit,true);
    row.append(num,label,select,open);host.append(row);
   });
  }

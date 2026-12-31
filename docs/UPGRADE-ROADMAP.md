@@ -2,7 +2,7 @@
 
 ## Upgrade principles
 
-1. Preserve the existing 25 curriculum units and all current question-bank content.
+1. Preserve the existing 23 curriculum units and all current question-bank content.
 2. Keep the current GitHub Pages deployment working throughout the migration.
 3. Make changes in small, reviewable commits on `upgrade/v5-foundation`; do not overwrite `main` during the audit.
 4. Separate content, interface, and interactive learning logic gradually rather than attempting a risky one-step rewrite.
@@ -21,10 +21,12 @@
 ### Phase 0 — Baseline and safety
 - Record the current production branch and preserve it unchanged.
 - Map script/style dependencies and key DOM IDs.
-- Check that all 25 units, quiz questions, glossary, study desk, AI endpoint settings, physiology lab, and 3D model controls remain reachable.
+- Check that all 23 units, quiz questions, glossary, study desk, AI endpoint settings, physiology lab, and 3D model controls remain reachable.
 - Identify external libraries, model assets, API assumptions, and licensing records.
 
-### Phase 1 — Reliability and accessibility
+### Phase 1 — Reliability, accessibility, and international UI
+- Establish a consistent design system for navigation, course reading, assessments, study tools, and responsive layouts.
+- Use international biology-learning platforms as pedagogical references while preserving original Biology Master content and identity.
 - Fix verified broken links, runtime errors, and inconsistent UI states.
 - Improve semantic landmarks, keyboard navigation, focus visibility, labels, and status announcements.
 - Review mobile layouts, reduced-motion behavior, contrast, and loading/error states.

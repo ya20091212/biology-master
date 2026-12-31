@@ -150,24 +150,27 @@ body.bm-dark #bm-study-desk .bm-study-status{background:#253329;color:#dce7d9;bo
   <article class="bm-study-card">
     <h3>① 匯入教材</h3>
     <p>支援 PDF、Word（DOCX）、PowerPoint（PPTX）、TXT／Markdown。檔案在你的瀏覽器本機處理。</p>
-    <label class="bm-study-label">選擇教材檔案</label>
-    <input id="bmStudyFiles" type="file" multiple accept=".pdf,.docx,.pptx,.txt,.md,text/plain,application/pdf">
-    <button class="btn" id="bmStudyImport" type="button">匯入並擷取文字</button>
-    <label class="bm-study-label">照片／截圖 OCR</label>
-    <input id="bmStudyImages" type="file" multiple accept="image/*">
-    <button class="btn alt" id="bmStudyOCR" type="button">辨識圖片文字</button>
-    <p class="bm-study-tip">掃描 PDF 若沒有文字層，請將頁面另存圖片後使用 OCR。OCR 結果請校對生物專有名詞、公式與上下標。</p>
+    <label class="bm-study-label">教材檔案｜PDF・DOCX・PPTX・TXT・MD</label>
+    <label class="bm-import-drop" for="bmStudyFiles"><span class="bm-import-symbol">＋</span><strong>選取教材檔案</strong><small>可一次匯入多份教材，支援拖放</small><input id="bmStudyFiles" type="file" multiple accept=".pdf,.docx,.pptx,.txt,.md,text/plain,application/pdf"></label>
+    <button class="btn" id="bmStudyImport" type="button">匯入教材並建立索引</button>
+    <label class="bm-study-label">課堂照片／掃描頁面</label>
+    <label class="bm-import-drop bm-import-drop-compact" for="bmStudyImages"><span class="bm-import-symbol">↥</span><strong>匯入圖片進行文字辨識</strong><small>JPG・PNG・WebP</small><input id="bmStudyImages" type="file" multiple accept="image/*"></label>
+    <p class="bm-study-tip">掃描頁面會使用 OCR 辨識；生物專有名詞、公式與上下標仍建議校對。</p>
     <div id="bmStudyStatus" class="bm-study-status" role="status">尚未匯入教材。</div>
   </article>
   <article class="bm-study-card">
-    <h3>② 整理成複習筆記</h3>
-    <label class="bm-study-label" for="bmStudyTitle">筆記標題</label>
+    <h3>② 我的筆記庫</h3>
+    <p>直接匯入既有筆記或教材，系統讀取內容後建立可編輯的複習稿。不需要複製貼上文字。</p>
+    <label class="bm-import-drop" for="bmStudyNoteFiles"><span class="bm-import-symbol">＋</span><strong>匯入既有筆記</strong><small>PDF・Word・PowerPoint・TXT・Markdown</small><input id="bmStudyNoteFiles" type="file" multiple accept=".pdf,.docx,.pptx,.txt,.md,text/plain,application/pdf"></label>
+    <button class="btn" id="bmStudyImportNotes" type="button">匯入到我的筆記庫</button>
+    <div id="bmStudyLibrary" class="bm-study-library"><span class="bm-library-empty">尚未匯入筆記。匯入後會列在這裡。</span></div>
+    <label class="bm-study-label" for="bmStudyTitle">筆記名稱</label>
     <input id="bmStudyTitle" type="text" value="我的生物複習筆記">
-    <label class="bm-study-label" for="bmStudySource">教材擷取文字／可直接貼上</label>
-    <textarea id="bmStudySource" rows="9" placeholder="匯入檔案後，文字會出現在這裡；也可以直接貼上課堂筆記……"></textarea>
-    <button class="btn" id="bmStudyMakeNotes" type="button">整理筆記草稿</button>
-    <label class="bm-study-label" for="bmStudyNote">可編輯筆記內容</label>
-    <textarea id="bmStudyNote" rows="8" placeholder="整理後的筆記會放在這裡，可自行修正與補充。"></textarea>
+    <label class="bm-study-label" for="bmStudySource">教材內容（由匯入檔案讀取）</label>
+    <textarea id="bmStudySource" rows="5" readonly placeholder="請先匯入教材或筆記檔案。"></textarea>
+    <button class="btn" id="bmStudyMakeNotes" type="button">整理匯入內容</button>
+    <label class="bm-study-label" for="bmStudyNote">整理後的筆記</label>
+    <textarea id="bmStudyNote" rows="8" placeholder="匯入並整理後，筆記會顯示在這裡。"></textarea>
     <button class="btn alt" id="bmStudyExportNotes" type="button">匯出筆記 PDF</button>
   </article>
   <article class="bm-study-card bm-study-question-card">

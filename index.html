@@ -3679,8 +3679,8 @@ body.bm-dark .bm-lc-wrong-item strong,body.bm-dark .bm-lc-wrong-item p{color:#d1
  window.BMLearningQuestions=questions;
  const unitFilter=$("bmLcUnitFilter"),questionCount=$("bmLcQuestionCount");
  units.forEach((name,index)=>{const option=document.createElement("option");option.value=String(index);option.textContent=name;unitFilter.appendChild(option);});
- unitFilter.value="11";
- const updateQuestionCount=()=>{const selected=unitFilter.value;const count=questions.filter(q=>selected==="all"||q.unit===Number(selected)).length;questionCount.textContent=selected==="all"?"全題庫："+count+" 題（25 個單元）":"本單元："+count+" 題／目標 100 題"+(count<100?" · 尚未補齊":" · 已達標");};
+ unitFilter.value="all";
+ const updateQuestionCount=()=>{const selected=unitFilter.value;const counts=units.map((_,i)=>questions.filter(q=>q.unit===i).length);unitFilter.options[0].textContent="全部單元混合 · "+questions.length+" 題";counts.forEach((count,i)=>{unitFilter.options[i+1].textContent=units[i]+" · "+count+"/100 題";});const count=selected==="all"?questions.length:counts[Number(selected)]||0;questionCount.textContent=selected==="all"?"全題庫："+count+" 題（25 個單元）":"本單元："+count+" 題／目標 100 題"+(count<100?" · 尚未補齊":" · 已達標");};
  unitFilter.addEventListener("change",updateQuestionCount);updateQuestionCount();
  const KEY="bm-learning-center-v5";
  const remapUnitIndexes=source=>Object.fromEntries(Object.entries(source||{}).map(([key,value])=>{const n=Number(key),numeric=Number.isInteger(n)&&String(n)===key;return [numeric?(n<8?n:n+2):key,value]}));

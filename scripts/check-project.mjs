@@ -131,6 +131,9 @@ assert.match(html, /bm-advanced-learning/, 'Advanced learning disclosure panel m
 assert.match(html, /OPTIONAL ADVANCED STUDY/, 'Advanced content must remain optional and separate from the high-school core');
 assert.match(html, /BIOLOGY OLYMPIAD/, 'Olympiad-specific content label must be present');
 assert.match(html, /BEYOND HIGH SCHOOL/, 'Super-curriculum content label must be present');
+assert.equal((html.match(/"track":"超修延伸"/g)||[]).length, 25, 'Every high-school unit must have a dedicated super-curriculum extension');
+assert.equal((html.match(/"track":"生物奧林匹亞"/g)||[]).length, 25, 'Every high-school unit must have a dedicated Biology Olympiad extension');
+
 console.log('Optional super-curriculum and Olympiad extensions detected across', advancedUnitAssignments.length, 'units.');
 assert.match(html, /const coreExtensionQuestions=\[/, 'Balanced high-school diagnostic extension bank must be present');
 assert.match(html, /coreExtensionQuestions.length!==75/, 'The balanced high-school extension bank must validate its expected 75 questions');

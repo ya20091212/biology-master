@@ -77,22 +77,18 @@ try {
   if (!(await advancedPanel.innerText()).includes("生物奧林匹亞")) throw new Error("Advanced extension panel is missing its Olympiad content label.");
 
   // Verify that every learning-center unit is a real course entry, not a decorative tile.
-  const learningContext = await browser.newContext({ viewport: { width: 1280, height: 900 } });
-  const learningPage = await learningContext.newPage();
-  await learningPage.goto("http://127.0.0.1:4173/", { waitUntil: "networkidle" });
-  await learningPage.waitForSelector("#bm-learning-center", { state: "attached", timeout: 12000 });
-  await learningPage.locator("#bm-learning-center").scrollIntoViewIfNeeded();
-  await learningPage.waitForFunction(() => document.querySelectorAll("#bmLcUnits a.bm-lc-open-unit").length === 25);
-  const learningEntries = await learningPage.locator("#bmLcUnits a.bm-lc-open-unit").evaluateAll(links =>
+  await page.locator("#bm-learning-center").scrollIntoViewIfNeeded();
+  await page.waitForFunction(() => document.querySelectorAll("#bmLcUnits a.bm-lc-open-unit").length === 25);
+  const learningEntries = await page.locator("#bmLcUnits a.bm-lc-open-unit").evaluateAll(links =>
     links.map(link => ({ href: link.getAttribute("href"), label: link.textContent.trim(), aria: link.getAttribute("aria-label") }))
   );
   if (learningEntries.length !== 25 || learningEntries.some((entry, index) =>
     !entry.href.includes("unit=" + (index + 1)) || !entry.aria || !entry.label.includes("進入課程")
   )) throw new Error("Learning center must provide 25 direct, correctly indexed course entries: " + JSON.stringify(learningEntries));
-  await learningPage.locator('#bmLcUnits a.bm-lc-open-unit[href*="unit=12"]').click();
-  await learningPage.waitForFunction(() => new URLSearchParams(location.search).get("unit") === "12");
-  await learningPage.waitForSelector("#course");
-  const directCourse = await learningPage.evaluate(() => ({
+  await page.locator('#bmLcUnits a.bm-lc-open-unit[href*="unit=12"]').click();
+  await page.waitForFunction(() => new URLSearchParams(location.search).get("unit") === "12");
+  await page.waitForSelector("#course");
+  const directCourse = await page.evaluate(() => ({
     unit: new URLSearchParams(location.search).get("unit"),
     reader: document.querySelector("#reader")?.innerText?.slice(0, 500) || "",
     heading: document.querySelector("#course")?.innerText?.slice(0, 200) || ""
@@ -100,8 +96,8 @@ try {
   if (directCourse.unit !== "12" || !/消化與營養吸收/.test(directCourse.reader + directCourse.heading)) {
     throw new Error("Learning-center entry did not open the selected course unit: " + JSON.stringify(directCourse));
   }
-  await learningContext.close();
-
+  await page.goto("http://127.0.0.1:4173/", { waitUntil: "networkidle" });
+  await page.waitForSelector("#bm-home-menu.bm-home-editorial.bm-panel-active");
   await page.screenshot({ path: screenshotDir + "/homepage-desktop.png", fullPage: true });
 
   await page.locator('#bm-home-menu a.bm-home-tile[href="#bm-exam-cram"]').click();

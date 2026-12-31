@@ -699,7 +699,7 @@ body.bm-dark .bm-reader-progress,body.bm-dark #course .lesson-insight{background
 <nav class="bm-global-nav" aria-label="主要導覽">
   <a class="bm-nav-brand" href="#bm-home-menu"><span>BM</span> BIOLOGY MASTER</a>
   <div class="bm-nav-links">
-    <a href="#bm-study-desk">工作台</a><a href="#course">課程</a><a href="#quiz">題庫</a><a href="#glossary">術語庫</a><a href="#bm-learning-center">學習中心</a><a href="#bm4-lab">實驗室</a>
+    <a href="#bm-study-desk">工作台</a><a href="#bm-exam-cram">考前重整</a><a href="#course">課程</a><a href="#quiz">題庫</a><a href="#glossary">術語庫</a><a href="#bm-learning-center">學習中心</a><a href="#bm4-lab">實驗室</a>
   </div>
   <a class="bm-nav-home" href="#bm-home-menu" aria-label="回到首頁">↑</a>
 </nav>
@@ -775,6 +775,7 @@ body.bm-dark .bm-reader-progress,body.bm-dark #course .lesson-insight{background
   <div class="bm-home-grid">
     <a class="bm-home-tile bm-home-feature" href="#course"><span class="bm-home-no">01 / CURRICULUM</span><span class="bm-home-title">高中生物完整課程</span><span class="bm-home-desc">以 25 個核心單元建立完整知識架構，從細胞與遺傳延伸至人體、生態與演化。</span><span class="bm-home-arrow">↗</span></a>
     <a class="bm-home-tile" href="#bm-study-desk"><span class="bm-home-no">02 / WORKSPACE</span><span class="bm-home-title">學習工作台</span><span class="bm-home-desc">匯入教材、整理筆記、建立練習卷與匯出 PDF。</span><span class="bm-home-arrow">↗</span></a>
+    <a class="bm-home-tile bm-home-feature" href="#bm-exam-cram"><span class="bm-home-no">03 / EXAM INTELLIGENCE</span><span class="bm-home-title">考前重整中心</span><span class="bm-home-desc">25 個單元各自的 60 分鐘衝刺複習、重點整理與單元測驗。</span><span class="bm-home-arrow">↗</span></a>
     <a class="bm-home-tile" href="#quiz"><span class="bm-home-no">03 / PRACTICE</span><span class="bm-home-title">英文題庫</span><span class="bm-home-desc">英文題幹、圖表判讀與逐題解析。</span><span class="bm-home-arrow">↗</span></a>
     <a class="bm-home-tile" href="#glossary"><span class="bm-home-no">04 / GLOSSARY</span><span class="bm-home-title">專業術語庫</span><span class="bm-home-desc">中英對照、搜尋與單元分類。</span><span class="bm-home-arrow">↗</span></a>
     <a class="bm-home-tile" href="#bm-learning-center"><span class="bm-home-no">05 / LEARNING CENTER</span><span class="bm-home-title">個人學習中心</span><span class="bm-home-desc">雙語單字卡、學習進度追蹤與資料備份。</span><span class="bm-home-arrow">↗</span></a>
@@ -786,6 +787,27 @@ body.bm-dark .bm-reader-progress,body.bm-dark #course .lesson-insight{background
     <div class="bm-principle"><span class="bm-principle-no">03</span><div><strong>Practice actively</strong><small>透過測驗與複習檢驗理解</small></div></div>
   </div>
   <div class="bm-home-footer"><span>FIELD NOTES · BIOLOGY MASTER</span><span>BUILT FOR CURIOUS MINDS · ZH / EN</span></div>
+</section>
+
+<section class="section bm-exam-cram" id="bm-exam-cram">
+  <div class="bm-exam-wrap">
+    <div class="bm-exam-heading">
+      <div><div class="eyebrow">EXAM INTELLIGENCE · 25 UNITS</div><h2>考前重整中心</h2><p>每個單元一份 60 分鐘快速複習路線。先抓核心概念，再確認易錯點，最後用測驗檢查理解。</p></div>
+      <div class="bm-exam-kpi"><strong>60</strong><span>MIN / UNIT</span></div>
+    </div>
+    <div class="bm-exam-controls"><label for="bmExamUnit">選擇單元｜Select unit</label><select id="bmExamUnit"></select><button class="btn" id="bmExamOpenCourse" type="button">開啟完整課程</button></div>
+    <div class="bm-exam-layout">
+      <aside class="bm-exam-schedule"><div class="bm-exam-card-label">60-MINUTE REVISION PLAN</div><h3>一小時複習配置</h3>
+        <ol><li><b>00–10 min</b><span>快速掃描架構與學習目標</span></li><li><b>10–25 min</b><span>複習前半核心概念與機制</span></li><li><b>25–40 min</b><span>複習後半概念與易錯比較</span></li><li><b>40–50 min</b><span>遮住筆記，主動回想與口述</span></li><li><b>50–60 min</b><span>完成測驗，記錄不熟悉的觀念</span></li></ol>
+        <p class="bm-exam-note">這是每單元的建議節奏，不是倒數限制；可依單元難度自行調整。</p>
+      </aside>
+      <div class="bm-exam-content">
+        <div class="bm-exam-unit-head"><div><span id="bmExamUnitNumber">UNIT 01</span><h3 id="bmExamUnitTitle">載入單元中…</h3><p id="bmExamUnitEn"></p></div><button class="btn alt" id="bmExamGenerate" type="button">AI 生成本單元 10 題測驗</button></div>
+        <div class="bm-exam-status" id="bmExamStatus" role="status">正在整理本單元重點…</div><div class="bm-exam-concepts" id="bmExamConcepts"></div>
+        <section class="bm-exam-test" aria-labelledby="bmExamTestTitle"><div class="bm-exam-card-label">UNIT ASSESSMENT</div><h3 id="bmExamTestTitle">本單元測驗</h3><p id="bmExamTestIntro">先選擇單元，查看可用題目。</p><div id="bmExamQuestions"></div><div class="bm-exam-test-actions"><button class="btn alt" id="bmExamRetry" type="button">重新作答</button><span id="bmExamScore" aria-live="polite"></span></div></section>
+      </div>
+    </div>
+  </div>
 </section>
 
 <section class="section" id="bm-study-desk">
@@ -817,6 +839,13 @@ body.bm-dark .bm-reader-progress,body.bm-dark #course .lesson-insight{background
     <label class="bm-study-label" for="bmStudyNote">整理後的筆記</label>
     <textarea id="bmStudyNote" rows="8" placeholder="匯入並整理後，筆記會顯示在這裡。"></textarea>
     <button class="btn alt" id="bmStudyExportNotes" type="button">匯出筆記 PDF</button>
+    <div class="bm-teacher-analysis">
+      <div class="bm-teacher-analysis-head"><strong>TEACHER NOTE INTELLIGENCE</strong><span>AI · 考點分析</span></div>
+      <p>分析匯入的老師筆記，整理高頻觀念、重複強調的比較與因果關係，再產生貼近筆記風格的原創練習題。</p>
+      <button class="btn" id="bmTeacherAnalyze" type="button">分析老師筆記並生成仿考題</button>
+      <div id="bmTeacherAnalysisStatus" class="bm-study-status" role="status">請先匯入筆記，並設定 Gemini Worker 連線。</div>
+      <div id="bmTeacherAnalysisResult" class="bm-teacher-analysis-result" aria-live="polite"></div>
+    </div>
   </article>
   <article class="bm-study-card bm-study-question-card">
     <h3>③ 建立已審核練習題</h3>
@@ -3049,7 +3078,7 @@ body.bm-dark .atlas-stage svg .hotspot text{fill:#eef5eb}
 <div class="bm-tools" aria-label="快速工具">
 <button class="bm-tool" id="bmCommandOpen" title="快速搜尋 (⌘/Ctrl + K)" aria-label="開啟快速搜尋">⌕</button>
 <button class="bm-tool" id="bmStudyTimer" title="番茄鐘讀書計時器" aria-label="開啟讀書計時器">◷<small>計時</small></button>
-<button class="bm-tool" id="bmFocus" title="專注閱讀模式" aria-label="切換專注閱讀">◫</button>
+<button class="bm-tool" id="bmExamQuickOpen" title="考前重整中心" aria-label="開啟考前重整中心">⌁<small>考前</small></button>
 <button class="bm-tool" id="bmTop" title="回到頂端" aria-label="回到頂端">↑</button>
 <button class="bm-tool" id="bmNotabilityExport" title="開啟即時備忘錄" aria-label="開啟即時備忘錄">✎<small>筆記</small></button>
 </div>
@@ -3083,7 +3112,7 @@ body.bm-dark #bm-study-timer{background:rgba(29,43,33,.94);color:#e3ece1}
 `;
 document.head.appendChild(timerStyle);
 const timerPanel=document.createElement("aside");timerPanel.id="bm-study-timer";timerPanel.setAttribute("aria-label","番茄鐘讀書計時器");
-timerPanel.innerHTML='<div class="bm-timer-head"><span>FOCUS TIMER · 番茄鐘</span><button class="bm-timer-close" type="button" aria-label="關閉計時器">×</button></div><div class="bm-timer-switch"><button type="button" data-mode="focus" class="active">專注 25 分鐘</button><button type="button" data-mode="break">休息 5 分鐘</button></div><div class="bm-timer-mode" id="bmTimerModeLabel">專注時間 · 保持節奏</div><div class="bm-timer-time" id="bmTimerTime">25:00</div><div class="bm-timer-progress"><span id="bmTimerProgress"></span></div><div class="bm-timer-actions"><button class="primary" id="bmTimerStart" type="button">開始</button><button id="bmTimerReset" type="button">重設</button></div><div class="bm-timer-hint" id="bmTimerHint">完成一輪專注後，記得讓眼睛休息。</div>';
+timerPanel.innerHTML='<div class="bm-timer-head"><span>FOCUS TIMER · 番茄鐘</span><button class="bm-timer-close" type="button" aria-label="關閉計時器">×</button></div><div class="bm-timer-switch"><button type="button" data-mode="focus" class="active">專注 25 分鐘</button><button type="button" data-mode="break">休息 5 分鐘</button></div><div class="bm-timer-custom"><label>專注分鐘 <input id="bmTimerFocusMinutes" type="number" min="1" max="180" step="1" value="25"></label><label>休息分鐘 <input id="bmTimerBreakMinutes" type="number" min="1" max="60" step="1" value="5"></label></div><div class="bm-timer-mode" id="bmTimerModeLabel">專注時間 · 保持節奏</div><div class="bm-timer-time" id="bmTimerTime">25:00</div><div class="bm-timer-progress"><span id="bmTimerProgress"></span></div><div class="bm-timer-actions"><button class="primary" id="bmTimerStart" type="button">開始</button><button id="bmTimerReset" type="button">重設</button></div><div class="bm-timer-hint" id="bmTimerHint">完成一輪專注後，記得讓眼睛休息。</div>';
 document.body.appendChild(timerPanel);
 const timerButton=$("#bmStudyTimer"),timerTime=$("#bmTimerTime"),timerProgress=$("#bmTimerProgress"),timerStart=$("#bmTimerStart"),timerReset=$("#bmTimerReset"),timerModeLabel=$("#bmTimerModeLabel"),timerHint=$("#bmTimerHint");
 let timerMode="focus",timerDuration=25*60,timerRemaining=timerDuration,timerDeadline=0,timerInterval=null;
@@ -3544,7 +3573,7 @@ body.bm-dark .bm-lc-wrong-item strong,body.bm-dark .bm-lc-wrong-item p{color:#d1
 
 <script>
 (function(){
-  const ids=["bm-study-desk","course","quiz","glossary","bm4-lab","bm-learning-center"];
+  const ids=["bm-study-desk","bm-exam-cram","course","quiz","glossary","bm4-lab","bm-learning-center"];
   const menu=document.getElementById("bm-home-menu");
   const panels=ids.map(id=>document.getElementById(id)).filter(Boolean);
   if(!menu||panels.length!==ids.length)return;

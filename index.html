@@ -3449,6 +3449,7 @@ if("IntersectionObserver" in window){const io=new IntersectionObserver(entries=>
 .bm-lc-units{display:grid;grid-template-columns:1fr;gap:7px;margin-top:13px;max-height:450px;overflow:auto;padding-right:3px}
 .bm-lc-unit{display:grid;grid-template-columns:30px minmax(0,1fr) minmax(112px,135px) auto;align-items:center;gap:9px;padding:8px 10px;border:1px solid #e5e3d9;background:#f8f7f2;font-size:12px}.bm-lc-open-unit{display:inline-flex;align-items:center;justify-content:center;min-height:32px;padding:5px 9px;border:1px solid #d5ddcf;background:#eef1e9;color:#354d3a;text-decoration:none;font-size:11px;white-space:nowrap;transition:background .15s,border-color .15s}.bm-lc-open-unit:hover{background:#e0e8da;border-color:#aebca5}.bm-lc-open-unit:focus-visible{outline:3px solid #a9b99c;outline-offset:3px}
 .bm-lc-unit .num{font-size:10px;color:#899084;letter-spacing:.05em}
+.bm-lc-unit-title-link{color:#334b38;text-decoration:none;font-weight:650}.bm-lc-unit-title-link:hover{text-decoration:underline;text-underline-offset:3px}.bm-lc-unit-title-link:focus-visible{outline:3px solid #a9b99c;outline-offset:2px}
 .bm-lc-unit .name{line-height:1.5}
 .bm-lc-unit select{width:100%;border:1px solid #deded3;background:#fffefa;color:#425346;padding:7px 5px;font:inherit;font-size:11px;border-radius:2px}
 .bm-lc-stat{font-size:26px;color:#354d3a;font-weight:700}
@@ -3720,7 +3721,7 @@ body.bm-dark .bm-lc-wrong-item strong,body.bm-dark .bm-lc-wrong-item p{color:#d1
   units.forEach((name,i)=>{
    const row=document.createElement("div");row.className="bm-lc-unit";
    const num=document.createElement("span");num.className="num";num.textContent=String(i+1).padStart(2,"0");
-   const label=document.createElement("span");label.className="name";label.textContent=name;
+   const label=document.createElement("a");label.className="name bm-lc-unit-title-link";label.href="?unit="+(i+1)+"#course";label.textContent=name;label.setAttribute("aria-label","開啟第 "+(i+1)+" 單元："+name);
    const select=document.createElement("select");select.setAttribute("aria-label",name+"掌握程度");
    levels.forEach((v,n)=>{const op=document.createElement("option");op.value=String(n);op.textContent=v;select.append(op)});
    select.value=String(Math.max(0,Math.min(4,Number(data.mastery[i]||0))));

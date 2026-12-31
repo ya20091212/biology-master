@@ -51,7 +51,7 @@ const learningScriptStart = html.indexOf('<script id="bm-learning-center-script"
 const learningScriptEnd = html.indexOf('</script>', learningScriptStart);
 assert.ok(learningScriptStart >= 0 && learningScriptEnd > learningScriptStart, 'Learning center script was not found');
 const learningScript = html.slice(learningScriptStart, learningScriptEnd);
-const learningUnitsMatch = learningScript.match(/const units=\\[([\\s\\S]*?)\\];/);
+const learningUnitsMatch = learningScript.match(/const units=\[([\s\S]*?)\];/);
 assert.ok(learningUnitsMatch, 'Learning center unit list was not found');
 const learningUnits = [...learningUnitsMatch[1].matchAll(/"([^"]+)"/g)].map(match => match[1]);
 assert.equal(learningUnits.length, curriculum.units.length, 'Learning center and curriculum unit counts differ');

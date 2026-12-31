@@ -204,11 +204,49 @@ body.bm-dark #bm-study-desk .bm-import-drop,body.bm-dark #bm-study-desk .bm-stud
 body.bm-dark #bm-study-desk .bm-ai-card{background:#202b22;border-color:#3a493c}
 body.bm-dark #bm-study-desk .bm-ai-answer-wrap{background:#172119;border-color:#3a493c}
 body.bm-dark #bm-study-desk .bm-ai-answer{color:#e3ebe0}
+
+/* App navigation: one focused workspace at a time */
+.bm-home-menu{display:block;max-width:1240px;margin:0 auto;padding:clamp(35px,6vw,78px) clamp(18px,5vw,5%) 45px}
+.bm-home-intro{padding:0 0 32px;border-bottom:1px solid #d9d9cf}
+.bm-home-kicker{font:700 9px/1.4 "DM Sans",sans-serif;letter-spacing:.22em;color:#7d8978}
+.bm-home-intro h1{font:500 clamp(39px,6vw,70px)/1.12 "Noto Serif TC","Songti TC",serif;letter-spacing:-.045em;color:#293b2e;margin:18px 0 13px}
+.bm-home-intro h1 em{font-weight:400;color:#78866f}
+.bm-home-intro p{font-size:13px;color:#777d72;line-height:1.8}
+.bm-home-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:24px}
+.bm-home-tile{position:relative;display:flex;min-height:155px;flex-direction:column;align-items:flex-start;justify-content:flex-start;padding:22px 23px;background:#f7f6f0;border:1px solid #e0e0d6;color:#2e4032;text-decoration:none;transition:background .2s,border-color .2s,transform .2s}
+.bm-home-tile:hover{background:#edf0e8;border-color:#aab5a1;transform:translateY(-2px)}
+.bm-home-feature{grid-column:1/-1;min-height:180px;background:#e8ece4;border-color:#d5ddd1}
+.bm-home-no{font:700 9px "DM Sans",sans-serif;letter-spacing:.16em;color:#89917f}
+.bm-home-title{font:600 22px/1.5 "Noto Serif TC","Songti TC",serif;margin-top:18px}
+.bm-home-desc{max-width:460px;margin-top:5px;color:#7a8074;font-size:11px;line-height:1.8}
+.bm-home-arrow{position:absolute;right:22px;bottom:20px;font-size:21px;color:#72836e}
+.bm-home-footer{display:flex;justify-content:space-between;gap:10px;margin-top:28px;padding-top:13px;border-top:1px solid #deded4;color:#95998e;font:600 8px "DM Sans",sans-serif;letter-spacing:.15em}
+.bm-app-panel{display:none!important}
+.bm-app-panel.bm-panel-active{display:block!important}
+.bm-app-back{display:inline-flex;align-items:center;gap:8px;margin:0 0 20px;padding:8px 0;border:0;background:transparent;color:#72816d;font:600 11px "DM Sans",sans-serif;letter-spacing:.04em;cursor:pointer}
+.bm-app-back:hover{color:#354b3a}
+body.bm-dark .bm-home-menu{color:#e0e8dc}
+body.bm-dark .bm-home-intro h1{color:#e0e8dc}
+body.bm-dark .bm-home-intro h1 em{color:#a9b79e}
+body.bm-dark .bm-home-tile{background:#1b261e;border-color:#354438;color:#e0e8dc}
+body.bm-dark .bm-home-feature{background:#253329}
+@media(max-width:680px){.bm-home-grid{grid-template-columns:1fr}.bm-home-feature{grid-column:auto}.bm-home-tile{min-height:132px;padding:19px}.bm-home-title{font-size:20px}.bm-home-footer{font-size:7px}}
 </style><link rel="stylesheet" href="assets/biology-3d.css?v=20261230-hra">
 </head><body>
-<header class="top"><a class="brand" href="#">biology<span>master</span></a><nav><a href="#bm-study-desk">Study Desk</a><a href="#course">完整課程</a><a href="#quiz">英文題庫</a><a href="#glossary">術語庫</a><a href="#bm4-lab">互動模擬</a></nav></header>
+<header class="top"><a class="brand" href="#">biology<span>master</span></a><nav aria-label="主功能選單"><a href="#bm-home-menu">首頁</a><a href="#bm-study-desk">學習工作台</a><a href="#course">完整課程</a><a href="#quiz">英文題庫</a><a href="#glossary">術語庫</a><a href="#bm4-lab">互動實驗室</a></nav></header>
 <section class="hero"><div class="eyebrow">COMPLETE HIGH SCHOOL BIOLOGY · ADVANCED EXTENSIONS</div><h1>完整理解生命科學，<br><em>從基礎到科學班。</em></h1><p>以中文建立完整概念，搭配必要英文術語、英文閱讀與原創學測／分科風格題。涵蓋細胞、代謝、遺傳、分子生物學、植物生理與生殖、人體生理、免疫、演化與生態，並以圖表整理重要機制。</p><p><a class="btn" href="#course">開始學習 ↗</a> <a class="btn alt" href="#quiz">練習英文題</a> <a class="btn alt" href="#bm4-lab">開啟互動生理實驗室 ↗</a></p></section>
 <div class="exam-focus"><div><b>本次考試範圍（Exam Focus）</b><span>直接進入消化吸收與恆定，不必在單元列表中尋找。</span></div><button class="btn" type="button" onclick="jumpToChapter(11)">消化與吸收 · Unit 12</button><button class="btn alt" type="button" onclick="jumpToChapter(14)">體內恆定 · Unit 15</button></div><div class="stats"><div><b>25</b><span>完整主題單元</span></div><div><b>圖表化</b><span>流程與比較表</span></div><div><b>中英術語</b><span>依單元分類</span></div><div><b>英文題庫</b><span>附詳解與考點</span></div></div>
+<section id="bm-home-menu" class="bm-home-menu">
+  <div class="bm-home-intro"><span class="bm-home-kicker">BIOLOGY MASTER / PERSONAL LEARNING LIBRARY</span><h1>Study with<br><em>understanding.</em></h1><p>選擇一個學習空間，專注完成當下的任務。</p></div>
+  <div class="bm-home-grid">
+    <a class="bm-home-tile bm-home-feature" href="#bm-study-desk"><span class="bm-home-no">01 / WORKSPACE</span><span class="bm-home-title">學習工作台</span><span class="bm-home-desc">匯入講義、管理筆記、建立練習卷與匯出 PDF</span><span class="bm-home-arrow">↗</span></a>
+    <a class="bm-home-tile" href="#course"><span class="bm-home-no">02 / CURRICULUM</span><span class="bm-home-title">完整生物課程</span><span class="bm-home-desc">依單元閱讀高中生物教材</span><span class="bm-home-arrow">↗</span></a>
+    <a class="bm-home-tile" href="#quiz"><span class="bm-home-no">03 / PRACTICE</span><span class="bm-home-title">英文題庫</span><span class="bm-home-desc">英文題幹、圖表判讀與詳解</span><span class="bm-home-arrow">↗</span></a>
+    <a class="bm-home-tile" href="#glossary"><span class="bm-home-no">04 / GLOSSARY</span><span class="bm-home-title">專業術語庫</span><span class="bm-home-desc">中英對照、搜尋與單元分類</span><span class="bm-home-arrow">↗</span></a>
+    <a class="bm-home-tile" href="#bm4-lab"><span class="bm-home-no">05 / LAB</span><span class="bm-home-title">互動生理實驗室</span><span class="bm-home-desc">探索器官模型與生理流程</span><span class="bm-home-arrow">↗</span></a>
+  </div>
+  <div class="bm-home-footer"><span>FIELD NOTES · BIOLOGY MASTER</span><span>SELECT A SPACE TO BEGIN</span></div>
+</section>
 <section class="section" id="bm-study-desk">
 <div class="head"><div><div class="eyebrow">STUDY DESK · IMPORT · REVIEW · EXPORT</div><h2>Study Desk｜教材整理與 Goodnotes 工作台</h2><p>匯入課堂教材、辨識照片文字、整理筆記，再把筆記或練習卷輸出成 PDF。</p></div></div>
 <div class="bm-study-grid">
@@ -1224,5 +1262,36 @@ if("IntersectionObserver" in window){const io=new IntersectionObserver(entries=>
 
 <script type="module" src="assets/biology-real-models.js?v=20261231-anatomy18"></script>
 <script src="assets/notability-export.js?v=1"></script>
+
+<script>
+(function(){
+  const ids=["bm-study-desk","course","quiz","glossary","bm4-lab"];
+  const menu=document.getElementById("bm-home-menu");
+  const panels=ids.map(id=>document.getElementById(id)).filter(Boolean);
+  if(!menu||panels.length!==ids.length)return;
+  menu.classList.add("bm-app-panel","bm-panel-active");
+  panels.forEach(panel=>{
+    panel.classList.add("bm-app-panel");
+    const back=document.createElement("button");
+    back.type="button";back.className="bm-app-back";back.textContent="← 返回功能選單";
+    const head=panel.querySelector(":scope > .head, :scope > .bm4-wrap");
+    if(head)head.parentNode.insertBefore(back,head);
+    else panel.insertBefore(back,panel.firstChild);
+    back.addEventListener("click",()=>show("bm-home-menu"));
+  });
+  function show(id){
+    [menu,...panels].forEach(el=>el.classList.toggle("bm-panel-active",el.id===id));
+    document.querySelectorAll('nav a[href^="#"]').forEach(a=>a.classList.toggle("active",a.getAttribute("href")==="#"+id));
+    history.replaceState(null,"","#"+id);
+    window.scrollTo({top:0,behavior:"smooth"});
+  }
+  document.querySelectorAll('a[href^="#"]').forEach(a=>{
+    const id=a.getAttribute("href").slice(1);
+    if([ "bm-home-menu",...ids ].includes(id))a.addEventListener("click",e=>{e.preventDefault();show(id)});
+  });
+  const initial=location.hash.slice(1);
+  show(ids.includes(initial)?initial:"bm-home-menu");
+})();
+</script>
 <script src="assets/study-workbench.js?v=20261231-importfirst6"></script>
 </body></html>

@@ -2293,7 +2293,7 @@ body.bm-dark .bm-lc-wrong-item strong,body.bm-dark .bm-lc-wrong-item p{color:#d1
    }else{
    const oldV3=JSON.parse(localStorage.getItem("bm-learning-center-v3")||"null");
    if(oldV3&&oldV3.mastery&&oldV3.review&&Array.isArray(oldV3.quizHistory)){
-    data={mastery:migrateIndexed(remapUnitIndexes(oldV3.mastery)),review:oldV3.review,quizHistory:oldV3.quizHistory.slice(0,30),unitStats:migrateIndexed(oldV3.unitStats||{}),wrongQuestions:Array.isArray(oldV3.wrongQuestions)?oldV3.wrongQuestions:[]};
+    data={mastery:migrateIndexed(remapUnitIndexes(oldV3.mastery)),review:oldV3.review,quizHistory:oldV3.quizHistory.slice(0,30),unitStats:migrateIndexed(remapUnitIndexes(oldV3.unitStats||{})),wrongQuestions:Array.isArray(oldV3.wrongQuestions)?oldV3.wrongQuestions:[]};
     localStorage.setItem(KEY,JSON.stringify(data));
    }else{
    const oldV2=JSON.parse(localStorage.getItem("bm-learning-center-v2")||"null");

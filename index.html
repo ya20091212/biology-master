@@ -2306,7 +2306,7 @@ body.bm-dark .bm-lc-wrong-item strong,body.bm-dark .bm-lc-wrong-item p{color:#d1
    const select=document.createElement("select");select.setAttribute("aria-label",name+"掌握程度");
    levels.forEach((v,n)=>{const op=document.createElement("option");op.value=String(n);op.textContent=v;select.append(op)});
    select.value=String(Math.max(0,Math.min(4,Number(data.mastery[i]||0))));
-   select.addEventListener("change",()=>{data.mastery[i]=Number(select.value);save();drawOverview()});
+   select.addEventListener("change",()=>{data.mastery[i]=Number(select.value);save();drawOverview();renderLearningPath()});
    row.append(num,label,select);host.append(row);
   });
  }

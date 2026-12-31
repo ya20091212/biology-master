@@ -869,6 +869,36 @@ chapters[9].visual += `
 </div>
 </section>`;
 
+chapters[9].visual += `<section class="digestive-hormone-lab" aria-labelledby="digestiveHormoneTitle">
+  <div class="digestive-hormone-head">
+    <span class="figure-label">NEUROENDOCRINE CONTROL · 03</span>
+    <h3 id="digestiveHormoneTitle">消化激素調控實驗室｜Digestive Hormone Control</h3>
+    <p>依照刺激來源，判斷哪一種腸胃激素會被釋放，以及它如何協調胃、胰臟、膽囊與腸道。點選激素切換資訊。</p>
+  </div>
+  <div class="digestive-hormone-layout">
+    <div class="digestive-hormone-tabs" role="group" aria-label="選擇消化激素">
+      <button type="button" class="digestive-hormone-tab active" data-hormone="gastrin" aria-pressed="true"><strong>Gastrin</strong><span>胃泌素 · G cell</span></button>
+      <button type="button" class="digestive-hormone-tab" data-hormone="secretin" aria-pressed="false"><strong>Secretin</strong><span>分泌素 · S cell</span></button>
+      <button type="button" class="digestive-hormone-tab" data-hormone="cck" aria-pressed="false"><strong>CCK</strong><span>膽囊收縮素 · I cell</span></button>
+      <button type="button" class="digestive-hormone-tab" data-hormone="gip" aria-pressed="false"><strong>GIP</strong><span>葡萄糖依賴性促胰島素多肽 · K cell</span></button>
+      <button type="button" class="digestive-hormone-tab" data-hormone="glp1" aria-pressed="false"><strong>GLP-1</strong><span>類升糖素胜肽-1 · L cell</span></button>
+    </div>
+    <article class="digestive-hormone-detail" aria-live="polite">
+      <div class="digestive-hormone-kicker" id="hormoneOrigin">STOMACH · ANTRUM</div>
+      <h4 id="hormoneName">胃泌素 Gastrin</h4>
+      <p class="digestive-hormone-summary" id="hormoneSummary">胃泌素協助啟動胃期消化反應，促進胃酸分泌與胃部活動。</p>
+      <dl class="digestive-hormone-facts">
+        <div><dt>分泌細胞｜Source cell</dt><dd id="hormoneCell">胃竇 G 細胞（G cells）</dd></div>
+        <div><dt>主要刺激｜Stimulus</dt><dd id="hormoneStimulus">胃內胜肽與胺基酸、胃擴張，以及迷走神經相關訊號。</dd></div>
+        <div><dt>主要作用｜Major actions</dt><dd id="hormoneAction">促進胃酸分泌（部分經 ECL 細胞釋放組織胺）、增加胃活動，並具有胃黏膜營養作用。</dd></div>
+        <div><dt>考試辨識｜Exam clue</dt><dd id="hormoneClue">胃內有蛋白質分解產物、胃擴張 → Gastrin；胃酸分泌增加。</dd></div>
+      </dl>
+    </article>
+  </div>
+  <div class="digestive-hormone-note"><strong>快速判讀：</strong>酸進入十二指腸 → Secretin → HCO₃⁻；脂肪／胺基酸進入小腸 → CCK → 胰酵素與膽囊收縮；胃竇胜肽與擴張 → Gastrin → 胃酸。</div>
+</section>
+`;
+
 chapters[14].visual = `<div class="bio-figures">
 <figure class="bio-figure"><svg viewBox="0 0 760 215" role="img" aria-label="Negative feedback loop"><rect x="8" y="8" width="744" height="199" rx="12" fill="#f8faf6" stroke="#d8e2d4"/><g font-family="Arial,sans-serif" text-anchor="middle"><rect x="20" y="65" width="140" height="70" rx="9" fill="#f6e5dc" stroke="#c89b82"/><text x="90" y="93" font-size="14" fill="#704832" font-weight="bold">變數偏離</text><text x="90" y="114" font-size="11" fill="#805d43">Stimulus</text><rect x="205" y="65" width="140" height="70" rx="9" fill="#e8f0df" stroke="#9db58c"/><text x="275" y="93" font-size="14" fill="#31543a" font-weight="bold">受器 Receptor</text><text x="275" y="114" font-size="11" fill="#45634d">Detect change</text><rect x="390" y="65" width="150" height="70" rx="9" fill="#e2edf4" stroke="#91adc3"/><text x="465" y="93" font-size="14" fill="#31536d" font-weight="bold">控制中心</text><text x="465" y="114" font-size="11" fill="#45647a">Control center</text><rect x="585" y="65" width="150" height="70" rx="9" fill="#eee6f4" stroke="#b19ac4"/><text x="660" y="93" font-size="14" fill="#59406d" font-weight="bold">效應器 Effector</text><text x="660" y="114" font-size="11" fill="#705a82">Response</text><path d="M160 100 H201 M345 100 H386 M540 100 H581" stroke="#52795a" stroke-width="3"/><path d="M660 140 V174 H90 V140" fill="none" stroke="#bd765b" stroke-width="3"/><text x="375" y="194" font-size="12" fill="#8b5944">抵銷原始偏差（Opposes the initial deviation）</text></g></svg><figcaption>圖 1｜負回饋控制：受器偵測、控制中心整合、效應器執行，最後抵銷原始偏差。</figcaption></figure>
 <figure class="bio-figure"><svg viewBox="0 0 760 245" role="img" aria-label="Nephron structure"><rect x="8" y="8" width="744" height="229" rx="12" fill="#f8faf6" stroke="#d8e2d4"/><g fill="none" stroke-linecap="round"><path d="M95 122 C55 55 155 40 176 92 C195 142 115 160 104 112" stroke="#c56f62" stroke-width="9"/><path d="M177 95 C215 75 228 112 215 142 L215 190" stroke="#6b9dbd" stroke-width="8"/><path d="M215 190 C220 225 285 225 292 190 L292 95" stroke="#6b9dbd" stroke-width="8"/><path d="M292 95 C310 55 350 62 350 98 L350 190" stroke="#c69b52" stroke-width="8"/><path d="M350 190 C380 210 410 185 410 155 L410 65" stroke="#8b75a9" stroke-width="8"/><path d="M410 65 L410 210" stroke="#7b9c69" stroke-width="10"/></g><g font-family="Arial,sans-serif" fill="#294236" font-size="13"><text x="35" y="28" font-weight="bold">腎小體 Renal corpuscle</text><text x="210" y="28" font-weight="bold">近曲小管 Proximal tubule</text><text x="300" y="230" font-weight="bold">亨利氏環 Loop of Henle</text><text x="440" y="42" font-weight="bold">遠曲小管 Distal tubule</text><text x="520" y="115" font-weight="bold">集合管 Collecting duct</text><text x="520" y="140" font-size="11">ADH：增加水通透性</text><text x="520" y="160" font-size="11">Aldosterone：增加 Na⁺再吸收</text></g></svg><figcaption>圖 2｜腎元主要區段與集合管激素調節位置示意，非實際比例。</figcaption></figure>
@@ -1039,6 +1069,18 @@ const d=routeData[btn.dataset.route];if(!d)return;
 document.querySelectorAll(".digestive-route-tab").forEach(x=>{const active=x===btn;x.classList.toggle("active",active);x.setAttribute("aria-pressed",String(active))});
 $("#routeExplanation").textContent=d[1];
 $("#routeFlow").innerHTML=d[2].map((v,i)=>'<span>'+v+'</span>'+(i<d[2].length-1?'<b aria-hidden="true">→</b>':'')).join("");
+}));
+const hormoneData={
+gastrin:["STOMACH · ANTRUM","胃泌素 Gastrin","胃泌素協助啟動胃期消化反應，促進胃酸分泌與胃部活動。","胃竇 G 細胞（G cells）","胃內胜肽與胺基酸、胃擴張，以及迷走神經相關訊號。","促進胃酸分泌（部分經 ECL 細胞釋放組織胺）、增加胃活動，並具有胃黏膜營養作用。","胃內有蛋白質分解產物、胃擴張 → Gastrin；胃酸分泌增加。"],
+secretin:["DUODENUM · S CELLS","分泌素 Secretin","分泌素主要回應酸性食糜進入十二指腸，促進鹼性分泌液釋放。","十二指腸 S 細胞（S cells）","酸性食糜使十二指腸腔內 pH 降低。","促進胰管細胞與膽管上皮分泌富含 HCO₃⁻ 的液體，以中和酸；並抑制胃酸分泌、減慢胃排空。","酸進入十二指腸 → Secretin → 胰液 HCO₃⁻；不要與 CCK 的胰酵素分泌混淆。"],
+cck:["DUODENUM / JEJUNUM · I CELLS","膽囊收縮素 Cholecystokinin (CCK)","CCK 協調脂質與蛋白質消化，讓胰臟酵素及膽汁在小腸中發揮作用。","十二指腸與空腸 I 細胞（I cells）","脂肪酸、單酸甘油酯及胺基酸等消化產物。","促進胰臟腺泡細胞分泌消化酵素、膽囊收縮及 Oddi 括約肌舒張；減慢胃排空。","脂肪／胺基酸 → CCK → 胰酵素、膽囊收縮；膽汁仍由肝臟製造。"],
+gip:["DUODENUM / JEJUNUM · K CELLS","葡萄糖依賴性促胰島素多肽 GIP","GIP 是腸泌素（incretin）之一，讓進食後的胰島素反應更有效率。","十二指腸與空腸 K 細胞（K cells）","口服葡萄糖、脂肪酸與部分胺基酸進入小腸。","以葡萄糖依賴方式促進胰臟 β 細胞分泌胰島素。","腸道營養刺激 → GIP → 胰島素；屬於 incretin effect 的一環。"],
+glp1:["ILEUM / COLON · L CELLS","類升糖素胜肽-1 GLP-1","GLP-1 是腸泌素之一，將腸道營養訊號連結到胰島素分泌與胃排空調節。","迴腸與結腸 L 細胞（L cells）","食物營養素進入腸道，尤其葡萄糖與脂質相關訊號。","以葡萄糖依賴方式促進胰島素、抑制升糖素，並減慢胃排空。","GLP-1 可同時影響胰島與胃排空；與 GIP 一樣屬 incretin。"]
+};
+document.querySelectorAll(".digestive-hormone-tab").forEach(btn=>btn.addEventListener("click",()=>{
+const d=hormoneData[btn.dataset.hormone];if(!d)return;
+document.querySelectorAll(".digestive-hormone-tab").forEach(x=>{const active=x===btn;x.classList.toggle("active",active);x.setAttribute("aria-pressed",String(active))});
+["#hormoneOrigin","#hormoneName","#hormoneSummary","#hormoneCell","#hormoneStimulus","#hormoneAction","#hormoneClue"].forEach((sel,i)=>$(sel).textContent=d[i]);
 }));
 const atlas=[["REGION 01","十二指腸 Duodenum","接收胃排出的酸性食糜，接受胰液與膽汁；分泌素促進碳酸氫根分泌以中和胃酸。","Brunner's glands · Secretin · HCO₃⁻"],["REGION 02","空腸 Jejunum","環狀皺襞與絨毛相當發達，是多種單醣、胺基酸、脂質及其他營養素大量吸收的重要區域。","Plicae circulares · Villi · Nutrient absorption"],["REGION 03","迴腸 Ileum","末端迴腸回收膽鹽，並吸收維生素 B₁₂－內在因子複合體；派氏斑參與腸道免疫。","Bile salt recycling · Intrinsic factor · Peyer's patches"],["VILLUS","絨毛與乳糜管 Villus and lacteal","絨毛上皮下方有微血管網與中央乳糜管。單醣和胺基酸主要進微血管；多數長鏈脂質包裝成乳糜微粒後進乳糜管。","Capillary · Lacteal · Chylomicron"],["MEMBRANE TRANSPORT","單醣運輸 Monosaccharide transport","SGLT1 以 Na⁺梯度共同運輸葡萄糖與半乳糖；GLUT5 運送果糖；GLUT2 協助單醣由基底外側離開細胞。Na⁺/K⁺-ATPase 維持 Na⁺梯度。","SGLT1 · GLUT5 · GLUT2 · Na⁺/K⁺-ATPase"],["LIPID TRANSPORT","脂質運輸 Lipid transport","膽鹽協助形成混合微膠粒；脂質進入腸上皮後重新酯化並組裝成乳糜微粒，再經乳糜管、淋巴回到血液。","Bile salts · Mixed micelle · Chylomicron"],["GUT IMMUNITY","腸道免疫 Gut-associated lymphoid tissue","派氏斑是腸道相關淋巴組織；M 細胞協助取樣腸腔抗原，黏膜免疫需兼顧防禦病原與維持對食物、共生菌的耐受。","GALT · M cell · Peyer's patches · IgA"]];document.querySelectorAll(".atlas-tab").forEach(b=>b.addEventListener("click",()=>{const d=atlas[Number(b.dataset.atlas)];document.querySelectorAll(".atlas-tab").forEach(x=>x.classList.toggle("active",x===b));$("#atlasKicker").textContent=d[0];$("#atlasTitle").textContent=d[1];$("#atlasBody").textContent=d[2];$("#atlasKey").textContent="考點："+d[3]}))}const b=$("#ytLoad"),i=$("#ytInput"),p=$("#ytPlayer");if(b)b.onclick=()=>{let id="";try{const u=new URL(i.value.trim());if(u.hostname==="youtu.be")id=u.pathname.slice(1).split("/")[0];else if(u.hostname.endsWith("youtube.com")){if(u.pathname==="/watch")id=u.searchParams.get("v")||"";else if(u.pathname.startsWith("/embed/")||u.pathname.startsWith("/shorts/"))id=u.pathname.split("/")[2]||""}}catch(e){}if(!/^[A-Za-z0-9_-]{11}$/.test(id)){alert("請貼上有效的 YouTube 影片網址。");return}p.hidden=false;p.innerHTML="<iframe src=\"https://www.youtube-nocookie.com/embed/"+id+"\" title=\"YouTube biology lesson\" loading=\"lazy\" referrerpolicy=\"strict-origin-when-cross-origin\" allow=\"accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\" allowfullscreen></iframe>"} }
 function jumpToChapter(n){current=n;renderList("");renderChapter();document.querySelector("#course").scrollIntoView({behavior:"smooth"});document.querySelectorAll(".chapter").forEach((b,i)=>b.classList.toggle("active",i===n))}

@@ -182,6 +182,7 @@
     });
     notePreview.innerHTML = html.join('');
     note.value = heading + '\n\n' + paragraphs.join('\n\n');
+    note.dispatchEvent(new Event('input'));
     setStatus('已整理 ' + paragraphs.length + ' 個段落。這是依原文分段的整理稿，尚未經 AI 查證或補寫內容。');
   }
   function escapeHtml(s) { return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }

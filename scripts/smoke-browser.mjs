@@ -13,6 +13,17 @@ try {
   if (!response?.ok()) throw new Error("Homepage did not return HTTP 200.");
 
   await page.waitForSelector("#bm-home-menu.bm-home-editorial.bm-panel-active");
+  const structuralAudit = await page.evaluate(() => {
+    const ids=[...document.querySelectorAll("[id]")].map(el=>el.id);
+    const duplicates=[...new Set(ids.filter((id,index)=>ids.indexOf(id)!==index))];
+    const brokenAnchors=[...document.querySelectorAll('a[href^="#"]')].map(a=>a.getAttribute("href")).filter(h=>h&&h!=="#"&&h.length>1&&!document.getElementById(h.slice(1)));
+    const unnamedImages=[...document.images].filter(img=>!img.hasAttribute("alt")).length;
+    return {duplicates,brokenAnchors:[...new Set(brokenAnchors)],unnamedImages,title:document.title,lang:document.documentElement.lang,viewport:!!document.querySelector('meta[name="viewport"]')};
+  });
+  if(structuralAudit.duplicates.length)throw new Error("Duplicate HTML IDs found: "+structuralAudit.duplicates.join(", "));
+  if(structuralAudit.brokenAnchors.length)throw new Error("Broken in-page navigation links: "+structuralAudit.brokenAnchors.join(", "));
+  if(structuralAudit.unnamedImages)throw new Error("Images missing alt attributes: "+structuralAudit.unnamedImages);
+  if(!structuralAudit.title||!structuralAudit.lang||!structuralAudit.viewport)throw new Error("International metadata audit failed: "+JSON.stringify(structuralAudit));
   const v8Stylesheet = await page.evaluate(() =>
     [...document.styleSheets].some(sheet => sheet.href?.includes("biology-interface-v8.css"))
   );
@@ -510,6 +521,15 @@ try {
   }
 
   await page.locator("#course .bm-app-back").click();
+  await page.waitForFunction(() => document.querySelector("#bm-home-menu")?.classList.contains("bm-panel-active"));
+  await page.locator('#bm-home-menu a.bm-home-tile[href="#bm-exam-cram"]').click();
+  await page.waitForFunction(() => document.querySelector("#bm-exam-cram")?.classList.contains("bm-panel-active"));
+  for (const width of [390,360]) {
+    await page.setViewportSize({width,height:844});
+    const examDimensions=await page.evaluate(()=>({viewport:document.documentElement.clientWidth,document:document.documentElement.scrollWidth,section:Math.round(document.querySelector("#bm-exam-cram").getBoundingClientRect().width)}));
+    if(examDimensions.document>examDimensions.viewport+2||examDimensions.section>examDimensions.viewport+2)throw new Error("Exam review panel has horizontal overflow at "+width+"px: "+JSON.stringify(examDimensions));
+  }
+  await page.locator("#bm-exam-cram .bm-app-back").click();
   await page.waitForFunction(() => document.querySelector("#bm-home-menu")?.classList.contains("bm-panel-active"));
   await page.waitForFunction(() => document.querySelector("#bm-inline-ink-controls")?.hidden === true);
   if (await inkRoot.isVisible()) throw new Error("Writing launcher must be hidden outside the course panel.");

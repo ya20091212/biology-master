@@ -116,16 +116,17 @@ try {
   if (unitTwelveHref !== "?unit=12#course") throw new Error("Unit 12 course link target is incorrect: " + unitTwelveHref);
   await unitTwelveLink.focus();
   await page.keyboard.press("Enter");
-  await page.waitForURL(url => url.searchParams.get("unit") === "12" && url.hash === "#course");
   await page.waitForLoadState("networkidle");
   await page.waitForFunction(() => document.querySelector("#course")?.classList.contains("bm-panel-active"));
   const directCourse = await page.evaluate(() => ({
+    url: location.href,
     unit: new URLSearchParams(location.search).get("unit"),
+    hash: location.hash,
     active: document.querySelector("#course")?.classList.contains("bm-panel-active"),
     reader: document.querySelector("#reader")?.innerText?.slice(0, 500) || "",
     heading: document.querySelector("#course")?.innerText?.slice(0, 200) || ""
   }));
-  if (!directCourse.active || !/消化與營養吸收/.test(directCourse.reader + directCourse.heading)) {
+  if (!directCourse.active || directCourse.unit !== "12" || directCourse.hash !== "#course" || !/消化與營養吸收/.test(directCourse.reader + directCourse.heading)) {
     throw new Error("Learning-center entry did not open the selected course unit: " + JSON.stringify(directCourse));
   }
   await page.goto("http://127.0.0.1:4173/", { waitUntil: "networkidle" });

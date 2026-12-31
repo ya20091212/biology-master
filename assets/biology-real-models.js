@@ -82,12 +82,12 @@ if (root) {
   const cleanMeshName = raw => {
     const value = String(raw || '')
       .replace(/^VH_M_/i, '')
-      .replace(/[\\u0000-\\u001f\\u007f-\\u009f]/g, ' ')
+      .replace(/[\u0000-\u001f\u007f-\u009f]/g, ' ')
       .replace(/[_-]+/g, ' ')
-      .replace(/\\s+/g, ' ')
+      .replace(/\s+/g, ' ')
       .trim();
     if (!value || !/[a-z0-9]/i.test(value)) return '';
-    if (/[^\\x20-\\x7E]/.test(value)) return '';
+    if (/[^\x20-\x7E]/.test(value)) return '';
     if (/(?:Ã.|Â.|â€|ðŸ|ï¿½|�)/i.test(value)) return '';
     return value;
   };

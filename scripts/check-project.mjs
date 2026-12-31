@@ -105,7 +105,7 @@ assert.match(html, /open\.href="\?unit="\+\(i\+1\)\+"#course"/, 'Every learning-
 assert.match(html, /label\.className="name bm-lc-unit-title-link";label\.href="\?unit="\+\(i\+1\)\+"#course"/, 'Learning-center unit titles must be direct course links');
 assert.match(html, /open\.href="\?unit="\+\(i\+1\)\+"#course"/, 'Learning-center action links must natively navigate to the selected unit');
 assert.match(html, /label\.href="\?unit="\+\(i\+1\)\+"#course"/, 'Learning-center unit titles must natively navigate to the selected unit');
-assert.match(html, /const chapterButton=document\.querySelectorAll\("#chapterList \.chapter"\)\[unit-1\];if\(chapterButton\)chapterButton\.click\(\);/, 'Learning-center unit clicks must load the selected chapter immediately');
+assert.match(html, /const chapterButton=document\.querySelectorAll\("#chapterList \.chapter"\)\[unit-1\];\s*if\(chapterButton\)chapterButton\.click\(\);/, 'Learning-center unit clicks must load the selected chapter immediately');
 assert.match(html, /history\.replaceState\(null,"",target\.pathname\+target\.search\+target\.hash\);/, 'Learning-center unit clicks must update the deep-link URL without a full-page reload');
 
 assert.match(html, /requestedUnit=new URLSearchParams\(location\.search\)\.get\("unit"\)/, 'Direct unit routes must activate the course panel on initial load');

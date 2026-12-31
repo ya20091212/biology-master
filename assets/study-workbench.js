@@ -169,6 +169,17 @@
     renderQuestions(); setStatus('已加入題庫並儲存在此裝置。答案頁會獨立列印，方便在 Goodnotes 作答。');
   });
 
+  // Restore and autosave the user's editable notes locally on this device.
+  try {
+    const saved = JSON.parse(localStorage.getItem('bm-study-notes') || 'null');
+    if (saved && typeof saved === 'object') {
+      if (!note.value && typeof saved.note === 'string') note.value = saved.note;
+      if (saved.title && title.value === '我的生物複習筆記') title.value = saved.title;
+    }
+  } catch {}
+  const saveNotes = () => {
+    try { localStorage.setItem('bm-study-notes', JSON.stringify({ title:title.value, note:note.value, updatedAt:Date.now() })); } catch {}
+  };
   note.addEventListener('input', () => {
     notePreview.innerHTML = '<h1>' + escapeHtml(title.value.trim() || '複習筆記') + '</h1>' +
       '<p class="bm-study-meta">Biology Master Study Desk · 個人編修筆記</p>' +
@@ -228,7 +239,7 @@
       });
       const response = await fetch(endpoint, {
         method:'POST', headers:{'Content-Type':'application/json'},
-        body:JSON.stringify({question, image, unit:aiUnit.value, mode:aiMode.value, language:'zh-TW', level:'advanced-high-school'})
+        body:JSON.stringify({question, image, unit:aiUnit.value, subject:$('#bmAiSubject')?.value || '生物', mode:aiMode.value, language:'zh-TW', level:'advanced-high-school'})
       });
       const data = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(data.error || ('HTTP ' + response.status));
@@ -239,6 +250,12 @@
     } catch (error) {
       aiStatus.textContent = '解題失敗：' + error.message + '。請檢查 Worker 網址、部署狀態及 API 額度。';
     } finally { button.disabled = false; button.textContent = '開始解題'; }
+  });
+  $('#bmAiCopy')?.addEventListener('click', async () => {
+    const value = aiAnswer.textContent.trim();
+    if (!value || value === '解題結果會顯示在這裡。') { aiStatus.textContent = '目前沒有可複製的解答。'; return; }
+    try { await navigator.clipboard.writeText(value); aiStatus.textContent = '解答已複製。'; }
+    catch { aiStatus.textContent = '瀏覽器未允許剪貼簿存取，請長按解答文字自行複製。'; }
   });
   $('#bmAiClear')?.addEventListener('click', () => { aiQuestion.value=''; aiImage.value=''; aiAnswer.textContent=''; aiStatus.textContent='已清除本次題目。'; });
 

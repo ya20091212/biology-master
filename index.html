@@ -1242,7 +1242,9 @@ const bilingual = value => {
     const match=zhEnEntries.find(([zh])=>source.startsWith(zh,i));
     if(!match){out+=source[i++];continue;}
     const [zh,en]=match,tail=source.slice(i+zh.length);
-    if(/^（[^）]+）/.test(tail)||/^\([^)]{1,100}\)/.test(tail))out+=zh;
+    const existing=tail.match(/^[\\s（(：:·-]*([^）)\\n，。；、]*)/);
+    const alreadyWritten=existing&&existing[1].trim().toLowerCase().startsWith(String(en).trim().toLowerCase());
+    if(/^（[^）]+）/.test(tail)||/^\\([^)]{1,100}\\)/.test(tail)||alreadyWritten)out+=zh;
     else out+=zh+"（"+en+"）";
     i+=zh.length;
   }
@@ -1733,55 +1735,42 @@ if(noteInput&&noteStatus){
  const saveNoteText=()=>{clearTimeout(noteSaveTimer);noteStatus.textContent="儲存中…";noteSaveTimer=setTimeout(()=>{try{localStorage.setItem(noteKey,noteInput.value);noteStatus.textContent="已自動儲存 · "+new Date().toLocaleTimeString("zh-TW",{hour:"2-digit",minute:"2-digit"});}catch(e){noteStatus.textContent="儲存失敗：請確認瀏覽器儲存空間與設定。";}},250);};
  noteInput.addEventListener("input",saveNoteText);
  const canvas=$("#bmCourseNoteCanvas"),ctx=canvas.getContext("2d"),undo=$("#bmNoteUndo"),color=$("#bmNoteColor"),width=$("#bmNoteWidth"),eraser=$("#bmNoteEraser");
- let strokes=[],activeStroke=null,isErasing=false,canvasWidth=0,canvasHeight=250;
+ let strokes=[],activeStroke=null,isErasing=false,canvasHeight=250;
+ const resizeCanvas=()=>{
+  const rect=canvas.getBoundingClientRect();if(rect.width<2)return false;
+  const dpr=Math.max(1,window.devicePixelRatio||1),w=Math.round(rect.width*dpr),h=Math.round(canvasHeight*dpr);
+  if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;}
+  ctx.setTransform(dpr,0,0,dpr,0,0);return true;
+ };
  const drawPaper=()=>{
-  const rect=canvas.getBoundingClientRect(),cssWidth=Math.round(rect.width);
-  if(cssWidth<=0)return false;
-  const dpr=Math.max(1,window.devicePixelRatio||1),pixelWidth=Math.round(cssWidth*dpr),pixelHeight=Math.round(canvasHeight*dpr);
-  if(canvas.width!==pixelWidth||canvas.height!==pixelHeight){canvas.width=pixelWidth;canvas.height=pixelHeight;}
-  ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,cssWidth,canvasHeight);
-  ctx.fillStyle="#fffefa";ctx.fillRect(0,0,cssWidth,canvasHeight);
+  if(!resizeCanvas())return false;
+  const w=canvas.getBoundingClientRect().width;
+  ctx.clearRect(0,0,w,canvasHeight);ctx.fillStyle="#fffefa";ctx.fillRect(0,0,w,canvasHeight);
   ctx.strokeStyle="#e9e8df";ctx.lineWidth=1;
-  for(let y=32;y<canvasHeight;y+=32){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(cssWidth,y);ctx.stroke();}
-  canvasWidth=cssWidth;return true;
+  for(let y=32;y<canvasHeight;y+=32){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke();}
+  return true;
  };
  const redraw=()=>{
   if(!drawPaper())return;
-  for(const stroke of strokes){
-   if(!stroke.points?.length)continue;
-   ctx.beginPath();ctx.strokeStyle=stroke.erase?"#fffefa":stroke.color;
-   ctx.lineWidth=stroke.erase?Math.max(18,stroke.width*4):stroke.width;
-   ctx.lineCap="round";ctx.lineJoin="round";
-   ctx.moveTo(stroke.points[0].x,stroke.points[0].y);
-   if(stroke.points.length===1)ctx.lineTo(stroke.points[0].x+.1,stroke.points[0].y+.1);
-   else for(let i=1;i<stroke.points.length;i++)ctx.lineTo(stroke.points[i].x,stroke.points[i].y);
-   ctx.stroke();
-  }
+  for(const s of strokes){if(!s.points?.length)continue;ctx.beginPath();ctx.strokeStyle=s.erase?"#fffefa":s.color;ctx.lineWidth=s.erase?Math.max(18,s.width*4):s.width;ctx.lineCap="round";ctx.lineJoin="round";ctx.moveTo(s.points[0].x,s.points[0].y);for(let i=1;i<s.points.length;i++)ctx.lineTo(s.points[i].x,s.points[i].y);if(s.points.length===1)ctx.lineTo(s.points[0].x+.2,s.points[0].y+.2);ctx.stroke();}
  };
- const saveInk=()=>{try{localStorage.setItem(inkKey,JSON.stringify(strokes));noteStatus.textContent="手寫筆記已自動儲存。";}catch(e){noteStatus.textContent="手寫儲存空間不足，請先匯出手寫 PNG。";}};
- try{strokes=JSON.parse(localStorage.getItem(inkKey)||"[]");if(!Array.isArray(strokes))strokes=[];}catch(e){strokes=[];}
- const point=e=>{const r=canvas.getBoundingClientRect();return{x:(e.clientX-r.left)*canvasWidth/r.width,y:(e.clientY-r.top)*canvasHeight/r.height};};
+ const saveInk=()=>{try{localStorage.setItem(inkKey,JSON.stringify(strokes));noteStatus.textContent="手寫筆記已自動儲存。";}catch(e){noteStatus.textContent="手寫儲存失敗，請匯出 PNG 備份。";}};
+ try{const saved=JSON.parse(localStorage.getItem(inkKey)||"[]");strokes=Array.isArray(saved)?saved:[];}catch(e){strokes=[];}
+ const point=e=>{const r=canvas.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top};};
+ canvas.style.pointerEvents="auto";canvas.style.userSelect="none";canvas.style.webkitUserSelect="none";
  canvas.addEventListener("pointerdown",e=>{
-  if(!drawPaper())return;
-  e.preventDefault();canvas.setPointerCapture(e.pointerId);
-  activeStroke={color:color.value,width:Number(width.value),erase:isErasing,points:[point(e)]};
-  strokes.push(activeStroke);redraw();
+  if(!resizeCanvas())return;e.preventDefault();
+  try{canvas.setPointerCapture(e.pointerId);}catch(err){}
+  activeStroke={color:color.value,width:Number(width.value),erase:isErasing,points:[point(e)]};strokes.push(activeStroke);redraw();
  });
- canvas.addEventListener("pointermove",e=>{
-  if(!activeStroke)return;e.preventDefault();
-  const events=e.getCoalescedEvents?e.getCoalescedEvents():[e];
-  events.forEach(ev=>activeStroke.points.push(point(ev)));redraw();
- });
- const finishStroke=()=>{if(!activeStroke)return;activeStroke=null;saveInk();};
+ canvas.addEventListener("pointermove",e=>{if(!activeStroke)return;e.preventDefault();const events=e.getCoalescedEvents?.()||[e];for(const ev of events)activeStroke.points.push(point(ev));redraw();});
+ const finishStroke=()=>{if(activeStroke){activeStroke=null;saveInk();}};
  canvas.addEventListener("pointerup",finishStroke);canvas.addEventListener("pointercancel",finishStroke);canvas.addEventListener("lostpointercapture",finishStroke);
  undo.addEventListener("click",()=>{if(strokes.length){strokes.pop();redraw();saveInk();}});
  eraser.addEventListener("click",()=>{isErasing=!isErasing;eraser.setAttribute("aria-pressed",String(isErasing));eraser.textContent=isErasing?"橡皮擦：開啟":"橡皮擦";});
  $("#bmNoteClearInk").addEventListener("click",()=>{if(!strokes.length)return;if(!confirm("確定清空本單元手寫內容？"))return;strokes=[];redraw();saveInk();});
- $("#bmNoteExportInk").addEventListener("click",()=>{
-  redraw();const link=document.createElement("a");link.href=canvas.toDataURL("image/png");link.download="Biology-Master-Unit-"+String(current+1).padStart(2,"0")+"-Handwriting.png";link.click();
- });
- const refreshCanvas=()=>requestAnimationFrame(()=>{if(canvas.getBoundingClientRect().width>0)redraw();});
- refreshCanvas();
+ $("#bmNoteExportInk").addEventListener("click",()=>{redraw();const link=document.createElement("a");link.href=canvas.toDataURL("image/png");link.download="Biology-Master-Unit-"+String(current+1).padStart(2,"0")+"-Handwriting.png";link.click();});
+ const refreshCanvas=()=>requestAnimationFrame(()=>redraw());refreshCanvas();
  if(typeof ResizeObserver!=="undefined"){const ro=new ResizeObserver(refreshCanvas);ro.observe(canvas);}
  window.addEventListener("resize",refreshCanvas,{passive:true});
 }

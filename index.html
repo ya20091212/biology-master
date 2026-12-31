@@ -1042,6 +1042,51 @@ chapters[11].visual += `
 <figcaption>圖 8｜三大營養素消化與吸收路徑比較。脂質路徑特別注意：膽鹽不是酵素；長鏈脂質主要先經淋巴回流。</figcaption>
 </div>
 </section>`;
+// Replace earlier hand-drawn digestive SVGs with established medical/anatomy teaching figures.
+chapters[11].visual = `
+<section class="digestive-atlas digestive-source-atlas">
+  <h3>Medical Anatomy Atlas｜消化系統醫學解剖圖譜</h3>
+  <p class="atlas-intro">以下圖片改採美國國家衛生研究院 NIDDK 與 OpenStax 人體解剖教材圖版。請依圖中真實器官位置、組織層次與標示學習；示意圖並非人體實際比例。</p>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px;align-items:start">
+    <figure class="bio-figure" style="margin:0">
+      <span class="figure-label">01 · WHOLE ORGAN SYSTEM</span>
+      <a href="https://www.niddk.nih.gov/media-assets/23136/Digestive-system_English-labels.jpg.jpg" target="_blank" rel="noopener">
+        <img src="https://www.niddk.nih.gov/media-assets/23136/Digestive-system_English-labels.jpg.jpg" alt="NIDDK medical illustration of the human digestive system, showing mouth, salivary glands, pharynx, esophagus, liver, gallbladder, stomach, pancreas, small and large intestines, rectum and anus" loading="lazy" style="display:block;width:100%;height:auto;max-height:760px;object-fit:contain">
+      </a>
+      <figcaption><b>圖 1｜人體消化系統總覽。</b>可辨認口腔、唾液腺、咽、食道、肝臟、膽囊、胃、胰臟、小腸、大腸、直腸與肛門。原圖英文標示。來源：National Institute of Diabetes and Digestive and Kidney Diseases (NIDDK), NIH。</figcaption>
+    </figure>
+    <figure class="bio-figure" style="margin:0">
+      <span class="figure-label">02 · STOMACH WALL / HISTOLOGY</span>
+      <a href="https://commons.wikimedia.org/wiki/Special:FilePath/Histology_of_Stomach.svg" target="_blank" rel="noopener">
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Histology_of_Stomach.svg" alt="Stomach wall histology teaching illustration showing gastric mucosa, gastric pits and glands, and specialized gastric cells" loading="lazy" style="display:block;width:100%;height:auto;object-fit:contain">
+      </a>
+      <figcaption><b>圖 2｜胃壁與胃腺組織構造。</b>用來對照胃黏膜、胃小凹、胃腺及不同胃腺細胞；壁細胞分泌鹽酸與內在因子，主細胞分泌胃蛋白酶原。此圖為組織構造圖解，不是病理切片照片。來源：Collectivedogs，依 OpenStax 教材改繪，CC BY-SA 4.0。</figcaption>
+    </figure>
+    <figure class="bio-figure" style="margin:0">
+      <span class="figure-label">03 · SMALL INTESTINE HISTOLOGY</span>
+      <a href="https://commons.wikimedia.org/wiki/Special:FilePath/2418_Histology_Small_IntestinesN_esp.jpg" target="_blank" rel="noopener">
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/2418_Histology_Small_IntestinesN_esp.jpg" alt="OpenStax small intestine histology illustration showing villi and microscopic tissue structures" loading="lazy" style="display:block;width:100%;height:auto;object-fit:contain">
+      </a>
+      <figcaption><b>圖 3｜小腸組織與絨毛構造。</b>觀察黏膜皺褶、絨毛與腸腺等組織層次；絨毛表面上皮具有微絨毛，可增加吸收表面積。來源：OpenStax College，CC BY-SA 3.0。</figcaption>
+    </figure>
+    <figure class="bio-figure" style="margin:0">
+      <span class="figure-label">04 · GI TRACT WALL LAYERS</span>
+      <a href="https://commons.wikimedia.org/wiki/Special:FilePath/2402_Layers_of_the_Gastrointestinal_Tract.jpg" target="_blank" rel="noopener">
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/2402_Layers_of_the_Gastrointestinal_Tract.jpg" alt="OpenStax anatomical diagram of the four layers of the gastrointestinal tract wall: mucosa, submucosa, muscularis externa and serosa" loading="lazy" style="display:block;width:100%;height:auto;object-fit:contain">
+      </a>
+      <figcaption><b>圖 4｜消化道管壁四層構造。</b>由內向外依序為黏膜層、黏膜下層、肌肉層與漿膜／外膜；不同器官會有局部差異。來源：OpenStax College，CC BY 3.0。</figcaption>
+    </figure>
+  </div>
+  <div class="reference-panel" style="margin-top:18px">
+    <h4>圖像使用與判讀說明</h4>
+    <ul>
+      <li>器官總覽以 NIDDK 官方醫學插圖為主，避免自製器官輪廓造成位置錯誤。</li>
+      <li>組織圖分清楚「胃腺」、「小腸絨毛」與「整段消化道管壁」三種不同尺度，不可互相代替。</li>
+      <li>各圖保留原作者與授權資訊；點擊圖片可開啟原始圖檔。</li>
+    </ul>
+    <p class="reference-note">圖片來源：<a href="https://www.niddk.nih.gov/news/media-library/23136" target="_blank" rel="noopener">NIDDK Digestive System</a>、<a href="https://commons.wikimedia.org/wiki/File:Histology_of_Stomach.svg" target="_blank" rel="noopener">Histology of Stomach</a>、<a href="https://commons.wikimedia.org/wiki/File:2418_Histology_Small_IntestinesN_esp.jpg" target="_blank" rel="noopener">OpenStax Small Intestine Histology</a>、<a href="https://commons.wikimedia.org/wiki/File:2402_Layers_of_the_Gastrointestinal_Tract.jpg" target="_blank" rel="noopener">OpenStax GI Tract Layers</a>。</p>
+  </div>
+</section>`;
 function renderList(filter=""){const list=$("#chapterList");list.innerHTML="";chapters.forEach((c,i)=>{if((c.title+c.en+c.desc).toLowerCase().includes(filter.toLowerCase())){const b=document.createElement("button");b.className="chapter"+(i===current?" active":"");b.innerHTML="<b>"+String(i+1).padStart(2,"0")+"</b>"+c.title;b.onclick=()=>{current=i;renderList($("#chapterSearch").value);renderChapter()};list.appendChild(b)}})}
 function renderChapter(){const c=chapters[current];$("#reader").classList.toggle("digestive-reader",current===11);let h='<div class="reader-top"><div><div class="tag">UNIT '+String(current+1).padStart(2,"0")+' · COMPLETE LESSON</div><h2>'+c.title+'</h2><div class="lead">'+c.en+'</div></div><span class="chip">'+(current+1)+' / '+chapters.length+'</span></div><p class="lead">'+c.desc+'</p>';c.sections.forEach((s,i)=>{h+='<section class="lesson-section"><div class="lesson-section-meta"><span>CORE CONCEPT</span><span>'+String(i+1).padStart(2,"0")+'</span></div><h3><span class="lesson-section-index">'+String(i+1).padStart(2,"0")+'</span><span>'+bilingual(s[0])+'</span></h3><div class="lesson-body"><p>'+bilingual(s[1])+'</p></div><aside class="lesson-insight"><span class="lesson-insight-label">KEY INSIGHT · 易錯觀念</span><div>'+bilingual(s[2])+'</div></aside></section>'});if(c.visual)h+=c.visual;if(current===11){h+=`
 <section class="digestive-lab" aria-labelledby="digestiveLabTitle">

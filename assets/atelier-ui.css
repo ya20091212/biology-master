@@ -155,3 +155,65 @@ body.bm-dark td,body.bm-dark .choice,body.bm-dark .search{background:#1b261e;col
 body.bm-dark .quizarea{background:#17231b}
 body.bm-dark footer{background:#111a14;border-color:#344237;color:#a4aea1}
 body.bm-dark .btn.alt{background:#2b3b2e;color:#dce7d9;border-color:#465747}
+
+
+/* Premium editorial lesson typography */
+#course .reader{max-width:100%;overflow:hidden}
+#course .reader-top{align-items:flex-end;padding:0 0 25px;margin:0 0 22px;border-bottom:1px solid #dedfd5}
+#course .reader-top .tag{display:inline-flex;align-items:center;gap:8px;font-size:9px;letter-spacing:.2em;color:#89947f}
+#course .reader-top .tag:before{content:"";display:inline-block;width:20px;height:1px;background:#b8a77c}
+#course .reader-top h2{font:600 clamp(30px,4vw,45px)/1.28 var(--serif);letter-spacing:-.045em;margin:13px 0 6px;color:#263b2e}
+#course .reader-top .lead{font:500 11px/1.7 var(--sans);letter-spacing:.065em;color:#899184}
+#course .reader-top .chip{flex:0 0 auto;padding:7px 11px;background:#edf0e8;border:1px solid #dce2d7;border-radius:2px;color:#53684f;font:600 10px var(--sans);letter-spacing:.08em}
+#course .reader>.lead{max-width:760px;margin:0 0 31px;padding:18px 21px;background:linear-gradient(110deg,#edf0e8,#f7f6f0);border-left:2px solid #9aa88d;color:#455849;font:500 14px/2.05 var(--serif);letter-spacing:.018em}
+.lesson-section{position:relative;margin:0 0 27px;padding:23px 25px 22px;background:#fffefa;border:1px solid #e5e4db;box-shadow:0 7px 24px rgba(34,49,36,.035)}
+.lesson-section-meta{display:flex;justify-content:space-between;align-items:center;padding-bottom:11px;border-bottom:1px solid #efeee7;color:#98a08f;font:600 8px var(--sans);letter-spacing:.2em}
+.lesson-section-meta span:last-child{color:#b1a47f;font-size:10px}
+#course .reader .lesson-section h3{display:flex;align-items:center;gap:13px;margin:16px 0 12px;padding:0;border:0;color:#2d4433;font:600 clamp(19px,2.3vw,24px)/1.5 var(--serif);letter-spacing:-.025em}
+.lesson-section-index{display:grid;place-items:center;flex:0 0 31px;width:31px;height:31px;border:1px solid #d9dfd3;background:#f0f2eb;color:#74866d;font:600 10px var(--sans);letter-spacing:0}
+#course .reader .lesson-body{max-width:850px}
+#course .reader .lesson-body p{margin:0;color:#4d5b50;font:400 13px/2.15 var(--sans);letter-spacing:.012em;text-align:justify;text-justify:inter-ideograph}
+.lesson-insight{display:grid;grid-template-columns:125px minmax(0,1fr);gap:13px;align-items:start;margin-top:19px;padding:14px 16px;background:#f1f2eb;border:1px solid #e6e7dd;border-left:2px solid #a5ae94}
+.lesson-insight-label{padding-top:2px;color:#7c8a73;font:700 8px/1.7 var(--sans);letter-spacing:.12em}
+.lesson-insight>div{color:#626c5e;font:400 11px/1.9 var(--sans)}
+#course .reader>h3{display:flex;align-items:center;gap:12px;margin:34px 0 14px;padding:0 0 11px;border:0;border-bottom:1px solid #dedfd5;color:#304635;font:600 20px/1.5 var(--serif)}
+#course .reader>h3:before{content:"";width:3px;height:19px;background:#a4af97}
+#course .reader .diagram,#course .reader .tablewrap,#course .reader .video-study,#course .reader .reference-panel{margin:18px 0 28px}
+#course .reader .diagram{padding:22px;background:#f7f7f1;border:1px solid #e2e3d9;border-radius:2px}
+#course .reader .diagram h4{font:600 15px var(--serif);letter-spacing:.02em;color:#405642}
+#course .reader .node{border-radius:2px;background:#e9eee6;border-color:#dce2d7;padding:13px 12px;color:#415543;font:500 11px/1.7 var(--sans)}
+#course .reader .caption{padding-top:10px;border-top:1px solid #e4e5dc;color:#92988d;font-size:10px;line-height:1.8}
+#course .reader .tablewrap{border:1px solid #e2e2d9;border-radius:2px;overflow-x:auto}
+#course .reader table{min-width:520px;font-size:11px;line-height:1.8}
+#course .reader th{padding:13px 14px;background:#e9eee6;color:#3d5541;font:600 11px/1.6 var(--sans);letter-spacing:.025em}
+#course .reader td{padding:12px 14px;color:#536054;line-height:1.85;border-color:#e8e8df}
+#course .reader .termchips{gap:7px;margin:15px 0 25px}
+#course .reader .termchips .chip{padding:7px 10px;border-radius:2px;background:#f0f2eb;border:1px solid #e1e5dc;color:#61735d;font:500 10px var(--sans);letter-spacing:.015em}
+#course .reader .chapter-foot{display:flex;justify-content:space-between;gap:12px;margin-top:35px;padding-top:20px;border-top:1px solid #dedfd5}
+#course .reader .video-study{padding:20px;background:#f6f6ef;border:1px solid #e3e4da;border-radius:2px}
+#course .reader .video-study h3{margin-top:0}
+body.bm-dark #course .reader>.lead{background:#243329;color:#d8e3d5;border-color:#91a487}
+body.bm-dark .lesson-section{background:#1b261e;border-color:#354438}
+body.bm-dark .lesson-section-meta{border-color:#354438;color:#a4b09e}
+body.bm-dark #course .reader .lesson-section h3{color:#e0e9dc}
+body.bm-dark .lesson-section-index{background:#293b2d;border-color:#465747;color:#b7c5ad}
+body.bm-dark #course .reader .lesson-body p{color:#d0d9ce}
+body.bm-dark .lesson-insight{background:#243329;border-color:#3a4b3c;border-left-color:#91a487}
+body.bm-dark .lesson-insight-label,body.bm-dark .lesson-insight>div{color:#bdc9b8}
+body.bm-dark #course .reader>h3{color:#e0e9dc;border-color:#354438}
+body.bm-dark #course .reader .diagram{background:#202d23;border-color:#3a4b3c}
+body.bm-dark #course .reader .node{background:#293b2d;border-color:#405342;color:#dce7d9}
+body.bm-dark #course .reader th{background:#293b2d;color:#e1eadc}
+body.bm-dark #course .reader td{background:#1b261e;color:#d0d9ce;border-color:#354438}
+body.bm-dark #course .reader .termchips .chip{background:#293b2d;border-color:#405342;color:#c6d2bf}
+body.bm-dark #course .reader .video-study{background:#202d23;border-color:#3a4b3c}
+@media(max-width:650px){
+ #course .reader-top{align-items:flex-start}
+ #course .reader-top h2{font-size:29px}
+ .lesson-section{padding:18px 16px;margin-bottom:17px}
+ #course .reader .lesson-body p{text-align:left;font-size:12px;line-height:2.05}
+ .lesson-insight{grid-template-columns:1fr;gap:5px;padding:12px}
+ #course .reader>h3{font-size:18px;margin-top:27px}
+ #course .reader .chapter-foot{flex-direction:column}
+ #course .reader .chapter-foot .btn{width:100%}
+}

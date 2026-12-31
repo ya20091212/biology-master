@@ -13,17 +13,17 @@ try {
   if (!response?.ok()) throw new Error("Homepage did not return HTTP 200.");
 
   await page.waitForSelector("#bm-home-menu.bm-home-editorial.bm-panel-active");
-  const v7Stylesheet = await page.evaluate(() =>
+  const v8Stylesheet = await page.evaluate(() =>
     [...document.styleSheets].some(sheet => sheet.href?.includes("biology-interface-v8.css"))
   );
-  if (!v7Stylesheet) throw new Error("V7 stylesheet did not load in the browser.");
+  if (!v8Stylesheet) throw new Error("V8 stylesheet did not load in the browser.");
   const visualTokens = await page.evaluate(() => ({
     background: getComputedStyle(document.body).backgroundColor,
     font: getComputedStyle(document.body).fontFamily,
     heroFont: getComputedStyle(document.querySelector(".bm-home-intro h1")).fontFamily
   }));
   if (!visualTokens.font.includes("DM Sans") || !visualTokens.heroFont.includes("Noto Serif TC")) {
-    throw new Error("V7 typography tokens are not applied: " + JSON.stringify(visualTokens));
+    throw new Error("V8 typography tokens are not applied: " + JSON.stringify(visualTokens));
   }
 
   for (const selector of [
@@ -126,7 +126,7 @@ try {
   if (!unitNineTitle?.includes("植物的生殖、發育與世代交替")) throw new Error("Unit 9 did not open correctly: " + unitNineTitle);
   await page.locator("#chapterList .chapter").nth(9).click();
   const unitTenTitle = await page.locator("#reader h2").first().textContent();
-  if (!unitTenTitle?.includes("基因表現調控與表觀遺傳")) throw new Error("Unit 12 did not open correctly: " + unitTenTitle);
+  if (!unitTenTitle?.includes("基因表現調控與表觀遺傳")) throw new Error("Unit 10 did not open correctly: " + unitTenTitle);
   const unitTwelveButton = page.locator("#chapterList .chapter").nth(11);
   await unitTwelveButton.scrollIntoViewIfNeeded();
   await unitTwelveButton.click();
@@ -160,7 +160,7 @@ try {
   await page.locator("#course .bm-app-back").click();
   await page.waitForFunction(() => document.querySelector("#bm-home-menu")?.classList.contains("bm-panel-active"));
   if (pageErrors.length) throw new Error("Browser runtime errors: " + pageErrors.join(" | "));
-  console.log("Browser smoke test passed: V7 typography, Study Desk import and persistence, Learning Center backup restore and invalid-file protection, homepage, 25 units, Unit 9, Unit 10 and Unit 12, panel navigation, 1024/820/768/390px layouts. Screenshots saved to artifacts/interface-review.");
+  console.log("Browser smoke test passed: V8 typography, Study Desk import and persistence, Learning Center backup restore and invalid-file protection, homepage, 25 units, Unit 9, Unit 10 and Unit 12, panel navigation, 1024/820/768/390px layouts. Screenshots saved to artifacts/interface-review.");
 } finally {
   await browser.close();
 }

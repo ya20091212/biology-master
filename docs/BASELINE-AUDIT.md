@@ -33,3 +33,10 @@
 ## Scope and limitations
 
 No content units or quiz questions were intentionally removed or rewritten. The production `main` branch has not been changed. This audit does not claim that live browser behavior has been fully tested.
+
+## Follow-up hardening (2026-12-31)
+
+- Added keyboard-visible focus outlines, touch-target sizing for coarse pointers, mobile safe-area padding, and forced-colors focus treatment in `assets/atelier-ui.css`.
+- Added a graceful WebGL initialization fallback in `assets/biology-3d.js`: when the browser cannot create a WebGL renderer, the 3D panel displays an accessible status message instead of aborting the module without explanation.
+- Improved 3D scene teardown: scene objects are removed through the Three.js object hierarchy, geometries are disposed, and scene-local materials/textures are released while shared palette materials remain intact.
+- Validation boundary: GitHub Actions checks JavaScript syntax and project structure. It does not replace browser/device testing of WebGL rendering, model switching, touch gestures, or memory behavior.

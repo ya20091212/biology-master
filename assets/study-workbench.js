@@ -17,7 +17,7 @@
   const questionList = $('#bmStudyQuestionList');
   const notePreview = $('#bmStudyNotePreview');
   const exportArea = $('#bmStudyPrintArea');
-  const questions = (() => { try { return JSON.parse(localStorage.getItem('bm-study-question-bank') || '[]'); } catch { return []; } })();
+  const questions = (() => { try { const saved = JSON.parse(localStorage.getItem('bm-study-question-bank') || '[]'); return Array.isArray(saved) ? saved.filter(q => q && typeof q.question === 'string' && Array.isArray(q.choices) && Number.isInteger(q.answer)) : []; } catch { return []; } })();
   let extractedFiles = [];
 
   const setStatus = (message, busy = false) => {
@@ -118,7 +118,7 @@
         extractedFiles.push({ name:file.name, text });
       }
       source.value = cleanText([source.value, ...chunks].filter(Boolean).join('\n\n'));
-      title.value = chosen.length === 1 ? chosen[0].name.replace(/\\.[^.]+$/, '') : '匯入筆記合集';
+      title.value = chosen.length === 1 ? chosen[0].name.replace(/\.[^.]+$/, '') : '匯入筆記合集';
       addLibraryItems(chosen.map((file, i) => ({ name:file.name, text:cleanText(chunks[i]) })));
       buildNotes();
       setStatus('已匯入 ' + chosen.length + ' 份筆記，並建立可編輯的整理稿。');

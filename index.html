@@ -2316,15 +2316,17 @@ body.bm-dark .bm-lc-wrong-item strong,body.bm-dark .bm-lc-wrong-item p{color:#d1
  {id:"membrane-transport",name:"細胞膜與物質運輸",en:"Membrane transport",units:[2],pre:["cell-structure"]},
  {id:"enzymes-metabolism",name:"酵素與代謝",en:"Enzymes & metabolism",units:[3],pre:["cell-structure"]},
  {id:"cellular-respiration",name:"細胞呼吸與 ATP",en:"Cellular respiration & ATP",units:[3],pre:["enzymes-metabolism","membrane-transport"]},
- {id:"photosynthesis",name:"光合作用與碳固定",en:"Photosynthesis & carbon fixation",units:[4,17],pre:["cell-structure","enzymes-metabolism"]},
+ {id:"photosynthesis",name:"光合作用與碳固定",en:"Photosynthesis & carbon fixation",units:[4,19],pre:["cell-structure","enzymes-metabolism"]},
  {id:"cell-division",name:"細胞分裂與染色體",en:"Cell division & chromosomes",units:[5],pre:["cell-structure"]},
  {id:"inheritance",name:"孟德爾遺傳與基因型",en:"Mendelian inheritance & genotype",units:[6],pre:["cell-division"]},
- {id:"molecular-genetics",name:"DNA、RNA 與基因表現",en:"DNA, RNA & gene expression",units:[7,8],pre:["cell-structure","inheritance"]},
- {id:"homeostasis",name:"體內恆定與回饋調節",en:"Homeostasis & feedback",units:[12,13,14],pre:["membrane-transport"]},
- {id:"organism-transport",name:"物質運輸與器官系統",en:"Transport & organ systems",units:[9,10,11,13,17],pre:["cellular-respiration","membrane-transport"]},
- {id:"evolution",name:"演化與族群遺傳",en:"Evolution & population genetics",units:[19,20],pre:["inheritance","molecular-genetics"]},
- {id:"ecology",name:"生態系與能量流",en:"Ecosystems & energy flow",units:[21],pre:["photosynthesis","cellular-respiration","evolution"]},
- {id:"scientific-inquiry",name:"實驗設計與證據推理",en:"Experimental design & evidence",units:[22],pre:[]}
+ {id:"molecular-genetics",name:"DNA、RNA 與基因表現",en:"DNA, RNA & gene expression",units:[7,10],pre:["cell-structure","inheritance"]},
+ {id:"plant-reproduction",name:"植物生殖與世代交替",en:"Plant reproduction & alternation of generations",units:[8],pre:["cell-division","photosynthesis"]},
+ {id:"gene-regulation",name:"基因表現調控與表觀遺傳",en:"Gene regulation & epigenetics",units:[9],pre:["molecular-genetics"]},
+ {id:"homeostasis",name:"體內恆定與回饋調節",en:"Homeostasis & feedback",units:[14,15,16],pre:["membrane-transport"]},
+ {id:"organism-transport",name:"物質運輸與器官系統",en:"Transport & organ systems",units:[11,12,13,15,19],pre:["cellular-respiration","membrane-transport"]},
+ {id:"evolution",name:"演化與族群遺傳",en:"Evolution & population genetics",units:[21,22],pre:["inheritance","molecular-genetics"]},
+ {id:"ecology",name:"生態系與能量流",en:"Ecosystems & energy flow",units:[23],pre:["photosynthesis","cellular-respiration","evolution"]},
+ {id:"scientific-inquiry",name:"實驗設計與證據推理",en:"Experimental design & evidence",units:[24],pre:[]}
  ];
  function drawConceptMap(){const host=$("bmLcConceptMap");if(!host)return;host.innerHTML="";const byId=new Map(concepts.map(c=>[c.id,c]));concepts.forEach(concept=>{const card=document.createElement("div");card.className="bm-lc-unit";card.style.gridTemplateColumns="minmax(0,1fr) auto";const info=document.createElement("div");info.className="name";const title=document.createElement("strong");title.textContent=concept.name;info.append(title);const en=document.createElement("div");en.className="bm-lc-muted";en.textContent=concept.en;info.append(en);const prereq=document.createElement("div");prereq.className="bm-lc-muted";prereq.textContent=concept.pre.length?"先備："+concept.pre.map(id=>byId.get(id)?.name||id).join("、"):"先備：基礎概念";info.append(prereq);const action=document.createElement("button");action.type="button";action.className="alt";action.textContent="開啟課程";action.addEventListener("click",()=>{location.href="?unit="+(concept.units[0]+1)+"#course";});card.append(info,action);host.append(card);});}
  function conceptReadiness(concept){

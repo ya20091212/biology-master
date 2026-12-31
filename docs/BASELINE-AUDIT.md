@@ -40,3 +40,12 @@ No content units or quiz questions were intentionally removed or rewritten. The 
 - Added a graceful WebGL initialization fallback in `assets/biology-3d.js`: when the browser cannot create a WebGL renderer, the 3D panel displays an accessible status message instead of aborting the module without explanation.
 - Improved 3D scene teardown: scene objects are removed through the Three.js object hierarchy, geometries are disposed, and scene-local materials/textures are released while shared palette materials remain intact.
 - Validation boundary: GitHub Actions checks JavaScript syntax and project structure. It does not replace browser/device testing of WebGL rendering, model switching, touch gestures, or memory behavior.
+
+## Learning-center integration (2026-12-31)
+
+- Replaced the stale 25-item learning-center mastery list with the canonical 23 course units.
+- Added a bilingual concept-map panel with 13 core concept groups, prerequisite references, and links into the corresponding course units.
+- Added a one-time storage migration from the previous 25-slot learning-center model to the canonical 23-unit model. Legacy mastery values are retained and merged where the old curriculum had split topics; quiz attempts are mapped to the corresponding current unit.
+- Versioned local learning storage as `bm-learning-center-v4` and backup exports as version 4 to prevent repeated remapping on later visits. Older backups are migrated on import.
+- Extended the curriculum CI check to verify that the learning-center unit names and count exactly match the canonical curriculum and that the concept-map mount point and versioned migration are present.
+- Validation boundary: automated syntax and data-alignment checks pass; actual browser-level testing of saved-data migration and course navigation remains necessary before production deployment.

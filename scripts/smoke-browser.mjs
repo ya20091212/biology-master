@@ -17,6 +17,10 @@ try {
     [...document.styleSheets].some(sheet => sheet.href?.includes("biology-interface-v8.css"))
   );
   if (!v8Stylesheet) throw new Error("V8 stylesheet did not load in the browser.");
+  const v10Stylesheet = await page.evaluate(() =>
+    [...document.styleSheets].some(sheet => sheet.href?.includes("biology-interface-v10.css"))
+  );
+  if (!v10Stylesheet) throw new Error("V10 unified interface stylesheet did not load in the browser.");
   const visualTokens = await page.evaluate(() => ({
     background: getComputedStyle(document.body).backgroundColor,
     font: getComputedStyle(document.body).fontFamily,
@@ -152,8 +156,50 @@ try {
     throw new Error("Digestive reader styling did not activate for Unit 12.");
   }
 
+  // Verify the four sourced anatomy figures actually decode, not only that
+  // their URLs and alt text exist in the DOM.
+  const imageLoads = await page.locator("#reader .digestive-atlas img").evaluateAll(images =>
+    Promise.all(images.map(image => new Promise(resolve => {
+      image.loading = "eager";
+      const finish = () => resolve({
+        src: image.currentSrc || image.src,
+        loaded: image.complete && image.naturalWidth > 0,
+        width: image.naturalWidth
+      });
+      if (image.complete) finish();
+      else {
+        image.addEventListener("load", finish, { once: true });
+        image.addEventListener("error", finish, { once: true });
+        setTimeout(finish, 20000);
+      }
+    })))
+  );
+  if (imageLoads.some(image => !image.loaded)) {
+    throw new Error("One or more Unit 12 anatomy images failed to load: " + JSON.stringify(imageLoads));
+  }
+
+  // Exercise the real Unit 12 interactive physiology controls.
+  await page.locator('.digestive-choice[data-enzyme="trypsin"]').click();
+  if (!(await page.locator("#enzymeName").innerText()).includes("Trypsin")) {
+    throw new Error("Digestive enzyme selector did not update the selected enzyme.");
+  }
+  await page.locator('.digestive-route-tab[data-route="lipid"]').click();
+  if (!(await page.locator("#routeExplanation").innerText()).includes("乳糜微粒") ||
+      !(await page.locator("#routeFlow").innerText()).includes("Lacteal")) {
+    throw new Error("Lipid absorption route did not update its explanation and transport path.");
+  }
+  await page.locator('.digestive-hormone-tab[data-hormone="secretin"]').click();
+  if (!(await page.locator("#hormoneName").innerText()).includes("Secretin") ||
+      !(await page.locator("#hormoneAction").innerText()).includes("HCO₃")) {
+    throw new Error("Secretin hormone interaction did not update its physiology details.");
+  }
+  await page.locator(".atlas-tab").nth(2).click();
+  if (!(await page.locator("#atlasTitle").innerText()).includes("Ileum")) {
+    throw new Error("Interactive intestine atlas did not switch to the ileum.");
+  }
+
   // Tablet and phone checks: verify no horizontal clipping on actual rendered panels.
-  for (const width of [1024, 820, 768, 390]) {
+  for (const width of [1024, 820, 768, 390, 360]) {
     await page.setViewportSize({ width, height: width <= 390 ? 844 : 1024 });
     await page.waitForTimeout(120);
     const dimensions = await page.evaluate(() => ({
@@ -176,7 +222,7 @@ try {
   await page.locator("#course .bm-app-back").click();
   await page.waitForFunction(() => document.querySelector("#bm-home-menu")?.classList.contains("bm-panel-active"));
   if (pageErrors.length) throw new Error("Browser runtime errors: " + pageErrors.join(" | "));
-  console.log("Browser smoke test passed: V8 typography, Study Desk import and persistence, Learning Center backup restore and invalid-file protection, homepage, 25 units, Unit 9, Unit 10 and Unit 12, panel navigation, 1024/820/768/390px layouts. Screenshots saved to artifacts/interface-review.");
+  console.log("Browser smoke test passed: V8/V10 stylesheets, Study Desk import and persistence, Learning Center backup restore and invalid-file protection, homepage, 25 units, Unit 9, Unit 10 and Unit 12, digestive image decoding and enzyme/absorption/hormone/intestinal-atlas interactions, panel navigation, 1024/820/768/390/360px layouts. Screenshots saved to artifacts/interface-review.");
 } finally {
   await browser.close();
 }

@@ -142,7 +142,8 @@
       }
     }));
   });
-\n  $('#bmStudyOCR').addEventListener('click', async () => {
+
+  $('#bmStudyOCR').addEventListener('click', async () => {
     const chosen = [...(images.files || [])];
     if (!chosen.length) { setStatus('請先選擇照片或截圖。'); return; }
     try {

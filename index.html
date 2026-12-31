@@ -2568,7 +2568,12 @@ if(inkToggle&&inkStatus){
   const draw=()=>{const r=section.getBoundingClientRect();ctx.clearRect(0,0,r.width,r.height);strokes.forEach(st=>{if(!st.points?.length)return;ctx.save();ctx.globalCompositeOperation=st.mode==="eraser"?"destination-out":"source-over";ctx.globalAlpha=st.mode==="highlighter"?.34:1;ctx.beginPath();ctx.strokeStyle=st.color||(st.mode==="highlighter"?"#ffe45c":"#d14b36");ctx.lineWidth=st.width||3;ctx.lineCap="round";ctx.lineJoin="round";ctx.moveTo(st.points[0].x,st.points[0].y);st.points.slice(1).forEach(p=>ctx.lineTo(p.x,p.y));if(st.points.length===1)ctx.lineTo(st.points[0].x+.2,st.points[0].y+.2);ctx.stroke();ctx.restore();});};
   const resize=()=>{const r=section.getBoundingClientRect();const dpr=Math.max(1,devicePixelRatio||1);canvas.width=Math.round(r.width*dpr);canvas.height=Math.round(r.height*dpr);canvas.style.width=r.width+"px";canvas.style.height=r.height+"px";ctx.setTransform(dpr,0,0,dpr,0,0);draw();};
   const point=e=>{const r=canvas.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top};};
-  canvas.addEventListener("touchstart",e=>{\n   if(!enabled)return;\n   const broadContact=[...e.changedTouches].some(t=>Math.max(t.radiusX||0,t.radiusY||0)>=18);\n   if(broadContact)e.preventDefault();\n  },{passive:false});\n  canvas.addEventListener("pointerdown",e=>{
+  canvas.addEventListener("touchstart",e=>{
+   if(!enabled)return;
+   const broadContact=[...e.changedTouches].some(t=>Math.max(t.radiusX||0,t.radiusY||0)>=18);
+   if(broadContact)e.preventDefault();
+  },{passive:false});
+  canvas.addEventListener("pointerdown",e=>{
    if(!enabled||e.pointerType!=="pen")return;
    e.preventDefault();
    const p=point(e),now=performance.now();

@@ -109,6 +109,19 @@ try {
   const migratedMastery = await page.evaluate(() => JSON.parse(localStorage.getItem("bm-learning-center-v5") || "{}").mastery?.["10"]);
   const migratedUnitStats = await page.evaluate(() => JSON.parse(localStorage.getItem("bm-learning-center-v5") || "{}").unitStats?.["10"]);
   if (migratedMastery !== 3 || migratedUnitStats !== 4) throw new Error("V4 backup progress did not migrate to the new Unit 11 index.");
+  // Verify the quiz selector exposes all 25 units and reports the real bank size.
+  if (await page.locator("#bmLcUnitFilter option").count() !== 26) {
+    throw new Error("Learning Center quiz selector should contain 25 units plus the all-units option.");
+  }
+  await page.locator("#bmLcUnitFilter").selectOption("11");
+  if (!(await page.locator("#bmLcQuestionCount").innerText()).includes("122")) {
+    throw new Error("Digestive unit should report its actual 122 questions.");
+  }
+  await page.locator("#bmLcUnitFilter").selectOption("1");
+  if (!(await page.locator("#bmLcQuestionCount").innerText()).includes("1 題")) {
+    throw new Error("Unit 1 question count does not reflect the actual bank.");
+  }
+  await page.locator("#bmLcUnitFilter").selectOption("11");
   await page.locator("#bmLcImport").setInputFiles({
     name: "invalid-backup.json",
     mimeType: "application/json",
@@ -139,6 +152,57 @@ try {
   await unitTwelveButton.click();
   const unitTitle = await page.locator("#reader h2").first().textContent();
   if (!unitTitle?.includes("消化與營養吸收")) throw new Error("Unit 12 did not open correctly: " + unitTitle);
+
+  // Verify collapsible stylus-only notes, palm rejection, and eraser mode.
+  const inkTools = page.locator("#reader .bm-inline-ink-toolbar");
+  if (await inkTools.count() !== 1 || await inkTools.evaluate(el => el.open)) {
+    throw new Error("Inline handwriting tools should be present and collapsed by default.");
+  }
+  await inkTools.locator("summary").click();
+  await page.locator("#bmInlineInkToggle").click();
+  const inkCanvas = page.locator("#reader .lesson-section .bm-inline-ink-canvas").first();
+  const storageKey = await page.evaluate(() => "biology-master-inline-ink-11-0");
+  await page.evaluate(() => localStorage.removeItem("biology-master-inline-ink-11-0"));
+  await page.evaluate(() => {
+    const canvas = document.querySelector("#reader .lesson-section .bm-inline-ink-canvas");
+    canvas.setPointerCapture = () => {};
+    const r = canvas.getBoundingClientRect(), x = r.left + 45, y = r.top + 45;
+    const dispatch = (type, pointerType) => canvas.dispatchEvent(new PointerEvent(type, {
+      bubbles: true, cancelable: true, pointerId: 71, pointerType, clientX: x, clientY: y,
+      buttons: type === "pointerup" ? 0 : 1
+    }));
+    dispatch("pointerdown", "touch");dispatch("pointermove", "touch");dispatch("pointerup", "touch");
+  });
+  const touchInk = await page.evaluate(key => localStorage.getItem(key), storageKey);
+  if (touchInk) throw new Error("Touch input was incorrectly accepted as handwriting.");
+  await page.evaluate(() => {
+    const canvas = document.querySelector("#reader .lesson-section .bm-inline-ink-canvas");
+    const r = canvas.getBoundingClientRect(), x = r.left + 45, y = r.top + 45;
+    const dispatch = (type, pointerType, px) => canvas.dispatchEvent(new PointerEvent(type, {
+      bubbles: true, cancelable: true, pointerId: 72, pointerType, clientX: px, clientY: y,
+      buttons: type === "pointerup" ? 0 : 1
+    }));
+    dispatch("pointerdown", "pen", x);dispatch("pointermove", "pen", x + 35);dispatch("pointerup", "pen", x + 35);
+  });
+  let inkStrokes = await page.evaluate(key => JSON.parse(localStorage.getItem(key) || "[]"), storageKey);
+  if (inkStrokes.length !== 1 || inkStrokes[0].mode !== "pen") {
+    throw new Error("Pen input did not save a handwriting stroke.");
+  }
+  await page.locator("#bmInlineInkEraser").click();
+  await page.evaluate(() => {
+    const canvas = document.querySelector("#reader .lesson-section .bm-inline-ink-canvas");
+    const r = canvas.getBoundingClientRect(), x = r.left + 45, y = r.top + 45;
+    const dispatch = (type, px) => canvas.dispatchEvent(new PointerEvent(type, {
+      bubbles: true, cancelable: true, pointerId: 73, pointerType: "pen", clientX: px, clientY: y,
+      buttons: type === "pointerup" ? 0 : 1
+    }));
+    dispatch("pointerdown", x);dispatch("pointermove", x + 35);dispatch("pointerup", x + 35);
+  });
+  inkStrokes = await page.evaluate(key => JSON.parse(localStorage.getItem(key) || "[]"), storageKey);
+  if (inkStrokes.length !== 2 || inkStrokes[1].mode !== "eraser") {
+    throw new Error("Eraser mode did not save an erasing stroke.");
+  }
+
   const imageAudit = await page.locator("#reader .digestive-atlas img").evaluateAll(images =>
     images.map(image => ({
       src: image.getAttribute("src") || "",
@@ -256,7 +320,7 @@ try {
   await page.locator("#course .bm-app-back").click();
   await page.waitForFunction(() => document.querySelector("#bm-home-menu")?.classList.contains("bm-panel-active"));
   if (pageErrors.length) throw new Error("Browser runtime errors: " + pageErrors.join(" | "));
-  console.log("Browser smoke test passed: V8/V10 stylesheets, Study Desk import and persistence, Learning Center backup restore and invalid-file protection, homepage, 25 units, Unit 9, Unit 10 and Unit 12, digestive image decoding and enzyme/absorption/hormone/intestinal-atlas interactions, panel navigation, 1024/820/768/390/360px layouts. Screenshots saved to artifacts/interface-review.");
+  console.log("Browser smoke test passed: V8/V10 stylesheets, Study Desk import and persistence, Learning Center backup restore, real per-unit question counts, and invalid-file protection, collapsible stylus-only inline writing with touch rejection and eraser mode, homepage, 25 units, Unit 9, Unit 10 and Unit 12, digestive image decoding and enzyme/absorption/hormone/intestinal-atlas interactions, panel navigation, 1024/820/768/390/360px layouts. Screenshots saved to artifacts/interface-review.");
 } finally {
   await browser.close();
 }

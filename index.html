@@ -3707,7 +3707,8 @@ body.bm-dark .bm-lc-wrong-item strong,body.bm-dark .bm-lc-wrong-item p{color:#d1
 #bm-inline-ink-controls .bm-ink-launch{width:48px!important;height:48px!important}
 #bm-whole-reader-ink{position:absolute;left:0;top:0;z-index:4;pointer-events:none;display:block;max-width:none!important;background:transparent}
 #reader{position:relative!important}
-#reader.bm-reader-ink-on{touch-action:pan-y!important}
+#reader.bm-reader-ink-on{touch-action:none!important;overscroll-behavior:contain!important}
+#bm-quick-term-lookup .bm-quick-term-panel{width:min(360px,calc(100vw - 36px))!important;box-sizing:border-box!important}
 @media(max-width:560px){#bm-inline-ink-controls{right:10px!important;top:calc(50% - 76px)!important;width:min(340px,calc(100vw - 92px))!important}#bm-quick-term-lookup{right:10px!important}}
 </style>
 <script id="bm-whole-page-ink-v2-script">
@@ -3733,6 +3734,7 @@ body.bm-dark .bm-lc-wrong-item strong,body.bm-dark .bm-lc-wrong-item p{color:#d1
  function setMode(m){mode=m;[[pen,'pen'],[high,'highlighter'],[eraser,'eraser']].forEach(([b,v])=>{if(!b)return;b.classList.toggle('active',m===v);b.setAttribute('aria-pressed',String(m===v));});status.textContent=m==='pen'?'原子筆：整個教材區可書寫':m==='highlighter'?'螢光筆：整個教材區可標記':'橡皮擦：擦除手寫筆跡';}
  function setEnabled(v){enabled=v;toggle.setAttribute('aria-pressed',String(v));toggle.textContent=v?'完成書寫':'開始書寫';reader.classList.toggle('bm-reader-ink-on',v);canvas.style.pointerEvents='none';status.textContent=v?'整頁書寫已開啟：觸控筆書寫，手指可捲動；按鈕與輸入框仍可操作。':'整個教材頁面均可書寫；筆跡依單元自動保存。';}
  // Capture only stylus input. Finger gestures remain native page scrolling.
+ let fingerY=null;reader.addEventListener('touchstart',e=>{if(!enabled)return;fingerY=e.touches.length===1?e.touches[0].clientY:null;},{passive:true});reader.addEventListener('touchmove',e=>{if(!enabled||e.touches.length!==1||fingerY===null)return;e.preventDefault();const y=e.touches[0].clientY;window.scrollBy(0,fingerY-y);fingerY=y;},{passive:false});reader.addEventListener('touchend',()=>{fingerY=null;},{passive:true});reader.addEventListener('touchcancel',()=>{fingerY=null;},{passive:true});
  reader.addEventListener('pointerdown',e=>{if(!enabled||e.pointerType!=='pen'||interactive(e.target))return;e.preventDefault();const p=pos(e);active={mode,color:color?.value||'#d14b36',width:mode==='eraser'?Math.max(18,Number(width?.value||3)*5):mode==='highlighter'?Math.max(12,Number(width?.value||3)*5):Number(width?.value||3),points:[p]};strokes.push(active);try{reader.setPointerCapture(e.pointerId)}catch(_){}draw();},true);
  reader.addEventListener('pointermove',e=>{if(!enabled||e.pointerType!=='pen'||!active)return;e.preventDefault();const evs=e.getCoalescedEvents?.()||[e];evs.forEach(ev=>active.points.push(pos(ev)));draw();},true);
  const finish=e=>{if(active&&(!e||e.pointerType==='pen')){active=null;persist();}};

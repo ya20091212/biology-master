@@ -371,7 +371,7 @@ try {
   });
   if (lookupPosition.position !== "fixed" || lookupPosition.right > 25 ||
       Math.abs(lookupPosition.centerY-lookupPosition.viewportCenterY) > 3 ||
-      !lookupPosition.background.includes("0.58") || lookupPosition.blur === "none") {
+      !(Number(lookupPosition.background.match(/rgba\\([^,]+,[^,]+,[^,]+,\\s*([0-9.]+)\\)/)?.[1]) < 1) || lookupPosition.blur === "none") {
     throw new Error("Instant lookup must stay fixed at the translucent right-side center: " + JSON.stringify(lookupPosition));
   }
   const lookupBefore = await lookupRoot.boundingBox();

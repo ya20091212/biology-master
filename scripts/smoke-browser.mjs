@@ -155,14 +155,22 @@ try {
   const unitTitle = await page.locator("#reader h2").first().textContent();
   if (!unitTitle?.includes("消化與營養吸收")) throw new Error("Unit 12 did not open correctly: " + unitTitle);
 
-  // Verify collapsible stylus-only notes, palm rejection, and eraser mode.
-  const inkTools = page.locator("#reader .bm-inline-ink-toolbar");
-  if (await inkTools.count() !== 1 || await inkTools.evaluate(el => el.open)) {
-    throw new Error("Inline handwriting tools should be present and collapsed by default.");
+  // Verify floating writing tools, fixed layout, touch rejection, page lock, eraser and pen-tip double tap.
+  const inkRoot = page.locator("#bm-inline-ink-controls");
+  if (await inkRoot.count() !== 1 || await page.locator("#reader .bm-inline-ink-toolbar").count() !== 0) {
+    throw new Error("Writing controls must be a separate floating widget, not an in-flow lesson toolbar.");
   }
-  await inkTools.locator("summary").click();
+  if (!(await inkRoot.evaluate(el => getComputedStyle(el).position === "fixed"))) {
+    throw new Error("Floating writing controls are not fixed to the viewport.");
+  }
+  const inkLaunch = inkRoot.locator(".bm-ink-launch");
+  await inkLaunch.click();
+  const inkPanel = inkRoot.locator(".bm-ink-panel");
+  if (!(await inkPanel.isVisible())) throw new Error("Floating writing panel did not expand.");
   await page.locator("#bmInlineInkToggle").click();
-  const inkCanvas = page.locator("#reader .lesson-section .bm-inline-ink-canvas").first();
+  if (!(await page.locator("body").evaluate(el => el.classList.contains("bm-ink-writing-active")))) {
+    throw new Error("Writing mode did not lock page scrolling.");
+  }
   const storageKey = await page.evaluate(() => "biology-master-inline-ink-11-0");
   await page.evaluate(() => localStorage.removeItem("biology-master-inline-ink-11-0"));
   await page.evaluate(() => {
@@ -180,11 +188,11 @@ try {
   await page.evaluate(() => {
     const canvas = document.querySelector("#reader .lesson-section .bm-inline-ink-canvas");
     const r = canvas.getBoundingClientRect(), x = r.left + 45, y = r.top + 45;
-    const dispatch = (type, pointerType, px) => canvas.dispatchEvent(new PointerEvent(type, {
-      bubbles: true, cancelable: true, pointerId: 72, pointerType, clientX: px, clientY: y,
+    const dispatch = (type, px) => canvas.dispatchEvent(new PointerEvent(type, {
+      bubbles: true, cancelable: true, pointerId: 72, pointerType: "pen", clientX: px, clientY: y,
       buttons: type === "pointerup" ? 0 : 1
     }));
-    dispatch("pointerdown", "pen", x);dispatch("pointermove", "pen", x + 35);dispatch("pointerup", "pen", x + 35);
+    dispatch("pointerdown", x);dispatch("pointermove", x + 35);dispatch("pointerup", x + 35);
   });
   let inkStrokes = await page.evaluate(key => JSON.parse(localStorage.getItem(key) || "[]"), storageKey);
   if (inkStrokes.length !== 1 || inkStrokes[0].mode !== "pen") {
@@ -204,6 +212,27 @@ try {
   if (inkStrokes.length !== 2 || inkStrokes[1].mode !== "eraser") {
     throw new Error("Eraser mode did not save an erasing stroke.");
   }
+  await page.locator("#bmInlineInkPen").click();
+  await page.waitForTimeout(420);
+  await page.evaluate(() => {
+    const canvas = document.querySelector("#reader .lesson-section .bm-inline-ink-canvas");
+    canvas.setPointerCapture = () => {};
+    const r = canvas.getBoundingClientRect(), x = r.left + 85, y = r.top + 85;
+    const tap = pointerId => {
+      canvas.dispatchEvent(new PointerEvent("pointerdown", { bubbles:true,cancelable:true,pointerId,pointerType:"pen",clientX:x,clientY:y,buttons:1 }));
+      canvas.dispatchEvent(new PointerEvent("pointerup", { bubbles:true,cancelable:true,pointerId,pointerType:"pen",clientX:x,clientY:y,buttons:0 }));
+    };
+    tap(74);tap(75);
+  });
+  if (await page.locator("#bmInlineInkEraser").getAttribute("aria-pressed") !== "true") {
+    throw new Error("Two rapid pen-tip taps did not toggle eraser mode.");
+  }
+  await page.locator("#bmInlineInkToggle").click();
+  if (await page.locator("body").evaluate(el => el.classList.contains("bm-ink-writing-active"))) {
+    throw new Error("Page scrolling remained locked after finishing handwriting.");
+  }
+  await inkRoot.locator(".bm-ink-close").click();
+  if (await inkPanel.isVisible()) throw new Error("Floating writing panel did not collapse.");
 
   const imageAudit = await page.locator("#reader .digestive-atlas img").evaluateAll(images =>
     images.map(image => ({
@@ -298,6 +327,22 @@ try {
     throw new Error("Instant lookup could not import the highlighted term from the lesson.");
   }
 
+  for (const [term, expected] of [
+    ["Countercurrent multiplier", "逆流倍增機制"],
+    ["P680", "反應中心葉綠素"],
+    ["MHC class II", "第二類 MHC"],
+    ["CRISPR-Cas9", "基因編輯"],
+    ["Hardy-Weinberg equilibrium", "哈溫平衡"],
+    ["Saltatory conduction", "跳躍式傳導"],
+    ["Vascular cambium", "維管形成層"],
+    ["Net primary productivity", "淨初級生產力"]
+  ]) {
+    await lookupInput.fill(term);
+    if (!(await page.locator("#bm-quick-term-results").innerText()).includes(expected)) {
+      throw new Error("Cross-unit glossary lookup failed for " + term + " (" + expected + ").");
+    }
+  }
+
   // Verify Chapter 12 has a genuinely expanded, searchable bilingual glossary.
   await page.locator('a[href="#glossary"]').first().click();
   await page.waitForFunction(() => document.querySelector("#glossary")?.classList.contains("bm-panel-active"));
@@ -346,7 +391,7 @@ try {
   await page.locator("#course .bm-app-back").click();
   await page.waitForFunction(() => document.querySelector("#bm-home-menu")?.classList.contains("bm-panel-active"));
   if (pageErrors.length) throw new Error("Browser runtime errors: " + pageErrors.join(" | "));
-  console.log("Browser smoke test passed: V8/V10 stylesheets, Study Desk import and persistence, Learning Center backup restore, real per-unit question counts, invalid-file protection, 330+ Chapter 12 glossary entries and SGLT1 detailed lookup, collapsible stylus-only inline writing with touch rejection and eraser mode, homepage, 25 units, Unit 9, Unit 10 and Unit 12, digestive image decoding and enzyme/absorption/hormone/intestinal-atlas interactions, panel navigation, 1024/820/768/390/360px layouts. Screenshots saved to artifacts/interface-review.");
+  console.log("Browser smoke test passed: V8/V10 stylesheets, Study Desk import and persistence, Learning Center backup restore, real per-unit question counts, invalid-file protection, 330+ Chapter 12 glossary entries, cross-unit terminology lookup, floating stylus-only writing controls, page-scroll lock, touch rejection, eraser and pen-tip double-tap switching, homepage, 25 units, Unit 9, Unit 10 and Unit 12, digestive image decoding and enzyme/absorption/hormone/intestinal-atlas interactions, panel navigation, 1024/820/768/390/360px layouts. Screenshots saved to artifacts/interface-review.");
 } finally {
   await browser.close();
 }

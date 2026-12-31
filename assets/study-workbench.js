@@ -85,13 +85,61 @@
         extractedFiles.push({ name: file.name, text });
       }
       source.value = cleanText([source.value, ...chunks].filter(Boolean).join('\n\n'));
-      setStatus('完成匯入 ' + chosen.length + ' 個檔案。請檢查文字是否完整，再整理成筆記。');
+      addLibraryItems(chosen.map((file, i) => ({ name:file.name, text:chunks[i] })));
+      setStatus('完成匯入 ' + chosen.length + ' 個檔案。內容已加入筆記庫，請檢查後整理。');
     } catch (error) {
       setStatus('匯入失敗：' + error.message);
     }
   });
 
-  $('#bmStudyOCR').addEventListener('click', async () => {
+  const library = $('#bmStudyLibrary');
+  function addLibraryItems(items) {
+    if (!library) return;
+    library.querySelector('.bm-library-empty')?.remove();
+    items.forEach(item => {
+      const row = document.createElement('div'); row.className = 'bm-library-item';
+      const icon = document.createElement('span'); icon.className = 'bm-library-fileicon'; icon.textContent = item.name.toLowerCase().endsWith('.pdf') ? 'PDF' : item.name.split('.').pop().toUpperCase();
+      const info = document.createElement('span'); info.className = 'bm-library-fileinfo';
+      const name = document.createElement('strong'); name.textContent = item.name;
+      const meta = document.createElement('small'); meta.textContent = (item.text.length.toLocaleString() + ' 字元 · 已匯入');
+      info.append(name, meta); row.append(icon, info); library.append(row);
+    });
+  }
+  $('#bmStudyImportNotes')?.addEventListener('click', async () => {
+    const chosen = [...($('#bmStudyNoteFiles')?.files || [])];
+    if (!chosen.length) { setStatus('請先選擇要匯入的筆記檔案。'); return; }
+    try {
+      const chunks = [];
+      for (const file of chosen) {
+        setStatus('正在匯入筆記：' + file.name, true);
+        const text = cleanText(await extractFile(file));
+        if (!text) throw new Error(file.name + ' 沒有讀取到文字內容。若是掃描 PDF，請改用圖片 OCR。');
+        chunks.push('【' + file.name + '】\\n' + text);
+        extractedFiles.push({ name:file.name, text });
+      }
+      source.value = cleanText([source.value, ...chunks].filter(Boolean).join('\\n\\n'));
+      title.value = chosen.length === 1 ? chosen[0].name.replace(/\\.[^.]+$/, '') : '匯入筆記合集';
+      addLibraryItems(chosen.map((file, i) => ({ name:file.name, text:cleanText(chunks[i]) })));
+      buildNotes();
+      setStatus('已匯入 ' + chosen.length + ' 份筆記，並建立可編輯的整理稿。');
+    } catch (error) { setStatus('筆記匯入失敗：' + error.message); }
+  });
+  const dropTarget = root.querySelector('.bm-import-drop');
+  if (dropTarget) {
+    ['dragenter','dragover'].forEach(type => dropTarget.addEventListener(type, event => {
+      event.preventDefault(); dropTarget.classList.add('is-dragging');
+    }));
+    ['dragleave','drop'].forEach(type => dropTarget.addEventListener(type, event => {
+      event.preventDefault(); dropTarget.classList.remove('is-dragging');
+      if (type === 'drop' && event.dataTransfer?.files?.length) {
+        const input = dropTarget.querySelector('input[type=file]');
+        if (input && event.dataTransfer.files.length) {
+          try { input.files = event.dataTransfer.files; } catch {}
+        }
+      }
+    }));
+  }
+\n  $('#bmStudyOCR').addEventListener('click', async () => {
     const chosen = [...(images.files || [])];
     if (!chosen.length) { setStatus('請先選擇照片或截圖。'); return; }
     try {

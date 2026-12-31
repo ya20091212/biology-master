@@ -1992,6 +1992,11 @@ if("IntersectionObserver" in window){const io=new IntersectionObserver(entries=>
 .bm-lc-quiz-feedback{background:#f0f1e9;border-left:3px solid #819779;padding:12px 14px;margin-top:12px;font-size:12px;line-height:1.8;color:#4d5e50}
 .bm-lc-progress-label{display:flex;justify-content:space-between;gap:10px;font-size:11px;color:#73796f}
 .bm-lc-empty{padding:15px;border:1px dashed #d8d8ce;color:#777e72;font-size:12px}
+.bm-lc-wrong-item{padding:12px 13px;margin:9px 0;border:1px solid #e1ddd3;border-radius:9px;background:#faf9f5;font-size:12px;line-height:1.7}
+.bm-lc-wrong-item strong{display:block;color:#334a38;font-size:12px;margin-bottom:7px}
+.bm-lc-wrong-item p{margin:4px 0;color:#596459}
+body.bm-dark .bm-lc-wrong-item{background:#202d23;border-color:#334338}
+body.bm-dark .bm-lc-wrong-item strong,body.bm-dark .bm-lc-wrong-item p{color:#d1dfd0}
 @media(max-width:760px){.bm-lc-overview{grid-template-columns:repeat(2,minmax(0,1fr))}.bm-lc-grid{grid-template-columns:1fr}#bm-learning-center .bm-lc-hero{display:block}.bm-lc-unit{grid-template-columns:25px minmax(0,1fr) 116px;gap:6px;padding:7px}.bm-lc-kpi{padding:13px}.bm-lc-kpi strong{font-size:23px}}
 </style>
 <section class="section" id="bm-learning-center">
@@ -1999,7 +2004,7 @@ if("IntersectionObserver" in window){const io=new IntersectionObserver(entries=>
   <div class="bm-lc-hero"><div><div class="bm-lc-eyebrow">BIOLOGY MASTER · LEARNING ANALYTICS</div><h2>個人學習中心</h2><p>把閱讀、回想、測驗與修正連成一套學習循環。每一次練習都留下可追蹤的紀錄。</p></div></div>
   <div class="bm-lc-overview" aria-label="學習總覽">
    <div class="bm-lc-kpi"><span>課程掌握度</span><strong id="bmLcMastery">0%</strong></div>
-   <div class="bm-lc-kpi"><span>已達熟練單元</span><strong id="bmLcProficient">0 / 23</strong></div>
+   <div class="bm-lc-kpi"><span>已達熟練單元</span><strong id="bmLcProficient">0 / 25</strong></div>
    <div class="bm-lc-kpi"><span>待複習單字</span><strong id="bmLcDueCount">20</strong></div>
    <div class="bm-lc-kpi"><span>累積挑戰答對</span><strong id="bmLcCorrect">0</strong></div>
   </div>
@@ -2012,7 +2017,7 @@ if("IntersectionObserver" in window){const io=new IntersectionObserver(entries=>
     <div class="bm-lc-status" id="bmLcCardStatus" aria-live="polite"></div>
    </article>
    <article class="bm-lc-card">
-    <h3>單元掌握度｜23 個正式課程單元</h3><p class="bm-lc-muted">依照實際課程目錄同步。掌握度可逐單元調整，測驗表現也會提供修正參考。</p>
+    <h3>單元掌握度｜25 個正式課程單元</h3><p class="bm-lc-muted">依照實際課程目錄同步。掌握度可逐單元調整，測驗表現也會提供修正參考。</p>
     <div class="bm-lc-progress-label"><span id="bmLcCount">尚未開始</span><span id="bmLcPercent">0%</span></div>
     <div class="bm-lc-meter"><span id="bmLcBar"></span></div>
     <div class="bm-lc-units" id="bmLcUnits"></div>
@@ -2025,7 +2030,13 @@ if("IntersectionObserver" in window){const io=new IntersectionObserver(entries=>
     <div class="bm-lc-status" id="bmLcQuizStatus" aria-live="polite"></div>
    </article>
    <article class="bm-lc-card">
-    <h3>學習資料｜Backup & Restore</h3><p class="bm-lc-muted">匯出單字卡排程、25 單元掌握度與測驗紀錄。匯入備份會覆蓋目前學習中心資料。</p>
+    <h3>錯題本｜Review Notebook</h3><p class="bm-lc-muted">測驗答錯的題目會自動收錄，顯示你的作答、正確答案與概念解析。重新答對後會自動移出。</p>
+    <div class="bm-lc-progress-label"><span>需要再次確認的概念</span><span id="bmLcWrongCount">0 題待複習</span></div>
+    <div id="bmLcWrongList"></div>
+    <div class="bm-lc-actions"><button id="bmLcWrongRetry" type="button" disabled>重新練習錯題</button><button id="bmLcWrongClear" class="alt" type="button" disabled>清空錯題本</button></div>
+   </article>
+   <article class="bm-lc-card">
+    <h3>學習資料｜Backup & Restore</h3><p class="bm-lc-muted">匯出單字卡排程、25 單元掌握度、錯題本與測驗紀錄。匯入備份會覆蓋目前學習中心資料。</p>
     <div class="bm-lc-actions"><button id="bmLcExport" type="button">匯出學習備份</button><button id="bmLcImportBtn" class="alt" type="button">匯入備份</button><input id="bmLcImport" type="file" accept="application/json,.json" hidden></div>
     <div class="bm-lc-status" id="bmLcBackupStatus" aria-live="polite"></div>
     <p class="bm-lc-muted">資料目前保存在這台裝置的瀏覽器。清除網站資料前請先備份；不同裝置之間可透過備份檔轉移。</p>
@@ -2075,7 +2086,7 @@ if("IntersectionObserver" in window){const io=new IntersectionObserver(entries=>
  ];
  const KEY="bm-learning-center-v3";
  const remapUnitIndexes=source=>Object.fromEntries(Object.entries(source||{}).map(([key,value])=>{const n=Number(key),numeric=Number.isInteger(n)&&String(n)===key;return [numeric?(n<8?n:n+2):key,value]}));
- let data={mastery:{},review:{},quizHistory:[],unitStats:{}},index=0,flipped=false,quiz=null;
+ let data={mastery:{},review:{},quizHistory:[],unitStats:{},wrongQuestions:[]},index=0,flipped=false,quiz=null;
  const levels=["未開始","學習中","熟悉","熟練","精通"];
  try{
   const raw=localStorage.getItem(KEY);
@@ -2083,7 +2094,7 @@ if("IntersectionObserver" in window){const io=new IntersectionObserver(entries=>
   else{
    const oldV2=JSON.parse(localStorage.getItem("bm-learning-center-v2")||"null");
    if(oldV2&&oldV2.mastery&&oldV2.review&&Array.isArray(oldV2.quizHistory)){
-    data={mastery:remapUnitIndexes(oldV2.mastery),review:oldV2.review,quizHistory:oldV2.quizHistory.slice(0,30),unitStats:remapUnitIndexes(oldV2.unitStats||{})};
+    data={mastery:remapUnitIndexes(oldV2.mastery),review:oldV2.review,quizHistory:oldV2.quizHistory.slice(0,30),unitStats:remapUnitIndexes(oldV2.unitStats||{}),wrongQuestions:[]};
     localStorage.setItem(KEY,JSON.stringify(data));
    }else{
     const oldV1=JSON.parse(localStorage.getItem("bm-learning-center-v1")||"null");
@@ -2092,6 +2103,7 @@ if("IntersectionObserver" in window){const io=new IntersectionObserver(entries=>
   }
  }catch(e){}
  if(!data.unitStats)data.unitStats={};
+ if(!Array.isArray(data.wrongQuestions))data.wrongQuestions=[];
  function save(){try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){$("bmLcBackupStatus").textContent="瀏覽器儲存空間不足或不可用，請立即匯出備份。"}}
  function dueIndices(){const now=Date.now();return cards.map((c,i)=>i).filter(i=>!data.review[i]||Number(data.review[i].due||0)<=now)}
  function drawCard(){
@@ -2126,6 +2138,30 @@ if("IntersectionObserver" in window){const io=new IntersectionObserver(entries=>
   $("bmLcMastery").textContent=pct+"%";$("bmLcProficient").textContent=pro+" / "+units.length;$("bmLcCount").textContent=done+" / "+units.length+" 個單元已開始";$("bmLcPercent").textContent=pct+"%";$("bmLcBar").style.width=pct+"%";
   $("bmLcCorrect").textContent=data.quizHistory.reduce((n,x)=>n+(Number(x.correct)||0),0);
  }
+ function renderWrongQuestions(){
+  const host=$("bmLcWrongList");if(!host)return;
+  host.innerHTML="";
+  const entries=Array.isArray(data.wrongQuestions)?data.wrongQuestions:[];
+  $("bmLcWrongCount").textContent=entries.length+" 題待複習";
+  $("bmLcWrongRetry").disabled=entries.length===0;
+  $("bmLcWrongClear").disabled=entries.length===0;
+  if(!entries.length){const empty=document.createElement("div");empty.className="bm-lc-empty";empty.textContent="目前沒有待複習錯題。測驗答錯的題目會自動收錄在這裡。";host.append(empty);return;}
+  entries.forEach(entry=>{
+   const q=questions[entry.questionIndex];if(!q)return;
+   const card=document.createElement("div");card.className="bm-lc-wrong-item";
+   const title=document.createElement("strong");title.textContent=units[q.unit]+" · "+q.q;card.append(title);
+   const picked=document.createElement("p");picked.textContent="你的答案："+(q.opts[entry.chosen]||"未記錄");card.append(picked);
+   const correct=document.createElement("p");correct.textContent="正確答案："+q.opts[q.a];card.append(correct);
+   const why=document.createElement("p");why.textContent=q.why;card.append(why);
+   host.append(card);
+  });
+ }
+ function startWrongQuiz(){
+  const order=[...new Set((data.wrongQuestions||[]).map(x=>Number(x.questionIndex)).filter(i=>Number.isInteger(i)&&i>=0&&i<questions.length))];
+  if(!order.length){$("bmLcQuizStatus").textContent="目前沒有待複習錯題。";return;}
+  quiz={order:order.sort(()=>Math.random()-.5),pos:0,correct:0,answered:false,finished:false,streak:{}};
+  $("bmLcQuizStatus").textContent="錯題再練習：答對的題目會自動從錯題本移除。";renderQuestion();
+ }
  function renderQuestion(){
   const area=$("bmLcQuizArea");
   if(!quiz||quiz.finished)return;
@@ -2143,7 +2179,9 @@ if("IntersectionObserver" in window){const io=new IntersectionObserver(entries=>
  function answer(choice){
   if(!quiz||quiz.answered)return;
   const q=questions[quiz.order[quiz.pos]],correct=choice===q.a;quiz.answered=true;
-  if(correct)quiz.correct++;
+  const questionIndex=quiz.order[quiz.pos];
+  if(correct){quiz.correct++;data.wrongQuestions=(data.wrongQuestions||[]).filter(x=>x.questionIndex!==questionIndex);}
+  else{data.wrongQuestions=(data.wrongQuestions||[]).filter(x=>x.questionIndex!==questionIndex);data.wrongQuestions.unshift({questionIndex,chosen:choice,date:new Date().toISOString()});data.wrongQuestions=data.wrongQuestions.slice(0,100);}
   const old=Math.max(0,Math.min(4,Number(data.mastery[q.unit]||0)));
   const stat=data.unitStats[q.unit]||{correct:0,attempts:0,streak:0};stat.attempts++;
   if(correct){stat.correct++;stat.streak++;const accuracy=stat.correct/stat.attempts;data.mastery[q.unit]=Math.max(old,stat.correct>=5&&accuracy>=.9?4:stat.correct>=3&&accuracy>=.8?3:2);}
@@ -2153,7 +2191,7 @@ if("IntersectionObserver" in window){const io=new IntersectionObserver(entries=>
   buttons.forEach((b,i)=>{b.disabled=true;if(i===q.a)b.classList.add("correct");if(i===choice&&!correct)b.classList.add("wrong")});
   const feedback=document.createElement("div");feedback.className="bm-lc-quiz-feedback";feedback.textContent=(correct?"答對了。":"再釐清一次。")+" "+q.why;area.append(feedback);
   const next=document.createElement("div");next.className="bm-lc-actions";const btn=document.createElement("button");btn.type="button";btn.textContent=quiz.pos===questions.length-1?"查看本回合結果":"下一題";btn.addEventListener("click",nextQuestion);next.append(btn);area.append(next);
-  save();drawOverview();drawUnits();
+  save();drawOverview();drawUnits();renderWrongQuestions();
  }
  function nextQuestion(){
   quiz.pos++;quiz.answered=false;
@@ -2177,10 +2215,12 @@ if("IntersectionObserver" in window){const io=new IntersectionObserver(entries=>
  $("bmLcImport").addEventListener("change",async e=>{
   const file=e.target.files&&e.target.files[0];if(!file)return;
   try{const parsed=JSON.parse(await file.text()),incoming=parsed.data;if(parsed.product!=="Biology Master"||!incoming||!incoming.mastery||!incoming.review||!Array.isArray(incoming.quizHistory))throw new Error("format");
-   const legacy=Number(parsed.version||2)<3;data={mastery:legacy?remapUnitIndexes(incoming.mastery):incoming.mastery,review:incoming.review,quizHistory:incoming.quizHistory.slice(0,30),unitStats:legacy?remapUnitIndexes(incoming.unitStats||{}):(incoming.unitStats||{})};save();drawUnits();drawCard();drawOverview();$("bmLcBackupStatus").textContent="備份還原完成。";
+   const legacy=Number(parsed.version||2)<3;data={mastery:legacy?remapUnitIndexes(incoming.mastery):incoming.mastery,review:incoming.review,quizHistory:incoming.quizHistory.slice(0,30),unitStats:legacy?remapUnitIndexes(incoming.unitStats||{}):(incoming.unitStats||{}),wrongQuestions:Array.isArray(incoming.wrongQuestions)?incoming.wrongQuestions:[]};save();drawUnits();drawCard();drawOverview();renderWrongQuestions();$("bmLcBackupStatus").textContent="備份還原完成。";
   }catch(err){$("bmLcBackupStatus").textContent="匯入失敗：請選擇 Biology Master 匯出的有效 JSON 備份。"}finally{e.target.value=""}
  });
- drawUnits();drawCard();drawOverview();
+ drawUnits();drawCard();drawOverview();renderWrongQuestions();
+ $("bmLcWrongRetry").addEventListener("click",startWrongQuiz);
+ $("bmLcWrongClear").addEventListener("click",()=>{data.wrongQuestions=[];save();renderWrongQuestions();$("bmLcQuizStatus").textContent="錯題本已清空。"});
 })();
 </script>
 

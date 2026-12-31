@@ -26,8 +26,8 @@ assert.ok(start >= 0, 'Curriculum data array was not found');
 const end = html.indexOf('\n];', start);
 assert.ok(end > start, 'Curriculum data array terminator was not found');
 const chapterBlock = html.slice(start, end);
-const unitCount = (chapterBlock.match(/\{title:/g) || []).length;
-assert.ok(unitCount >= 20, 'Unexpectedly low curriculum unit count: ' + unitCount);
+const unitCount = (chapterBlock.match(/\{(?:title|\"title\"):/g) || []).length;
+assert.equal(unitCount, 23, 'The runtime curriculum must contain exactly 23 canonical units');
 console.log('Curriculum units detected:', unitCount);
 
 const scriptPattern = /<script\b([^>]*)>([\s\S]*?)<\/script>/gi;
@@ -79,3 +79,77 @@ for (const [pattern, message] of [
   [/@media\s*\(forced-colors:\s*active\)/, 'Forced-colors accessibility support is required']
 ]) assert.match(design, pattern, message);
 console.log('Design-system tokens, responsive breakpoints, dark mode, and accessibility safeguards verified.');
+
+
+const chapterTitles = [...chapterBlock.matchAll(/\{title:"([^"]+)"/g)].map(match => match[1]);
+const digestionIndex = chapterTitles.indexOf('消化與營養吸收');
+assert.equal(digestionIndex, 9, 'Digestion & Nutrient Absorption must remain curriculum unit 10 (zero-based index 9)');
+assert.match(html, /classList\.toggle\("digestive-reader",current===9\)/, 'Digestive reader styling must follow the digestion unit');
+assert.match(html, /if\(current===9\)\{h\+=`[\s\S]*?digestive-lab/, 'Digestive enzyme lab must render inside the digestion unit');
+assert.match(html, /if\(current===9\)\{h\+=`[\s\S]*?digestive-route-lab/, 'Nutrient absorption route lab must render inside the digestion unit');
+assert.match(html, /chapters\[9\]\.sections\.push/, 'Advanced digestion sections must extend the digestion chapter');
+assert.match(html, /chapters\[9\]\.visual\s*=/, 'Digestive visual atlas must attach to the digestion chapter');
+assert.match(html, /chapters\[9\]\.terms\.push\("Alimentary canal"/, 'Digestive terminology must attach to the digestion chapter');
+assert.match(html, /const advancedFocus = \[\s*\[9,\[/, 'Advanced digestion curriculum must attach to the digestion chapter');
+assert.doesNotMatch(html, /chapters\[11\]\.sections\.push/, 'Digestive sections must not leak into the circulatory chapter');
+console.log('Digestion unit index, learning content, interactive labs, and visual atlas mapping verified.');
+
+
+// Guard the legacy-to-canonical learning-center unit mapping.
+// Question records keep their historical 25-unit indices; unitMap translates
+// those indices to the current 23-unit curriculum. V2 backups use canonical
+// indices and are round-tripped through the legacy namespace before migration.
+const learningCenterStart = html.indexOf('<script id="bm-learning-center-script">');
+assert.ok(learningCenterStart >= 0, 'Learning-center script was not found');
+const learningCenterEnd = html.indexOf('</script>', learningCenterStart);
+assert.ok(learningCenterEnd > learningCenterStart, 'Learning-center script terminator was not found');
+const learningCenterScript = html.slice(learningCenterStart, learningCenterEnd);
+const unitMapSource = learningCenterScript.match(/const unitMap=[^;]+;/)?.[0];
+const extractArrowBlock = (source, declaration) => {
+  const start = source.indexOf(declaration);
+  const open = source.indexOf('{', start);
+  if (start < 0 || open < 0) return null;
+  let depth = 0;
+  for (let i = open; i < source.length; i++) {
+    if (source[i] === '{') depth++;
+    else if (source[i] === '}' && --depth === 0) return source.slice(start, i + 1) + ';';
+  }
+  return null;
+};
+const migrateSource = extractArrowBlock(learningCenterScript, 'const migrateIndexed=source=>');
+const remapSource = learningCenterScript.match(/const remapUnitIndexes=source=>Object\.fromEntries\([\s\S]*?\}\)\);/)?.[0];
+assert.ok(unitMapSource && migrateSource && remapSource, 'Learning-center unit migration functions must be present');
+const migrationSandbox = {};
+vm.runInNewContext(
+  unitMapSource + migrateSource + remapSource +
+  ';globalThis.api={unitMap,migrateIndexed,remapUnitIndexes};',
+  migrationSandbox
+);
+const { unitMap, migrateIndexed, remapUnitIndexes } = migrationSandbox.api;
+for (const [legacyIndex, canonicalIndex] of [[0,0],[7,7],[8,16],[9,7],[10,8],[11,9],[21,19],[24,22]]) {
+  assert.equal(unitMap(legacyIndex), canonicalIndex,
+    'Legacy question unit ' + legacyIndex + ' must map to canonical unit ' + canonicalIndex);
+}
+const questionStart = learningCenterScript.indexOf('const questions=[');
+assert.ok(questionStart >= 0, 'Learning-center diagnostic questions were not found');
+const questionBlockEnd = learningCenterScript.indexOf('];', questionStart);
+assert.ok(questionBlockEnd > questionStart, 'Learning-center diagnostic question list must terminate');
+const questionBlock = learningCenterScript.slice(questionStart, questionBlockEnd);
+const questionUnitIndexes = [...questionBlock.matchAll(/\{unit:(\d+),q:/g)].map(match => Number(match[1]));
+assert.ok(questionUnitIndexes.length > 0, 'Diagnostic questions must include unit mappings');
+for (const legacyIndex of questionUnitIndexes) {
+  const canonicalIndex = unitMap(legacyIndex);
+  assert.ok(canonicalIndex >= 0 && canonicalIndex < 23,
+    'Diagnostic question maps outside the canonical curriculum: ' + legacyIndex + ' -> ' + canonicalIndex);
+}
+const v3Migration = migrateIndexed({8:1,9:1,21:1,24:1});
+for (const [legacyIndex, canonicalIndex] of [[8,16],[9,7],[21,19],[24,22]]) {
+  assert.equal(v3Migration[String(canonicalIndex)], 1,
+    'V3 learning data must migrate legacy unit ' + legacyIndex + ' to ' + canonicalIndex);
+}
+const v2RoundTrip = migrateIndexed(remapUnitIndexes({8:1,9:1,16:1,19:1,22:1}));
+for (const canonicalIndex of [8,9,16,19,22]) {
+  assert.equal(v2RoundTrip[String(canonicalIndex)], 1,
+    'V2 backup migration must preserve canonical unit ' + canonicalIndex);
+}
+console.log('Learning-center diagnostic and V2/V3 backup unit mappings verified.');

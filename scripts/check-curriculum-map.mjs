@@ -10,7 +10,7 @@ assert.ok(chapterStart >= 0, 'Course chapter array was not found');
 const chapterEnd = html.indexOf('\n];', chapterStart);
 assert.ok(chapterEnd > chapterStart, 'Course chapter array terminator was not found');
 const chapterSource = html.slice(chapterStart, chapterEnd);
-const chapters = [...chapterSource.matchAll(/\{title:"([^"]+)",en:"([^"]+)",desc:"([^"]+)"/g)];
+const chapters = [...chapterSource.matchAll(/\{(?:title|"title"):"([^"]+)",(?:en|"en"):"([^"]+)",(?:desc|"desc"):"([^"]+)"/g)];
 assert.equal(curriculum.units.length, chapters.length, 'Curriculum map and course chapter counts differ');
 const unitIds = new Set();
 curriculum.units.forEach((unit, index) => {

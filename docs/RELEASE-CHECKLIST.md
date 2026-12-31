@@ -1,14 +1,24 @@
 # Biology Master — Pre-release QA Checklist
 
-**Release candidate:** `upgrade/digestion-absorption`  
+**Release candidate:** `redesign/v8-25-unit-platform`  
 **Production branch:** `main`  
 **Status:** Not approved for production. Keep `main` unchanged until every required gate is complete.
+
+## V8 curriculum integrity
+
+- [x] Canonical curriculum restored to 25 units.
+- [x] Unit 9 is Plant Reproduction, Development & Alternation of Generations.
+- [x] Unit 10 is Gene Expression Regulation & Epigenetics.
+- [x] Unit 11 is Biotechnology & Genetic Engineering.
+- [x] Unit 12 is Digestion & Nutrient Absorption.
+- [x] Study Desk selector, glossary, concept map and course navigation aligned to the same 25-unit sequence.
+- [x] Learning-center storage and backup schema upgraded to V5; V4 23-unit progress remaps to the new unit indexes.
 
 ## Automated checks
 
 - [x] JavaScript syntax and project-structure checks pass on the release-candidate branch.
 - [x] Curriculum map and prerequisite-graph checks pass.
-- [x] Runtime course array reconciled to the canonical 23 units; advanced gene-regulation and plant-reproduction material retained within the matching units.
+- [x] Runtime course array reconciled to the canonical 25 units; advanced gene-regulation and plant-reproduction material retained within the matching units.
 - [x] Extracted JavaScript module syntax checks pass.
 - [ ] Re-run the complete workflow after the final browser-QA fixes.
 
@@ -20,11 +30,13 @@ Run these checks on the release candidate in current desktop Chrome/Safari and m
 |---|---|---|---|
 | Homepage | Open the homepage and follow every primary navigation link | Correct section opens; no broken or overlapping navigation | [ ] |
 | Responsive UI | Check desktop, tablet, and narrow mobile widths; rotate the device | No horizontal page overflow; text and controls remain usable | [ ] |
-| Course | Open several units, including Unit 10: Digestion & Nutrient Absorption | Correct title, sections, diagrams, and unit navigation appear | [ ] |
-| Digestion module | Use enzyme, nutrient-transport, intestinal-atlas, and hormone interactions | Controls respond; explanations and labels match the selected state | [ ] |
+| Course | Open Units 9, 10, 11, 12, 16 and 25 | Correct title, sections, diagrams, and unit navigation appear | [ ] |
+| Plant reproduction | Check alternation-of-generations flow, ploidy table, pollination and double fertilization | Terminology, ploidy and life-cycle stages are accurate | [ ] |
+| Gene regulation | Check operon, chromatin, DNA methylation, RNA regulation and bilingual glossary | Explanations distinguish prokaryotic and eukaryotic mechanisms | [ ] |
+| Digestion module | Use enzyme, nutrient-transport, intestinal-atlas, and hormone interactions in Unit 12 | Controls respond; explanations and labels match the selected state | [ ] |
 | Quiz | Filter by topic, answer questions, and inspect explanations | Questions load; answer feedback and explanations are correct | [ ] |
 | Glossary | Search and filter terms | Results match the search and unit filters | [ ] |
-| Learning center | Open progress and concept-map views | All 23 units appear and links open the matching course unit | [ ] |
+| Learning center | Open progress and concept-map views | All 25 units appear and links open the matching course unit | [ ] |
 | Local data | Change progress, reload, export, and re-import a backup | Progress persists; backup round-trip preserves supported data | [ ] |
 | Study Desk | Import supported files, create notes/questions, and export | Supported formats work; clear errors appear for unsupported files | [ ] |
 | 3D models | Load each model, rotate, zoom, switch models, and reset | Models load and controls work; unavailable WebGL shows a clear fallback | [ ] |

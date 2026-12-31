@@ -3915,12 +3915,14 @@ body.bm-dark .bm-lc-wrong-item strong,body.bm-dark .bm-lc-wrong-item p{color:#d1
   menu.classList.add("bm-app-panel","bm-panel-active");
   panels.forEach(panel=>{
     panel.classList.add("bm-app-panel");
-    const back=document.createElement("button");
-    back.type="button";back.className="bm-app-back";back.textContent="← 返回功能選單";
-    const head=panel.querySelector(":scope > .head, :scope > .bm4-wrap");
-    if(head)head.parentNode.insertBefore(back,head);
-    else panel.insertBefore(back,panel.firstChild);
-    back.addEventListener("click",()=>show("bm-home-menu"));
+    if(panel.id!=="bm-learning-center"){
+      const back=document.createElement("button");
+      back.type="button";back.className="bm-app-back";back.textContent="← 返回功能選單";
+      const head=panel.querySelector(":scope > .head, :scope > .bm4-wrap");
+      if(head)head.parentNode.insertBefore(back,head);
+      else panel.insertBefore(back,panel.firstChild);
+      back.addEventListener("click",()=>show("bm-home-menu"));
+    }
   });
   function show(id){
     [menu,...panels].forEach(el=>el.classList.toggle("bm-panel-active",el.id===id));
@@ -3933,6 +3935,12 @@ body.bm-dark .bm-lc-wrong-item strong,body.bm-dark .bm-lc-wrong-item p{color:#d1
     const id=a.getAttribute("href").slice(1);
     if([ "bm-home-menu",...ids ].includes(id))a.addEventListener("click",e=>{e.preventDefault();show(id)});
   });
+  const learningCenterNav=document.querySelector('.bm-nav-links a[href="#bm-learning-center"]');
+  learningCenterNav?.addEventListener("click",event=>{
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    show("bm-learning-center");
+  },true);
   document.addEventListener("click",event=>{
     const link=event.target.closest("a.bm-lc-open-unit,a.bm-lc-unit-title-link");
     if(!link)return;

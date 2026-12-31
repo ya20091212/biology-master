@@ -82,6 +82,7 @@ try {
   await page.waitForSelector("#bm-home-menu.bm-home-editorial.bm-panel-active");
   await page.locator('#bm-home-menu a.bm-home-tile[href="#bm-learning-center"]').click();
   await page.waitForFunction(() => document.querySelector("#bm-learning-center")?.classList.contains("bm-panel-active"));
+  if (new URL(page.url()).searchParams.has("unit")) throw new Error("Opening the learning center should clear a stale selected-unit query.");
   await page.locator("#bm-learning-center").scrollIntoViewIfNeeded();
   await page.waitForFunction(() =>
     document.querySelectorAll("#bmLcUnits a.bm-lc-open-unit").length === 25 &&

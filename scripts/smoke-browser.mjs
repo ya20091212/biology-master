@@ -35,7 +35,10 @@ try {
 
   const unitCount = await page.locator("#chapterList .chapter").count();
   if (unitCount !== 23) throw new Error("Expected 23 course units but found " + unitCount);
-  await page.locator("#chapterList .chapter").nth(9).click();
+  await page.locator("#course").scrollIntoViewIfNeeded();
+  const unitTenButton = page.locator("#chapterList .chapter").nth(9);
+  await unitTenButton.scrollIntoViewIfNeeded();
+  await unitTenButton.click();
   const unitTitle = await page.locator("#reader h2").first().textContent();
   if (!unitTitle?.includes("消化與營養吸收")) throw new Error("Unit 10 did not open correctly: " + unitTitle);
   if (!(await page.locator("#reader").evaluate(el => el.classList.contains("digestive-reader")))) {

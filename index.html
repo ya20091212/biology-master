@@ -1235,24 +1235,18 @@ const glossary = {
 glossary["內分泌與恆定"].push(["Receptor","受器","A sensor or molecule that detects a signal or change."],["Control center","控制中心","The component that integrates information and coordinates a response."],["Effector","效應器","A tissue or organ that carries out a regulatory response."],["Regulated variable","受調節變數","A physiological quantity maintained within a functional range."],["Hypothalamus","下視丘","A brain region that coordinates several homeostatic functions."],["Vasodilation","血管擴張","Widening of blood vessels, often increasing skin blood flow."],["Vasoconstriction","血管收縮","Narrowing of blood vessels, often reducing heat loss."],["Shivering","顫抖","Involuntary muscle activity that increases heat production."],["Osmoreceptor","滲透受器","A sensory cell that detects changes in osmolarity."],["Aquaporin","水通道蛋白","A membrane channel that facilitates water movement."],["Renin","腎素","An enzyme that initiates the renin-angiotensin system."],["Angiotensin II","血管張力素 II","A peptide that promotes vasoconstriction and aldosterone release."],["Aldosterone","醛固酮","A hormone that increases renal sodium reabsorption and potassium secretion."],["Parathyroid hormone","副甲狀腺素","A hormone that raises blood calcium concentration."],["Calcitonin","降鈣素","A hormone that can reduce bone resorption."],["Bicarbonate buffer system","碳酸氫根緩衝系統","A major extracellular buffer involving carbon dioxide and bicarbonate."]);
 const zhEn = new Map();
 Object.values(glossary).flat().forEach(([en,zh])=>{if(zh&&!zhEn.has(zh))zhEn.set(zh,en)});
-const zhEnPattern=[...zhEn.keys()].sort((a,b)=>b.length-a.length).map(x=>x.replace(/[.*+?^${}()|[\]\\]/g,"\\const zhEn = new Map();
-Object.values(glossary).flat().forEach(([en,zh])=>{if(zh&&!zhEn.has(zh))zhEn.set(zh,en)});
+const zhEnEntries=[...zhEn.entries()].sort((a,b)=>b[0].length-a[0].length);
 const bilingual = value => {
-  let out=String(value);
-  [...zhEn.entries()].sort((a,b)=>b[0].length-a[0].length).forEach(([zh,en])=>{
-    out=out.split(zh).join(zh+"（"+en+"）");
-  });
+  const source=String(value);let out="";
+  for(let i=0;i<source.length;){
+    const match=zhEnEntries.find(([zh])=>source.startsWith(zh,i));
+    if(!match){out+=source[i++];continue;}
+    const [zh,en]=match,tail=source.slice(i+zh.length);
+    if(/^（[^）]+）/.test(tail)||/^\([^)]{1,100}\)/.test(tail))out+=zh;
+    else out+=zh+"（"+en+"）";
+    i+=zh.length;
+  }
   return out;
-};")).join("|");
-const zhEnRegex=zhEnPattern?new RegExp(zhEnPattern,"g"):null;
-const bilingual = value => {
-  const source=String(value);
-  if(!zhEnRegex)return source;
-  return source.replace(zhEnRegex,(zh,offset,whole)=>{
-    const tail=whole.slice(offset+zh.length);
-    if(/^（[^）]+）/.test(tail)||/^\([^)]{1,100}\)/.test(tail))return zh;
-    return zh+"（"+zhEn.get(zh)+"）";
-  });
 };
 const englishToChinese = new Map();
 Object.values(glossary).flat().forEach(([en,zh])=>{if(en&&!englishToChinese.has(en))englishToChinese.set(en,zh)});

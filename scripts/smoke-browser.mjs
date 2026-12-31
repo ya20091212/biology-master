@@ -117,7 +117,14 @@ try {
   await unitTwelveLink.focus();
   await page.keyboard.press("Enter");
   await page.waitForLoadState("networkidle");
-  await page.waitForFunction(() => document.querySelector("#course")?.classList.contains("bm-panel-active"));
+  await page.waitForTimeout(250);
+  const panelState = await page.evaluate(() => ({
+    url: location.href,
+    courseActive: document.querySelector("#course")?.classList.contains("bm-panel-active"),
+    homeActive: document.querySelector("#bm-home-menu")?.classList.contains("bm-panel-active"),
+    panelIds: [...document.querySelectorAll(".bm-app-panel")].map(el => ({id:el.id,active:el.classList.contains("bm-panel-active")}))
+  }));
+  if (!panelState.courseActive) throw new Error("Direct course route did not activate the course panel: " + JSON.stringify(panelState) + "; pageErrors=" + pageErrors.join(" | "));
   const directCourse = await page.evaluate(() => ({
     url: location.href,
     unit: new URLSearchParams(location.search).get("unit"),

@@ -92,7 +92,7 @@ try {
     product: "Biology Master",
     version: 4,
     exportedAt: "2026-12-31T00:00:00.000Z",
-    data: { mastery: { "0": 2 }, review: {}, quizHistory: [], unitStats: {}, wrongQuestions: [] }
+    data: { mastery: { "0": 2, "8": 3 }, review: {}, quizHistory: [], unitStats: { "8": 4 }, wrongQuestions: [] }
   };
   await page.locator("#bmLcImport").setInputFiles({
     name: "biology-master-learning-backup.json",
@@ -102,6 +102,9 @@ try {
   await page.waitForFunction(() => document.querySelector("#bmLcBackupStatus")?.textContent.includes("備份還原完成"));
   const restoredMastery = await page.evaluate(() => JSON.parse(localStorage.getItem("bm-learning-center-v5") || "{}").mastery?.["0"]);
   if (restoredMastery !== 2) throw new Error("Learning Center did not restore the valid backup data.");
+  const migratedMastery = await page.evaluate(() => JSON.parse(localStorage.getItem("bm-learning-center-v5") || "{}").mastery?.["10"]);
+  const migratedUnitStats = await page.evaluate(() => JSON.parse(localStorage.getItem("bm-learning-center-v5") || "{}").unitStats?.["10"]);
+  if (migratedMastery !== 3 || migratedUnitStats !== 4) throw new Error("V4 backup progress did not migrate to the new Unit 11 index.");
   await page.locator("#bmLcImport").setInputFiles({
     name: "invalid-backup.json",
     mimeType: "application/json",

@@ -2,13 +2,9 @@ import * as THREE from 'https://esm.sh/three@0.170.0';
 import { OrbitControls } from 'https://esm.sh/three@0.170.0/examples/jsm/controls/OrbitControls.js';
 
 const root = document.querySelector('#bm5-3d');
-if (root) {
+if (root && root.querySelector('.bm5-view')) {
   const canvasHost = root.querySelector('.bm5-view');
-  if (!canvasHost) { console.warn('Biology Master 3D: .bm5-view container is missing.'); }
-  if (!canvasHost) return;
-  let renderer;
-  try { renderer = new THREE.WebGLRenderer({ antialias:true, alpha:true }); }
-  catch (error) { canvasHost.textContent = '此裝置目前無法啟用 WebGL 3D 顯示。'; console.error('Biology Master 3D initialization failed:', error); return; }
+  const renderer = new THREE.WebGLRenderer({ antialias:true, alpha:true });
   renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;

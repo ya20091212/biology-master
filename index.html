@@ -18,11 +18,94 @@
 @media(max-width:650px){.bio-figures.digestive-gallery{grid-template-columns:1fr}}
 
 .interactive-intestine,.reference-panel{margin:26px 0;padding:22px;border:1px solid #d8e2d4;border-radius:16px;background:#f8faf6}.interactive-intestine>p,.reference-panel>p{color:#5d6e62}.atlas-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}.atlas-tab{border:1px solid #b8cbb3;border-radius:999px;padding:9px 14px;background:#fff;color:#294d35;cursor:pointer;font:inherit}.atlas-tab.active{background:#315b3d;color:white;border-color:#315b3d}.atlas-panel{padding:18px;border-radius:12px;background:#fff;border:1px solid #d8e2d4;min-height:170px}.atlas-kicker{font-size:11px;letter-spacing:1.5px;color:#7b907c;font-weight:700}.atlas-panel h4{margin:8px 0;color:#294d35;font-size:20px}.atlas-panel p{line-height:1.85}.atlas-key{margin-top:14px;padding:10px 12px;border-left:4px solid #8baa7d;background:#edf4e9;color:#31533d;font-weight:600}.reference-panel li{margin:10px 0;line-height:1.65}.reference-panel a{color:#315b3d;text-decoration:underline}.reference-note{font-size:13px;color:#65766a}
+
+/* Study Desk */
+.bm-study-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+.bm-study-card{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:18px;min-width:0}
+.bm-study-card h3{margin:0 0 7px;color:var(--green);font-size:18px}
+.bm-study-card p,.bm-study-tip{font-size:12px;color:var(--muted)}
+.bm-study-label{display:block;font-size:12px;font-weight:700;margin:12px 0 5px;color:var(--ink)}
+.bm-study-card input[type=file],.bm-study-card input[type=text],.bm-study-card textarea,.bm-study-card select{display:block;width:100%;border:1px solid var(--line);border-radius:8px;padding:10px;background:var(--bg);color:var(--ink);font:inherit;font-size:13px;margin-bottom:9px}
+.bm-study-card textarea{resize:vertical;line-height:1.65}
+.bm-study-card button{margin:5px 5px 5px 0}
+.bm-study-status{margin-top:12px;padding:10px 12px;border-radius:8px;background:var(--soft);font-size:12px;color:var(--ink)}
+.bm-study-status.busy{border-left:3px solid var(--leaf)}
+.bm-study-tip{line-height:1.6}
+.bm-study-question-list{margin-top:12px}
+.bm-study-qcard{padding:12px;border:1px solid var(--line);border-radius:8px;margin:9px 0;background:var(--bg);break-inside:avoid}
+.bm-study-qcard h4{margin:0 0 7px;color:var(--green)}
+.bm-study-qcard p{white-space:pre-wrap;line-height:1.65}
+.bm-study-print-area{display:none}
+.bm-study-note-preview{line-height:1.85;white-space:normal}
+.bm-study-meta{font-size:10pt;color:#666}
+.bm-study-answer-key{page-break-before:always;break-before:page}
+@media(max-width:760px){.bm-study-grid{grid-template-columns:1fr}}
+@media print{
+ body.bm-study-print>*{visibility:hidden!important}
+ body.bm-study-print #bm-study-desk,body.bm-study-print #bm-study-desk *{visibility:visible!important}
+ body.bm-study-print #bm-study-desk{position:absolute!important;inset:0!important;width:100%!important;padding:0!important;margin:0!important;background:#fff!important;color:#111!important}
+ body.bm-study-print #bm-study-desk>.head,body.bm-study-print #bm-study-desk>.bm-study-grid{display:none!important}
+ body.bm-study-print #bmStudyPrintArea{display:block!important;padding:10mm!important;color:#111!important;background:#fff!important}
+ body.bm-study-print #bmStudyPrintArea h1,body.bm-study-print #bmStudyPrintArea h2,body.bm-study-print #bmStudyPrintArea h4,body.bm-study-print #bmStudyPrintArea p{color:#111!important}
+ body.bm-study-print #bmStudyPrintArea[data-print-kind="notes"] #bmStudyQuestionListPrint,body.bm-study-print #bmStudyPrintArea[data-print-kind="notes"] #bmStudyAnswerKey{display:none!important}
+ body.bm-study-print #bmStudyPrintArea[data-print-kind="questions"] #bmStudyNotePreview{display:none!important}
+ body.bm-study-print #bmStudyPrintArea[data-print-kind="questions"] #bmStudyQuestionListPrint{display:block!important}
+ body.bm-study-print #bmStudyPrintArea[data-print-kind="questions"] #bmStudyAnswerKey{display:block!important}
+ @page{size:auto;margin:12mm}
+}
 </style><link rel="stylesheet" href="assets/biology-3d.css?v=20261230-hra">
 </head><body>
-<header class="top"><a class="brand" href="#">biology<span>master</span></a><nav><a href="#course">完整課程</a><a href="#quiz">英文題庫</a><a href="#glossary">術語庫</a><a href="#bm4-lab">互動模擬</a></nav></header>
+<header class="top"><a class="brand" href="#">biology<span>master</span></a><nav><a href="#bm-study-desk">Study Desk</a><a href="#course">完整課程</a><a href="#quiz">英文題庫</a><a href="#glossary">術語庫</a><a href="#bm4-lab">互動模擬</a></nav></header>
 <section class="hero"><div class="eyebrow">COMPLETE HIGH SCHOOL BIOLOGY · ADVANCED EXTENSIONS</div><h1>完整理解生命科學，<br><em>從基礎到科學班。</em></h1><p>以中文建立完整概念，搭配必要英文術語、英文閱讀與原創學測／分科風格題。涵蓋細胞、代謝、遺傳、分子生物學、植物生理與生殖、人體生理、免疫、演化與生態，並以圖表整理重要機制。</p><p><a class="btn" href="#course">開始學習 ↗</a> <a class="btn alt" href="#quiz">練習英文題</a> <a class="btn alt" href="#bm4-lab">開啟互動生理實驗室 ↗</a></p></section>
 <div class="exam-focus"><div><b>本次考試範圍（Exam Focus）</b><span>直接進入消化吸收與恆定，不必在單元列表中尋找。</span></div><button class="btn" type="button" onclick="jumpToChapter(11)">消化與吸收 · Unit 12</button><button class="btn alt" type="button" onclick="jumpToChapter(14)">體內恆定 · Unit 15</button></div><div class="stats"><div><b>25</b><span>完整主題單元</span></div><div><b>圖表化</b><span>流程與比較表</span></div><div><b>中英術語</b><span>依單元分類</span></div><div><b>英文題庫</b><span>附詳解與考點</span></div></div>
+<section class="section" id="bm-study-desk">
+<div class="head"><div><div class="eyebrow">STUDY DESK · IMPORT · REVIEW · EXPORT</div><h2>Study Desk｜教材整理與 Goodnotes 工作台</h2><p>匯入課堂教材、辨識照片文字、整理筆記，再把筆記或練習卷輸出成 PDF。</p></div></div>
+<div class="bm-study-grid">
+  <article class="bm-study-card">
+    <h3>① 匯入教材</h3>
+    <p>支援 PDF、Word（DOCX）、PowerPoint（PPTX）、TXT／Markdown。檔案在你的瀏覽器本機處理。</p>
+    <label class="bm-study-label">選擇教材檔案</label>
+    <input id="bmStudyFiles" type="file" multiple accept=".pdf,.docx,.pptx,.txt,.md,text/plain,application/pdf">
+    <button class="btn" id="bmStudyImport" type="button">匯入並擷取文字</button>
+    <label class="bm-study-label">照片／截圖 OCR</label>
+    <input id="bmStudyImages" type="file" multiple accept="image/*">
+    <button class="btn alt" id="bmStudyOCR" type="button">辨識圖片文字</button>
+    <p class="bm-study-tip">掃描 PDF 若沒有文字層，請將頁面另存圖片後使用 OCR。OCR 結果請校對生物專有名詞、公式與上下標。</p>
+    <div id="bmStudyStatus" class="bm-study-status" role="status">尚未匯入教材。</div>
+  </article>
+  <article class="bm-study-card">
+    <h3>② 整理成複習筆記</h3>
+    <label class="bm-study-label" for="bmStudyTitle">筆記標題</label>
+    <input id="bmStudyTitle" type="text" value="我的生物複習筆記">
+    <label class="bm-study-label" for="bmStudySource">教材擷取文字／可直接貼上</label>
+    <textarea id="bmStudySource" rows="9" placeholder="匯入檔案後，文字會出現在這裡；也可以直接貼上課堂筆記……"></textarea>
+    <button class="btn" id="bmStudyMakeNotes" type="button">整理筆記草稿</button>
+    <label class="bm-study-label" for="bmStudyNote">可編輯筆記內容</label>
+    <textarea id="bmStudyNote" rows="8" placeholder="整理後的筆記會放在這裡，可自行修正與補充。"></textarea>
+    <button class="btn alt" id="bmStudyExportNotes" type="button">匯出筆記 PDF</button>
+  </article>
+  <article class="bm-study-card bm-study-question-card">
+    <h3>③ 建立已審核練習題</h3>
+    <p>先由你輸入或校正題目、選項與答案；避免 OCR 誤讀後直接變成錯誤答案。</p>
+    <label class="bm-study-label" for="bmStudyQuestion">題目</label>
+    <textarea id="bmStudyQuestion" rows="2" placeholder="輸入題幹"></textarea>
+    <label class="bm-study-label" for="bmStudyChoices">選項（每行一個）</label>
+    <textarea id="bmStudyChoices" rows="4" placeholder="A. 選項一&#10;B. 選項二&#10;C. 選項三&#10;D. 選項四"></textarea>
+    <label class="bm-study-label" for="bmStudyAnswer">正確答案</label>
+    <select id="bmStudyAnswer"><option value="0">A</option><option value="1">B</option><option value="2">C</option><option value="3">D</option></select>
+    <label class="bm-study-label" for="bmStudyExplain">解析</label>
+    <textarea id="bmStudyExplain" rows="2" placeholder="輸入解題觀念與原因"></textarea>
+    <button class="btn" id="bmStudyAddQuestion" type="button">加入題庫</button>
+    <button class="btn alt" id="bmStudyExportQuestions" type="button">匯出練習卷 PDF（答案另頁）</button>
+    <div id="bmStudyQuestionList" class="bm-study-question-list">尚未建立練習題。</div>
+  </article>
+</div>
+<div id="bmStudyPrintArea" class="bm-study-print-area">
+  <div id="bmStudyNotePreview" class="bm-study-note-preview"></div>
+  <div id="bmStudyQuestionListPrint" class="bm-study-question-list"></div>
+  <div id="bmStudyAnswerKey" class="bm-study-answer-key"></div>
+</div>
+</section>
 <section class="section" id="course"><div class="head"><div><div class="eyebrow">FULL CURRICULUM</div><h2>高中生物完整課程</h2><p>從左側選擇單元；每章包含核心概念、圖表、易錯觀念與英文術語。</p></div><input class="search" id="chapterSearch" placeholder="搜尋單元／概念…"></div><div class="layout"><aside class="sidebar"><div class="side-title">BIOLOGY CURRICULUM</div><div id="chapterList"></div></aside><article class="reader" id="reader"></article></div></section>
 <section class="section quizarea" id="quiz"><div class="head"><div><div class="eyebrow">ENGLISH BIOLOGY PRACTICE</div><h2>英文學測／分科風格題庫</h2><p>原創仿考題，練習英文題幹、圖表判讀與科學推理；非官方歷屆試題。</p></div></div><div class="quiz"><div class="quizmeta"><span id="qtopic">QUESTION</span><span id="qscore">答對 0 題</span></div><h3 id="question"></h3><div id="choices"></div><div class="explain" id="explain" hidden></div><p><button class="btn" id="next" disabled>下一題</button> <button class="btn alt" id="restart">重新作答</button></p></div></section>
 <section class="section" id="glossary"><div class="head"><div><div class="eyebrow">UNIT-BASED TERMINOLOGY</div><h2>分單元英文術語庫</h2><p>可搜尋中文、英文、縮寫或定義；每個詞條包含精簡英文定義與中文解釋。</p></div><input class="search" id="termSearch" placeholder="搜尋術語／中文／縮寫…"></div><div id="termGroups"></div></section>
@@ -968,4 +1051,5 @@ if("IntersectionObserver" in window){const io=new IntersectionObserver(entries=>
 
 <script type="module" src="assets/biology-real-models.js?v=20261231-anatomy18"></script>
 <script src="assets/notability-export.js?v=1"></script>
+<script src="assets/study-workbench.js?v=20261231-studydesk1"></script>
 </body></html>

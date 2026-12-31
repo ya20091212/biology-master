@@ -271,12 +271,73 @@
   const aiMode = $('#bmAiMode');
   const aiUnit = $('#bmAiUnit');
   const aiStatus = $('#bmAiStatus');
-  const savedEndpoint = localStorage.getItem('bm-ai-solver-endpoint') || '';
+  const savedEndpoint = localStorage.getItem('biology-master-gemini-worker-url') || localStorage.getItem('bm-ai-solver-endpoint') || '';
   if (aiEndpoint) aiEndpoint.value = savedEndpoint;
+  // Teacher-note analysis uses the same user-configured Gemini Worker.
+  const teacherAnalyze = $('#bmTeacherAnalyze');
+  const teacherStatus = $('#bmTeacherAnalysisStatus');
+  const teacherResult = $('#bmTeacherAnalysisResult');
+  function parseModelJson(value) {
+    const cleaned = String(value || '').trim().replace(/^\x60\x60\x60(?:json)?\s*/i,'').replace(/\s*\x60\x60\x60$/,'');
+    return JSON.parse(cleaned);
+  }
+  function renderTeacherAnalysis(data) {
+    teacherResult.replaceChildren();
+    const overview=document.createElement('article');
+    const heading=document.createElement('h4');heading.textContent='整體判讀｜Overview';
+    const paragraph=document.createElement('p');paragraph.textContent=data.overview||'模型未提供摘要。';
+    overview.append(heading,paragraph);teacherResult.append(overview);
+    const priorities=document.createElement('article');
+    const priorityHeading=document.createElement('h4');priorityHeading.textContent='高優先考點｜Priority Topics';
+    const list=document.createElement('ul');
+    (data.priorityTopics||[]).forEach(item=>{const li=document.createElement('li');li.textContent='['+String(item.priority||'medium').toUpperCase()+'] '+item.topic+' — 筆記依據：'+(item.evidence||'未提供')+'；重要性：'+(item.whyItMatters||'');list.append(li);});
+    priorities.append(priorityHeading,list);teacherResult.append(priorities);
+    [['老師筆記特徵｜Patterns',data.teacherPatterns],['可能的命題形式｜Question Styles',data.likelyQuestionStyles]].forEach(pair=>{
+      const card=document.createElement('article');const h=document.createElement('h4');h.textContent=pair[0];const ul=document.createElement('ul');
+      (pair[1]||[]).forEach(item=>{const li=document.createElement('li');li.textContent=item;ul.append(li);});
+      card.append(h,ul);teacherResult.append(card);
+    });
+    const bank=Array.isArray(data.practiceQuestions)?data.practiceQuestions:[];
+    const bankCard=document.createElement('article');bankCard.className='bm-ai-question-card';
+    const bankHeading=document.createElement('h4');bankHeading.textContent='依老師筆記風格產生的練習題｜'+bank.length+' 題';bankCard.append(bankHeading);
+    bank.forEach((q,index)=>{
+      const details=document.createElement('details');const summary=document.createElement('summary');summary.textContent=(index+1)+'. '+q.question;details.append(summary);
+      const options=document.createElement('ol');(q.choices||[]).forEach(choice=>{const li=document.createElement('li');li.textContent=choice;options.append(li);});
+      const answer=document.createElement('p');answer.textContent='答案：'+String.fromCharCode(65+Number(q.answer||0))+'｜'+(q.explanation||'');details.append(options,answer);bankCard.append(details);
+    });
+    const addButton=document.createElement('button');addButton.type='button';addButton.className='btn alt';addButton.textContent='將這批題目加入我的練習題庫';
+    addButton.addEventListener('click',()=>{
+      const valid=bank.filter(q=>typeof q.question==='string'&&Array.isArray(q.choices)&&q.choices.length===4&&Number.isInteger(Number(q.answer))&&Number(q.answer)>=0&&Number(q.answer)<4);
+      valid.forEach(q=>questions.push({question:q.question,choices:q.choices,answer:Number(q.answer),explain:q.explanation||'',unit:q.topic||'老師筆記仿考題',createdAt:Date.now(),source:'teacher-notes-ai'}));
+      try{localStorage.setItem('bm-study-question-bank',JSON.stringify(questions));}catch(e){}
+      renderQuestions();teacherStatus.textContent='已將 '+valid.length+' 題加入工作台練習題庫。請仍以課本與老師課堂說明核對內容。';
+      addButton.disabled=true;addButton.textContent='已加入題庫';
+    });
+    bankCard.append(addButton);teacherResult.append(bankCard);
+  }
+  if(teacherAnalyze)teacherAnalyze.addEventListener('click',async()=>{
+    const endpointValue=aiEndpoint&&aiEndpoint.value.trim()?aiEndpoint.value.trim():(localStorage.getItem('biology-master-gemini-worker-url')||'');
+    const noteText=cleanText(source.value||note.value);
+    if(!endpointValue){teacherStatus.textContent='尚未設定 Gemini Worker 網址。請先在 AI 解題服務連線設定中填入 Worker HTTPS 網址。';return;}
+    if(noteText.length<80){teacherStatus.textContent='筆記內容太少。請先匯入老師的講義或課堂筆記，再確認辨識文字。';return;}
+    if(noteText.length>42000){teacherStatus.textContent='筆記超過單次分析上限 42,000 字元。請分成幾個單元或檔案分析。';return;}
+    teacherAnalyze.disabled=true;teacherAnalyze.textContent='正在分析老師筆記…';teacherStatus.textContent='正在比對重複概念、比較架構、流程與易錯點。';teacherResult.replaceChildren();
+    try{
+      const response=await fetch(endpointValue,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({task:'teacher-notes-analysis',notes:noteText,unit:qUnit?qUnit.value:'高中生物',subject:'生物'})});
+      const payload=await response.json().catch(()=>({}));
+      if(!response.ok)throw new Error(payload.error||('HTTP '+response.status));
+      const data=parseModelJson(payload.answer||payload.output_text||'');
+      renderTeacherAnalysis(data);teacherStatus.textContent='分析完成。考點排序是依筆記內容推估，不代表老師一定會考；請以課堂公告與老師說明為準。';
+      try{localStorage.setItem('bm-teacher-note-analysis',JSON.stringify({data:data,createdAt:Date.now()}));}catch(e){}
+    }catch(error){teacherStatus.textContent='分析失敗：'+error.message+'。請確認 Worker 已更新並已設定 Gemini API。';}
+    finally{teacherAnalyze.disabled=false;teacherAnalyze.textContent='重新分析老師筆記';}
+  });
+  try{const saved=JSON.parse(localStorage.getItem('bm-teacher-note-analysis')||'null');if(saved&&saved.data){renderTeacherAnalysis(saved.data);teacherStatus.textContent='已載入上次分析結果；若筆記有更新，請重新分析。';}}catch(e){}
   $('#bmAiSaveEndpoint')?.addEventListener('click', () => {
     const value = aiEndpoint.value.trim();
     if (value && !/^https:\/\//i.test(value)) { aiStatus.textContent = '請填入 HTTPS Worker API 網址。'; return; }
     localStorage.setItem('bm-ai-solver-endpoint', value);
+    localStorage.setItem('biology-master-gemini-worker-url', value);
     aiStatus.textContent = value ? '已儲存 API 連線網址。' : '已清除 API 連線網址。';
   });
   $('#bmAiSolve')?.addEventListener('click', async () => {

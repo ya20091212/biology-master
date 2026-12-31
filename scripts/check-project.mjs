@@ -92,12 +92,12 @@ const v8Path = path.join(root, 'assets/biology-interface-v8.css');
 assert.ok(fs.existsSync(v8Path), 'V8 editorial design stylesheet must exist');
 const v8 = fs.readFileSync(v8Path, 'utf8');
 for (const [pattern, message] of [
-  [/--v8-green\\s*:/, 'V8 design tokens must define the primary green'],
-  [/#bm-home-menu\\.bm-home-editorial/, 'V8 homepage art direction must be present'],
+  [/--v8-green\s*:/, 'V8 design tokens must define the primary green'],
+  [/#bm-home-menu\.bm-home-editorial/, 'V8 homepage art direction must be present'],
   [/\.reader-top/, 'V8 course-reader surface styles must be present'],
-  [/body\\.bm-dark/, 'V8 dark-mode styles must be present'],
-  [/@media\\s*\\(prefers-reduced-motion:\\s*reduce\\)/, 'V8 reduced-motion support is required'],
-  [/@media\\s*\\(forced-colors:\\s*active\\)/, 'V8 forced-colors support is required']
+  [/body\.bm-dark/, 'V8 dark-mode styles must be present'],
+  [/@media\s*\(prefers-reduced-motion:\s*reduce\)/, 'V8 reduced-motion support is required'],
+  [/@media\s*\(forced-colors:\s*active\)/, 'V8 forced-colors support is required']
 ]) assert.match(v8, pattern, message);
 assert.ok(html.includes('assets/biology-interface-v8.css'), 'V8 design layer must be linked from the homepage');
 console.log('V8 editorial design layer and accessibility safeguards verified.');

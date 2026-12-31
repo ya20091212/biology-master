@@ -1856,6 +1856,113 @@ advancedFocus.forEach(([i,a])=>{
 chapters[11].terms.push("Brush border","SGLT1","GLUT5","GLUT2","Pepsinogen","Trypsin","Enteropeptidase","Pancreatic lipase","Micelle","Chylomicron","Lacteal","Hepatic portal vein","Enterohepatic circulation","Gastrin","Secretin","Cholecystokinin","Enteric nervous system");chapters[14].terms.push("Receptor","Control center","Effector","Regulated variable","Hypothalamus","Vasodilation","Vasoconstriction","Shivering","Osmoreceptor","Aquaporin","Renin","Angiotensin II","Aldosterone","Parathyroid hormone","Calcitonin","Bicarbonate buffer system");
 chapters[15].terms.push("Glomerular filtration rate (GFR)","Filtration barrier","Podocyte","Proximal tubule","Distal tubule","Vasa recta","Countercurrent multiplication","Countercurrent exchange","AQP2","ENaC","Vasopressin","Renal medulla","Tubular secretion");
 
+// Unit-by-unit content completion: strengthen every previously thin core unit to a
+// consistent concept → mechanism → evidence / application progression.
+chapters[0].sections.push(
+["生命科學的研究方法與證據（Scientific Method and Evidence）","生物學研究常由觀察形成問題，再提出可檢驗的假說（hypothesis），設計研究蒐集資料，最後依證據修正解釋。假說必須能被觀察或實驗結果支持或反駁；理論（theory）則是經大量證據支持、能整合多種現象的解釋架構。相關性（correlation）不必然代表因果關係，研究者需排除混淆變因並考慮替代解釋。","科學理論不是尚未證實的猜測；單一實驗也通常不足以建立普遍因果結論。"],
+["生物分子結構與功能的關係（Structure–Function Relationships）","生物分子的功能與其形狀、電荷分布及化學鍵結有關。蛋白質的胺基酸序列影響摺疊與活性部位；磷脂的兩親性使其能在水中形成雙層；核酸的互補鹼基配對使遺傳資訊可被複製與讀取。結構改變可能影響功能，但實際結果仍取決於分子所在環境與交互作用。","理解結構—功能關係時，要同時考慮分子尺度、化學性質與細胞環境。"],
+["蛋白質摺疊與變性（Protein Folding and Denaturation）","蛋白質一級結構是胺基酸序列；二級結構包含 α 螺旋與 β 摺板；三級結構描述單一多肽的整體三維形狀；多個多肽組合可形成四級結構。氫鍵、離子作用、疏水作用與雙硫鍵共同穩定構形。高溫、極端 pH 或化學物質可能破壞構形，使蛋白質變性並失去功能。","變性通常改變高階構形，不一定切斷胺基酸之間的胜肽鍵。"]
+);
+chapters[0].terms.push("Scientific method","Hypothesis","Theory","Correlation","Causation","Confounding variable","Protein folding","Denaturation","Primary structure","Secondary structure","Tertiary structure","Quaternary structure");
+chapters[1].sections.push(
+["細胞骨架與細胞運動（Cytoskeleton and Cell Movement）","細胞骨架包含微絲（microfilaments）、中間絲（intermediate filaments）與微管（microtubules）。微絲參與細胞形狀改變、肌肉收縮與胞質分裂；中間絲提供機械強度；微管形成紡錘體、纖毛與鞭毛的主要骨架，也作為囊泡運輸軌道。馬達蛋白可沿細胞骨架移動並消耗 ATP。","微管由 tubulin 組成；微絲主要由 actin 組成。紡錘絲屬微管，不是微絲。"],
+["內膜系統與囊泡運輸（Endomembrane System）","內膜系統由核膜、內質網、高基氏體、溶體、囊泡及細胞膜等構成。粗糙內質網合成並初步摺疊分泌蛋白與膜蛋白；運輸囊泡將蛋白送至高基氏體進行修飾、分類與包裝，再送往細胞膜、溶體或其他位置。囊泡與目標膜融合具有辨識機制。","粒線體與葉綠體通常不列入典型內膜系統；它們具有自己的基因組與雙層膜。"],
+["粒線體、葉綠體與內共生學說（Endosymbiotic Theory）","內共生學說認為粒線體與葉綠體源自被祖先真核細胞吞入、後來形成穩定共生關係的細菌。支持證據包括雙層膜、環狀 DNA、類似細菌的核糖體，以及能以類似二分裂方式增殖。這些胞器仍依賴細胞核提供許多蛋白質，因此並非完全獨立。","內共生學說是多項結構與分子證據共同支持的演化模型，不是單靠雙層膜推論。"]
+);
+chapters[1].terms.push("Cytoskeleton","Microfilament","Intermediate filament","Microtubule","Actin","Tubulin","Motor protein","Endomembrane system","Vesicular transport","Endosymbiotic theory","Cristae","Stroma");
+chapters[2].sections.push(
+["膜蛋白與運輸動力學（Membrane Proteins and Transport Kinetics）","通道蛋白形成親水性通路，載體蛋白則透過構形改變搬運特定分子。載體運輸具有專一性與飽和現象；當所有載體接近占滿，增加溶質濃度不一定能持續提高運輸速率。離子通道可受電壓、配體或機械刺激控制，參與神經訊號與細胞調節。","促進性擴散雖需要膜蛋白，但物質仍沿電化學梯度移動，不直接消耗 ATP。"],
+["滲透壓、水勢與植物細胞（Osmotic Pressure and Water Potential）","水勢（water potential, Ψ）可用來預測水的淨移動方向，水通常由較高水勢移向較低水勢。溶質增加會降低溶質勢，使水勢下降；壓力增加則可提高壓力勢。植物細胞吸水後液泡膨大並產生膨壓（turgor pressure），有助支撐草本植物；細胞失水可能造成質壁分離。","水勢概念比單純比較溶質濃度更完整，因為細胞壁與外界壓力也會影響水移動。"],
+["膜運輸與細胞訊號（Transport and Cell Signaling）","受器蛋白可辨認特定配體（ligand），引發細胞內訊息傳遞；部分受器本身是離子通道，配體結合後改變通道開關。細胞膜上的糖蛋白與糖脂也參與細胞辨識及免疫辨識。膜的流動性、蛋白質分布與細胞骨架連結會共同影響訊號傳遞效率。","受器辨認訊號不等於物質一定穿過膜；訊號傳遞與跨膜運輸是相關但不同的過程。"]
+);
+chapters[2].terms.push("Carrier protein","Channel protein","Transport maximum","Water potential","Solute potential","Pressure potential","Turgor pressure","Plasmolysis","Ligand","Receptor-mediated transport");
+chapters[3].sections.push(
+["ATP、氧化還原與能量耦合（ATP and Energy Coupling）","細胞代謝透過氧化還原反應轉移電子。NAD⁺與 FAD 可接受電子形成 NADH 與 FADH₂，再將高能電子送往電子傳遞鏈。ATP 水解可與吸能反應耦合，藉由磷酸基轉移或構形改變推動細胞工作。能量轉換並非完全有效率，部分能量以熱散失。","ATP 不是能量的來源，而是能量轉移媒介；電子載體與 ATP 在代謝中扮演不同角色。"],
+["電子傳遞鏈與化學滲透（Electron Transport and Chemiosmosis）","真核細胞的電子傳遞鏈位於粒線體內膜。電子由 NADH 或 FADH₂進入傳遞鏈，能量用來將質子泵入膜間腔，建立電化學梯度。質子經 ATP 合成酶回流至基質時，驅動 ADP 與無機磷酸形成 ATP，此過程稱氧化磷酸化（oxidative phosphorylation）。","氧氣是有氧呼吸電子傳遞鏈的末端電子接受者；阻斷電子傳遞會使氧化磷酸化大幅下降。"],
+["代謝調節與呼吸速率（Metabolic Regulation）","細胞會依 ATP、ADP、AMP、NADH 與代謝中間物濃度調整代謝路徑。能量充足時，部分分解代謝酵素受到抑制；能量需求提高時，AMP 或 ADP 增加可促進能量生成路徑。粒線體數量、氧氣供應、底物可用性與細胞類型也會影響呼吸速率。","呼吸速率不只由氧氣決定；底物供應、ADP 需求與粒線體功能同樣重要。"]
+);
+chapters[3].terms.push("Redox reaction","NADH","FADH2","Oxidative phosphorylation","Proton motive force","ATP synthase","Allosteric regulation","AMP","ADP","Metabolic pathway");
+chapters[4].sections.push(
+["光合色素與作用光譜（Photosynthetic Pigments and Action Spectrum）","葉綠素 a 是反應中心的重要色素；葉綠素 b 與類胡蘿蔔素可擴大吸收光譜並將能量傳遞至反應中心。吸收光譜（absorption spectrum）描述色素吸收不同波長光的程度；作用光譜（action spectrum）則呈現不同波長對光合作用速率的影響。兩者可互相比較以推測參與光合作用的色素。","綠光被葉綠素吸收較少，常較容易反射或穿透葉片；作用光譜不等同於單一色素的吸收光譜。"],
+["光系統與非循環、循環電子流（Photosystems and Electron Flow）","非循環電子流由水提供電子，電子依序經光系統 II、電子傳遞鏈與光系統 I，最終還原 NADP⁺形成 NADPH，同時建立質子梯度產生 ATP。循環電子流主要由光系統 I 的電子返回傳遞鏈，可增加 ATP 產量而不產生 NADPH，也不釋放氧氣。","若卡爾文循環需要較多 ATP，循環電子流可調整 ATP 與 NADPH 的供應比例。"],
+["光合作用限制因子與光呼吸（Limiting Factors and Photorespiration）","光合作用速率會受光強度、CO₂濃度、溫度、水分與葉片生理狀態影響。當某因子不足時，提高其他因子未必能持續增加速率，這是限制因子概念。高溫或乾旱使氣孔關閉、葉內 CO₂下降時，Rubisco 更可能與 O₂反應而發生光呼吸，消耗能量並降低碳固定效率。","Rubisco 具有羧化酶與加氧酶活性；光呼吸與細胞呼吸不同，不能把兩者視為同一過程。"]
+);
+chapters[4].terms.push("Chlorophyll a","Chlorophyll b","Carotenoid","Absorption spectrum","Action spectrum","Photosystem","Linear electron flow","Cyclic electron flow","Photorespiration","Limiting factor","Stomatal conductance");
+chapters[5].sections.push(
+["染色體數目、DNA 含量與倍數性（Chromosome Number and DNA Content）","染色體數目以著絲點為計數依據；DNA 複製後，每條染色體含兩條姊妹染色分體，但染色體數目不因複製而加倍，DNA 含量則增加一倍。減數第一次分裂分離同源染色體，第二次分裂分離姊妹染色分體。分析細胞週期圖時，必須分清染色體數、染色分體數與 DNA 含量。","S 期後 DNA 含量增加，但染色體套數仍維持原狀；這是常見圖表題陷阱。"],
+["細胞週期檢查點與癌化（Cell-Cycle Checkpoints and Cancer）","G₁/S 檢查點評估細胞是否適合複製 DNA；G₂/M 檢查點檢查 DNA 複製是否完成及是否有明顯損傷；紡錘體檢查點確認染色體正確連接紡錘絲。腫瘤抑制基因與原癌基因參與細胞週期控制，調控失常可能使細胞逃避正常檢查並持續增殖。","癌症通常涉及多個基因與細胞調控路徑的累積變化，不是單一突變必然造成。"],
+["減數分裂與遺傳多樣性（Meiosis and Genetic Diversity）","減數分裂透過同源染色體互換、染色體獨立分配及隨機受精增加遺傳組合。互換發生於減數第一次分裂前期 I 的同源染色體非姊妹染色分體之間；獨立分配則取決於同源染色體在中期 I 的排列方向。這些機制使同一親代產生的配子具有不同等位基因組合。","互換不是姊妹染色分體彼此交換；獨立分配的基本單位是同源染色體對。"]
+);
+chapters[5].terms.push("Chromatid","Centromere","DNA content","G1 checkpoint","G2 checkpoint","Spindle assembly checkpoint","Tumor suppressor gene","Proto-oncogene","Oncogene","Synapsis","Chiasma");
+chapters[6].sections.push(
+["機率、測交與多因子遺傳（Probability and Testcross）","遺傳題可用乘法原理處理互相獨立事件同時發生的機率，用加法原理處理互斥事件的總機率。測交（testcross）是將未知顯性表型個體與純合隱性個體交配，依子代比例推測未知基因型。多因子遺傳則涉及多個基因座與環境共同影響表型。","使用 9:3:3:1 等比例前，先確認基因獨立分配、完全顯性與親代基因型等假設。"],
+["連鎖、互換與基因定位（Linkage and Gene Mapping）","同一染色體上的基因可能連鎖遺傳。減數分裂時若同源染色體發生互換，可形成重組配子。重組率可用重組子數除以總子代數估算，1% 重組率約對應 1 map unit 或 1 cM；但當基因距離較遠，多次互換會使觀察到的重組率低估實際距離。","重組率最高接近 50%；50% 的重組率代表在遺傳上呈現獨立分配，不一定表示基因位於不同染色體。"],
+["遺傳變異、環境與表現型（Genotype, Environment and Phenotype）","表現型可由基因型、環境及基因型與環境交互作用共同決定。外顯率（penetrance）描述具有特定基因型者中表現相關表型的比例；表現度（expressivity）描述表型表現程度。多基因性狀常呈連續分布，不能用單一顯性或隱性基因模型完整解釋。","家族中沒有表現某性狀，不一定代表相關等位基因不存在；需考慮外顯率、年齡與環境。"]
+);
+chapters[6].terms.push("Testcross","Punnett square","Product rule","Sum rule","Linkage","Recombination frequency","Centimorgan","Gene mapping","Penetrance","Expressivity","Polygenic inheritance","Gene-environment interaction");
+chapters[10].sections.push(
+["聚合酶連鎖反應與引子設計（PCR and Primer Design）","聚合酶連鎖反應（PCR）利用反覆的變性、引子黏合與延伸步驟，選擇性擴增特定 DNA 片段。引子需與目標序列兩側互補，並考慮長度、GC 含量、熔解溫度及避免互補二聚體。耐熱 DNA 聚合酶可在高溫循環中維持活性。","PCR 產物的理論增幅取決於循環效率；污染、引子非專一性與模板品質都可能造成錯誤結果。"],
+["凝膠電泳與分子標記（Gel Electrophoresis and Molecular Markers）","DNA 帶負電，在電場中通常朝正極移動；凝膠基質依片段大小產生阻力，小片段通常移動較快、距離較遠。DNA ladder 作為片段大小參照。分子標記可用於比較樣本、辨識特定序列或研究遺傳差異，但需有適當陽性、陰性對照及重複驗證。","電泳條帶亮度可受 DNA 量與染色影響；條帶位置主要用來估算片段大小，不直接代表基因功能。"],
+["基因工程的應用與風險評估（Applications and Risk Assessment）","基因工程可用於重組蛋白質生產、疾病診斷、作物性狀改良與基因功能研究。評估應用時需考慮目標生物、基因表現穩定性、非預期效應、生態影響、倫理與公平性。基因編輯、轉殖與傳統育種的技術原理不同，風險評估應依實際性狀與使用情境，而非只看技術名稱。","技術能做到不等於已證明安全或有效；評估必須依證據、用途及管理情境進行。"]
+);
+chapters[10].terms.push("Polymerase chain reaction (PCR)","Primer","Annealing temperature","Thermostable DNA polymerase","Gel electrophoresis","DNA ladder","Molecular marker","Positive control","Negative control","Recombinant protein","Off-target effect","Risk assessment");
+chapters[12].sections.push(
+["呼吸道防禦與黏液纖毛清除（Airway Defense and Mucociliary Clearance）","鼻腔可過濾、加溫與濕潤吸入空氣；呼吸道上皮的黏液可捕捉灰塵與微生物，纖毛將黏液向咽部移動，稱黏液纖毛清除（mucociliary clearance）。咳嗽與打噴嚏反射可協助排出刺激物。肺泡表面液中的表面活性劑（surfactant）可降低表面張力，減少肺泡塌陷。","肺泡第二型細胞分泌表面活性劑；第一型肺泡細胞則主要負責氣體交換表面。"],
+["肺順應性、胸膜壓與通氣（Lung Compliance and Ventilation）","吸氣時橫膈收縮下降、外肋間肌協助抬升肋骨，使胸腔容積增加；肺泡壓短暫低於大氣壓，空氣流入。胸膜腔內壓通常低於肺泡壓，有助肺保持擴張。肺順應性（compliance）描述肺在壓力變化下擴張的容易程度；彈性回縮則促進呼氣。","安靜呼氣多為被動過程；胸膜腔壓力與肺泡壓力不可混為一談。"],
+["血紅素解離曲線與氣體運輸（Hemoglobin Dissociation Curve）","血紅素（hemoglobin）與氧結合呈 S 形解離曲線，反映協同性。二氧化碳增加、pH 下降、溫度上升或 2,3-BPG 增加，通常使曲線右移，降低血紅素對氧的親和力，有利於組織釋氧；肺部條件則有利於氧結合。二氧化碳可溶於血漿、與血紅素結合，或主要轉為碳酸氫根運輸。","右移代表在相同氧分壓下血紅素飽和度較低、較容易釋氧；Bohr effect 與 Haldane effect 是不同概念。"]
+);
+chapters[12].terms.push("Mucociliary clearance","Goblet cell","Ciliated epithelium","Surfactant","Type I pneumocyte","Type II pneumocyte","Compliance","Elastic recoil","Pleural pressure","Hemoglobin dissociation curve","Bohr effect","2,3-BPG","Bicarbonate transport");
+chapters[13].sections.push(
+["心臟傳導系統與心電圖（Cardiac Conduction and ECG）","竇房結（SA node）通常是正常心律的起搏點，電訊號經心房傳播至房室結（AV node），短暫延遲後經房室束、左右束支與浦肯野纖維傳至心室。心電圖（ECG）P 波代表心房去極化，QRS 波群代表心室去極化，T 波代表心室再極化。","心電圖記錄的是心臟電活動，不是直接測量每次收縮力量或血液流量。"],
+["心動週期、瓣膜與心音（Cardiac Cycle and Valves）","心動週期包括心房收縮、心室收縮與舒張階段。房室瓣在心室收縮時關閉，避免血液逆流至心房；半月瓣在心室舒張時關閉，避免動脈血回流至心室。第一心音主要與房室瓣關閉有關，第二心音主要與半月瓣關閉有關。","瓣膜由壓力差被動開關，不是靠瓣膜主動收縮；瓣膜關閉方向取決於兩側壓力。"],
+["血壓調節與微循環（Blood Pressure and Microcirculation）","動脈血壓受到心輸出量與周邊血管阻力共同影響。小動脈平滑肌收縮會提高阻力；舒張則降低阻力。毛細血管是物質交換主要場所，液體進出受到靜水壓、膠體滲透壓與淋巴回流影響。靜脈具有較高順應性，骨骼肌幫浦與呼吸幫浦可協助靜脈回流。","血壓不等同於血流量；血流也取決於壓力差與血管阻力。"]
+);
+chapters[13].terms.push("Sinoatrial node","Atrioventricular node","Bundle of His","Purkinje fibers","Electrocardiogram (ECG)","Depolarization","Repolarization","Cardiac cycle","Atrioventricular valve","Semilunar valve","Cardiac output","Peripheral resistance","Capillary exchange","Lymphatic return");
+chapters[16].sections.push(
+["神經元結構與膠細胞（Neuron and Glial Cells）","典型神經元包含樹突、細胞體、軸突與突觸末端。樹突主要接收訊號，軸突將動作電位傳向末端。中樞神經系統的星狀膠細胞、少突膠細胞、小膠細胞與室管膜細胞，以及周邊神經系統的許旺細胞與衛星細胞，分別參與支持、髓鞘形成、免疫防禦與環境調節。","神經膠細胞不是單純填充物；它們會影響神經元代謝、訊號傳遞與修復。"],
+["動作電位與不應期（Action Potential and Refractory Period）","當膜電位達到閾值，電壓閘控 Na⁺通道開啟，使 Na⁺內流並造成去極化；接著 Na⁺通道失活、K⁺通道開啟，K⁺外流使膜電位再極化。絕對不應期內難以再次產生動作電位；相對不應期則需要較強刺激。髓鞘與郎飛結使動作電位呈跳躍式傳導。","動作電位振幅遵循全有或全無原則；刺激強度通常以放電頻率等方式編碼。"],
+["突觸整合與神經傳遞物質（Synaptic Integration and Neurotransmitters）","化學突觸中，動作電位抵達突觸前末端會開啟電壓閘控 Ca²⁺通道，促使突觸小泡釋放神經傳遞物質。傳遞物質與突觸後受器結合，可產生興奮性或抑制性突觸後電位。神經元會整合多個突觸輸入，若軸丘附近膜電位達閾值便可能產生動作電位。","興奮性突觸後電位不一定單獨引發動作電位；神經元會整合時間與空間上的多個訊號。"]
+);
+chapters[16].terms.push("Dendrite","Axon","Astrocyte","Oligodendrocyte","Microglia","Schwann cell","Myelin sheath","Node of Ranvier","Threshold","Absolute refractory period","Relative refractory period","Synaptic vesicle","Excitatory postsynaptic potential","Inhibitory postsynaptic potential");
+chapters[17].sections.push(
+["先天免疫的細胞與發炎反應（Innate Immune Cells and Inflammation）","先天免疫由皮膚、黏膜、吞噬細胞、自然殺手細胞、補體與發炎反應共同構成。巨噬細胞與嗜中性球可吞噬病原體；樹突細胞能攝取抗原並啟動後天免疫；自然殺手細胞可辨認部分受感染或異常細胞。發炎時血管通透性增加，免疫細胞更容易進入組織。","先天免疫反應較快速，辨認常見病原相關模式；不代表它完全沒有辨識專一性。"],
+["抗原呈現與 MHC（Antigen Presentation and MHC）","抗原呈現細胞可將抗原片段與主要組織相容性複合體（MHC）呈現在細胞表面。MHC I 常呈現細胞內來源胜肽給 CD8⁺細胞毒性 T 細胞辨認；MHC II 常呈現吞噬或內吞來源抗原給 CD4⁺輔助型 T 細胞辨認。T 細胞受器辨識抗原胜肽—MHC 複合體後，仍需適當共刺激訊號才能完整活化。","MHC I 與 MHC II 的來源路徑及主要 T 細胞類型不同，是免疫學核心比較。"],
+["體液免疫、細胞媒介免疫與免疫記憶（Humoral and Cell-mediated Immunity）","B 細胞在適當訊號下可分化為漿細胞並分泌抗體；抗體可中和毒素或病毒、促進調理作用與補體活化。CD8⁺ T 細胞可辨認並清除帶有特定抗原的感染細胞；記憶 B、T 細胞則使再次接觸相同抗原時反應更快。疫苗藉安全方式建立免疫記憶，但保護效果會受病原變異與時間影響。","抗體主要在細胞外液中辨識抗原；細胞媒介免疫對清除受感染細胞很重要。"]
+);
+chapters[17].terms.push("Neutrophil","Macrophage","Dendritic cell","Natural killer cell","Inflammation","Complement system","Antigen-presenting cell","MHC class I","MHC class II","CD4 T cell","CD8 T cell","Plasma cell","Opsonization","Co-stimulation");
+chapters[18].sections.push(
+["配子形成與生殖軸調控（Gamete Formation and Reproductive Axis）","人類生殖功能受到下視丘—腦下垂體—性腺軸（HPG axis）調控。下視丘分泌 GnRH，促使腦下垂體前葉分泌 FSH 與 LH；兩者作用於性腺，調節配子形成與性激素分泌。男性精子形成持續進行；女性卵母細胞發育具有週期性，排卵與黃體形成受到激素調節。","FSH、LH 的作用會因性別與生殖階段不同而異；不要將所有性激素調控簡化成單一路徑。"],
+["月經週期與卵巢週期（Menstrual and Ovarian Cycles）","卵巢週期可分為濾泡期、排卵與黃體期；子宮內膜則經歷月經期、增生期與分泌期。濾泡發育時雌激素逐漸增加；持續高雌激素可造成正回饋，引發 LH 高峰與排卵。排卵後黃體分泌黃體素與雌激素，使子宮內膜維持適合著床的狀態。","排卵通常發生於 LH surge 之後；月經週期長短存在個體差異，不應把固定天數當成所有人的規律。"],
+["受精、著床與胎盤功能（Fertilization, Implantation and Placenta）","受精通常發生於輸卵管，精子與卵細胞融合形成合子。早期胚胎經卵裂形成桑椹胚與囊胚；囊胚著床於子宮內膜後，滋養層參與胎盤形成。胎盤提供母體與胚胎間氧氣、養分及代謝廢物交換，也分泌維持妊娠的激素；母體與胎兒血液通常不直接大量混合。","胎盤是交換與內分泌器官，不是胎兒血液直接流入母體血液的開放混合空間。"]
+);
+chapters[18].terms.push("Hypothalamic-pituitary-gonadal axis","GnRH","FSH","LH","Follicular phase","Ovulation","Luteal phase","Endometrium","LH surge","Corpus luteum","Fertilization","Cleavage","Morula","Blastocyst","Implantation","Placenta");
+chapters[21].sections.push(
+["突變、基因流與遺傳漂變（Mutation, Gene Flow and Genetic Drift）","突變提供新的等位基因來源；基因流（gene flow）透過個體遷移或配子移動，使族群間等位基因交換；遺傳漂變（genetic drift）則是有限族群中等位基因頻率因隨機抽樣而改變。漂變在小族群中特別明顯，可造成瓶頸效應或創始者效應。","天擇具有與繁殖成功相關的非隨機差異；遺傳漂變則是等位基因頻率的隨機變動。"],
+["天擇型態與適存度（Modes of Selection and Fitness）","穩定化天擇偏好中間表型；方向性天擇使表型分布往某一方向移動；分裂式天擇偏好兩端表型，可能增加族群分化。適存度（fitness）是個體對下一代基因庫的相對貢獻，不等同於體型、力量或壽命。","自然選擇作用於個體表型，但演化結果表現在族群等位基因頻率的世代變化。"],
+["物種形成與生殖隔離（Speciation and Reproductive Isolation）","物種形成常涉及基因流減少及族群間遺傳差異累積。地理隔離可使族群分開演化；生殖隔離可分為合子前障礙，如時間、行為、機械或配子隔離，以及合子後障礙，如雜種存活率或生殖能力降低。物種形成不一定都需要明顯地理屏障。","生殖隔離是物種形成的重要判準之一；單純外觀不同不一定代表已形成不同物種。"]
+);
+chapters[21].terms.push("Mutation","Gene flow","Genetic drift","Bottleneck effect","Founder effect","Stabilizing selection","Directional selection","Disruptive selection","Fitness","Reproductive isolation","Prezygotic barrier","Postzygotic barrier","Speciation");
+chapters[22].sections.push(
+["分類學、演化支與共享衍徵（Taxonomy and Cladistics）","支序分類學（cladistics）依共享衍徵（shared derived characters）推測親緣關係，形成演化支（clade）。一個完整演化支包含共同祖先及其所有後代。相似特徵可能源自共同祖先，也可能因趨同演化獨立形成，因此需搭配多項形態與分子證據判斷。","相似不必然代表親緣最近；同源構造與同功構造要依演化來源區分。"],
+["分子系統學與分子鐘（Molecular Phylogeny and Molecular Clock）","DNA、RNA 與蛋白質序列可用來比較物種間的演化關係。序列差異較少通常表示共同祖先較近，但需考慮突變速率、自然選擇、基因重組及族群歷史。分子鐘以特定分子變化速率估算分歧時間，必須透過化石或地質事件校準，且不同基因的速率可能不同。","分子鐘是估計模型，不是所有基因都以固定速率累積突變。"],
+["三域系統與內共生證據（Three Domains and Endosymbiosis）","三域系統將生命分為細菌域（Bacteria）、古菌域（Archaea）與真核域（Eukarya）。古菌在分子與細胞機制上具有獨特性，不能簡單視為特殊細菌。粒線體與葉綠體的內共生起源，則提供真核細胞演化的重要線索。","細菌與古菌都屬原核生物，但兩者在膜脂、細胞壁與分子機制上存在差異。"]
+);
+chapters[22].terms.push("Cladistics","Clade","Shared derived character","Homology","Analogy","Convergent evolution","Molecular phylogeny","Molecular clock","Calibration","Bacteria","Archaea","Eukarya");
+chapters[23].sections.push(
+["族群成長模型與環境容納量（Population Growth and Carrying Capacity）","理想條件下，族群可呈指數成長（exponential growth）；資源有限時，成長逐漸受密度制約，常以邏輯斯成長（logistic growth）描述，環境容納量（carrying capacity, K）代表環境可長期支持的族群規模。出生率、死亡率、遷入與遷出共同決定族群數量變化。","K 不是永遠固定的數值；氣候、資源與棲地變化都可能使環境容納量改變。"],
+["群集結構與交互作用網絡（Community Structure and Interaction Networks）","群集包含同一地區不同物種族群，物種豐富度（richness）與均勻度（evenness）可描述多樣性。捕食、競爭、寄生、互利與片利共生會影響族群分布。食物網比單一食物鏈更能呈現能量傳遞的多重路徑；關鍵物種的消失可能引發營養階層連鎖效應。","物種數量多不一定代表群集均勻度高；優勢種可能占據大部分個體數。"],
+["生態系生產力與碳氮循環（Productivity and Biogeochemical Cycles）","初級生產者將無機碳固定為有機物。總初級生產力（GPP）扣除生產者自身呼吸消耗後，得到淨初級生產力（NPP），可供生長與其他營養階層利用。碳循環涉及光合作用、呼吸、分解與燃燒；氮循環包含固氮、硝化、同化與反硝化等微生物作用。","能量沿營養階層單向流動並逐步散失；物質則透過生物地球化學循環再利用。"],
+["保育生物學與生態韌性（Conservation Biology and Resilience）","生物多樣性受到棲地破碎化、外來種、污染、過度利用與氣候變遷等威脅。保育策略可包含棲地保護與復育、生態廊道、入侵種管理及永續資源利用。生態韌性（resilience）描述系統受到干擾後維持或恢復主要功能的能力；物種多樣性與功能冗餘可能提高部分生態系的韌性。","保育決策需同時考慮生態證據、在地社群、長期監測與管理成本。"]
+);
+chapters[23].terms.push("Exponential growth","Logistic growth","Carrying capacity","Density-dependent factor","Species richness","Evenness","Food web","Trophic cascade","Gross primary productivity","Net primary productivity","Nitrogen fixation","Nitrification","Denitrification","Resilience","Habitat fragmentation");
+chapters[24].sections.push(
+["變因控制、對照與重複（Variables, Controls and Replication）","實驗設計需明確定義自變因（independent variable）、依變因（dependent variable）與控制變因（controlled variables）。對照組提供比較基準；隨機分派可降低系統性偏差；生物學重複（biological replicates）可評估個體間變異，技術重複（technical replicates）則檢查測量流程穩定性。","增加同一樣本的技術重複不能取代增加獨立生物樣本；樣本數需配合研究問題與變異程度規劃。"],
+["抽樣、偏差與統計推論（Sampling, Bias and Statistical Inference）","隨機抽樣可降低選樣偏差；盲法可減少觀察者期待影響測量。平均數容易受極端值影響，中位數較能描述偏態資料；標準差與四分位距可描述資料散布。統計顯著性不等於生物學重要性，效果量與信賴區間有助理解差異大小與估計不確定性。","p 值不是虛無假設為真的機率，也不代表結果有多重要；需同時看研究設計與效果量。"],
+["圖表判讀與資料視覺化（Graph Interpretation and Data Visualization）","作圖前需確認變數型態與測量尺度。連續變數常用散布圖或折線圖呈現關係與趨勢；類別比較可用適當長條圖；時間序列需保留時間順序。座標軸需標示單位，避免截斷座標造成誤導；誤差棒需說明代表標準差、標準誤或信賴區間。","看圖先確認 x、y 軸、單位、樣本數與誤差棒定義，再描述趨勢，不要先猜因果。"]
+);
+chapters[24].terms.push("Independent variable","Dependent variable","Controlled variable","Control group","Randomization","Biological replicate","Technical replicate","Sampling bias","Blinding","Standard deviation","Standard error","Confidence interval","Effect size","Statistical significance","Data visualization");
+
+
 // Comprehensive high-school elective digestion curriculum
 chapters[11].sections.push(
 ["消化道壁的組織構造與功能分工（Layers of the Alimentary Canal）","消化道從食道至大腸大致具有黏膜層（mucosa）、黏膜下層（submucosa）、肌肉層（muscularis externa）與漿膜或外膜（serosa / adventitia）。黏膜層包含上皮、固有層與黏膜肌層，負責分泌、保護與吸收；黏膜下層含血管、淋巴管及神經叢；肌肉層通常由內環肌與外縱肌組成，藉協調收縮推動內容物。不同區段會依功能調整上皮與腺體構造，例如胃有胃腺，小腸有絨毛，大腸則沒有典型絨毛。","消化道不是一條單純的肌肉管。黏膜負責與腔內物質交換，肌肉層負責推進與混合；小腸絨毛屬黏膜構造。"],

@@ -3933,6 +3933,16 @@ body.bm-dark .bm-lc-wrong-item strong,body.bm-dark .bm-lc-wrong-item p{color:#d1
     const id=a.getAttribute("href").slice(1);
     if([ "bm-home-menu",...ids ].includes(id))a.addEventListener("click",e=>{e.preventDefault();show(id)});
   });
+  document.addEventListener("click",event=>{
+    const link=event.target.closest("a.bm-lc-open-unit,a.bm-lc-unit-title-link");
+    if(!link)return;
+    const target=new URL(link.href,location.href),unit=Number(target.searchParams.get("unit"));
+    if(!Number.isInteger(unit)||unit<1||unit>25)return;
+    event.preventDefault();target.hash="course";history.replaceState(null,"",target.pathname+target.search+target.hash);
+    show("course");
+    const chapterButton=document.querySelectorAll("#chapterList .chapter")[unit-1];
+    if(chapterButton)chapterButton.click();
+  });
   const activateFromRoute=()=>{
     const initial=location.hash.slice(1);
     const requestedUnit=new URLSearchParams(location.search).get("unit");

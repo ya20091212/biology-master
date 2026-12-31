@@ -223,6 +223,7 @@ body.bm-dark #bm-study-desk .bm-ai-answer{color:#e3ebe0}
 .bm-home-footer{display:flex;justify-content:space-between;gap:10px;margin-top:28px;padding-top:13px;border-top:1px solid #deded4;color:#95998e;font:600 8px "DM Sans",sans-serif;letter-spacing:.15em}
 .bm-app-panel{display:none!important}
 .bm-app-panel.bm-panel-active{display:block!important}
+.bm-home-footer-panel{display:none!important}body.bm-home-active .bm-home-footer-panel{display:block!important}
 .bm-app-back{display:inline-flex;align-items:center;gap:8px;margin:0 0 20px;padding:8px 0;border:0;background:transparent;color:#72816d;font:600 11px "DM Sans",sans-serif;letter-spacing:.04em;cursor:pointer}
 .bm-app-back:hover{color:#354b3a}
 body.bm-dark .bm-home-menu{color:#e0e8dc}
@@ -1195,7 +1196,7 @@ function score(){$("#bm4-score").textContent="完成 "+checks.filter(c=>c.checke
 score();
 })();
 </script>
-<section class="end"><div class="eyebrow">BIOLOGY IS THE STUDY OF LIFE</div><h2>把知識連成完整的生命科學。</h2><p>理解機制、看懂圖表、熟悉英文，才能真正掌握生物。</p><a class="btn alt" href="#course">回到課程 ↗</a></section><footer><span>© 2026 BIOLOGY MASTER</span><span>高中完整課程 · 科學班延伸 · Bilingual Terminology</span></footer>
+<section class="end bm-home-footer-panel" id="bm-home-footer"><div class="eyebrow">BIOLOGY IS THE STUDY OF LIFE</div><h2>把知識連成完整的生命科學。</h2><p>理解機制、看懂圖表、熟悉英文，才能真正掌握生物。</p><a class="btn alt" href="#course">回到課程 ↗</a></section><footer><span>© 2026 BIOLOGY MASTER</span><span>高中完整課程 · 科學班延伸 · Bilingual Terminology</span></footer>
 <script>
 const chapters = [
   {title:"生命科學與生物化學",en:"Life Science & Biochemistry",desc:"生命特徵、科學方法、水與生物分子",sections:[
@@ -4138,23 +4139,33 @@ body.bm-dark .bm-lc-wrong-item strong,body.bm-dark .bm-lc-wrong-item p{color:#d1
   const menu=document.getElementById("bm-home-menu");
   const panels=ids.map(id=>document.getElementById(id));
   const missing=ids.filter((id,i)=>!panels[i]);
-  window.__bmPanelBoot={menuFound:!!menu,expected:ids.slice(),found:panels.filter(Boolean).map(p=>p.id),missing,initialized:false};
-  // Fail open: never hide curriculum or glossary if a required panel is missing.
-  if(!menu||missing.length){console.error("[Biology Master] Navigation not initialized; panels left visible.",missing);return;}
-  const all=[menu,...panels];
+  const all=[menu,...panels].filter(Boolean);
+  window.__bmPanelBoot={menuFound:!!menu,expected:ids.slice(),found:panels.filter(Boolean).map(p=>p.id),missing,initialized:false,active:null};
+  if(!menu||missing.length){
+    console.error("[Biology Master] Panel registration failed; content was not hidden.",missing);
+    return;
+  }
+
+  // One explicit panel state: the home menu or exactly one feature panel.
   all.forEach(panel=>panel.classList.add("bm-app-panel"));
   function show(id,options){
     options=options||{};
-    if(!ids.includes(id)&&id!=="bm-home-menu")return false;
-    all.forEach(panel=>panel.classList.toggle("bm-panel-active",panel.id===id));
-    document.querySelectorAll(".bm-global-nav a[href^='#']").forEach(a=>{
-      const active=a.getAttribute("href")==="#"+id;
-      a.classList.toggle("active",active);
-      if(active)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");
+    if(id!=="bm-home-menu"&&!ids.includes(id))return false;
+    all.forEach(panel=>{
+      const active=panel.id===id;
+      panel.classList.toggle("bm-panel-active",active);
+      panel.setAttribute("aria-hidden",String(!active));
+      panel.inert=!active;
+    });
+    document.body.classList.toggle("bm-home-active",id==="bm-home-menu");
+    document.querySelectorAll(".bm-global-nav a[href^='#']").forEach(link=>{
+      const active=link.getAttribute("href")==="#"+id;
+      link.classList.toggle("active",active);
+      if(active)link.setAttribute("aria-current","page");
+      else link.removeAttribute("aria-current");
     });
     if(options.updateUrl!==false){
-      const routeQuery=id==="course"?location.search:"";
-      const query=id==="course"?(options.search!==undefined?options.search:routeQuery):"";
+      const query=id==="course"?(options.search!==undefined?options.search:location.search):"";
       const next=location.pathname+query+"#"+id;
       if(location.pathname+location.search+location.hash!==next){
         if(options.push)history.pushState({bmPanel:id},"",next);
@@ -4172,36 +4183,46 @@ body.bm-dark .bm-lc-wrong-item strong,body.bm-dark .bm-lc-wrong-item p{color:#d1
     }
     return true;
   }
+
   function routeFromLocation(){
-    const id=location.hash.slice(1);
+    const hash=location.hash.slice(1);
     const requestedUnit=new URLSearchParams(location.search).get("unit");
-    show(ids.includes(id)?id:(requestedUnit?"course":"bm-home-menu"),{updateUrl:false,scroll:false,unit:requestedUnit||null});
+    const id=ids.includes(hash)?hash:(requestedUnit?"course":"bm-home-menu");
+    show(id,{updateUrl:false,scroll:false,unit:requestedUnit||null});
   }
-  // Capture-phase delegation handles every menu/card/nav link consistently.
+
+  // Intercept only links that point to a registered panel on this exact page.
   document.addEventListener("click",event=>{
-    const link=event.target.closest("a[href]");
+    const origin=event.target instanceof Element?event.target:null;
+    const link=origin?.closest("a[href]");
     if(!link)return;
     let target;
-    try{target=new URL(link.href,location.href);}catch(_){return;}
+    try{target=new URL(link.getAttribute("href"),location.href);}catch(_){return;}
     if(target.origin!==location.origin||target.pathname!==location.pathname)return;
     const id=target.hash.slice(1);
-    if(!ids.includes(id)&&id!=="bm-home-menu")return;
+    if(id!=="bm-home-menu"&&!ids.includes(id))return;
     event.preventDefault();
+    const unit=target.searchParams.get("unit");
     if(link.matches("a.bm-lc-open-unit,a.bm-lc-unit-title-link")){
-      history.replaceState(null,"",target.pathname+target.search+target.hash);
-      show(id,{updateUrl:false,search:target.search,unit:target.searchParams.get("unit")});
+      history.replaceState({bmPanel:"course"},"",target.pathname+target.search+target.hash);
+      show(id,{updateUrl:false,search:target.search,unit});
     }else{
-      show(id,{search:target.search,unit:target.searchParams.get("unit"),push:true});
+      show(id,{search:target.search,unit,push:true});
     }
   },true);
+
+  // Every feature panel gets a consistent way back to the function menu.
   all.slice(1).forEach(panel=>{
-    if(panel.id==="bm-learning-center"||panel.querySelector(":scope > .bm-app-back"))return;
+    if(panel.querySelector(":scope > .bm-app-back"))return;
     const back=document.createElement("button");
-    back.type="button";back.className="bm-app-back";back.textContent="← 返回功能選單";
-    const heading=panel.querySelector(":scope > .head, :scope > .bm4-wrap");
-    if(heading)heading.parentNode.insertBefore(back,heading);else panel.insertBefore(back,panel.firstChild);
+    back.type="button";
+    back.className="bm-app-back";
+    back.textContent="← 返回功能選單";
+    back.setAttribute("aria-label","返回 Biology Master 功能選單");
+    panel.insertBefore(back,panel.firstChild);
     back.addEventListener("click",()=>show("bm-home-menu",{push:true}));
   });
+
   window.addEventListener("popstate",routeFromLocation);
   window.addEventListener("hashchange",routeFromLocation);
   window.addEventListener("pageshow",routeFromLocation);

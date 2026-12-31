@@ -211,7 +211,14 @@ try {
   if (!(await page.locator("#bm-quick-term-results").innerText()).includes("乳糜管")) {
     throw new Error("Instant terminology lookup did not return the Lacteal glossary entry.");
   }
-  if (!(await page.locator("#bm-quick-term-definition").innerText()).includes("lymphatic capillary")) {
+  const lookupResult = page.locator("#bm-quick-term-results .bm-quick-term-result").first();
+  if (await lookupResult.count() !== 1) {
+    throw new Error("Instant terminology lookup did not render a selectable glossary result.");
+  }
+  await lookupResult.click();
+  const lookupDefinition = page.locator("#bm-quick-term-results .bm-quick-term-definition");
+  await lookupDefinition.waitFor({ state: "visible", timeout: 5000 });
+  if (!(await lookupDefinition.innerText()).includes("lymphatic capillary")) {
     throw new Error("Instant terminology lookup did not display the selected term definition.");
   }
   await page.evaluate(() => {

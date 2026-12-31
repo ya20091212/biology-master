@@ -344,7 +344,7 @@ footer{max-width:1500px;margin:auto;letter-spacing:.035em}
     <a class="bm-home-tile" href="#quiz"><span class="bm-home-no">03 / PRACTICE</span><span class="bm-home-title">英文題庫</span><span class="bm-home-desc">英文題幹、圖表判讀與詳解</span><span class="bm-home-arrow">↗</span></a>
     <a class="bm-home-tile" href="#glossary"><span class="bm-home-no">04 / GLOSSARY</span><span class="bm-home-title">專業術語庫</span><span class="bm-home-desc">中英對照、搜尋與單元分類</span><span class="bm-home-arrow">↗</span></a>
     <a class="bm-home-tile" href="#bm-learning-center"><span class="bm-home-no">05 / LEARNING CENTER</span><span class="bm-home-title">個人學習中心</span><span class="bm-home-desc">中英單字卡、25 單元進度與學習備份</span><span class="bm-home-arrow">↗</span></a>
-    <a class="bm-home-tile" href="#bm4-lab"><span class="bm-home-no">05 / LAB</span><span class="bm-home-title">互動生理實驗室</span><span class="bm-home-desc">探索器官模型與生理流程</span><span class="bm-home-arrow">↗</span></a>
+    <a class="bm-home-tile" href="#bm4-lab"><span class="bm-home-no">06 / LAB</span><span class="bm-home-title">互動生理實驗室</span><span class="bm-home-desc">探索器官模型與生理流程</span><span class="bm-home-arrow">↗</span></a>
   </div>
   <div class="bm-home-footer"><span>FIELD NOTES · BIOLOGY MASTER</span><span>SELECT A SPACE TO BEGIN</span></div>
 </section>
@@ -1569,52 +1569,86 @@ if("IntersectionObserver" in window){const io=new IntersectionObserver(entries=>
 <script src="assets/notability-export.js?v=1"></script>
 
 <style id="bm-learning-center-style">
-#bm-learning-center{background:#f1f0e9;min-height:70vh}
+#bm-learning-center{background:#f2f1eb;min-height:70vh;color:#27382d}
 #bm-learning-center .bm-lc-wrap{max-width:1180px;margin:auto}
-.bm-lc-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:16px;align-items:start}
-.bm-lc-card{background:#fbfaf6;border:1px solid #deded4;border-radius:5px;padding:clamp(17px,2.5vw,26px);min-width:0}
-.bm-lc-card h3{font-family:"Noto Serif TC","Noto Sans TC",serif;color:#304a38;margin:0 0 7px}
+#bm-learning-center .bm-lc-eyebrow{font-size:10px;letter-spacing:.17em;color:#71806f;font-weight:800}
+#bm-learning-center .bm-lc-hero{display:flex;justify-content:space-between;align-items:end;gap:20px;margin:8px 0 24px}
+#bm-learning-center .bm-lc-hero h2{font-family:"Noto Serif TC",serif;font-size:clamp(29px,4vw,44px);margin:6px 0;color:#2d4534}
+#bm-learning-center .bm-lc-hero p{max-width:610px;color:#68746a;line-height:1.8;margin:0}
+.bm-lc-overview{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:20px 0}
+.bm-lc-kpi{background:#fbfaf6;border:1px solid #e0dfd5;padding:16px 18px;min-width:0}
+.bm-lc-kpi span{display:block;font-size:11px;color:#778074;letter-spacing:.04em}
+.bm-lc-kpi strong{display:block;font-size:27px;color:#354e3b;margin-top:5px;font-weight:700}
+.bm-lc-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+.bm-lc-card{background:#fbfaf6;border:1px solid #e0dfd5;padding:clamp(17px,2.5vw,25px);min-width:0}
+.bm-lc-card h3{font-family:"Noto Serif TC","Noto Sans TC",serif;color:#304a38;margin:0 0 7px;font-size:19px}
 .bm-lc-muted{font-size:12px;color:#73796f;line-height:1.8}
-.bm-lc-flash{min-height:210px;border:1px solid #deded4;background:#f7f6f0;border-radius:5px;padding:25px;display:grid;place-items:center;text-align:center;cursor:pointer}
+.bm-lc-flash{min-height:205px;border:1px solid #deded4;background:linear-gradient(145deg,#f8f7f1,#f0f1e9);padding:25px;display:grid;place-items:center;text-align:center;cursor:pointer;transition:border-color .2s,transform .2s}
+.bm-lc-flash:hover{border-color:#9baa91;transform:translateY(-1px)}
+.bm-lc-flash:focus-visible,.bm-lc-card button:focus-visible,.bm-lc-unit select:focus-visible{outline:3px solid #a9b99c;outline-offset:3px}
 .bm-lc-flash .en{font-size:clamp(24px,4vw,36px);font-weight:700;color:#304a38}
-.bm-lc-flash .zh{font-size:20px;color:#536b56;margin-top:8px}
+.bm-lc-flash .zh{font-size:19px;color:#536b56;margin-top:8px}
 .bm-lc-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.bm-lc-actions button,.bm-lc-card button{border:0;border-radius:4px;background:#354d3a;color:white;padding:9px 13px;cursor:pointer;font:inherit;font-size:12px}
-.bm-lc-actions button.alt,.bm-lc-card button.alt{background:#e8e8df;color:#3f5141}
-.bm-lc-meter{height:8px;background:#e5e6dd;border-radius:20px;overflow:hidden;margin:10px 0}
-.bm-lc-meter span{display:block;height:100%;width:0;background:#7e9b70}
-.bm-lc-units{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:12px}
-.bm-lc-unit{display:flex;align-items:center;gap:8px;padding:8px;border:1px solid #e1dfd6;border-radius:4px;font-size:12px;background:#f7f6f0}
-.bm-lc-unit input{accent-color:#547653;width:16px;height:16px}
+.bm-lc-actions button,.bm-lc-card button{border:1px solid #354d3a;border-radius:3px;background:#354d3a;color:white;padding:9px 13px;cursor:pointer;font:inherit;font-size:12px;transition:background .15s}
+.bm-lc-actions button:hover,.bm-lc-card button:hover{background:#49664d}
+.bm-lc-actions button.alt,.bm-lc-card button.alt{background:#f0efe8;color:#3f5141;border-color:#d9d9ce}
+.bm-lc-actions button.alt:hover,.bm-lc-card button.alt:hover{background:#e4e7dc}
+.bm-lc-actions button:disabled{opacity:.45;cursor:not-allowed}
+.bm-lc-meter{height:8px;background:#e5e6dd;overflow:hidden;margin:10px 0 15px}
+.bm-lc-meter span{display:block;height:100%;width:0;background:#78936f;transition:width .3s}
+.bm-lc-units{display:grid;grid-template-columns:1fr;gap:7px;margin-top:13px;max-height:450px;overflow:auto;padding-right:3px}
+.bm-lc-unit{display:grid;grid-template-columns:30px minmax(0,1fr) minmax(112px,145px);align-items:center;gap:9px;padding:8px 10px;border:1px solid #e5e3d9;background:#f8f7f2;font-size:12px}
+.bm-lc-unit .num{font-size:10px;color:#899084;letter-spacing:.05em}
+.bm-lc-unit .name{line-height:1.5}
+.bm-lc-unit select{width:100%;border:1px solid #deded3;background:#fffefa;color:#425346;padding:7px 5px;font:inherit;font-size:11px;border-radius:2px}
 .bm-lc-stat{font-size:26px;color:#354d3a;font-weight:700}
-.bm-lc-status{font-size:12px;color:#536b56;margin-top:10px;min-height:20px}
-@media(max-width:760px){.bm-lc-grid{grid-template-columns:1fr}.bm-lc-units{grid-template-columns:1fr}}
+.bm-lc-status{font-size:12px;color:#536b56;margin-top:10px;min-height:20px;line-height:1.7}
+.bm-lc-quiz-question{font-size:17px;line-height:1.7;color:#2e4133;margin:16px 0}
+.bm-lc-choice{display:block;width:100%;text-align:left;margin:7px 0;background:#f8f7f2!important;color:#35483a!important;border:1px solid #deded4!important;padding:11px 13px!important}
+.bm-lc-choice:hover{border-color:#84987e!important;background:#f0f2e9!important}
+.bm-lc-choice[disabled]{opacity:1;cursor:default}
+.bm-lc-choice.correct{border-color:#6c8a66!important;background:#eaf0e6!important}
+.bm-lc-choice.wrong{border-color:#b88a79!important;background:#f5ece8!important}
+.bm-lc-quiz-feedback{background:#f0f1e9;border-left:3px solid #819779;padding:12px 14px;margin-top:12px;font-size:12px;line-height:1.8;color:#4d5e50}
+.bm-lc-progress-label{display:flex;justify-content:space-between;gap:10px;font-size:11px;color:#73796f}
+.bm-lc-empty{padding:15px;border:1px dashed #d8d8ce;color:#777e72;font-size:12px}
+@media(max-width:760px){.bm-lc-overview{grid-template-columns:repeat(2,minmax(0,1fr))}.bm-lc-grid{grid-template-columns:1fr}#bm-learning-center .bm-lc-hero{display:block}.bm-lc-unit{grid-template-columns:25px minmax(0,1fr) 116px;gap:6px;padding:7px}.bm-lc-kpi{padding:13px}.bm-lc-kpi strong{font-size:23px}}
 </style>
 <section class="section" id="bm-learning-center">
  <div class="bm-lc-wrap">
-  <div class="head"><div><div class="eyebrow">PERSONAL LEARNING CENTER</div><h2>個人學習中心</h2><p>用單字卡複習核心概念，追蹤 25 個單元的學習進度，並可匯出備份。</p></div></div>
+  <div class="bm-lc-hero"><div><div class="bm-lc-eyebrow">BIOLOGY MASTER · LEARNING ANALYTICS</div><h2>個人學習中心</h2><p>把閱讀、回想、測驗與修正連成一套學習循環。每一次練習都留下可追蹤的紀錄。</p></div></div>
+  <div class="bm-lc-overview" aria-label="學習總覽">
+   <div class="bm-lc-kpi"><span>課程掌握度</span><strong id="bmLcMastery">0%</strong></div>
+   <div class="bm-lc-kpi"><span>已達熟練單元</span><strong id="bmLcProficient">0 / 23</strong></div>
+   <div class="bm-lc-kpi"><span>待複習單字</span><strong id="bmLcDueCount">20</strong></div>
+   <div class="bm-lc-kpi"><span>累積挑戰答對</span><strong id="bmLcCorrect">0</strong></div>
+  </div>
   <div class="bm-lc-grid">
    <article class="bm-lc-card">
-    <h3>智慧中英單字卡</h3><p class="bm-lc-muted">點擊卡片翻面。選擇熟悉程度後，系統會安排下次複習；卡片與排程保存在這台裝置的瀏覽器。</p>
-    <div class="bm-lc-muted" id="bmLcDue">載入複習卡片…</div>
-    <div class="bm-lc-flash" id="bmLcFlash" role="button" tabindex="0" aria-label="點擊翻轉單字卡"><div><div class="en" id="bmLcTerm">Cell membrane</div><div class="zh" id="bmLcMeaning">細胞膜</div><div class="bm-lc-muted" id="bmLcDefinition">Controls movement of substances into and out of the cell.</div></div></div>
-    <div class="bm-lc-actions"><button id="bmLcFlip" type="button">翻面／顯示解釋</button><button id="bmLcAgain" class="alt" type="button">再複習</button><button id="bmLcGood" type="button">已熟悉</button></div>
+    <h3>間隔複習｜Bilingual Flashcards</h3><p class="bm-lc-muted">先回想，再翻面核對。依照記憶狀況安排下一次出現時間；新卡會優先進入複習佇列。</p>
+    <div class="bm-lc-progress-label"><span id="bmLcDue">正在整理今日複習…</span><span id="bmLcCardPosition">01 / 20</span></div>
+    <div class="bm-lc-flash" id="bmLcFlash" role="button" tabindex="0" aria-label="點擊翻轉單字卡"><div><div class="en" id="bmLcTerm">Cell membrane</div><div class="zh" id="bmLcMeaning">先回想中文意思</div><div class="bm-lc-muted" id="bmLcDefinition">Tap to reveal the meaning and definition.</div></div></div>
+    <div class="bm-lc-actions"><button id="bmLcFlip" type="button">翻開答案</button><button id="bmLcAgain" class="alt" type="button">忘記了 · 10 分鐘</button><button id="bmLcHard" class="alt" type="button">有點難 · 1 天</button><button id="bmLcGood" type="button">記得 · 3 天</button><button id="bmLcEasy" type="button">很熟悉 · 7 天</button></div>
     <div class="bm-lc-status" id="bmLcCardStatus" aria-live="polite"></div>
    </article>
    <article class="bm-lc-card">
-    <h3>學習總覽</h3><p class="bm-lc-muted">勾選已完成的單元，進度會自動保存。完成狀態可隨時調整。</p>
-    <div><span class="bm-lc-stat" id="bmLcCount">0 / 25</span><span class="bm-lc-muted"> 個單元完成</span></div>
+    <h3>單元掌握度｜23 個正式課程單元</h3><p class="bm-lc-muted">依照實際課程目錄同步。掌握度可逐單元調整，測驗表現也會提供修正參考。</p>
+    <div class="bm-lc-progress-label"><span id="bmLcCount">尚未開始</span><span id="bmLcPercent">0%</span></div>
     <div class="bm-lc-meter"><span id="bmLcBar"></span></div>
     <div class="bm-lc-units" id="bmLcUnits"></div>
    </article>
    <article class="bm-lc-card">
-    <h3>資料備份與還原</h3><p class="bm-lc-muted">匯出單字卡熟悉狀態與單元進度為 JSON 檔。換裝置時可匯入備份；匯入會覆蓋目前學習中心資料。</p>
-    <div class="bm-lc-actions"><button id="bmLcExport" type="button">匯出我的備份</button><button id="bmLcImportBtn" class="alt" type="button">匯入備份</button><input id="bmLcImport" type="file" accept="application/json,.json" hidden></div>
-    <div class="bm-lc-status" id="bmLcBackupStatus" aria-live="polite"></div>
+    <h3>單元診斷挑戰｜Knowledge Check</h3><p class="bm-lc-muted">8 道原創跨單元概念題。作答後會顯示正解與解釋，並把需要加強的主題記錄到學習進度。</p>
+    <div class="bm-lc-progress-label"><span id="bmLcQuizLabel">準備好檢查理解程度了嗎？</span><span id="bmLcQuizScore">—</span></div>
+    <div class="bm-lc-meter"><span id="bmLcQuizBar"></span></div>
+    <div id="bmLcQuizArea"><div class="bm-lc-empty">開始一回合 8 題挑戰，檢查細胞、遺傳、植物、演化與實驗設計等核心概念。</div><div class="bm-lc-actions"><button id="bmLcQuizStart" type="button">開始 8 題挑戰</button></div></div>
+    <div class="bm-lc-status" id="bmLcQuizStatus" aria-live="polite"></div>
    </article>
    <article class="bm-lc-card">
-    <h3>使用說明</h3><p class="bm-lc-muted">「再複習」會把卡片排到稍後；「已熟悉」會延後再次出現。這是輕量複習排程，不等同完整的科學化記憶測驗。</p>
-    <p class="bm-lc-muted">注意：資料只存在目前瀏覽器。清除網站資料或更換瀏覽器前，請先匯出備份。</p>
+    <h3>學習資料｜Backup & Restore</h3><p class="bm-lc-muted">匯出單字卡排程、23 單元掌握度與測驗紀錄。匯入備份會覆蓋目前學習中心資料。</p>
+    <div class="bm-lc-actions"><button id="bmLcExport" type="button">匯出學習備份</button><button id="bmLcImportBtn" class="alt" type="button">匯入備份</button><input id="bmLcImport" type="file" accept="application/json,.json" hidden></div>
+    <div class="bm-lc-status" id="bmLcBackupStatus" aria-live="polite"></div>
+    <p class="bm-lc-muted">資料目前保存在這台裝置的瀏覽器。清除網站資料前請先備份；不同裝置之間可透過備份檔轉移。</p>
    </article>
   </div>
  </div>
@@ -1622,7 +1656,9 @@ if("IntersectionObserver" in window){const io=new IntersectionObserver(entries=>
 <script id="bm-learning-center-script">
 (function(){
  const $=id=>document.getElementById(id);
- const units=["細胞的構造與功能","生物分子與酵素","細胞膜與物質運輸","細胞呼吸與發酵","光合作用","細胞週期與細胞分裂","遺傳原理與孟德爾定律","染色體與遺傳變異","植物的生殖與發育","基因表現調控與表觀遺傳","生物科技與基因工程","消化與營養吸收","呼吸與氣體交換","循環與運輸","排泄與體內恆定","神經系統與感覺","內分泌與激素調控","免疫與疾病","動物行為","演化與天擇","族群生態","群集與生態系","植物構造與生理","微生物與生物多樣性","科學探究與實驗設計"];
+ const units=[
+ "生命科學與生物化學","細胞學與胞器","細胞膜與物質運輸","酵素、細胞呼吸與發酵","光合作用與植物能量轉換","細胞週期、分裂與生殖","遺傳學與孟德爾定律","分子生物學：DNA、RNA 與蛋白質","生物科技與基因工程","消化與營養吸收","呼吸與氣體交換","循環系統與血液","內分泌與體內恆定","排泄與滲透調節","神經系統與感覺","免疫系統與疾病防禦","生殖、發育與生命史","植物構造與運輸","植物生理與反應","演化與族群遺傳","生物多樣性與分類","生態學與環境","實驗設計與科學探究"
+ ];
  const cards=[
  ["Cell membrane","細胞膜","A selectively permeable boundary that regulates exchange between a cell and its environment."],
  ["Mitochondrion","粒線體","An organelle where most aerobic cellular respiration takes place."],
@@ -1643,25 +1679,119 @@ if("IntersectionObserver" in window){const io=new IntersectionObserver(entries=>
  ["Homeostasis","體內恆定","The maintenance of relatively stable internal conditions."],
  ["Antigen","抗原","A molecule recognized by components of the immune system."],
  ["Natural selection","天擇","Differential survival and reproduction associated with heritable variation."],
- ["Ecosystem","生態系","A community of organisms interacting with their physical environment."]
+ ["Ecosystem","生態系","A community of organisms interacting with its physical environment."]
  ];
- const KEY="bm-learning-center-v1";
- let data={done:[],review:{}},index=0,flipped=false;
- try{const raw=localStorage.getItem(KEY);if(raw){const parsed=JSON.parse(raw);if(parsed&&Array.isArray(parsed.done)&&parsed.review&&typeof parsed.review==="object")data=parsed}}catch(e){}
- function save(){try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){$("bmLcBackupStatus").textContent="瀏覽器無法儲存資料，請匯出備份。"}}
+ const questions=[
+ {unit:2,q:"A plant cell is placed in a hypertonic solution. What is the expected net movement of water?",opts:["Into the cell by osmosis","Out of the cell by osmosis","No net movement of water","Water moves only by active transport"],a:1,why:"高張溶液的溶質濃度較高，水的淨移動方向是由細胞內流向外界；植物細胞可能發生質壁分離。"},
+ {unit:3,q:"What is the primary effect of an enzyme on a chemical reaction?",opts:["It increases the reaction's ΔG","It changes the equilibrium constant","It lowers the activation energy","It is consumed as a reactant"],a:2,why:"酵素提供活化能較低的反應途徑，不改變反應的 ΔG，也不改變平衡常數。"},
+ {unit:4,q:"During the Calvin cycle, carbon dioxide is directly incorporated into which molecule?",opts:["RuBP","Oxygen","Glucose","ATP"],a:0,why:"Rubisco 催化 CO₂ 與 RuBP 結合，形成不穩定的六碳中間物，接著產生 3-PGA。"},
+ {unit:5,q:"Crossing over normally occurs during which stage of meiosis?",opts:["Prophase I","Metaphase II","Anaphase II","Telophase I"],a:0,why:"減數分裂前期 I，同源染色體聯會形成四分體，非姐妹染色分體可發生互換。"},
+ {unit:6,q:"In a test cross, an individual showing a dominant phenotype is crossed with which genotype?",opts:["Homozygous dominant","Heterozygous","Homozygous recessive","Any genotype"],a:2,why:"測交使用隱性純合個體；子代表現型比例可協助判斷待測個體的基因型。"},
+ {unit:7,q:"Which enzyme synthesizes RNA during transcription?",opts:["DNA ligase","RNA polymerase","DNA helicase","Ribosome"],a:1,why:"RNA 聚合酶讀取 DNA 模板股，依互補配對原則合成 RNA。"},
+ {unit:19,q:"Which statement best describes natural selection?",opts:["Individuals evolve because they need to","Acquired traits are always inherited","Heritable variants differ in reproductive success","All members of a population mutate in the same way"],a:2,why:"天擇作用於個體差異，但族群的遺傳組成會隨世代改變；具有可遺傳差異的個體，其繁殖成功率不同。"},
+ {unit:22,q:"A student changes light intensity while measuring the rate of photosynthesis. What is light intensity in this experiment?",opts:["Dependent variable","Independent variable","Controlled result","Random error"],a:1,why:"研究者主動操縱的因素是自變因；測量到的光合作用速率則是應變因。"}
+ ];
+ const KEY="bm-learning-center-v2";
+ let data={mastery:{},review:{},quizHistory:[]},index=0,flipped=false,quiz=null;
+ const levels=["未開始","學習中","熟悉","熟練","精通"];
+ try{
+  const raw=localStorage.getItem(KEY);
+  if(raw){const p=JSON.parse(raw);if(p&&p.mastery&&p.review&&Array.isArray(p.quizHistory))data=p;}
+  else{
+   const old=JSON.parse(localStorage.getItem("bm-learning-center-v1")||"null");
+   if(old&&old.review)data.review=old.review;
+  }
+ }catch(e){}
+ function save(){try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){$("bmLcBackupStatus").textContent="瀏覽器儲存空間不足或不可用，請立即匯出備份。"}}
  function dueIndices(){const now=Date.now();return cards.map((c,i)=>i).filter(i=>!data.review[i]||Number(data.review[i].due||0)<=now)}
- function drawCard(){const due=dueIndices();if(!due.length){index=(index+1)%cards.length;$("bmLcDue").textContent="目前沒有到期卡片，先瀏覽下一張新卡。"}else{if(!due.includes(index))index=due[0];$("bmLcDue").textContent="目前到期／待學習："+due.length+" 張 · 共 "+cards.length+" 張核心卡片"}const c=cards[index];$("bmLcTerm").textContent=flipped?c[1]:c[0];$("bmLcMeaning").textContent=flipped?c[0]:"點擊卡片查看中文";$("bmLcDefinition").textContent=flipped?c[2]:"先試著回想中文意思，再翻面確認。"}
+ function drawCard(){
+  const due=dueIndices();const now=Date.now();
+  if(due.length){if(!due.includes(index))index=due[0];$("bmLcDue").textContent="今日待複習 "+due.length+" 張"}
+  else{const future=cards.map((c,i)=>({i,d:Number(data.review[i]?.due||0)})).sort((a,b)=>a.d-b.d)[0];if(future){index=future.i;const mins=Math.max(1,Math.ceil((future.d-now)/60000));$("bmLcDue").textContent="今日複習已完成 · 下一張約 "+mins+" 分鐘後"}}
+  const c=cards[index];$("bmLcTerm").textContent=flipped?c[1]:c[0];$("bmLcMeaning").textContent=flipped?c[0]:"先在心中回想中文意思";$("bmLcDefinition").textContent=flipped?c[2]:"翻開卡片，核對定義與關鍵概念。";$("bmLcCardPosition").textContent=String(index+1).padStart(2,"0")+" / "+cards.length;$("bmLcDueCount").textContent=due.length;
+ }
  function flip(){flipped=!flipped;drawCard()}
- function grade(good){const previous=data.review[index]||{level:0};const level=good?Math.min(5,(previous.level||0)+1):0;const days=good?[1,2,4,7,14,30][level]:0;data.review[index]={level,due:Date.now()+days*86400000};save();$("bmLcCardStatus").textContent=good?"已安排下次複習："+days+" 天後。":"已排入稍後複習。";index=(index+1)%cards.length;flipped=false;drawCard()}
- function drawUnits(){const host=$("bmLcUnits");host.innerHTML="";units.forEach((name,i)=>{const label=document.createElement("label");label.className="bm-lc-unit";const cb=document.createElement("input");cb.type="checkbox";cb.checked=data.done.includes(i);cb.addEventListener("change",()=>{data.done=cb.checked?[...new Set([...data.done,i])]:data.done.filter(x=>x!==i);save();drawProgress()});const span=document.createElement("span");span.textContent=String(i+1).padStart(2,"0")+"｜"+name;label.append(cb,span);host.append(label)});drawProgress()}
- function drawProgress(){const n=data.done.length;$("bmLcCount").textContent=n+" / 25";$("bmLcBar").style.width=(n/25*100)+"%"}
- $("bmLcFlash").addEventListener("click",flip);$("bmLcFlash").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();flip()}});$("bmLcFlip").addEventListener("click",flip);$("bmLcAgain").addEventListener("click",()=>grade(false));$("bmLcGood").addEventListener("click",()=>grade(true));
- $("bmLcExport").addEventListener("click",()=>{const blob=new Blob([JSON.stringify({version:1,exportedAt:new Date().toISOString(),data},null,2)],{type:"application/json"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="biology-master-learning-backup.json";a.click();URL.revokeObjectURL(url);$("bmLcBackupStatus").textContent="備份檔已建立。"});
+ function grade(kind){
+  const intervals={again:10*60000,hard:86400000,good:3*86400000,easy:7*86400000};
+  const labels={again:"10 分鐘後再次出現",hard:"已安排 1 天後複習",good:"已安排 3 天後複習",easy:"已安排 7 天後複習"};
+  data.review[index]={due:Date.now()+intervals[kind],last:Date.now(),rating:kind};
+  save();$("bmLcCardStatus").textContent=labels[kind];index=(index+1)%cards.length;flipped=false;drawCard();drawOverview();
+ }
+ function drawUnits(){
+  const host=$("bmLcUnits");host.innerHTML="";
+  units.forEach((name,i)=>{
+   const row=document.createElement("div");row.className="bm-lc-unit";
+   const num=document.createElement("span");num.className="num";num.textContent=String(i+1).padStart(2,"0");
+   const label=document.createElement("span");label.className="name";label.textContent=name;
+   const select=document.createElement("select");select.setAttribute("aria-label",name+"掌握程度");
+   levels.forEach((v,n)=>{const op=document.createElement("option");op.value=String(n);op.textContent=v;select.append(op)});
+   select.value=String(Math.max(0,Math.min(4,Number(data.mastery[i]||0))));
+   select.addEventListener("change",()=>{data.mastery[i]=Number(select.value);save();drawOverview()});
+   row.append(num,label,select);host.append(row);
+  });
+ }
+ function drawOverview(){
+  const vals=units.map((u,i)=>Math.max(0,Math.min(4,Number(data.mastery[i]||0))));
+  const sum=vals.reduce((a,b)=>a+b,0),pct=Math.round(sum/(units.length*4)*100),pro=vals.filter(v=>v>=3).length,done=vals.filter(v=>v>0).length;
+  $("bmLcMastery").textContent=pct+"%";$("bmLcProficient").textContent=pro+" / "+units.length;$("bmLcCount").textContent=done+" / "+units.length+" 個單元已開始";$("bmLcPercent").textContent=pct+"%";$("bmLcBar").style.width=pct+"%";
+  $("bmLcCorrect").textContent=data.quizHistory.reduce((n,x)=>n+(Number(x.correct)||0),0);
+ }
+ function renderQuestion(){
+  const area=$("bmLcQuizArea");
+  if(!quiz||quiz.finished)return;
+  const q=questions[quiz.order[quiz.pos]];
+  $("bmLcQuizLabel").textContent="第 "+(quiz.pos+1)+" / "+questions.length+" 題 · "+units[q.unit];
+  $("bmLcQuizScore").textContent="目前答對 "+quiz.correct+" 題";
+  $("bmLcQuizBar").style.width=(quiz.pos/questions.length*100)+"%";
+  area.innerHTML="";
+  const prompt=document.createElement("div");prompt.className="bm-lc-quiz-question";prompt.textContent=q.q;area.append(prompt);
+  q.opts.forEach((option,i)=>{
+   const btn=document.createElement("button");btn.type="button";btn.className="bm-lc-choice";btn.textContent=String.fromCharCode(65+i)+". "+option;
+   btn.addEventListener("click",()=>answer(i));area.append(btn);
+  });
+ }
+ function answer(choice){
+  if(!quiz||quiz.answered)return;
+  const q=questions[quiz.order[quiz.pos]],correct=choice===q.a;quiz.answered=true;
+  if(correct)quiz.correct++;
+  const old=Math.max(0,Math.min(4,Number(data.mastery[q.unit]||0)));
+  if(correct){quiz.streak[q.unit]=(quiz.streak[q.unit]||0)+1;data.mastery[q.unit]=Math.min(4,Math.max(old,quiz.streak[q.unit]>=3?3:2));}
+  else{quiz.streak[q.unit]=0;data.mastery[q.unit]=Math.max(1,Math.min(old,1));}
+  const area=$("bmLcQuizArea"),buttons=area.querySelectorAll("button");
+  buttons.forEach((b,i)=>{b.disabled=true;if(i===q.a)b.classList.add("correct");if(i===choice&&!correct)b.classList.add("wrong")});
+  const feedback=document.createElement("div");feedback.className="bm-lc-quiz-feedback";feedback.textContent=(correct?"答對了。":"再釐清一次。")+" "+q.why;area.append(feedback);
+  const next=document.createElement("div");next.className="bm-lc-actions";const btn=document.createElement("button");btn.type="button";btn.textContent=quiz.pos===questions.length-1?"查看本回合結果":"下一題";btn.addEventListener("click",nextQuestion);next.append(btn);area.append(next);
+  save();drawOverview();drawUnits();
+ }
+ function nextQuestion(){
+  quiz.pos++;quiz.answered=false;
+  if(quiz.pos>=questions.length){
+   quiz.finished=true;const score=quiz.correct;const pct=Math.round(score/questions.length*100);
+   data.quizHistory.unshift({date:new Date().toISOString(),correct:score,total:questions.length});data.quizHistory=data.quizHistory.slice(0,30);save();drawOverview();
+   $("bmLcQuizLabel").textContent="本回合完成";$("bmLcQuizScore").textContent=score+" / "+questions.length+"（"+pct+"%）";$("bmLcQuizBar").style.width="100%";
+   $("bmLcQuizArea").innerHTML="";
+   const result=document.createElement("div");result.className="bm-lc-quiz-feedback";result.textContent="本回合答對 "+score+" 題，正確率 "+pct+"%。答錯的主題已標記為「學習中」；答對的主題已更新熟悉程度。建議回到對應課程閱讀，再做一次挑戰。";$("bmLcQuizArea").append(result);
+   const actions=document.createElement("div");actions.className="bm-lc-actions";const again=document.createElement("button");again.textContent="再挑戰一次";again.addEventListener("click",startQuiz);actions.append(again);$("bmLcQuizArea").append(actions);
+  }else renderQuestion();
+ }
+ function startQuiz(){
+  quiz={order:questions.map((q,i)=>i).sort(()=>Math.random()-.5),pos:0,correct:0,answered:false,finished:false,streak:{}};
+  $("bmLcQuizStatus").textContent="每題作答後會立即顯示解釋。";renderQuestion();
+ }
+ $("bmLcFlash").addEventListener("click",flip);$("bmLcFlash").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();flip()}});
+ $("bmLcFlip").addEventListener("click",flip);$("bmLcAgain").addEventListener("click",()=>grade("again"));$("bmLcHard").addEventListener("click",()=>grade("hard"));$("bmLcGood").addEventListener("click",()=>grade("good"));$("bmLcEasy").addEventListener("click",()=>grade("easy"));$("bmLcQuizStart").addEventListener("click",startQuiz);
+ $("bmLcExport").addEventListener("click",()=>{const blob=new Blob([JSON.stringify({product:"Biology Master",version:2,exportedAt:new Date().toISOString(),data},null,2)],{type:"application/json"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="biology-master-learning-backup.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);$("bmLcBackupStatus").textContent="備份檔已建立。"});
  $("bmLcImportBtn").addEventListener("click",()=>$("bmLcImport").click());
- $("bmLcImport").addEventListener("change",async e=>{const file=e.target.files&&e.target.files[0];if(!file)return;try{const parsed=JSON.parse(await file.text());const incoming=parsed.data;if(!incoming||!Array.isArray(incoming.done)||!incoming.review||typeof incoming.review!=="object")throw new Error("格式不正確");data={done:incoming.done.filter(x=>Number.isInteger(x)&&x>=0&&x<25),review:incoming.review};save();drawUnits();drawCard();$("bmLcBackupStatus").textContent="備份還原完成。"}catch(err){$("bmLcBackupStatus").textContent="無法匯入：請選擇本學習中心匯出的有效 JSON 備份。"}finally{e.target.value=""}});
- drawUnits();drawCard();
+ $("bmLcImport").addEventListener("change",async e=>{
+  const file=e.target.files&&e.target.files[0];if(!file)return;
+  try{const parsed=JSON.parse(await file.text()),incoming=parsed.data;if(parsed.product!=="Biology Master"||!incoming||!incoming.mastery||!incoming.review||!Array.isArray(incoming.quizHistory))throw new Error("format");
+   data={mastery:incoming.mastery,review:incoming.review,quizHistory:incoming.quizHistory.slice(0,30)};save();drawUnits();drawCard();drawOverview();$("bmLcBackupStatus").textContent="備份還原完成。";
+  }catch(err){$("bmLcBackupStatus").textContent="匯入失敗：請選擇 Biology Master 匯出的有效 JSON 備份。"}finally{e.target.value=""}
+ });
+ drawUnits();drawCard();drawOverview();
 })();
 </script>
+
 <script>
 (function(){
   const ids=["bm-study-desk","course","quiz","glossary","bm4-lab","bm-learning-center"];

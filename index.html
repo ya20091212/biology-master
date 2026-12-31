@@ -4204,7 +4204,7 @@ body.bm-dark .bm-lc-wrong-item strong,body.bm-dark .bm-lc-wrong-item p{color:#d1
     event.preventDefault();
     const unit=target.searchParams.get("unit");
     if(link.matches("a.bm-lc-open-unit,a.bm-lc-unit-title-link")){
-      history.replaceState({bmPanel:"course"},"",target.pathname+target.search+target.hash);
+      history.replaceState(null,"",target.pathname+target.search+target.hash);
       show(id,{updateUrl:false,search:target.search,unit});
     }else{
       show(id,{search:target.search,unit,push:true});

@@ -66,6 +66,8 @@ try {
   if (!(await page.locator("#bmExamConcepts").innerText()).includes("消化")) throw new Error("Exam cram review content for digestion is missing.");
   await page.locator("#bmExamOpenCourse").click();
   await page.waitForFunction(() => document.querySelector("#course")?.classList.contains("bm-panel-active"));
+  await page.locator("#course .bm-app-back").click();
+  await page.waitForFunction(() => document.querySelector("#bm-home-menu")?.classList.contains("bm-panel-active"));
 
   // Exercise the Study Desk import and local question-bank persistence.
   await page.locator('#bm-home-menu a.bm-home-tile[href="#bm-study-desk"]').click();

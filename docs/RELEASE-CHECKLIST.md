@@ -8,6 +8,7 @@
 
 - [x] JavaScript syntax and project-structure checks pass on the release-candidate branch.
 - [x] Curriculum map and prerequisite-graph checks pass.
+- [x] Runtime course array reconciled to the canonical 23 units; advanced gene-regulation and plant-reproduction material retained within the matching units.
 - [x] Extracted JavaScript module syntax checks pass.
 - [ ] Re-run the complete workflow after the final browser-QA fixes.
 

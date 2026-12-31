@@ -61,6 +61,11 @@ try {
   await page.waitForFunction(() => document.querySelector("#bm-exam-cram")?.classList.contains("bm-panel-active"));
   if (await page.locator("#bmExamUnit option").count() !== 25) throw new Error("Exam cram center should provide all 25 units.");
   if (await page.locator("#bmExamConcepts .bm-exam-concept").count() < 1) throw new Error("Exam cram center did not render unit concepts.");
+  for (let unit = 0; unit < 25; unit++) {
+    await page.locator("#bmExamUnit").selectOption(String(unit));
+    const count = await page.locator("#bmExamQuestions .bm-exam-question").count();
+    if (count < 1) throw new Error("Unit " + (unit + 1) + " does not have a ready-to-use assessment question.");
+  }
   await page.locator("#bmExamUnit").selectOption("11");
   if (!(await page.locator("#bmExamUnitTitle").innerText()).includes("消化與營養吸收")) throw new Error("Exam cram unit selector did not load the correct chapter.");
   if (!(await page.locator("#bmExamConcepts").innerText()).includes("消化")) throw new Error("Exam cram review content for digestion is missing.");

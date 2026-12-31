@@ -1774,7 +1774,7 @@ function initQuickTermLookup(){
     const open=()=>{panel.hidden=false;launch.setAttribute("aria-expanded","true");input.focus();draw(input.value)};
     const showTerm=t=>{
       results.querySelector(".bm-quick-term-definition")?.remove();
-      const card=document.createElement("article");card.className="bm-quick-term-definition";
+      const card=document.createElement("article");card.id="bm-quick-term-definition";card.className="bm-quick-term-definition";
       const unit=document.createElement("div");unit.className="bm-quick-term-unit";unit.textContent=t.unit;
       const title=document.createElement("h4");title.textContent=t.en;
       const zh=document.createElement("div");zh.className="bm-quick-term-zh";zh.textContent=t.zh;

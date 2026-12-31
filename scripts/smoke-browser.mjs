@@ -52,6 +52,42 @@ try {
     throw new Error("Digestive reader styling did not activate for Unit 10.");
   }
 
+  // Exercise the interactive digestion modules, not just the Unit 10 title.
+  const bileChoice = page.locator('.digestive-choice[data-enzyme="bile"]');
+  await bileChoice.click();
+  if (!(await page.locator("#enzymeRegion").innerText()).includes("NOT AN ENZYME")) {
+    throw new Error("Bile selection did not explain that bile salts are not enzymes.");
+  }
+  if (!(await page.locator("#enzymeProducts").innerText()).includes("不進行酵素水解")) {
+    throw new Error("Bile selection did not update the mechanism explanation.");
+  }
+
+  await page.locator('.digestive-choice[data-enzyme="trypsin"]').click();
+  if (!(await page.locator("#enzymeSite").innerText()).includes("enteropeptidase")) {
+    throw new Error("Trypsin selection did not explain enteropeptidase activation.");
+  }
+
+  await page.locator('.digestive-route-tab[data-route="lipid"]').click();
+  const lipidRoute = await page.locator("#routeFlow").innerText();
+  if (!lipidRoute.includes("乳糜管") || !lipidRoute.includes("淋巴")) {
+    throw new Error("Long-chain lipid absorption route did not render the lymphatic pathway.");
+  }
+  if (!(await page.locator("#routeExplanation").innerText()).includes("短鏈")) {
+    throw new Error("Lipid route did not distinguish short-/medium-chain fatty-acid transport.");
+  }
+
+  await page.locator('.atlas-tab[data-atlas="4"]').click();
+  if (!(await page.locator("#atlasTitle").innerText()).includes("單醣運輸") ||
+      !(await page.locator("#atlasKey").innerText()).includes("SGLT1")) {
+    throw new Error("Small-intestine atlas did not update the monosaccharide transport panel.");
+  }
+
+  await page.locator('.digestive-hormone-tab[data-hormone="secretin"]').click();
+  if (!(await page.locator("#hormoneName").innerText()).includes("分泌素") ||
+      !(await page.locator("#hormoneAction").innerText()).includes("HCO₃⁻")) {
+    throw new Error("Secretin interaction did not update its bicarbonate-secretion explanation.");
+  }
+
   // Exercise the main study workflows without relying on external APIs or user files.
   const quizTile = page.locator('#bm-home-menu a.bm-home-tile[href="#quiz"]');
   await page.locator("#course .bm-app-back").click();

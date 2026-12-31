@@ -57,7 +57,7 @@ function matchingDelimiter(source, start, open, close) {
   let depth = 0, quote = null, escaped = false;
   for (let i = start; i < source.length; i++) {
     const c = source[i];
-    if (quote) { if (escaped) escaped = false; else if (c === '\\\\') escaped = true; else if (c === quote) quote = null; continue; }
+    if (quote) { if (escaped) escaped = false; else if (c === '\\') escaped = true; else if (c === quote) quote = null; continue; }
     if (c === '"' || c === "'" || c === String.fromCharCode(96)) { quote = c; continue; }
     if (c === open) depth++;
     else if (c === close && --depth === 0) return i;
@@ -68,7 +68,7 @@ function countSectionItems(arraySource) {
   let depth = 0, quote = null, escaped = false, count = 0;
   for (let i = 0; i < arraySource.length; i++) {
     const c = arraySource[i];
-    if (quote) { if (escaped) escaped = false; else if (c === '\\\\') escaped = true; else if (c === quote) quote = null; continue; }
+    if (quote) { if (escaped) escaped = false; else if (c === '\\') escaped = true; else if (c === quote) quote = null; continue; }
     if (c === '"' || c === "'" || c === String.fromCharCode(96)) { quote = c; continue; }
     if (c === '[') { if (depth === 1) count++; depth++; }
     else if (c === ']') depth--;
@@ -76,7 +76,7 @@ function countSectionItems(arraySource) {
   return count;
 }
 const sectionCounts = chapterObjects.map((object, index) => {
-  const match = /(?:sections|"sections")\\s*:\\s*\\[/.exec(object);
+  const match = /(?:sections|"sections")\s*:\s*\[/.exec(object);
   assert.ok(match, 'Unit ' + (index + 1) + ' must define core lesson sections');
   const start = match.index + match[0].lastIndexOf('[');
   const end = matchingDelimiter(object, start, '[', ']');
@@ -84,7 +84,7 @@ const sectionCounts = chapterObjects.map((object, index) => {
   return countSectionItems(object.slice(start, end + 1));
 });
 const chapterDataEnd = html.indexOf('const englishToChinese = new Map();', arrayEnd);
-const sectionPushPattern = /chapters\\[(\\d+)\\]\\.sections\\.push\\(/g;
+const sectionPushPattern = /chapters\[(\d+)\]\.sections\.push\(/g;
 for (const match of html.slice(arrayEnd + 1, chapterDataEnd).matchAll(sectionPushPattern)) {
   const absoluteOpen = arrayEnd + 1 + match.index + match[0].lastIndexOf('(');
   const absoluteEnd = matchingDelimiter(html, absoluteOpen, '(', ')');

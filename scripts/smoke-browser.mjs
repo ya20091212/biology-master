@@ -119,7 +119,7 @@ try {
   }
   await page.locator("#bmLcUnitFilter").selectOption("2");
   if (!(await page.locator("#bmLcQuestionCount").innerText()).includes("1 題")) {
-    throw new Error("Unit 2 question count does not reflect the actual bank.");
+    throw new Error("Unit 3 question count does not reflect the actual bank.");
   }
   await page.locator("#bmLcUnitFilter").selectOption("11");
   await page.locator("#bmLcImport").setInputFiles({

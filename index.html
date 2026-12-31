@@ -2726,7 +2726,7 @@ inkRoot.innerHTML='<button class="bm-ink-launch" type="button" aria-label="é–‹å•
 document.body.appendChild(inkRoot);
 const courseSection=document.getElementById("course");
 let disableInkWriting=()=>{};
-const syncInkCourseVisibility=()=>{const r=courseSection.getBoundingClientRect();const visible=courseSection.classList.contains("bm-panel-active")&&r.bottom>80&&r.top<window.innerHeight-80;inkRoot.hidden=!visible;if(!visible){inkPanel.hidden=true;inkLaunch.setAttribute("aria-expanded","false");disableInkWriting();}};
+const syncInkCourseVisibility=()=>{const visible=courseSection.classList.contains("bm-panel-active");inkRoot.hidden=!visible;if(!visible){inkPanel.hidden=true;inkLaunch.setAttribute("aria-expanded","false");disableInkWriting();}};
 if(window.__bmInkVisibilitySync){window.removeEventListener("scroll",window.__bmInkVisibilitySync);window.removeEventListener("resize",window.__bmInkVisibilitySync);}window.__bmInkVisibilitySync=syncInkCourseVisibility;window.addEventListener("scroll",syncInkCourseVisibility,{passive:true});window.addEventListener("resize",syncInkCourseVisibility,{passive:true});new MutationObserver(()=>requestAnimationFrame(syncInkCourseVisibility)).observe(courseSection,{attributes:true,attributeFilter:["class","style"]});requestAnimationFrame(syncInkCourseVisibility);
 const inkLaunch=inkRoot.querySelector(".bm-ink-launch"),inkPanel=inkRoot.querySelector(".bm-ink-panel");
 inkLaunch.addEventListener("click",()=>{inkPanel.hidden=!inkPanel.hidden;inkLaunch.setAttribute("aria-expanded",String(!inkPanel.hidden));});

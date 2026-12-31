@@ -300,6 +300,26 @@ try {
   // Verify the in-reader instant terminology lookup, live filtering and selection helper.
   const lookupLaunch = page.locator("#bm-quick-term-lookup .bm-quick-term-launch");
   if (await lookupLaunch.count() !== 1) throw new Error("Instant terminology lookup launcher is missing.");
+  const lookupRoot = page.locator("#bm-quick-term-lookup");
+  const lookupPosition = await lookupRoot.evaluate(el => {
+    const r = el.getBoundingClientRect(), cs = getComputedStyle(el), button = el.querySelector(".bm-quick-term-launch");
+    return { position: cs.position, right: innerWidth-r.right, centerY: r.top+r.height/2,
+      viewportCenterY: innerHeight/2, background: getComputedStyle(button).backgroundColor,
+      blur: getComputedStyle(button).backdropFilter };
+  });
+  if (lookupPosition.position !== "fixed" || lookupPosition.right > 25 ||
+      Math.abs(lookupPosition.centerY-lookupPosition.viewportCenterY) > 3 ||
+      !lookupPosition.background.includes("0.58") || lookupPosition.blur === "none") {
+    throw new Error("Instant lookup must stay fixed at the translucent right-side center: " + JSON.stringify(lookupPosition));
+  }
+  const lookupBefore = await lookupRoot.boundingBox();
+  await lookupLaunch.dispatchEvent("pointerdown", { pointerId: 91, pointerType: "mouse", button: 0, clientX: lookupBefore.x+10, clientY: lookupBefore.y+10 });
+  await lookupLaunch.dispatchEvent("pointermove", { pointerId: 91, pointerType: "mouse", button: 0, clientX: lookupBefore.x-80, clientY: lookupBefore.y-80 });
+  await lookupLaunch.dispatchEvent("pointerup", { pointerId: 91, pointerType: "mouse", button: 0, clientX: lookupBefore.x-80, clientY: lookupBefore.y-80 });
+  const lookupAfter = await lookupRoot.boundingBox();
+  if (Math.abs(lookupAfter.x-lookupBefore.x)>1 || Math.abs(lookupAfter.y-lookupBefore.y)>1) {
+    throw new Error("Instant lookup moved after pointer movement; it must remain pinned.");
+  }
   await lookupLaunch.click();
   const lookupInput = page.locator("#bm-quick-term-input");
   await lookupInput.fill("Lacteal");

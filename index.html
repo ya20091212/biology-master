@@ -2216,7 +2216,8 @@ body.bm-dark .bm-lc-wrong-item strong,body.bm-dark .bm-lc-wrong-item p{color:#d1
    }
   }
  }catch(e){}
- data.mastery=migrateIndexed(data.mastery);data.unitStats=migrateIndexed(data.unitStats);\n if(!data.unitStats)data.unitStats={};
+ data.mastery=migrateIndexed(data.mastery);data.unitStats=migrateIndexed(data.unitStats);
+ if(!data.unitStats)data.unitStats={};
  if(!Array.isArray(data.wrongQuestions))data.wrongQuestions=[];
  function save(){try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){$("bmLcBackupStatus").textContent="瀏覽器儲存空間不足或不可用，請立即匯出備份。"}}
  function dueIndices(){const now=Date.now();return cards.map((c,i)=>i).filter(i=>!data.review[i]||Number(data.review[i].due||0)<=now)}

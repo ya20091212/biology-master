@@ -103,6 +103,7 @@ console.log('High-school core depth verified:', sectionCounts.length, 'units; mi
 
 assert.match(html, /open\.href="\?unit="\+\(i\+1\)\+"#course"/, 'Every learning-center unit must open its corresponding course directly');
 assert.match(html, /label\.className="name bm-lc-unit-title-link";label\.href="\?unit="\+\(i\+1\)\+"#course"/, 'Learning-center unit titles must be direct course links');
+assert.match(html, /const goToUnit=event=>\{event\.preventDefault\(\);const target=new URL\(location\.href\);target\.searchParams\.set\("unit",String\(i\+1\)\);target\.hash="course";location\.assign\(target\.href\);\}/, 'Learning-center links must explicitly navigate to the selected unit');
 assert.match(html, /requestedUnit=new URLSearchParams\(location\.search\)\.get\("unit"\)/, 'Direct unit routes must activate the course panel on initial load');
 assert.match(html, /const routeQuery=id==="course"\?location\.search:"";/, 'Panel navigation must preserve the selected unit query while the course is active');
 assert.match(html, /高中課程掌握度｜25 個正式單元/, 'Learning center must prioritize the high-school curriculum');

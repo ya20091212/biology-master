@@ -297,6 +297,18 @@ try {
       await page.screenshot({ path: screenshotDir + "/unit-10-tablet-820.png", fullPage: true });
     }
     if (width === 390) {
+      const dock = await page.locator(".bm-tools").evaluate(el => {
+        const rect = el.getBoundingClientRect();
+        return {
+          direction: getComputedStyle(el).flexDirection,
+          left: rect.left,
+          right: rect.right,
+          viewport: document.documentElement.clientWidth
+        };
+      });
+      if (dock.direction !== "row" || dock.left < 8 || dock.right > dock.viewport - 8) {
+        throw new Error("Mobile utility dock is not compact or centered: " + JSON.stringify(dock));
+      }
       await page.screenshot({ path: screenshotDir + "/unit-10-mobile-390.png", fullPage: true });
     }
   }

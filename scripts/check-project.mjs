@@ -85,8 +85,8 @@ const chapterTitles = [...chapterBlock.matchAll(/\{title:"([^"]+)"/g)].map(match
 const digestionIndex = chapterTitles.indexOf('消化與營養吸收');
 assert.equal(digestionIndex, 9, 'Digestion & Nutrient Absorption must remain curriculum unit 10 (zero-based index 9)');
 assert.match(html, /classList\.toggle\("digestive-reader",current===9\)/, 'Digestive reader styling must follow the digestion unit');
-assert.match(html, /if\(current===9\)\{h+=`[\s\S]*?digestive-lab/, 'Digestive enzyme lab must render inside the digestion unit');
-assert.match(html, /if\(current===9\)\{h+=`[\s\S]*?digestive-route-lab/, 'Nutrient absorption route lab must render inside the digestion unit');
+assert.match(html, /if\(current===9\)\{h\+=`[\s\S]*?digestive-lab/, 'Digestive enzyme lab must render inside the digestion unit');
+assert.match(html, /if\(current===9\)\{h\+=`[\s\S]*?digestive-route-lab/, 'Nutrient absorption route lab must render inside the digestion unit');
 assert.match(html, /chapters\[9\]\.sections\.push/, 'Advanced digestion sections must extend the digestion chapter');
 assert.match(html, /chapters\[9\]\.visual\s*=/, 'Digestive visual atlas must attach to the digestion chapter');
 assert.match(html, /chapters\[9\]\.terms\.push\("Alimentary canal"/, 'Digestive terminology must attach to the digestion chapter');

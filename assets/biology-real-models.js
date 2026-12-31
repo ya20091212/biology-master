@@ -5,6 +5,7 @@ import { MeshoptDecoder } from 'https://esm.sh/three@0.170.0/examples/jsm/libs/m
 
 const root = document.querySelector('#bm5-3d');
 if (root) {
+  try {
   const host = root.querySelector('.bm6-view');
   const status = root.querySelector('#bm6-status');
   const progress = root.querySelector('#bm6-progress');
@@ -571,4 +572,24 @@ if (root) {
   }
   requestAnimationFrame(animate);
   loadModel('heart');
+  } catch (error) {
+    console.error('3D anatomy viewer initialization failed:', error);
+    const status = root.querySelector('#bm6-status');
+    const progress = root.querySelector('#bm6-progress');
+    const count = root.querySelector('#bm6-count');
+    const selected = root.querySelector('#bm6-selected');
+    const description = root.querySelector('#bm6-description');
+    const host = root.querySelector('.bm6-view');
+    if (status) status.textContent = '此裝置目前無法啟用 3D 檢視器。';
+    if (progress) progress.style.width = '0%';
+    if (count) count.textContent = '3D 功能不可用';
+    if (selected) selected.textContent = '無法啟動 3D 模型';
+    if (description) description.textContent = '可能是瀏覽器未支援 WebGL，或裝置圖形資源暫時不可用。可繼續使用本單元的文字與圖解內容。';
+    if (host) {
+      host.textContent = '3D 檢視器目前無法在此裝置啟動；請使用文字與圖解內容繼續學習。';
+      host.setAttribute('role', 'status');
+    }
+    root.querySelectorAll('[data-real-model], #bm6-reset, #bm6-rotate, #bm6-wire, #bm6-showall, #bm6-hide-selected, #bm6-opacity, #bm6-search')
+      .forEach(control => { control.disabled = true; });
+  }
 }

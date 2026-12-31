@@ -2112,7 +2112,7 @@ body.bm-dark .bm-lc-wrong-item strong,body.bm-dark .bm-lc-wrong-item p{color:#d1
   <div class="bm-lc-hero"><div><div class="bm-lc-eyebrow">BIOLOGY MASTER · LEARNING ANALYTICS</div><h2>個人學習中心</h2><p>把閱讀、回想、測驗與修正連成一套學習循環。每一次練習都留下可追蹤的紀錄。</p></div></div>
   <div class="bm-lc-overview" aria-label="學習總覽">
    <div class="bm-lc-kpi"><span>課程掌握度</span><strong id="bmLcMastery">0%</strong></div>
-   <div class="bm-lc-kpi"><span>已達熟練單元</span><strong id="bmLcProficient">0 / 25</strong></div>
+   <div class="bm-lc-kpi"><span>已達熟練單元</span><strong id="bmLcProficient">0 / 23</strong></div>
    <div class="bm-lc-kpi"><span>待複習單字</span><strong id="bmLcDueCount">20</strong></div>
    <div class="bm-lc-kpi"><span>累積挑戰答對</span><strong id="bmLcCorrect">0</strong></div>
   </div>
@@ -2124,8 +2124,8 @@ body.bm-dark .bm-lc-wrong-item strong,body.bm-dark .bm-lc-wrong-item p{color:#d1
     <div class="bm-lc-actions"><button id="bmLcFlip" type="button">翻開答案</button><button id="bmLcAgain" class="alt" type="button">忘記了 · 10 分鐘</button><button id="bmLcHard" class="alt" type="button">有點難 · 1 天</button><button id="bmLcGood" type="button">記得 · 3 天</button><button id="bmLcEasy" type="button">很熟悉 · 7 天</button></div>
     <div class="bm-lc-status" id="bmLcCardStatus" aria-live="polite"></div>
    </article>
-   <article class="bm-lc-card">
-    <h3>單元掌握度｜25 個正式課程單元</h3><p class="bm-lc-muted">依照實際課程目錄同步。掌握度可逐單元調整，測驗表現也會提供修正參考。</p>
+   <article class="bm-lc-card"><h3>知識網絡｜Concept Map</h3><p class="bm-lc-muted">依先備概念理解跨單元關係。選擇概念可開啟主要對應課程；先備知識可協助你判斷應先複習什麼。</p><div id="bmLcConceptMap" class="bm-lc-units" aria-live="polite"></div></article> <article class="bm-lc-card">
+    <h3>單元掌握度｜23 個正式課程單元</h3><p class="bm-lc-muted">依照實際課程目錄同步。掌握度可逐單元調整，測驗表現也會提供修正參考。</p>
     <div class="bm-lc-progress-label"><span id="bmLcCount">尚未開始</span><span id="bmLcPercent">0%</span></div>
     <div class="bm-lc-meter"><span id="bmLcBar"></span></div>
     <div class="bm-lc-units" id="bmLcUnits"></div>
@@ -2144,7 +2144,7 @@ body.bm-dark .bm-lc-wrong-item strong,body.bm-dark .bm-lc-wrong-item p{color:#d1
     <div class="bm-lc-actions"><button id="bmLcWrongRetry" type="button" disabled>重新練習錯題</button><button id="bmLcWrongClear" class="alt" type="button" disabled>清空錯題本</button></div>
    </article>
    <article class="bm-lc-card">
-    <h3>學習資料｜Backup & Restore</h3><p class="bm-lc-muted">匯出單字卡排程、25 單元掌握度、錯題本與測驗紀錄。匯入備份會覆蓋目前學習中心資料。</p>
+    <h3>學習資料｜Backup & Restore</h3><p class="bm-lc-muted">匯出單字卡排程、23 單元掌握度、錯題本與測驗紀錄。匯入備份會覆蓋目前學習中心資料。</p>
     <div class="bm-lc-actions"><button id="bmLcExport" type="button">匯出學習備份</button><button id="bmLcImportBtn" class="alt" type="button">匯入備份</button><input id="bmLcImport" type="file" accept="application/json,.json" hidden></div>
     <div class="bm-lc-status" id="bmLcBackupStatus" aria-live="polite"></div>
     <p class="bm-lc-muted">資料目前保存在這台裝置的瀏覽器。清除網站資料前請先備份；不同裝置之間可透過備份檔轉移。</p>
@@ -2155,9 +2155,9 @@ body.bm-dark .bm-lc-wrong-item strong,body.bm-dark .bm-lc-wrong-item p{color:#d1
 <script id="bm-learning-center-script">
 (function(){
  const $=id=>document.getElementById(id);
- const units=[
- "生命科學與生物化學","細胞學與胞器","細胞膜與物質運輸","酵素、細胞呼吸與發酵","光合作用與植物能量轉換","細胞週期、分裂與生殖","遺傳學與孟德爾定律","分子生物學：DNA、RNA 與蛋白質","植物的生殖、發育與世代交替","基因表現調控與表觀遺傳","生物科技與基因工程","消化與營養吸收","呼吸與氣體交換","循環系統與血液","內分泌與體內恆定","排泄與滲透調節","神經系統與感覺","免疫系統與疾病防禦","生殖、發育與生命史","植物構造與運輸","植物生理與反應","演化與族群遺傳","生物多樣性與分類","生態學與環境","實驗設計與科學探究"
- ];
+ const units=["生命科學與生物化學","細胞學與胞器","細胞膜與物質運輸","酵素、細胞呼吸與發酵","光合作用與植物能量轉換","細胞週期、分裂與生殖","遺傳學與孟德爾定律","分子生物學：DNA、RNA 與蛋白質","生物科技與基因工程","消化與營養吸收","呼吸與氣體交換","循環系統與血液","內分泌與體內恆定","排泄與滲透調節","神經系統與感覺","免疫系統與疾病防禦","生殖、發育與生命史","植物構造與運輸","植物生理與反應","演化與族群遺傳","生物多樣性與分類","生態學與環境","實驗設計與科學探究"];
+ const unitMap=oldIndex=>oldIndex===8?16:oldIndex===9?7:oldIndex>=10?oldIndex-2:oldIndex;
+ const migrateIndexed=source=>{const result={};for(const [key,value] of Object.entries(source||{})){const n=Number(key);if(!Number.isInteger(n)||String(n)!==key){result[key]=value;continue;}const target=String(unitMap(n));if(result[target]===undefined)result[target]=value;else if(typeof value==="number")result[target]=Math.max(Number(result[target])||0,value);else if(value&&typeof value==="object")result[target]={correct:(Number(result[target].correct)||0)+(Number(value.correct)||0),attempts:(Number(result[target].attempts)||0)+(Number(value.attempts)||0),streak:Math.max(Number(result[target].streak)||0,Number(value.streak)||0)};}return result;};
  const cards=[
  ["Cell membrane","細胞膜","A selectively permeable boundary that regulates exchange between a cell and its environment."],
  ["Mitochondrion","粒線體","An organelle where most aerobic cellular respiration takes place."],
@@ -2202,7 +2202,7 @@ body.bm-dark .bm-lc-wrong-item strong,body.bm-dark .bm-lc-wrong-item p{color:#d1
   else{
    const oldV2=JSON.parse(localStorage.getItem("bm-learning-center-v2")||"null");
    if(oldV2&&oldV2.mastery&&oldV2.review&&Array.isArray(oldV2.quizHistory)){
-    data={mastery:remapUnitIndexes(oldV2.mastery),review:oldV2.review,quizHistory:oldV2.quizHistory.slice(0,30),unitStats:remapUnitIndexes(oldV2.unitStats||{}),wrongQuestions:[]};
+    data={mastery:migrateIndexed(remapUnitIndexes(oldV2.mastery)),review:oldV2.review,quizHistory:oldV2.quizHistory.slice(0,30),unitStats:migrateIndexed(remapUnitIndexes(oldV2.unitStats||{})),wrongQuestions:[]};
     localStorage.setItem(KEY,JSON.stringify(data));
    }else{
     const oldV1=JSON.parse(localStorage.getItem("bm-learning-center-v1")||"null");
@@ -2210,7 +2210,7 @@ body.bm-dark .bm-lc-wrong-item strong,body.bm-dark .bm-lc-wrong-item p{color:#d1
    }
   }
  }catch(e){}
- if(!data.unitStats)data.unitStats={};
+ data.mastery=migrateIndexed(data.mastery);data.unitStats=migrateIndexed(data.unitStats);\n if(!data.unitStats)data.unitStats={};
  if(!Array.isArray(data.wrongQuestions))data.wrongQuestions=[];
  function save(){try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){$("bmLcBackupStatus").textContent="瀏覽器儲存空間不足或不可用，請立即匯出備份。"}}
  function dueIndices(){const now=Date.now();return cards.map((c,i)=>i).filter(i=>!data.review[i]||Number(data.review[i].due||0)<=now)}
@@ -2227,6 +2227,22 @@ body.bm-dark .bm-lc-wrong-item strong,body.bm-dark .bm-lc-wrong-item p{color:#d1
   data.review[index]={due:Date.now()+intervals[kind],last:Date.now(),rating:kind};
   save();$("bmLcCardStatus").textContent=labels[kind];index=(index+1)%cards.length;flipped=false;drawCard();drawOverview();
  }
+ const concepts=[
+ {id:"cell-structure",name:"細胞構造與胞器",en:"Cell structure & organelles",units:[1],pre:[]},
+ {id:"membrane-transport",name:"細胞膜與物質運輸",en:"Membrane transport",units:[2],pre:["cell-structure"]},
+ {id:"enzymes-metabolism",name:"酵素與代謝",en:"Enzymes & metabolism",units:[3],pre:["cell-structure"]},
+ {id:"cellular-respiration",name:"細胞呼吸與 ATP",en:"Cellular respiration & ATP",units:[3],pre:["enzymes-metabolism","membrane-transport"]},
+ {id:"photosynthesis",name:"光合作用與碳固定",en:"Photosynthesis & carbon fixation",units:[4,17],pre:["cell-structure","enzymes-metabolism"]},
+ {id:"cell-division",name:"細胞分裂與染色體",en:"Cell division & chromosomes",units:[5],pre:["cell-structure"]},
+ {id:"inheritance",name:"孟德爾遺傳與基因型",en:"Mendelian inheritance & genotype",units:[6],pre:["cell-division"]},
+ {id:"molecular-genetics",name:"DNA、RNA 與基因表現",en:"DNA, RNA & gene expression",units:[7,8],pre:["cell-structure","inheritance"]},
+ {id:"homeostasis",name:"體內恆定與回饋調節",en:"Homeostasis & feedback",units:[12,13,14],pre:["membrane-transport"]},
+ {id:"organism-transport",name:"物質運輸與器官系統",en:"Transport & organ systems",units:[9,10,11,13,17],pre:["cellular-respiration","membrane-transport"]},
+ {id:"evolution",name:"演化與族群遺傳",en:"Evolution & population genetics",units:[19,20],pre:["inheritance","molecular-genetics"]},
+ {id:"ecology",name:"生態系與能量流",en:"Ecosystems & energy flow",units:[21],pre:["photosynthesis","cellular-respiration","evolution"]},
+ {id:"scientific-inquiry",name:"實驗設計與證據推理",en:"Experimental design & evidence",units:[22],pre:[]}
+ ];
+ function drawConceptMap(){const host=$("bmLcConceptMap");if(!host)return;host.innerHTML="";const byId=new Map(concepts.map(c=>[c.id,c]));concepts.forEach(concept=>{const card=document.createElement("div");card.className="bm-lc-unit";card.style.gridTemplateColumns="minmax(0,1fr) auto";const info=document.createElement("div");info.className="name";const title=document.createElement("strong");title.textContent=concept.name;info.append(title);const en=document.createElement("div");en.className="bm-lc-muted";en.textContent=concept.en;info.append(en);const prereq=document.createElement("div");prereq.className="bm-lc-muted";prereq.textContent=concept.pre.length?"先備："+concept.pre.map(id=>byId.get(id)?.name||id).join("、"):"先備：基礎概念";info.append(prereq);const action=document.createElement("button");action.type="button";action.className="alt";action.textContent="開啟課程";action.addEventListener("click",()=>{location.href="?unit="+(concept.units[0]+1)+"#course";});card.append(info,action);host.append(card);});}
  function drawUnits(){
   const host=$("bmLcUnits");host.innerHTML="";
   units.forEach((name,i)=>{
@@ -2257,7 +2273,7 @@ body.bm-dark .bm-lc-wrong-item strong,body.bm-dark .bm-lc-wrong-item p{color:#d1
   entries.forEach(entry=>{
    const q=questions[entry.questionIndex];if(!q)return;
    const card=document.createElement("div");card.className="bm-lc-wrong-item";
-   const title=document.createElement("strong");title.textContent=units[q.unit]+" · "+q.q;card.append(title);
+   const title=document.createElement("strong");title.textContent=units[unitMap(q.unit)]+" · "+q.q;card.append(title);
    const picked=document.createElement("p");picked.textContent="你的答案："+(q.opts[entry.chosen]||"未記錄");card.append(picked);
    const correct=document.createElement("p");correct.textContent="正確答案："+q.opts[q.a];card.append(correct);
    const why=document.createElement("p");why.textContent=q.why;card.append(why);
@@ -2274,7 +2290,7 @@ body.bm-dark .bm-lc-wrong-item strong,body.bm-dark .bm-lc-wrong-item p{color:#d1
   const area=$("bmLcQuizArea");
   if(!quiz||quiz.finished)return;
   const q=questions[quiz.order[quiz.pos]];
-  $("bmLcQuizLabel").textContent="第 "+(quiz.pos+1)+" / "+quiz.order.length+" 題 · "+units[q.unit];
+  $("bmLcQuizLabel").textContent="第 "+(quiz.pos+1)+" / "+quiz.order.length+" 題 · "+units[unitMap(q.unit)];
   $("bmLcQuizScore").textContent="目前答對 "+quiz.correct+" 題";
   $("bmLcQuizBar").style.width=(quiz.pos/quiz.order.length*100)+"%";
   area.innerHTML="";
@@ -2290,11 +2306,11 @@ body.bm-dark .bm-lc-wrong-item strong,body.bm-dark .bm-lc-wrong-item p{color:#d1
   const questionIndex=quiz.order[quiz.pos];
   if(correct){quiz.correct++;data.wrongQuestions=(data.wrongQuestions||[]).filter(x=>x.questionIndex!==questionIndex);}
   else{data.wrongQuestions=(data.wrongQuestions||[]).filter(x=>x.questionIndex!==questionIndex);data.wrongQuestions.unshift({questionIndex,chosen:choice,date:new Date().toISOString()});data.wrongQuestions=data.wrongQuestions.slice(0,100);}
-  const old=Math.max(0,Math.min(4,Number(data.mastery[q.unit]||0)));
-  const stat=data.unitStats[q.unit]||{correct:0,attempts:0,streak:0};stat.attempts++;
-  if(correct){stat.correct++;stat.streak++;const accuracy=stat.correct/stat.attempts;data.mastery[q.unit]=Math.max(old,stat.correct>=5&&accuracy>=.9?4:stat.correct>=3&&accuracy>=.8?3:2);}
-  else{stat.streak=0;data.mastery[q.unit]=Math.max(1,Math.min(old,2));}
-  data.unitStats[q.unit]=stat;
+  const old=Math.max(0,Math.min(4,Number(data.mastery[mappedUnit]||0)));
+  const mappedUnit=unitMap(q.unit);const stat=data.unitStats[mappedUnit]||{correct:0,attempts:0,streak:0};stat.attempts++;
+  if(correct){stat.correct++;stat.streak++;const accuracy=stat.correct/stat.attempts;data.mastery[mappedUnit]=Math.max(old,stat.correct>=5&&accuracy>=.9?4:stat.correct>=3&&accuracy>=.8?3:2);}
+  else{stat.streak=0;data.mastery[mappedUnit]=Math.max(1,Math.min(old,2));}
+  data.unitStats[mappedUnit]=stat;
   const area=$("bmLcQuizArea"),buttons=area.querySelectorAll("button");
   buttons.forEach((b,i)=>{b.disabled=true;if(i===q.a)b.classList.add("correct");if(i===choice&&!correct)b.classList.add("wrong")});
   const feedback=document.createElement("div");feedback.className="bm-lc-quiz-feedback";feedback.textContent=(correct?"答對了。":"再釐清一次。")+" "+q.why;area.append(feedback);
@@ -2318,15 +2334,15 @@ body.bm-dark .bm-lc-wrong-item strong,body.bm-dark .bm-lc-wrong-item p{color:#d1
  }
  $("bmLcFlash").addEventListener("click",flip);$("bmLcFlash").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();flip()}});
  $("bmLcFlip").addEventListener("click",flip);$("bmLcAgain").addEventListener("click",()=>grade("again"));$("bmLcHard").addEventListener("click",()=>grade("hard"));$("bmLcGood").addEventListener("click",()=>grade("good"));$("bmLcEasy").addEventListener("click",()=>grade("easy"));$("bmLcQuizStart").addEventListener("click",startQuiz);
- $("bmLcExport").addEventListener("click",()=>{const blob=new Blob([JSON.stringify({product:"Biology Master",version:3,exportedAt:new Date().toISOString(),data},null,2)],{type:"application/json"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="biology-master-learning-backup.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);$("bmLcBackupStatus").textContent="備份檔已建立。"});
+ $("bmLcExport").addEventListener("click",()=>{const blob=new Blob([JSON.stringify({product:"Biology Master",version:4,exportedAt:new Date().toISOString(),data},null,2)],{type:"application/json"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="biology-master-learning-backup.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);$("bmLcBackupStatus").textContent="備份檔已建立。"});
  $("bmLcImportBtn").addEventListener("click",()=>$("bmLcImport").click());
  $("bmLcImport").addEventListener("change",async e=>{
   const file=e.target.files&&e.target.files[0];if(!file)return;
   try{const parsed=JSON.parse(await file.text()),incoming=parsed.data;if(parsed.product!=="Biology Master"||!incoming||!incoming.mastery||!incoming.review||!Array.isArray(incoming.quizHistory))throw new Error("format");
-   const legacy=Number(parsed.version||2)<3;data={mastery:legacy?remapUnitIndexes(incoming.mastery):incoming.mastery,review:incoming.review,quizHistory:incoming.quizHistory.slice(0,30),unitStats:legacy?remapUnitIndexes(incoming.unitStats||{}):(incoming.unitStats||{}),wrongQuestions:Array.isArray(incoming.wrongQuestions)?incoming.wrongQuestions:[]};save();drawUnits();drawCard();drawOverview();renderWrongQuestions();$("bmLcBackupStatus").textContent="備份還原完成。";
+   const legacy=Number(parsed.version||2)<3;data={mastery:migrateIndexed(legacy?remapUnitIndexes(incoming.mastery):incoming.mastery),review:incoming.review,quizHistory:incoming.quizHistory.slice(0,30),unitStats:migrateIndexed(legacy?remapUnitIndexes(incoming.unitStats||{}):(incoming.unitStats||{})),wrongQuestions:Array.isArray(incoming.wrongQuestions)?incoming.wrongQuestions:[]};save();drawUnits();drawCard();drawOverview();renderWrongQuestions();$("bmLcBackupStatus").textContent="備份還原完成。";
   }catch(err){$("bmLcBackupStatus").textContent="匯入失敗：請選擇 Biology Master 匯出的有效 JSON 備份。"}finally{e.target.value=""}
  });
- drawUnits();drawCard();drawOverview();renderWrongQuestions();
+ drawConceptMap();drawUnits();drawCard();drawOverview();renderWrongQuestions();
  $("bmLcWrongRetry").addEventListener("click",startWrongQuiz);
  $("bmLcWrongClear").addEventListener("click",()=>{data.wrongQuestions=[];save();renderWrongQuestions();$("bmLcQuizStatus").textContent="錯題本已清空。"});
 })();

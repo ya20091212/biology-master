@@ -524,6 +524,17 @@ try {
     if (dimensions.course > dimensions.viewport + 2 || dimensions.reader > dimensions.course + 2) {
       throw new Error("Course panel geometry is invalid at " + width + "px: " + JSON.stringify(dimensions));
     }
+    const dock = await page.evaluate(() => {
+      const pen = document.querySelector("#bm-inline-ink-controls");
+      const lookup = document.querySelector("#bm-quick-term-lookup");
+      if (!pen || !lookup || pen.hidden || lookup.hidden) return null;
+      const p = pen.getBoundingClientRect(), l = lookup.getBoundingClientRect();
+      return { penRight: innerWidth-p.right, lookupRight: innerWidth-l.right,
+        verticalGap: l.top+l.height/2-(p.top+p.height/2) };
+    });
+    if (!dock || Math.abs(dock.penRight-dock.lookupRight)>1 || Math.abs(dock.verticalGap-60)>3) {
+      throw new Error("Pen and instant lookup must remain aligned in the right-side dock at " + width + "px: " + JSON.stringify(dock));
+    }
     if (width === 820) {
       await page.screenshot({ path: screenshotDir + "/unit-12-tablet-820.png", fullPage: true });
     }

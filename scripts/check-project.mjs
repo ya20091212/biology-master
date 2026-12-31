@@ -105,8 +105,8 @@ const learningCenterEnd = html.indexOf('</script>', learningCenterStart);
 assert.ok(learningCenterEnd > learningCenterStart, 'Learning-center script terminator was not found');
 const learningCenterScript = html.slice(learningCenterStart, learningCenterEnd);
 const unitMapSource = learningCenterScript.match(/const unitMap=[^;]+;/)?.[0];
-const migrateSource = learningCenterScript.match(/const migrateIndexed=source=>\\{[\\s\\S]*?\\};/)?.[0];
-const remapSource = learningCenterScript.match(/const remapUnitIndexes=source=>Object\\.fromEntries\\([\\s\\S]*?\\}\\)\\);/)?.[0];
+const migrateSource = learningCenterScript.match(/const migrateIndexed=source=>\{[\s\S]*?\};/)?.[0];
+const remapSource = learningCenterScript.match(/const remapUnitIndexes=source=>Object\.fromEntries\([\s\S]*?\}\)\);/)?.[0];
 assert.ok(unitMapSource && migrateSource && remapSource, 'Learning-center unit migration functions must be present');
 const migrationSandbox = {};
 vm.runInNewContext(
@@ -124,7 +124,7 @@ assert.ok(questionStart >= 0, 'Learning-center diagnostic questions were not fou
 const questionBlockEnd = learningCenterScript.indexOf('];', questionStart);
 assert.ok(questionBlockEnd > questionStart, 'Learning-center diagnostic question list must terminate');
 const questionBlock = learningCenterScript.slice(questionStart, questionBlockEnd);
-const questionUnitIndexes = [...questionBlock.matchAll(/\\{unit:(\\d+),q:/g)].map(match => Number(match[1]));
+const questionUnitIndexes = [...questionBlock.matchAll(/\{unit:(\d+),q:/g)].map(match => Number(match[1]));
 assert.ok(questionUnitIndexes.length > 0, 'Diagnostic questions must include unit mappings');
 for (const legacyIndex of questionUnitIndexes) {
   const canonicalIndex = unitMap(legacyIndex);

@@ -1,6 +1,7 @@
 /**
- * Biology Master AI Solver — Cloudflare Worker.
- * Configure OPENAI_API_KEY as a Worker secret. Optional vars: OPENAI_MODEL, ALLOWED_ORIGIN.
+ * Biology Master AI Solver — Cloudflare Worker (Google Gemini).
+ * Required secret: GEMINI_API_KEY
+ * Optional vars: GEMINI_MODEL, ALLOWED_ORIGIN
  * Never expose the provider key in browser code.
  */
 export default {
@@ -17,7 +18,7 @@ export default {
     if (request.method === "OPTIONS") return new Response(null, { status: 204, headers });
     if (request.method !== "POST") return new Response(JSON.stringify({ error: "Method not allowed" }), { status: 405, headers });
     if (origin !== allowed) return new Response(JSON.stringify({ error: "Origin not allowed" }), { status: 403, headers });
-    if (!env.OPENAI_API_KEY) return new Response(JSON.stringify({ error: "Worker 尚未設定 OPENAI_API_KEY secret。" }), { status: 500, headers });
+    if (!env.GEMINI_API_KEY) return new Response(JSON.stringify({ error: "Worker 尚未設定 GEMINI_API_KEY secret。" }), { status: 500, headers });
     try {
       const body = await request.json();
       const question = String(body.question || "").slice(0, 16000);
@@ -31,17 +32,25 @@ export default {
         ? "先給提示與關鍵觀念，不要直接公布最後答案。分段引導學生推理，最後列出自我檢查步驟。"
         : "提供完整詳解：辨識考點與已知條件、建立觀念或公式、逐步推導或計算並保留單位、明確給答案、指出常見陷阱與驗算方式。資訊不足或圖片看不清楚時明確指出，不可捏造。";
       const prompt = "你是 Biology Master 的高中自然科學解題助教。學生程度為台灣高中進階／科學班。主要使用繁體中文，必要時附英文專有名詞。\n科目：" + subject + "\n學習單元：" + unit + "\n" + guidance + "\n生物題請使用正確解剖、生理、細胞與遺傳術語；數學、物理、化學題請逐步說明推理、公式與單位。不要虛構題目未提供的數據。若圖片資訊不足，先指出需要補充的部分。\n\n題目：\n" + question;
-      const content = [{ type: "text", text: prompt }];
-      if (image) content.push({ type: "image_url", image_url: { url: image, detail: "high" } });
-      const upstream = await fetch("https://api.openai.com/v1/chat/completions", {
+      const parts = [{ text: prompt }];
+      if (image) {
+        const match = image.match(/^data:(image\/(?:png|jpeg|webp));base64,(.+)$/);
+        parts.push({ inline_data: { mime_type: match[1], data: match[2] } });
+      }
+      const model = env.GEMINI_MODEL || "gemini-2.5-flash";
+      const upstream = await fetch("https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(model) + ":generateContent?key=" + encodeURIComponent(env.GEMINI_API_KEY), {
         method: "POST",
-        headers: { "Authorization": "Bearer " + env.OPENAI_API_KEY, "Content-Type": "application/json" },
-        body: JSON.stringify({ model: env.OPENAI_MODEL || "gpt-4.1-mini", temperature: 0.2, messages: [{ role: "system", content: "你是嚴謹、耐心的繁體中文高中自然科學解題助教。題目有歧義時說明歧義，不編造來源或數據。答案需分段清楚，必要時列出公式與單位。" }, { role: "user", content }] })
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          system_instruction: { parts: [{ text: "你是嚴謹、耐心的繁體中文高中自然科學解題助教。題目有歧義時說明歧義，不編造來源或數據。答案需分段清楚，必要時列出公式與單位。" }] },
+          contents: [{ role: "user", parts }],
+          generationConfig: { temperature: 0.2, maxOutputTokens: 8192 }
+        })
       });
       const result = await upstream.json();
-      if (!upstream.ok) return new Response(JSON.stringify({ error: result?.error?.message || "AI provider request failed" }), { status: upstream.status, headers });
-      const answer = result?.choices?.[0]?.message?.content;
-      if (!answer) return new Response(JSON.stringify({ error: "AI 回應沒有文字內容。" }), { status: 502, headers });
+      if (!upstream.ok) return new Response(JSON.stringify({ error: result?.error?.message || "Gemini API request failed" }), { status: upstream.status, headers });
+      const answer = (result?.candidates?.[0]?.content?.parts || []).map(p => p.text || "").join("\n").trim();
+      if (!answer) return new Response(JSON.stringify({ error: "AI 回應沒有文字內容，可能是模型安全限制或輸出被截斷。" }), { status: 502, headers });
       return new Response(JSON.stringify({ answer }), { headers });
     } catch (error) {
       return new Response(JSON.stringify({ error: error?.message || "Unexpected worker error" }), { status: 500, headers });

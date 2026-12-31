@@ -305,7 +305,7 @@ body.bm-dark .bm-home-feature{background:#253329}
     <div class="bm-ai-actions"><button class="btn" id="bmAiSolve" type="button">開始解題</button><button class="btn alt" id="bmAiClear" type="button">清除題目</button><button class="btn alt" id="bmAiCopy" type="button">複製解答</button></div>
     <div id="bmAiStatus" class="bm-study-status" role="status">AI 服務尚未連線。</div>
     <div class="bm-ai-answer-wrap"><div class="bm-ai-answer-label">SOLUTION / 解題過程</div><pre id="bmAiAnswer" class="bm-ai-answer">解題結果會顯示在這裡。</pre></div>
-    <details class="bm-ai-setup"><summary>AI 服務連線設定</summary><p>網站使用安全的伺服器端 Worker 轉接 AI。請先部署專案內的 worker/ai-solver-cloudflare.js，並在 Worker 設定 OPENAI_API_KEY Secret；不要把 API Key 貼在這個網站。</p><label class="bm-study-label" for="bmAiEndpoint">Worker HTTPS 網址</label><input id="bmAiEndpoint" type="url" placeholder="https://your-worker.your-subdomain.workers.dev"><button class="btn alt" id="bmAiSaveEndpoint" type="button">儲存連線網址</button></details>
+    <details class="bm-ai-setup"><summary>AI 服務連線設定</summary><p>本功能使用 Google Gemini API，並透過 Cloudflare Worker 安全轉接。請部署專案內的 worker/ai-solver-cloudflare.js，於 Worker 的 Settings → Variables and Secrets 新增 GEMINI_API_KEY（Secret），可選擇設定 GEMINI_MODEL 與 ALLOWED_ORIGIN。預設允許來源為 https://ya20091212.github.io。請勿將 API Key 貼在網站、GitHub 前端程式或聊天訊息中。</p><label class="bm-study-label" for="bmAiEndpoint">Worker HTTPS 網址</label><input id="bmAiEndpoint" type="url" placeholder="https://your-worker.your-subdomain.workers.dev"><button class="btn alt" id="bmAiSaveEndpoint" type="button">儲存連線網址</button></details>
   </article></div>
 <div id="bmStudyPrintArea" class="bm-study-print-area">
   <div id="bmStudyNotePreview" class="bm-study-note-preview"></div>

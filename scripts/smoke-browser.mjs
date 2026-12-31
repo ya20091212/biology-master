@@ -53,6 +53,38 @@ try {
   if (unitCount !== 23) throw new Error("Expected 23 course units but found " + unitCount);
   await page.screenshot({ path: screenshotDir + "/homepage-desktop.png", fullPage: true });
 
+  // Exercise the Study Desk import and local question-bank persistence.
+  await page.locator('#bm-home-menu a.bm-home-tile[href="#bm-study-desk"]').click();
+  await page.waitForFunction(() => document.querySelector("#bm-study-desk")?.classList.contains("bm-panel-active"));
+  await page.locator("#bmStudyNoteFiles").setInputFiles({
+    name: "biology-notes.txt",
+    mimeType: "text/plain",
+    buffer: Buffer.from("細胞膜與物質運輸\n細胞膜具有選擇性通透性。", "utf8")
+  });
+  await page.locator("#bmStudyImportNotes").click();
+  await page.waitForFunction(() => document.querySelector("#bmStudyStatus")?.textContent.includes("已匯入 1 份筆記"));
+  if (await page.locator("#bmStudyTitle").inputValue() !== "biology-notes") {
+    throw new Error("Study Desk did not remove the imported file extension from the note title.");
+  }
+  if (!(await page.locator("#bmStudyNote").inputValue()).includes("細胞膜具有選擇性通透性")) {
+    throw new Error("Study Desk did not convert imported text into an editable note.");
+  }
+  await page.locator("#bmStudyQuestion").fill("細胞膜具有何種通透特性？");
+  await page.locator("#bmStudyChoices").fill("A. 完全通透\nB. 選擇性通透");
+  await page.locator("#bmStudyAnswer").selectOption("1");
+  await page.locator("#bmStudyAddQuestion").click();
+  const savedQuestionCount = await page.evaluate(() =>
+    JSON.parse(localStorage.getItem("bm-study-question-bank") || "[]").length
+  );
+  if (savedQuestionCount !== 1) throw new Error("Study Desk question bank did not persist the new question.");
+  await page.reload({ waitUntil: "networkidle" });
+  await page.waitForFunction(() => document.querySelector("#bm-study-desk")?.classList.contains("bm-panel-active"));
+  if (!(await page.locator("#bmStudyQuestionList").innerText()).includes("細胞膜具有何種通透特性")) {
+    throw new Error("Study Desk did not restore the saved question after reload.");
+  }
+  await page.locator("#bm-study-desk .bm-app-back").click();
+  await page.waitForFunction(() => document.querySelector("#bm-home-menu")?.classList.contains("bm-panel-active"));
+
   // Exercise the real app-panel navigation and a representative long-form lesson.
   const courseCta = page.locator('#bm-home-menu a.bm-home-tile[href="#course"]');
   await courseCta.click();
@@ -92,7 +124,7 @@ try {
   await page.locator("#course .bm-app-back").click();
   await page.waitForFunction(() => document.querySelector("#bm-home-menu")?.classList.contains("bm-panel-active"));
   if (pageErrors.length) throw new Error("Browser runtime errors: " + pageErrors.join(" | "));
-  console.log("Browser smoke test passed: V7 stylesheet and typography, homepage, 23 units, Unit 10, panel navigation, 1024/820/768/390px layouts. Screenshots saved to artifacts/interface-review.");
+  console.log("Browser smoke test passed: V7 typography, Study Desk TXT import and title parsing, question persistence, homepage, 23 units, Unit 10, panel navigation, 1024/820/768/390px layouts. Screenshots saved to artifacts/interface-review.");
 } finally {
   await browser.close();
 }

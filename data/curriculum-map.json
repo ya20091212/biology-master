@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "description": "Canonical bilingual 25-unit curriculum index for Biology Master V8. Unit IDs are stable; chapter content remains in index.html and learning relationships are explicit.",
+  "description": "Canonical bilingual curriculum index for Biology Master V8. Chapter content remains in index.html; this file defines stable unit IDs and explicit learning relationships.",
   "units": [
     {
       "id": "unit-01",
@@ -63,130 +63,116 @@
       "chapterIndex": 8,
       "title": "植物的生殖、發育與世代交替",
       "titleEn": "Plant Reproduction, Development & Alternation of Generations",
-      "scope": "花部構造、花粉與胚囊形成、雙重受精、種子果實及植物生活史"
+      "scope": "花的構造、配子形成、雙重受精、種子果實與世代交替"
     },
     {
       "id": "unit-10",
       "chapterIndex": 9,
       "title": "基因表現調控與表觀遺傳",
       "titleEn": "Gene Expression Regulation & Epigenetics",
-      "scope": "原核與真核基因調控、染色質重塑、DNA 甲基化、非編碼 RNA 與表現分析"
+      "scope": "原核與真核基因調控、轉錄因子、染色質、非編碼 RNA 與表觀遺傳"
     },
     {
       "id": "unit-11",
       "chapterIndex": 10,
-      "title": "植物的生殖、發育與世代交替",
-      "titleEn": "Plant Reproduction, Development & Alternation of Generations",
-      "scope": "花的構造、配子形成、雙重受精、種子果實與世代交替"
-    },
-    {
-      "id": "unit-12",
-      "chapterIndex": 11,
-      "title": "基因表現調控與表觀遺傳",
-      "titleEn": "Gene Expression Regulation & Epigenetics",
-      "scope": "原核與真核基因調控、轉錄因子、染色質、非編碼 RNA 與表觀遺傳"
-    },
-    {
-      "id": "unit-13",
-      "chapterIndex": 12,
       "title": "生物科技與基因工程",
       "titleEn": "Biotechnology & Genetic Engineering",
       "scope": "PCR、電泳、限制酶、重組 DNA 與基因編輯"
     },
     {
-      "id": "unit-14",
-      "chapterIndex": 13,
+      "id": "unit-12",
+      "chapterIndex": 11,
       "title": "消化與營養吸收",
       "titleEn": "Digestion & Nutrient Absorption",
       "scope": "消化道、消化酵素、小腸吸收與肝胰功能"
     },
     {
-      "id": "unit-15",
-      "chapterIndex": 14,
+      "id": "unit-13",
+      "chapterIndex": 12,
       "title": "呼吸與氣體交換",
       "titleEn": "Respiration & Gas Exchange",
       "scope": "呼吸道、肺泡、氣體分壓、血紅素與細胞呼吸區別"
     },
     {
-      "id": "unit-16",
-      "chapterIndex": 15,
+      "id": "unit-14",
+      "chapterIndex": 13,
       "title": "循環系統與血液",
       "titleEn": "Circulatory System & Blood",
       "scope": "心臟構造、雙循環、血管、血液成分與凝血"
     },
     {
-      "id": "unit-17",
-      "chapterIndex": 16,
+      "id": "unit-15",
+      "chapterIndex": 14,
       "title": "內分泌與體內恆定",
       "titleEn": "Endocrine System & Homeostasis",
       "scope": "激素、受器、負回饋、血糖與體溫調節"
     },
     {
-      "id": "unit-18",
-      "chapterIndex": 17,
+      "id": "unit-16",
+      "chapterIndex": 15,
       "title": "排泄與滲透調節",
       "titleEn": "Excretion & Osmoregulation",
       "scope": "腎臟、腎元、尿液形成與水鹽平衡"
     },
     {
-      "id": "unit-19",
-      "chapterIndex": 18,
+      "id": "unit-17",
+      "chapterIndex": 16,
       "title": "神經系統與感覺",
       "titleEn": "Nervous System & Sensory Biology",
       "scope": "神經元、動作電位、突觸、反射與感覺受器"
     },
     {
-      "id": "unit-20",
-      "chapterIndex": 19,
+      "id": "unit-18",
+      "chapterIndex": 17,
       "title": "免疫系統與疾病防禦",
       "titleEn": "Immune System",
       "scope": "先天免疫、後天免疫、抗體、T 細胞與疫苗"
     },
     {
-      "id": "unit-21",
-      "chapterIndex": 20,
+      "id": "unit-19",
+      "chapterIndex": 18,
       "title": "生殖、發育與生命史",
       "titleEn": "Reproduction & Development",
       "scope": "生殖方式、受精、胚胎發育與生殖策略"
     },
     {
-      "id": "unit-22",
-      "chapterIndex": 21,
+      "id": "unit-20",
+      "chapterIndex": 19,
       "title": "植物構造與運輸",
       "titleEn": "Plant Structure & Transport",
       "scope": "植物組織、木質部、韌皮部、蒸散與氣孔"
     },
     {
-      "id": "unit-23",
-      "chapterIndex": 22,
+      "id": "unit-21",
+      "chapterIndex": 20,
       "title": "植物生理與反應",
       "titleEn": "Plant Physiology & Responses",
       "scope": "植物激素、向性、光週期與開花"
     },
     {
-      "id": "unit-24",
-      "chapterIndex": 23,
+      "id": "unit-22",
+      "chapterIndex": 21,
       "title": "演化與族群遺傳",
       "titleEn": "Evolution & Population Genetics",
       "scope": "天擇、突變、基因漂變、基因流與哈溫平衡"
     },
     {
-      "id": "unit-25",
-      "chapterIndex": 24,
+      "id": "unit-23",
+      "chapterIndex": 22,
       "title": "生物多樣性與分類",
       "titleEn": "Biodiversity & Classification",
       "scope": "分類階層、系統發生、三域與植物動物演化"
     },
     {
-      "id": "unit-26",
-      "chapterIndex": 25,
+      "id": "unit-24",
+      "chapterIndex": 23,
       "title": "生態學與環境",
       "titleEn": "Ecology & Environment",
       "scope": "族群、群集、生態系、能量流與物質循環"
     },
     {
-      "id": "unit-27",
-      "chapterIndex": 26,
+      "id": "unit-25",
+      "chapterIndex": 24,
       "title": "實驗設計與科學探究",
       "titleEn": "Experimental Design & Scientific Inquiry",
       "scope": "變因、對照組、數據、統計與圖表判讀"
@@ -242,7 +228,7 @@
       "labelEn": "Photosynthesis and carbon fixation",
       "unitIds": [
         "unit-05",
-        "unit-22"
+        "unit-20"
       ],
       "prerequisites": [
         "cell-structure",
@@ -277,7 +263,7 @@
       "labelEn": "DNA, RNA and gene expression",
       "unitIds": [
         "unit-08",
-        "unit-13"
+        "unit-11"
       ],
       "prerequisites": [
         "cell-structure",
@@ -289,9 +275,9 @@
       "label": "體內恆定與回饋調節",
       "labelEn": "Homeostasis and feedback regulation",
       "unitIds": [
-        "unit-17",
-        "unit-18",
-        "unit-19"
+        "unit-15",
+        "unit-16",
+        "unit-17"
       ],
       "prerequisites": [
         "membrane-transport"
@@ -302,11 +288,11 @@
       "label": "物質運輸與器官系統",
       "labelEn": "Transport and organ systems",
       "unitIds": [
+        "unit-12",
+        "unit-13",
         "unit-14",
-        "unit-15",
         "unit-16",
-        "unit-18",
-        "unit-22"
+        "unit-20"
       ],
       "prerequisites": [
         "cellular-respiration",
@@ -318,8 +304,8 @@
       "label": "演化與族群遺傳",
       "labelEn": "Evolution and population genetics",
       "unitIds": [
-        "unit-24",
-        "unit-25"
+        "unit-22",
+        "unit-23"
       ],
       "prerequisites": [
         "inheritance",
@@ -331,7 +317,7 @@
       "label": "生態系與能量流",
       "labelEn": "Ecosystems and energy flow",
       "unitIds": [
-        "unit-26"
+        "unit-24"
       ],
       "prerequisites": [
         "photosynthesis",
@@ -344,32 +330,9 @@
       "label": "實驗設計與證據推理",
       "labelEn": "Experimental design and evidence-based reasoning",
       "unitIds": [
-        "unit-27"
+        "unit-25"
       ],
       "prerequisites": []
-    },
-    {
-      "id": "plant-reproduction",
-      "label": "植物生殖與世代交替",
-      "labelEn": "Plant reproduction and alternation of generations",
-      "unitIds": [
-        "unit-11"
-      ],
-      "prerequisites": [
-        "cell-division",
-        "photosynthesis"
-      ]
-    },
-    {
-      "id": "gene-regulation",
-      "label": "基因表現調控與表觀遺傳",
-      "labelEn": "Gene regulation and epigenetics",
-      "unitIds": [
-        "unit-12"
-      ],
-      "prerequisites": [
-        "molecular-genetics"
-      ]
     },
     {
       "id": "plant-reproduction-life-cycle",

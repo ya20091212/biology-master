@@ -21,6 +21,8 @@ jobs:
           node-version: '22'
       - name: Validate inline scripts and project structure
         run: node scripts/check-project.mjs
+      - name: Validate curriculum map and prerequisite graph
+        run: node scripts/check-curriculum-map.mjs
       - name: Validate extracted JavaScript modules
         run: |
           node --check assets/study-workbench.js

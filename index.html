@@ -3714,6 +3714,7 @@ body.bm-dark .bm-lc-wrong-item strong,body.bm-dark .bm-lc-wrong-item p{color:#d1
 (function(){
  const reader=document.getElementById('reader'),controls=document.getElementById('bm-inline-ink-controls');
  if(!reader||!controls)return;
+ if(window.__bmInkVisibilitySync){window.removeEventListener('scroll',window.__bmInkVisibilitySync);window.removeEventListener('resize',window.__bmInkVisibilitySync);window.__bmInkVisibilitySync=()=>{};}
  const toggle=document.getElementById('bmInlineInkToggle'),status=document.getElementById('bmInlineInkStatus');
  const color=document.getElementById('bmInlineInkColor'),width=document.getElementById('bmInlineInkWidth');
  const pen=document.getElementById('bmInlineInkPen'),high=document.getElementById('bmInlineInkHighlighter'),eraser=document.getElementById('bmInlineInkEraser');

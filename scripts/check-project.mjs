@@ -26,8 +26,8 @@ assert.ok(start >= 0, 'Curriculum data array was not found');
 const end = html.indexOf('\n];', start);
 assert.ok(end > start, 'Curriculum data array terminator was not found');
 const chapterBlock = html.slice(start, end);
-const unitCount = (chapterBlock.match(/\{title:/g) || []).length;
-assert.ok(unitCount >= 20, 'Unexpectedly low curriculum unit count: ' + unitCount);
+const unitCount = (chapterBlock.match(/\{(?:title|\"title\"):/g) || []).length;
+assert.equal(unitCount, 23, 'The runtime curriculum must contain exactly 23 canonical units');
 console.log('Curriculum units detected:', unitCount);
 
 const scriptPattern = /<script\b([^>]*)>([\s\S]*?)<\/script>/gi;

@@ -122,7 +122,8 @@ try {
     url: location.href,
     courseActive: document.querySelector("#course")?.classList.contains("bm-panel-active"),
     homeActive: document.querySelector("#bm-home-menu")?.classList.contains("bm-panel-active"),
-    panelIds: [...document.querySelectorAll(".bm-app-panel")].map(el => ({id:el.id,active:el.classList.contains("bm-panel-active")}))
+    panelIds: [...document.querySelectorAll(".bm-app-panel")].map(el => ({id:el.id,active:el.classList.contains("bm-panel-active")})),
+    panelBoot: window.__bmPanelBoot || null
   }));
   if (!panelState.courseActive) throw new Error("Direct course route did not activate the course panel: " + JSON.stringify(panelState) + "; pageErrors=" + pageErrors.join(" | "));
   const directCourse = await page.evaluate(() => ({

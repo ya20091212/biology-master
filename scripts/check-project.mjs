@@ -117,7 +117,8 @@ assert.match(html, /chapters\[11\]\.sections\.push/, 'Advanced digestion section
 assert.match(html, /chapters\[11\]\.visual\s*=/, 'Digestive visual atlas must attach to the digestion chapter');
 assert.match(html, /chapters\[11\]\.terms\.push\("Alimentary canal"/, 'Digestive terminology must attach to the digestion chapter');
 assert.match(html, /const advancedFocus = \[\s*\[11,\[/, 'Advanced digestion curriculum must attach to the digestion chapter');
-assert.doesNotMatch(html, /chapters\[13\]\.sections\.push/, 'Digestive sections must not leak into the circulatory chapter');
+assert.doesNotMatch(html, /chapters\[13\]\.sections\.push\(\s*\[\s*["'](?:消化系統|小腸吸收|消化酵素)/, 'Digestive-specific sections must not leak into the circulatory chapter');
+assert.match(html, /chapters\[13\]\.sections\.push\(\s*\[\s*["']心臟傳導系統/, 'Circulatory expansion must remain mapped to the circulatory chapter');
 console.log('Digestion unit index, learning content, interactive labs, and visual atlas mapping verified.');
 
 

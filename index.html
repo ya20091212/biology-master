@@ -2068,129 +2068,6 @@ chapters[11].visual += `
   <div class="digestive-hormone-note"><strong>快速判讀：</strong>酸進入十二指腸 → Secretin → HCO₃⁻；脂肪／胺基酸進入小腸 → CCK → 胰酵素與膽囊收縮；胃竇胜肽與擴張 → Gastrin → 胃酸。</div>
 </section>`;
 function renderList(filter=""){const list=$("#chapterList");list.innerHTML="";let shown=0;const total=$("#bmCourseUnitCount"),badge=$("#bmCurriculumBadge");if(total)total.textContent=chapters.length;if(badge)badge.textContent=chapters.length+" UNITS";chapters.forEach((c,i)=>{if(!filter||JSON.stringify(c).toLowerCase().includes(filter.toLowerCase())){const b=document.createElement("button");b.type="button";b.className="chapter"+(i===current?" active":"");b.setAttribute("aria-current",i===current?"page":"false");b.innerHTML="<span class=\"bm-chapter-number\">"+String(i+1).padStart(2,"0")+"</span><span class=\"bm-chapter-name\">"+c.title+"</span>"+(i===current?"<span class=\"bm-chapter-active-dot\"></span>":"");b.onclick=()=>{current=i;renderList($("#chapterSearch").value);renderChapter()};list.appendChild(b);shown++}});if(!shown)list.innerHTML="<p class=\"bm-no-results\">沒有符合的單元。<br><small>試試其他關鍵字。</small></p>";const p=$("#bmCurriculumProgress");if(p)p.style.width=((current+1)/chapters.length*100)+"%";const n=$("#bmCurriculumCurrent");if(n)n.textContent="UNIT "+String(current+1).padStart(2,"0");const t=$("#bmCurriculumTotal");if(t)t.textContent=chapters.length+" UNITS";}
-function renderChapter(){const c=chapters[current];$("#reader").classList.toggle("digestive-reader",current===11);let h='<div class="reader-top"><div class="bm-reader-heading"><div class="bm-reader-breadcrumb"><span>COURSE LIBRARY</span><span>／</span><span>UNIT '+String(current+1).padStart(2,"0")+'</span></div><div class="tag">BIOLOGY MASTER / COURSE READER</div><h2>'+c.title+'</h2><div class="lead">'+c.en+'</div></div><div class="bm-reader-heading-side"><span class="chip">UNIT '+String(current+1).padStart(2,"0")+' <i>/</i> '+String(chapters.length).padStart(2,"0")+'</span><button class="bm-reader-print" type="button" onclick="window.print()" aria-label="列印目前教材">↗ <span>列印教材</span></button></div></div><div class="bm-reader-progress"><div class="bm-reader-progress-meta"><span>YOUR PLACE IN THE CURRICULUM</span><strong>'+Math.round((current+1)/chapters.length*100)+'%</strong></div><div class="bm-reader-progress-track"><span style="width:'+((current+1)/chapters.length*100)+'%"></span></div></div><p class="lead bm-reader-description">'+c.desc+'</p>';h+='<section class="bm-highschool-guide" aria-label="高中學習導引"><div class="bm-highschool-guide-kicker">HIGH SCHOOL FIRST · 高中核心導向</div><h3>本單元學習目標</h3><p>完成本單元後，應能掌握以下核心概念，並運用於圖表判讀、實驗情境與學科題目。</p><ul>'+c.sections.map((s)=>'<li>'+bilingual(s[0])+'</li>').join("")+'</ul><div class="bm-highschool-guide-note"><strong>學習順序：</strong>先理解中文概念與因果關係，再熟悉英文術語；遇到延伸細節時，先確保不影響高中核心概念的掌握。</div></section>';c.sections.forEach((s,i)=>{h+='<section class="lesson-section"><div class="lesson-section-meta"><span>HIGH SCHOOL CORE · 高中核心</span><span>'+String(i+1).padStart(2,"0")+'</span></div><h3><span class="lesson-section-index">'+String(i+1).padStart(2,"0")+'</span><span>'+bilingual(s[0])+'</span></h3><div class="lesson-body"><p>'+bilingual(s[1])+'</p></div><aside class="lesson-insight"><span class="lesson-insight-label">KEY INSIGHT · 易錯觀念</span><div>'+bilingual(s[2])+'</div></aside></section>'});if(c.visual)h+=c.visual;if(current===11){h+=`
-<section class="digestive-lab" aria-labelledby="digestiveLabTitle">
-  <div class="digestive-lab-head"><span class="figure-label">INTERACTIVE PHYSIOLOGY LAB · 01</span><h3 id="digestiveLabTitle">消化酵素實驗室｜Digestive Enzyme Lab</h3><p>選擇酵素，查看它的分泌來源、作用位置、受質、產物與活化方式。膽汁也列入比較，避免把乳化作用誤認為酵素水解。</p></div>
-  <div class="digestive-lab-grid">
-    <div class="digestive-choice-list" role="group" aria-label="選擇消化酵素">
-      <button type="button" class="digestive-choice active" data-enzyme="salivary" aria-pressed="true">唾液澱粉酶 <span>Salivary amylase</span></button>
-      <button type="button" class="digestive-choice" data-enzyme="pepsin" aria-pressed="false">胃蛋白酶 <span>Pepsin</span></button>
-      <button type="button" class="digestive-choice" data-enzyme="pancreaticAmylase" aria-pressed="false">胰澱粉酶 <span>Pancreatic amylase</span></button>
-      <button type="button" class="digestive-choice" data-enzyme="trypsin" aria-pressed="false">胰蛋白酶 <span>Trypsin</span></button>
-      <button type="button" class="digestive-choice" data-enzyme="chymotrypsin" aria-pressed="false">胰凝乳蛋白酶 <span>Chymotrypsin</span></button>
-      <button type="button" class="digestive-choice" data-enzyme="lipase" aria-pressed="false">胰脂肪酶 <span>Pancreatic lipase</span></button>
-      <button type="button" class="digestive-choice" data-enzyme="brush" aria-pressed="false">刷狀緣酵素 <span>Brush-border enzymes</span></button>
-      <button type="button" class="digestive-choice" data-enzyme="nuclease" aria-pressed="false">核酸酶 <span>Nucleases</span></button>
-      <button type="button" class="digestive-choice" data-enzyme="bile" aria-pressed="false">膽汁／膽鹽 <span>Bile salts · Not an enzyme</span></button>
-    </div>
-    <article class="digestive-detail" aria-live="polite">
-      <div class="digestive-detail-kicker" id="enzymeRegion">MOUTH · SALIVARY GLANDS</div>
-      <h4 id="enzymeName">唾液澱粉酶 Salivary amylase</h4>
-      <p id="enzymeRole">開始澱粉的化學消化，切斷澱粉中的部分 α-1,4 糖苷鍵。</p>
-      <dl class="digestive-facts">
-        <div><dt>來源與位置｜Source / site</dt><dd id="enzymeSite">唾液腺分泌；口腔中作用，進入胃後逐漸受酸抑制。</dd></div>
-        <div><dt>受質｜Substrate</dt><dd id="enzymeSubstrate">澱粉（amylose、amylopectin 的 α-1,4 鍵）</dd></div>
-        <div><dt>產物｜Products</dt><dd id="enzymeProducts">麥芽糖、麥芽寡糖與含 α-1,6 分支的糊精；不是直接全部變成葡萄糖。</dd></div>
-        <div><dt>環境／活化｜Conditions</dt><dd id="enzymeConditions">接近中性 pH 時較適合；胃內低 pH 會使其失活。</dd></div>
-      </dl>
-    </article>
-  </div>
-  <div class="digestive-lab-note"><strong>觀念提醒：</strong>蛋白酶常以酶原形式分泌，避免消化分泌它的細胞與腺體；胰蛋白酶原由小腸刷狀緣腸激酶（enteropeptidase）啟動，之後 trypsin 可活化其他胰蛋白酶原。</div>
-</section>
-<section class="digestive-route-lab" aria-labelledby="digestiveRouteTitle">
-  <div class="figure-label">INTERACTIVE TRANSPORT MAP · 02</div><h3 id="digestiveRouteTitle">營養素吸收路徑｜Where do nutrients go?</h3>
-  <p>點選營養素，比較進入血液或淋巴的路徑。注意：不是所有脂肪酸都走乳糜管。</p>
-  <div class="digestive-route-tabs" role="group" aria-label="選擇營養素吸收路徑">
-    <button type="button" class="digestive-route-tab active" data-route="carb" aria-pressed="true">單醣</button>
-    <button type="button" class="digestive-route-tab" data-route="protein" aria-pressed="false">胺基酸與小胜肽</button>
-    <button type="button" class="digestive-route-tab" data-route="lipid" aria-pressed="false">長鏈脂質</button>
-    <button type="button" class="digestive-route-tab" data-route="vitamin" aria-pressed="false">維生素</button>
-  </div>
-  <div class="digestive-route-display" aria-live="polite">
-    <div class="digestive-route-flow" id="routeFlow"><span>腸腔 Lumen</span><b>→</b><span>腸上皮 Enterocyte</span><b>→</b><span>絨毛微血管 Capillary</span><b>→</b><span>肝門靜脈 Portal vein</span><b>→</b><span>肝臟 Liver</span></div>
-    <p id="routeExplanation">葡萄糖與半乳糖主要透過 SGLT1、果糖透過 GLUT5 進入腸上皮；三種單醣再經 GLUT2 等運輸蛋白離開基底外側，進入微血管與肝門靜脈。</p>
-  </div>
-</section>
-`;}if(current===11){h+=`<section class="interactive-intestine"><h3>Interactive Atlas｜小腸互動圖譜</h3><p>選擇構造或生理機制，查看位置、功能與考試關鍵。</p><div class="atlas-tabs"><button type="button" class="atlas-tab active" data-atlas="0">十二指腸</button><button type="button" class="atlas-tab" data-atlas="1">空腸</button><button type="button" class="atlas-tab" data-atlas="2">迴腸</button><button type="button" class="atlas-tab" data-atlas="3">絨毛與乳糜管</button><button type="button" class="atlas-tab" data-atlas="4">單醣運輸</button><button type="button" class="atlas-tab" data-atlas="5">脂質運輸</button><button type="button" class="atlas-tab" data-atlas="6">腸道免疫</button></div><article class="atlas-panel"><div class="atlas-kicker" id="atlasKicker">REGION 01</div><h4 id="atlasTitle">十二指腸 Duodenum</h4><p id="atlasBody">接收胃排出的酸性食糜，接受胰液與膽汁；分泌素促進碳酸氫根分泌以中和胃酸。</p><div class="atlas-key" id="atlasKey">考點：Brunner's glands、Secretin、HCO₃⁻</div></article></section><section class="reference-panel"><h3>公開參考資源與考題方向</h3><p>下列資源用於核對生理概念、建立考點索引與練習方向；本站的教學文字與練習題為重新編寫。</p><ul><li><a href="https://www.ceec.edu.tw/" target="_blank" rel="noopener">大學入學考試中心（CEEC）</a>：查找學測、分科測驗簡章與公開試題資訊。</li><li><a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/23-introduction" target="_blank" rel="noopener">OpenStax Anatomy &amp; Physiology 2e｜The Digestive System</a>：免費公開教材，可核對消化道解剖與生理。</li><li><a href="https://openstax.org/books/biology-2e/pages/1-introduction" target="_blank" rel="noopener">OpenStax Biology 2e</a>：免費公開普通生物教材，適合延伸細胞、分子與生理概念。</li></ul><p class="reference-note">題庫整理原則：依公開考試範圍歸納概念與常見題型，再製作原創題目；不整批複製受著作權保護的講義或題庫。</p></section>`}h+='<div class="diagram"><h4>機制流程圖｜'+c.diagram[0]+'</h4><div class="flow">'+c.diagram.slice(1).map((n,i)=>'<div class="node"><b>'+n+'</b></div>'+(i<c.diagram.length-2?'<div class="arrow">→</div>':'')).join("")+'</div><div class="caption">概念示意圖：依流程閱讀各步驟，實際生理機制請搭配文字與表格理解。</div></div>';h+='<h3>重點整理表</h3><div class="tablewrap"><table><tbody>'+c.table.map((r,i)=>'<tr>'+r.map(x=>i===0?'<th>'+bilingual(x)+'</th>':'<td>'+bilingual(x)+'</td>').join("")+'</tr>').join("")+'</tbody></table></div>';if(c.supplementalContent&&c.supplementalContent.length){c.supplementalContent.forEach(extra=>{if(extra.diagram&&extra.diagram.length){h+='<div class="diagram supplemental-diagram"><h4>延伸圖解｜'+bilingual(extra.title)+' · '+bilingual(extra.diagram[0])+'</h4><div class="flow">'+extra.diagram.slice(1).map((n,i)=>'<div class="node"><b>'+bilingual(n)+'</b></div>'+(i<extra.diagram.length-2?'<div class="arrow">→</div>':'')).join("")+'</div></div>'}if(extra.table&&extra.table.length){h+='<h3>延伸整理表｜'+bilingual(extra.title)+'</h3><div class="tablewrap"><table><tbody>'+extra.table.map((r,i)=>'<tr>'+r.map(x=>i===0?'<th>'+bilingual(x)+'</th>':'<td>'+bilingual(x)+'</td>').join("")+'</tr>').join("")+'</tbody></table></div>'}})};h+='<h3>本單元英文關鍵詞</h3><div class="termchips">'+c.terms.map(t=>'<span class="chip">'+(englishToChinese.has(t)?englishToChinese.get(t)+'（'+t+'）':t)+'</span>').join("")+'</div><section class="video-study"><h3>影音補充學習（YouTube Video Study）</h3><p>可搜尋本單元相關教學影片，也可貼上指定影片網址直接嵌入。</p><a class="btn alt" href="https://www.youtube.com/results?search_query='+encodeURIComponent(c.title+' '+c.en+' biology lesson')+'" target="_blank" rel="noopener">搜尋本單元 YouTube 影片 ↗</a><div class="video-controls"><input id="ytInput" type="url" placeholder="貼上 YouTube 影片網址"><button class="btn" id="ytLoad" type="button">嵌入影片</button></div><div id="ytPlayer" class="video-frame" hidden></div><div class="video-note">部分影片可能關閉嵌入功能，屆時可改在 YouTube 開啟；本站不會自動播放。</div></section><div class="chapter-foot"><button class="btn alt" '+(current===0?'disabled':'')+' onclick="go(-1)">← 上一單元</button><button class="btn" '+(current===chapters.length-1?'disabled':'')+' onclick="go(1)">下一單元 →</button></div>';$("#reader").innerHTML=h;
-// Floating writing controls: separate from the lesson flow, like the instant lookup widget.
-document.getElementById("bm-inline-ink-controls")?.remove();
-let inkStyle=document.getElementById("bm-inline-ink-floating-style");
-if(!inkStyle){
- inkStyle=document.createElement("style");inkStyle.id="bm-inline-ink-floating-style";
- inkStyle.textContent=`
- #bm-inline-ink-controls{position:fixed;right:22px;bottom:92px;z-index:9997;font-family:inherit}
- #bm-inline-ink-controls .bm-ink-launch{width:48px;height:48px;border:1px solid #d8ddd1;border-radius:50%;background:#304a38;color:#fff;box-shadow:0 5px 22px #18291c30;font-size:22px;cursor:pointer}
- #bm-inline-ink-controls .bm-ink-panel{position:absolute;right:0;bottom:58px;width:min(340px,calc(100vw - 28px));max-height:min(70vh,560px);overflow:auto;padding:15px;border:1px solid #d9ddd3;border-radius:12px;background:#fbfaf6;color:#27352c;box-shadow:0 12px 38px #17251d30}
- #bm-inline-ink-controls .bm-ink-panel[hidden]{display:none}
- #bm-inline-ink-controls .bm-ink-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
- #bm-inline-ink-controls .bm-ink-head strong{font-size:14px;color:#304a38}
- #bm-inline-ink-controls .bm-ink-close{border:0;background:transparent;font-size:23px;color:#657262;cursor:pointer}
- #bm-inline-ink-controls .bm-inline-ink-toolrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:9px 0}
- #bm-inline-ink-controls button:not(.bm-ink-launch):not(.bm-ink-close){border:1px solid #d8ddd1;border-radius:7px;padding:7px 10px;background:#fff;color:#344438;font:inherit;font-size:12px;cursor:pointer}
- #bm-inline-ink-controls .bm-ink-mode.active,#bm-inline-ink-controls #bmInlineInkToggle[aria-pressed=true]{background:#304a38!important;color:white!important;border-color:#304a38!important}
- #bm-inline-ink-controls label{display:flex;align-items:center;gap:5px;font-size:11px;color:#687565}
- #bm-inline-ink-controls input[type=color]{width:28px;height:25px;padding:0;border:0;background:transparent}
- #bm-inline-ink-controls input[type=range]{width:78px}
- #bm-inline-ink-controls #bmInlineInkStatus{display:block;margin-top:8px;font-size:11px;line-height:1.5;color:#6c776b}
- .bm-inline-ink-canvas{touch-action:none!important}
- body.bm-ink-writing-active{overflow:hidden!important;overscroll-behavior:none!important;touch-action:none!important}
- @media(max-width:560px){#bm-inline-ink-controls{right:12px;bottom:82px}#bm-inline-ink-controls .bm-ink-panel{width:min(320px,calc(100vw - 24px))}}
- `;
- document.head.appendChild(inkStyle);
-}
-const inkRoot=document.createElement("aside");inkRoot.id="bm-inline-ink-controls";
-inkRoot.innerHTML='<button class="bm-ink-launch" type="button" aria-label="開啟隨手記工具" aria-expanded="false" title="隨手記">✎</button><section class="bm-ink-panel" hidden aria-label="懸浮書寫工具"><div class="bm-ink-head"><strong>隨手記 · 手寫工具</strong><button class="bm-ink-close" type="button" aria-label="收合工具">×</button></div><button class="btn alt" id="bmInlineInkToggle" type="button" aria-pressed="false">開始書寫</button><div class="bm-inline-ink-toolrow"><button class="bm-ink-mode active" id="bmInlineInkPen" type="button" aria-pressed="true">✎ 筆</button><button class="bm-ink-mode" id="bmInlineInkEraser" type="button" aria-pressed="false">⌫ 橡皮擦</button><label>筆色 <input id="bmInlineInkColor" type="color" value="#d14b36" aria-label="筆色"></label><label>粗細 <input id="bmInlineInkWidth" type="range" min="1" max="8" value="3" aria-label="筆畫粗細"></label></div><div class="bm-inline-ink-toolrow"><button id="bmInlineInkUndo" type="button">復原</button><button id="bmInlineInkClear" type="button">清除本課筆跡</button></div><span id="bmInlineInkStatus" role="status">僅接受觸控筆；書寫時會鎖定頁面滑動。</span></section>';
-document.body.appendChild(inkRoot);
-const inkLaunch=inkRoot.querySelector(".bm-ink-launch"),inkPanel=inkRoot.querySelector(".bm-ink-panel");
-inkLaunch.addEventListener("click",()=>{inkPanel.hidden=!inkPanel.hidden;inkLaunch.setAttribute("aria-expanded",String(!inkPanel.hidden));});
-inkRoot.querySelector(".bm-ink-close").addEventListener("click",()=>{inkPanel.hidden=true;inkLaunch.setAttribute("aria-expanded","false");});
-const inkToggle=$("#bmInlineInkToggle"),inkStatus=$("#bmInlineInkStatus");
-if(inkToggle&&inkStatus){
- const inkColor=$("#bmInlineInkColor"),inkWidth=$("#bmInlineInkWidth"),sections=[...document.querySelectorAll("#reader .lesson-section")];
- const penButton=$("#bmInlineInkPen"),eraserButton=$("#bmInlineInkEraser");
- let enabled=false,mode="pen",activeCanvas=null,activeStroke=null,strokesBySection=new Map(),lastPenTap=null;
- const persist=(index,strokes)=>{try{localStorage.setItem("biology-master-inline-ink-"+current+"-"+index,JSON.stringify(strokes));inkStatus.textContent="已自動儲存本課筆跡";}catch(e){inkStatus.textContent="儲存失敗：瀏覽器空間不足";}};
- sections.forEach((section,index)=>{
-  section.style.position="relative";
-  const canvas=document.createElement("canvas");canvas.className="bm-inline-ink-canvas";canvas.setAttribute("aria-label","觸控筆直接在本段教材上書寫");
-  section.appendChild(canvas);const ctx=canvas.getContext("2d");
-  let strokes=[];try{const saved=JSON.parse(localStorage.getItem("biology-master-inline-ink-"+current+"-"+index)||"[]");strokes=Array.isArray(saved)?saved:[];}catch(e){}
-  strokesBySection.set(index,strokes);
-  const draw=()=>{const r=section.getBoundingClientRect();ctx.clearRect(0,0,r.width,r.height);strokes.forEach(st=>{if(!st.points?.length)return;ctx.save();ctx.globalCompositeOperation=st.mode==="eraser"?"destination-out":"source-over";ctx.beginPath();ctx.strokeStyle=st.color||"#d14b36";ctx.lineWidth=st.width||3;ctx.lineCap="round";ctx.lineJoin="round";ctx.moveTo(st.points[0].x,st.points[0].y);st.points.slice(1).forEach(p=>ctx.lineTo(p.x,p.y));if(st.points.length===1)ctx.lineTo(st.points[0].x+.2,st.points[0].y+.2);ctx.stroke();ctx.restore();});};
-  const resize=()=>{const r=section.getBoundingClientRect();const dpr=Math.max(1,devicePixelRatio||1);canvas.width=Math.round(r.width*dpr);canvas.height=Math.round(r.height*dpr);canvas.style.width=r.width+"px";canvas.style.height=r.height+"px";ctx.setTransform(dpr,0,0,dpr,0,0);draw();};
-  const point=e=>{const r=canvas.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top};};
-  canvas.addEventListener("pointerdown",e=>{
-   if(!enabled||e.pointerType!=="pen")return;
-   e.preventDefault();
-   const p=point(e),now=performance.now();
-   if(lastPenTap&&now-lastPenTap.time<360&&Math.hypot(p.x-lastPenTap.point.x,p.y-lastPenTap.point.y)<28&&!lastPenTap.moved){
-    const prev=lastPenTap;
-    if(prev.stroke&&prev.canvasStrokes[prev.canvasStrokes.length-1]===prev.stroke){prev.canvasStrokes.pop();prev.redraw();prev.persist();}
-    lastPenTap=null;setMode(mode==="pen"?"eraser":"pen");inkStatus.textContent=mode==="eraser"?"筆尖快速連點兩下：已切換橡皮擦":"筆尖快速連點兩下：已切換畫筆";return;
-   }
-   canvas.setPointerCapture(e.pointerId);activeCanvas=canvas;
-   activeStroke={mode,color:inkColor.value,width:mode==="eraser"?Math.max(18,Number(inkWidth.value)*5):Number(inkWidth.value),points:[p]};
-   strokes.push(activeStroke);draw();
-   lastPenTap={time:now,point:p,moved:false,stroke:activeStroke,canvasStrokes:strokes,canvas,redraw:draw,persist:()=>persist(index,strokes)};
-  });
-  canvas.addEventListener("pointermove",e=>{if(e.pointerType!=="pen"||activeCanvas!==canvas||!activeStroke)return;e.preventDefault();const events=e.getCoalescedEvents?.()||[e];events.forEach(ev=>{const p=point(ev);activeStroke.points.push(p);if(lastPenTap&&lastPenTap.stroke===activeStroke&&Math.hypot(p.x-lastPenTap.point.x,p.y-lastPenTap.point.y)>4)lastPenTap.moved=true;});draw();});
-  const finish=()=>{if(activeCanvas===canvas&&activeStroke){activeStroke=null;activeCanvas=null;persist(index,strokes);}};
-  canvas.addEventListener("pointerup",finish);canvas.addEventListener("pointercancel",finish);canvas.addEventListener("lostpointercapture",finish);
-  canvas._bmUndo=()=>{strokes.pop();draw();persist(index,strokes);};canvas._bmClear=()=>{strokes=[];draw();persist(index,strokes);};
-  if(typeof ResizeObserver!=="undefined")new ResizeObserver(()=>resize()).observe(section);else window.addEventListener("resize",resize);
-  requestAnimationFrame(resize);
- });
- const canvases=()=>sections.map(x=>x.querySelector(".bm-inline-ink-canvas")).filter(Boolean);
- const setMode=value=>{mode=value;penButton?.classList.toggle("active",value==="pen");eraserButton?.classList.toggle("active",value==="eraser");penButton?.setAttribute("aria-pressed",String(value==="pen"));eraserButton?.setAttribute("aria-pressed",String(value==="eraser"));inkStatus.textContent=value==="pen"?"畫筆模式：僅觸控筆可書寫":"橡皮擦模式：僅擦除手寫筆跡";};
- const setEnabled=value=>{enabled=value;inkToggle.setAttribute("aria-pressed",String(value));inkToggle.textContent=value?"完成書寫":"開始書寫";document.body.classList.toggle("bm-ink-writing-active",value);canvases().forEach(c=>{c.style.pointerEvents=value?"auto":"none";c.style.touchAction=value?"none":"pan-y";});inkStatus.textContent=value?"書寫模式已開啟：手指不會寫入，頁面滑動已鎖定；點「完成書寫」恢復滑動。":"筆跡會依小節自動保存；僅接受觸控筆。";};
- inkToggle.addEventListener("click",()=>setEnabled(!enabled));
- penButton?.addEventListener("click",()=>setMode("pen"));eraserButton?.addEventListener("click",()=>setMode("eraser"));
- $("#bmInlineInkUndo").addEventListener("click",()=>{for(let i=canvases().length-1;i>=0;i--){const c=canvases()[i];if(strokesBySection.get(i)?.length){c._bmUndo();break;}}});
- $("#bmInlineInkClear").addEventListener("click",()=>{if(!confirm("確定清除本課所有手寫標註？"))return;canvases().forEach(c=>c._bmClear());});
- setMode("pen");setEnabled(false);
-}else{document.body.classList.remove("bm-ink-writing-active");}
-
-
 /* Comprehensive cross-chapter terminology expansion: each entry is [English term, Chinese term, bilingual definition]. */
 Object.assign(glossary,{
 "生命科學與生物化學":[
@@ -2562,6 +2439,131 @@ Object.assign(glossary,{
 ["Effect size","效果量","中文詳解：量化差異或關聯的大小，補充顯著性檢定無法直接呈現的實際幅度。English: A quantitative measure of the magnitude of an effect or association."]
 ]
 });
+
+function renderChapter(){const c=chapters[current];$("#reader").classList.toggle("digestive-reader",current===11);let h='<div class="reader-top"><div class="bm-reader-heading"><div class="bm-reader-breadcrumb"><span>COURSE LIBRARY</span><span>／</span><span>UNIT '+String(current+1).padStart(2,"0")+'</span></div><div class="tag">BIOLOGY MASTER / COURSE READER</div><h2>'+c.title+'</h2><div class="lead">'+c.en+'</div></div><div class="bm-reader-heading-side"><span class="chip">UNIT '+String(current+1).padStart(2,"0")+' <i>/</i> '+String(chapters.length).padStart(2,"0")+'</span><button class="bm-reader-print" type="button" onclick="window.print()" aria-label="列印目前教材">↗ <span>列印教材</span></button></div></div><div class="bm-reader-progress"><div class="bm-reader-progress-meta"><span>YOUR PLACE IN THE CURRICULUM</span><strong>'+Math.round((current+1)/chapters.length*100)+'%</strong></div><div class="bm-reader-progress-track"><span style="width:'+((current+1)/chapters.length*100)+'%"></span></div></div><p class="lead bm-reader-description">'+c.desc+'</p>';h+='<section class="bm-highschool-guide" aria-label="高中學習導引"><div class="bm-highschool-guide-kicker">HIGH SCHOOL FIRST · 高中核心導向</div><h3>本單元學習目標</h3><p>完成本單元後，應能掌握以下核心概念，並運用於圖表判讀、實驗情境與學科題目。</p><ul>'+c.sections.map((s)=>'<li>'+bilingual(s[0])+'</li>').join("")+'</ul><div class="bm-highschool-guide-note"><strong>學習順序：</strong>先理解中文概念與因果關係，再熟悉英文術語；遇到延伸細節時，先確保不影響高中核心概念的掌握。</div></section>';c.sections.forEach((s,i)=>{h+='<section class="lesson-section"><div class="lesson-section-meta"><span>HIGH SCHOOL CORE · 高中核心</span><span>'+String(i+1).padStart(2,"0")+'</span></div><h3><span class="lesson-section-index">'+String(i+1).padStart(2,"0")+'</span><span>'+bilingual(s[0])+'</span></h3><div class="lesson-body"><p>'+bilingual(s[1])+'</p></div><aside class="lesson-insight"><span class="lesson-insight-label">KEY INSIGHT · 易錯觀念</span><div>'+bilingual(s[2])+'</div></aside></section>'});if(c.visual)h+=c.visual;if(current===11){h+=`
+<section class="digestive-lab" aria-labelledby="digestiveLabTitle">
+  <div class="digestive-lab-head"><span class="figure-label">INTERACTIVE PHYSIOLOGY LAB · 01</span><h3 id="digestiveLabTitle">消化酵素實驗室｜Digestive Enzyme Lab</h3><p>選擇酵素，查看它的分泌來源、作用位置、受質、產物與活化方式。膽汁也列入比較，避免把乳化作用誤認為酵素水解。</p></div>
+  <div class="digestive-lab-grid">
+    <div class="digestive-choice-list" role="group" aria-label="選擇消化酵素">
+      <button type="button" class="digestive-choice active" data-enzyme="salivary" aria-pressed="true">唾液澱粉酶 <span>Salivary amylase</span></button>
+      <button type="button" class="digestive-choice" data-enzyme="pepsin" aria-pressed="false">胃蛋白酶 <span>Pepsin</span></button>
+      <button type="button" class="digestive-choice" data-enzyme="pancreaticAmylase" aria-pressed="false">胰澱粉酶 <span>Pancreatic amylase</span></button>
+      <button type="button" class="digestive-choice" data-enzyme="trypsin" aria-pressed="false">胰蛋白酶 <span>Trypsin</span></button>
+      <button type="button" class="digestive-choice" data-enzyme="chymotrypsin" aria-pressed="false">胰凝乳蛋白酶 <span>Chymotrypsin</span></button>
+      <button type="button" class="digestive-choice" data-enzyme="lipase" aria-pressed="false">胰脂肪酶 <span>Pancreatic lipase</span></button>
+      <button type="button" class="digestive-choice" data-enzyme="brush" aria-pressed="false">刷狀緣酵素 <span>Brush-border enzymes</span></button>
+      <button type="button" class="digestive-choice" data-enzyme="nuclease" aria-pressed="false">核酸酶 <span>Nucleases</span></button>
+      <button type="button" class="digestive-choice" data-enzyme="bile" aria-pressed="false">膽汁／膽鹽 <span>Bile salts · Not an enzyme</span></button>
+    </div>
+    <article class="digestive-detail" aria-live="polite">
+      <div class="digestive-detail-kicker" id="enzymeRegion">MOUTH · SALIVARY GLANDS</div>
+      <h4 id="enzymeName">唾液澱粉酶 Salivary amylase</h4>
+      <p id="enzymeRole">開始澱粉的化學消化，切斷澱粉中的部分 α-1,4 糖苷鍵。</p>
+      <dl class="digestive-facts">
+        <div><dt>來源與位置｜Source / site</dt><dd id="enzymeSite">唾液腺分泌；口腔中作用，進入胃後逐漸受酸抑制。</dd></div>
+        <div><dt>受質｜Substrate</dt><dd id="enzymeSubstrate">澱粉（amylose、amylopectin 的 α-1,4 鍵）</dd></div>
+        <div><dt>產物｜Products</dt><dd id="enzymeProducts">麥芽糖、麥芽寡糖與含 α-1,6 分支的糊精；不是直接全部變成葡萄糖。</dd></div>
+        <div><dt>環境／活化｜Conditions</dt><dd id="enzymeConditions">接近中性 pH 時較適合；胃內低 pH 會使其失活。</dd></div>
+      </dl>
+    </article>
+  </div>
+  <div class="digestive-lab-note"><strong>觀念提醒：</strong>蛋白酶常以酶原形式分泌，避免消化分泌它的細胞與腺體；胰蛋白酶原由小腸刷狀緣腸激酶（enteropeptidase）啟動，之後 trypsin 可活化其他胰蛋白酶原。</div>
+</section>
+<section class="digestive-route-lab" aria-labelledby="digestiveRouteTitle">
+  <div class="figure-label">INTERACTIVE TRANSPORT MAP · 02</div><h3 id="digestiveRouteTitle">營養素吸收路徑｜Where do nutrients go?</h3>
+  <p>點選營養素，比較進入血液或淋巴的路徑。注意：不是所有脂肪酸都走乳糜管。</p>
+  <div class="digestive-route-tabs" role="group" aria-label="選擇營養素吸收路徑">
+    <button type="button" class="digestive-route-tab active" data-route="carb" aria-pressed="true">單醣</button>
+    <button type="button" class="digestive-route-tab" data-route="protein" aria-pressed="false">胺基酸與小胜肽</button>
+    <button type="button" class="digestive-route-tab" data-route="lipid" aria-pressed="false">長鏈脂質</button>
+    <button type="button" class="digestive-route-tab" data-route="vitamin" aria-pressed="false">維生素</button>
+  </div>
+  <div class="digestive-route-display" aria-live="polite">
+    <div class="digestive-route-flow" id="routeFlow"><span>腸腔 Lumen</span><b>→</b><span>腸上皮 Enterocyte</span><b>→</b><span>絨毛微血管 Capillary</span><b>→</b><span>肝門靜脈 Portal vein</span><b>→</b><span>肝臟 Liver</span></div>
+    <p id="routeExplanation">葡萄糖與半乳糖主要透過 SGLT1、果糖透過 GLUT5 進入腸上皮；三種單醣再經 GLUT2 等運輸蛋白離開基底外側，進入微血管與肝門靜脈。</p>
+  </div>
+</section>
+`;}if(current===11){h+=`<section class="interactive-intestine"><h3>Interactive Atlas｜小腸互動圖譜</h3><p>選擇構造或生理機制，查看位置、功能與考試關鍵。</p><div class="atlas-tabs"><button type="button" class="atlas-tab active" data-atlas="0">十二指腸</button><button type="button" class="atlas-tab" data-atlas="1">空腸</button><button type="button" class="atlas-tab" data-atlas="2">迴腸</button><button type="button" class="atlas-tab" data-atlas="3">絨毛與乳糜管</button><button type="button" class="atlas-tab" data-atlas="4">單醣運輸</button><button type="button" class="atlas-tab" data-atlas="5">脂質運輸</button><button type="button" class="atlas-tab" data-atlas="6">腸道免疫</button></div><article class="atlas-panel"><div class="atlas-kicker" id="atlasKicker">REGION 01</div><h4 id="atlasTitle">十二指腸 Duodenum</h4><p id="atlasBody">接收胃排出的酸性食糜，接受胰液與膽汁；分泌素促進碳酸氫根分泌以中和胃酸。</p><div class="atlas-key" id="atlasKey">考點：Brunner's glands、Secretin、HCO₃⁻</div></article></section><section class="reference-panel"><h3>公開參考資源與考題方向</h3><p>下列資源用於核對生理概念、建立考點索引與練習方向；本站的教學文字與練習題為重新編寫。</p><ul><li><a href="https://www.ceec.edu.tw/" target="_blank" rel="noopener">大學入學考試中心（CEEC）</a>：查找學測、分科測驗簡章與公開試題資訊。</li><li><a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/23-introduction" target="_blank" rel="noopener">OpenStax Anatomy &amp; Physiology 2e｜The Digestive System</a>：免費公開教材，可核對消化道解剖與生理。</li><li><a href="https://openstax.org/books/biology-2e/pages/1-introduction" target="_blank" rel="noopener">OpenStax Biology 2e</a>：免費公開普通生物教材，適合延伸細胞、分子與生理概念。</li></ul><p class="reference-note">題庫整理原則：依公開考試範圍歸納概念與常見題型，再製作原創題目；不整批複製受著作權保護的講義或題庫。</p></section>`}h+='<div class="diagram"><h4>機制流程圖｜'+c.diagram[0]+'</h4><div class="flow">'+c.diagram.slice(1).map((n,i)=>'<div class="node"><b>'+n+'</b></div>'+(i<c.diagram.length-2?'<div class="arrow">→</div>':'')).join("")+'</div><div class="caption">概念示意圖：依流程閱讀各步驟，實際生理機制請搭配文字與表格理解。</div></div>';h+='<h3>重點整理表</h3><div class="tablewrap"><table><tbody>'+c.table.map((r,i)=>'<tr>'+r.map(x=>i===0?'<th>'+bilingual(x)+'</th>':'<td>'+bilingual(x)+'</td>').join("")+'</tr>').join("")+'</tbody></table></div>';if(c.supplementalContent&&c.supplementalContent.length){c.supplementalContent.forEach(extra=>{if(extra.diagram&&extra.diagram.length){h+='<div class="diagram supplemental-diagram"><h4>延伸圖解｜'+bilingual(extra.title)+' · '+bilingual(extra.diagram[0])+'</h4><div class="flow">'+extra.diagram.slice(1).map((n,i)=>'<div class="node"><b>'+bilingual(n)+'</b></div>'+(i<extra.diagram.length-2?'<div class="arrow">→</div>':'')).join("")+'</div></div>'}if(extra.table&&extra.table.length){h+='<h3>延伸整理表｜'+bilingual(extra.title)+'</h3><div class="tablewrap"><table><tbody>'+extra.table.map((r,i)=>'<tr>'+r.map(x=>i===0?'<th>'+bilingual(x)+'</th>':'<td>'+bilingual(x)+'</td>').join("")+'</tr>').join("")+'</tbody></table></div>'}})};h+='<h3>本單元英文關鍵詞</h3><div class="termchips">'+c.terms.map(t=>'<span class="chip">'+(englishToChinese.has(t)?englishToChinese.get(t)+'（'+t+'）':t)+'</span>').join("")+'</div><section class="video-study"><h3>影音補充學習（YouTube Video Study）</h3><p>可搜尋本單元相關教學影片，也可貼上指定影片網址直接嵌入。</p><a class="btn alt" href="https://www.youtube.com/results?search_query='+encodeURIComponent(c.title+' '+c.en+' biology lesson')+'" target="_blank" rel="noopener">搜尋本單元 YouTube 影片 ↗</a><div class="video-controls"><input id="ytInput" type="url" placeholder="貼上 YouTube 影片網址"><button class="btn" id="ytLoad" type="button">嵌入影片</button></div><div id="ytPlayer" class="video-frame" hidden></div><div class="video-note">部分影片可能關閉嵌入功能，屆時可改在 YouTube 開啟；本站不會自動播放。</div></section><div class="chapter-foot"><button class="btn alt" '+(current===0?'disabled':'')+' onclick="go(-1)">← 上一單元</button><button class="btn" '+(current===chapters.length-1?'disabled':'')+' onclick="go(1)">下一單元 →</button></div>';$("#reader").innerHTML=h;
+// Floating writing controls: separate from the lesson flow, like the instant lookup widget.
+document.getElementById("bm-inline-ink-controls")?.remove();
+let inkStyle=document.getElementById("bm-inline-ink-floating-style");
+if(!inkStyle){
+ inkStyle=document.createElement("style");inkStyle.id="bm-inline-ink-floating-style";
+ inkStyle.textContent=`
+ #bm-inline-ink-controls{position:fixed;right:22px;bottom:92px;z-index:9997;font-family:inherit}
+ #bm-inline-ink-controls .bm-ink-launch{width:48px;height:48px;border:1px solid #d8ddd1;border-radius:50%;background:#304a38;color:#fff;box-shadow:0 5px 22px #18291c30;font-size:22px;cursor:pointer}
+ #bm-inline-ink-controls .bm-ink-panel{position:absolute;right:0;bottom:58px;width:min(340px,calc(100vw - 28px));max-height:min(70vh,560px);overflow:auto;padding:15px;border:1px solid #d9ddd3;border-radius:12px;background:#fbfaf6;color:#27352c;box-shadow:0 12px 38px #17251d30}
+ #bm-inline-ink-controls .bm-ink-panel[hidden]{display:none}
+ #bm-inline-ink-controls .bm-ink-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+ #bm-inline-ink-controls .bm-ink-head strong{font-size:14px;color:#304a38}
+ #bm-inline-ink-controls .bm-ink-close{border:0;background:transparent;font-size:23px;color:#657262;cursor:pointer}
+ #bm-inline-ink-controls .bm-inline-ink-toolrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:9px 0}
+ #bm-inline-ink-controls button:not(.bm-ink-launch):not(.bm-ink-close){border:1px solid #d8ddd1;border-radius:7px;padding:7px 10px;background:#fff;color:#344438;font:inherit;font-size:12px;cursor:pointer}
+ #bm-inline-ink-controls .bm-ink-mode.active,#bm-inline-ink-controls #bmInlineInkToggle[aria-pressed=true]{background:#304a38!important;color:white!important;border-color:#304a38!important}
+ #bm-inline-ink-controls label{display:flex;align-items:center;gap:5px;font-size:11px;color:#687565}
+ #bm-inline-ink-controls input[type=color]{width:28px;height:25px;padding:0;border:0;background:transparent}
+ #bm-inline-ink-controls input[type=range]{width:78px}
+ #bm-inline-ink-controls #bmInlineInkStatus{display:block;margin-top:8px;font-size:11px;line-height:1.5;color:#6c776b}
+ .bm-inline-ink-canvas{touch-action:none!important}
+ body.bm-ink-writing-active{overflow:hidden!important;overscroll-behavior:none!important;touch-action:none!important}
+ @media(max-width:560px){#bm-inline-ink-controls{right:12px;bottom:82px}#bm-inline-ink-controls .bm-ink-panel{width:min(320px,calc(100vw - 24px))}}
+ `;
+ document.head.appendChild(inkStyle);
+}
+const inkRoot=document.createElement("aside");inkRoot.id="bm-inline-ink-controls";
+inkRoot.innerHTML='<button class="bm-ink-launch" type="button" aria-label="開啟隨手記工具" aria-expanded="false" title="隨手記">✎</button><section class="bm-ink-panel" hidden aria-label="懸浮書寫工具"><div class="bm-ink-head"><strong>隨手記 · 手寫工具</strong><button class="bm-ink-close" type="button" aria-label="收合工具">×</button></div><button class="btn alt" id="bmInlineInkToggle" type="button" aria-pressed="false">開始書寫</button><div class="bm-inline-ink-toolrow"><button class="bm-ink-mode active" id="bmInlineInkPen" type="button" aria-pressed="true">✎ 筆</button><button class="bm-ink-mode" id="bmInlineInkEraser" type="button" aria-pressed="false">⌫ 橡皮擦</button><label>筆色 <input id="bmInlineInkColor" type="color" value="#d14b36" aria-label="筆色"></label><label>粗細 <input id="bmInlineInkWidth" type="range" min="1" max="8" value="3" aria-label="筆畫粗細"></label></div><div class="bm-inline-ink-toolrow"><button id="bmInlineInkUndo" type="button">復原</button><button id="bmInlineInkClear" type="button">清除本課筆跡</button></div><span id="bmInlineInkStatus" role="status">僅接受觸控筆；書寫時會鎖定頁面滑動。</span></section>';
+document.body.appendChild(inkRoot);
+const inkLaunch=inkRoot.querySelector(".bm-ink-launch"),inkPanel=inkRoot.querySelector(".bm-ink-panel");
+inkLaunch.addEventListener("click",()=>{inkPanel.hidden=!inkPanel.hidden;inkLaunch.setAttribute("aria-expanded",String(!inkPanel.hidden));});
+inkRoot.querySelector(".bm-ink-close").addEventListener("click",()=>{inkPanel.hidden=true;inkLaunch.setAttribute("aria-expanded","false");});
+const inkToggle=$("#bmInlineInkToggle"),inkStatus=$("#bmInlineInkStatus");
+if(inkToggle&&inkStatus){
+ const inkColor=$("#bmInlineInkColor"),inkWidth=$("#bmInlineInkWidth"),sections=[...document.querySelectorAll("#reader .lesson-section")];
+ const penButton=$("#bmInlineInkPen"),eraserButton=$("#bmInlineInkEraser");
+ let enabled=false,mode="pen",activeCanvas=null,activeStroke=null,strokesBySection=new Map(),lastPenTap=null;
+ const persist=(index,strokes)=>{try{localStorage.setItem("biology-master-inline-ink-"+current+"-"+index,JSON.stringify(strokes));inkStatus.textContent="已自動儲存本課筆跡";}catch(e){inkStatus.textContent="儲存失敗：瀏覽器空間不足";}};
+ sections.forEach((section,index)=>{
+  section.style.position="relative";
+  const canvas=document.createElement("canvas");canvas.className="bm-inline-ink-canvas";canvas.setAttribute("aria-label","觸控筆直接在本段教材上書寫");
+  section.appendChild(canvas);const ctx=canvas.getContext("2d");
+  let strokes=[];try{const saved=JSON.parse(localStorage.getItem("biology-master-inline-ink-"+current+"-"+index)||"[]");strokes=Array.isArray(saved)?saved:[];}catch(e){}
+  strokesBySection.set(index,strokes);
+  const draw=()=>{const r=section.getBoundingClientRect();ctx.clearRect(0,0,r.width,r.height);strokes.forEach(st=>{if(!st.points?.length)return;ctx.save();ctx.globalCompositeOperation=st.mode==="eraser"?"destination-out":"source-over";ctx.beginPath();ctx.strokeStyle=st.color||"#d14b36";ctx.lineWidth=st.width||3;ctx.lineCap="round";ctx.lineJoin="round";ctx.moveTo(st.points[0].x,st.points[0].y);st.points.slice(1).forEach(p=>ctx.lineTo(p.x,p.y));if(st.points.length===1)ctx.lineTo(st.points[0].x+.2,st.points[0].y+.2);ctx.stroke();ctx.restore();});};
+  const resize=()=>{const r=section.getBoundingClientRect();const dpr=Math.max(1,devicePixelRatio||1);canvas.width=Math.round(r.width*dpr);canvas.height=Math.round(r.height*dpr);canvas.style.width=r.width+"px";canvas.style.height=r.height+"px";ctx.setTransform(dpr,0,0,dpr,0,0);draw();};
+  const point=e=>{const r=canvas.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top};};
+  canvas.addEventListener("pointerdown",e=>{
+   if(!enabled||e.pointerType!=="pen")return;
+   e.preventDefault();
+   const p=point(e),now=performance.now();
+   if(lastPenTap&&now-lastPenTap.time<360&&Math.hypot(p.x-lastPenTap.point.x,p.y-lastPenTap.point.y)<28&&!lastPenTap.moved){
+    const prev=lastPenTap;
+    if(prev.stroke&&prev.canvasStrokes[prev.canvasStrokes.length-1]===prev.stroke){prev.canvasStrokes.pop();prev.redraw();prev.persist();}
+    lastPenTap=null;setMode(mode==="pen"?"eraser":"pen");inkStatus.textContent=mode==="eraser"?"筆尖快速連點兩下：已切換橡皮擦":"筆尖快速連點兩下：已切換畫筆";return;
+   }
+   canvas.setPointerCapture(e.pointerId);activeCanvas=canvas;
+   activeStroke={mode,color:inkColor.value,width:mode==="eraser"?Math.max(18,Number(inkWidth.value)*5):Number(inkWidth.value),points:[p]};
+   strokes.push(activeStroke);draw();
+   lastPenTap={time:now,point:p,moved:false,stroke:activeStroke,canvasStrokes:strokes,canvas,redraw:draw,persist:()=>persist(index,strokes)};
+  });
+  canvas.addEventListener("pointermove",e=>{if(e.pointerType!=="pen"||activeCanvas!==canvas||!activeStroke)return;e.preventDefault();const events=e.getCoalescedEvents?.()||[e];events.forEach(ev=>{const p=point(ev);activeStroke.points.push(p);if(lastPenTap&&lastPenTap.stroke===activeStroke&&Math.hypot(p.x-lastPenTap.point.x,p.y-lastPenTap.point.y)>4)lastPenTap.moved=true;});draw();});
+  const finish=()=>{if(activeCanvas===canvas&&activeStroke){activeStroke=null;activeCanvas=null;persist(index,strokes);}};
+  canvas.addEventListener("pointerup",finish);canvas.addEventListener("pointercancel",finish);canvas.addEventListener("lostpointercapture",finish);
+  canvas._bmUndo=()=>{strokes.pop();draw();persist(index,strokes);};canvas._bmClear=()=>{strokes=[];draw();persist(index,strokes);};
+  if(typeof ResizeObserver!=="undefined")new ResizeObserver(()=>resize()).observe(section);else window.addEventListener("resize",resize);
+  requestAnimationFrame(resize);
+ });
+ const canvases=()=>sections.map(x=>x.querySelector(".bm-inline-ink-canvas")).filter(Boolean);
+ const setMode=value=>{mode=value;penButton?.classList.toggle("active",value==="pen");eraserButton?.classList.toggle("active",value==="eraser");penButton?.setAttribute("aria-pressed",String(value==="pen"));eraserButton?.setAttribute("aria-pressed",String(value==="eraser"));inkStatus.textContent=value==="pen"?"畫筆模式：僅觸控筆可書寫":"橡皮擦模式：僅擦除手寫筆跡";};
+ const setEnabled=value=>{enabled=value;inkToggle.setAttribute("aria-pressed",String(value));inkToggle.textContent=value?"完成書寫":"開始書寫";document.body.classList.toggle("bm-ink-writing-active",value);canvases().forEach(c=>{c.style.pointerEvents=value?"auto":"none";c.style.touchAction=value?"none":"pan-y";});inkStatus.textContent=value?"書寫模式已開啟：手指不會寫入，頁面滑動已鎖定；點「完成書寫」恢復滑動。":"筆跡會依小節自動保存；僅接受觸控筆。";};
+ inkToggle.addEventListener("click",()=>setEnabled(!enabled));
+ penButton?.addEventListener("click",()=>setMode("pen"));eraserButton?.addEventListener("click",()=>setMode("eraser"));
+ $("#bmInlineInkUndo").addEventListener("click",()=>{for(let i=canvases().length-1;i>=0;i--){const c=canvases()[i];if(strokesBySection.get(i)?.length){c._bmUndo();break;}}});
+ $("#bmInlineInkClear").addEventListener("click",()=>{if(!confirm("確定清除本課所有手寫標註？"))return;canvases().forEach(c=>c._bmClear());});
+ setMode("pen");setEnabled(false);
+}else{document.body.classList.remove("bm-ink-writing-active");}
+
+
+
 
 initQuickTermLookup();if(current===11){
 const enzymeData={

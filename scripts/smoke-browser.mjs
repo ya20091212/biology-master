@@ -511,6 +511,12 @@ try {
   // Tablet and phone checks: verify no horizontal clipping on actual rendered panels.
   for (const width of [1024, 820, 768, 390, 360]) {
     await page.setViewportSize({ width, height: width <= 390 ? 844 : 1024 });
+    await page.locator("#course").evaluate(el => el.scrollIntoView({ block: "start" }));
+    await page.waitForFunction(() => {
+      const pen = document.querySelector("#bm-inline-ink-controls");
+      const lookup = document.querySelector("#bm-quick-term-lookup");
+      return !!pen && !!lookup && !pen.hidden && !lookup.hidden;
+    });
     await page.waitForTimeout(120);
     const dimensions = await page.evaluate(() => ({
       viewport: document.documentElement.clientWidth,

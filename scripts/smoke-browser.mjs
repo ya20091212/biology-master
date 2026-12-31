@@ -202,6 +202,29 @@ try {
     throw new Error("Interactive intestine atlas did not switch to the ileum.");
   }
 
+  // Verify the in-reader instant terminology lookup, live filtering and selection helper.
+  const lookupLaunch = page.locator("#bm-quick-term-lookup .bm-quick-term-launch");
+  if (await lookupLaunch.count() !== 1) throw new Error("Instant terminology lookup launcher is missing.");
+  await lookupLaunch.click();
+  const lookupInput = page.locator("#bm-quick-term-input");
+  await lookupInput.fill("Lacteal");
+  if (!(await page.locator("#bm-quick-term-results").innerText()).includes("乳糜管")) {
+    throw new Error("Instant terminology lookup did not return the Lacteal glossary entry.");
+  }
+  if (!(await page.locator("#bm-quick-term-definition").innerText()).includes("lymphatic capillary")) {
+    throw new Error("Instant terminology lookup did not display the selected term definition.");
+  }
+  await page.evaluate(() => {
+    const node = document.querySelector("#reader");
+    const range = document.createRange();
+    const textNode = [...node.querySelectorAll("*")].flatMap(el => [...el.childNodes]).find(n => n.nodeType === Node.TEXT_NODE && n.textContent.includes("Lacteal"));
+    if (textNode) { range.selectNodeContents(textNode); const selection = window.getSelection(); selection.removeAllRanges(); selection.addRange(range); }
+  });
+  await page.locator(".bm-quick-term-selection").click();
+  if (!(await lookupInput.inputValue()).includes("Lacteal")) {
+    throw new Error("Instant lookup could not import the highlighted term from the lesson.");
+  }
+
   // Tablet and phone checks: verify no horizontal clipping on actual rendered panels.
   for (const width of [1024, 820, 768, 390, 360]) {
     await page.setViewportSize({ width, height: width <= 390 ? 844 : 1024 });

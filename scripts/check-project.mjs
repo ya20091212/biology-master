@@ -72,6 +72,13 @@ for (const match of html.matchAll(scriptPattern)) {
 }
 assert.ok(inlineCount > 0, 'No inline JavaScript blocks were validated');
 console.log('Inline JavaScript blocks syntax-checked:', inlineCount);
+const advancedUnitAssignments = [...html.matchAll(/chapters\[(\d+)\]\.advancedSections=/g)].map(match => Number(match[1]));
+assert.ok(advancedUnitAssignments.length >= 10, 'Advanced content must be distributed across multiple core units');
+assert.match(html, /bm-advanced-learning/, 'Advanced learning disclosure panel must be rendered');
+assert.match(html, /OPTIONAL ADVANCED STUDY/, 'Advanced content must remain optional and separate from the high-school core');
+assert.match(html, /BIOLOGY OLYMPIAD/, 'Olympiad-specific content label must be present');
+assert.match(html, /BEYOND HIGH SCHOOL/, 'Super-curriculum content label must be present');
+console.log('Optional super-curriculum and Olympiad extensions detected across', advancedUnitAssignments.length, 'units.');
 
 const localScriptPattern = /<script\b[^>]*\bsrc=["']([^"']+)["'][^>]*>/gi;
 for (const match of html.matchAll(localScriptPattern)) {

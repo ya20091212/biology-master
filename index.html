@@ -2068,7 +2068,7 @@ chapters[11].visual += `
   <div class="digestive-hormone-note"><strong>快速判讀：</strong>酸進入十二指腸 → Secretin → HCO₃⁻；脂肪／胺基酸進入小腸 → CCK → 胰酵素與膽囊收縮；胃竇胜肽與擴張 → Gastrin → 胃酸。</div>
 </section>`;
 function renderList(filter=""){const list=$("#chapterList");list.innerHTML="";let shown=0;const total=$("#bmCourseUnitCount"),badge=$("#bmCurriculumBadge");if(total)total.textContent=chapters.length;if(badge)badge.textContent=chapters.length+" UNITS";chapters.forEach((c,i)=>{if(!filter||JSON.stringify(c).toLowerCase().includes(filter.toLowerCase())){const b=document.createElement("button");b.type="button";b.className="chapter"+(i===current?" active":"");b.setAttribute("aria-current",i===current?"page":"false");b.innerHTML="<span class=\"bm-chapter-number\">"+String(i+1).padStart(2,"0")+"</span><span class=\"bm-chapter-name\">"+c.title+"</span>"+(i===current?"<span class=\"bm-chapter-active-dot\"></span>":"");b.onclick=()=>{current=i;renderList($("#chapterSearch").value);renderChapter()};list.appendChild(b);shown++}});if(!shown)list.innerHTML="<p class=\"bm-no-results\">沒有符合的單元。<br><small>試試其他關鍵字。</small></p>";const p=$("#bmCurriculumProgress");if(p)p.style.width=((current+1)/chapters.length*100)+"%";const n=$("#bmCurriculumCurrent");if(n)n.textContent="UNIT "+String(current+1).padStart(2,"0");const t=$("#bmCurriculumTotal");if(t)t.textContent=chapters.length+" UNITS";}
-function renderChapter(){const c=chapters[current];$("#reader").classList.toggle("digestive-reader",current===11);let h='<div class="reader-top"><div class="bm-reader-heading"><div class="bm-reader-breadcrumb"><span>COURSE LIBRARY</span><span>／</span><span>UNIT '+String(current+1).padStart(2,"0")+'</span></div><div class="tag">BIOLOGY MASTER / COURSE READER</div><h2>'+c.title+'</h2><div class="lead">'+c.en+'</div></div><div class="bm-reader-heading-side"><span class="chip">UNIT '+String(current+1).padStart(2,"0")+' <i>/</i> '+String(chapters.length).padStart(2,"0")+'</span><button class="bm-reader-print" type="button" onclick="window.print()" aria-label="列印目前教材">↗ <span>列印教材</span></button></div></div><div class="bm-reader-progress"><div class="bm-reader-progress-meta"><span>YOUR PLACE IN THE CURRICULUM</span><strong>'+Math.round((current+1)/chapters.length*100)+'%</strong></div><div class="bm-reader-progress-track"><span style="width:'+((current+1)/chapters.length*100)+'%"></span></div></div><p class="lead bm-reader-description">'+c.desc+'</p>';h+=`<details class="bm-inline-ink-toolbar"><summary><strong>隨手記</strong><span>點擊展開筆工具 · 僅接受觸控筆</span></summary><div class="bm-inline-ink-tools"><button class="btn alt" id="bmInlineInkToggle" type="button" aria-pressed="false">開始書寫</button><div class="bm-inline-ink-toolrow"><button class="btn alt bm-ink-mode active" id="bmInlineInkPen" type="button" aria-pressed="true">✎ 筆</button><button class="btn alt bm-ink-mode" id="bmInlineInkEraser" type="button" aria-pressed="false">⌫ 橡皮擦</button><label>筆色 <input id="bmInlineInkColor" type="color" value="#d14b36" aria-label="筆色"></label><label>粗細 <input id="bmInlineInkWidth" type="range" min="1" max="8" value="3" aria-label="筆畫粗細"></label></div><div class="bm-inline-ink-toolrow"><button class="btn alt" id="bmInlineInkUndo" type="button">復原</button><button class="btn alt" id="bmInlineInkClear" type="button">清除本課筆跡</button><span id="bmInlineInkStatus" role="status">收合工具列不影響已保存筆跡</span></div></div></details>`;h+='<section class="bm-highschool-guide" aria-label="高中學習導引"><div class="bm-highschool-guide-kicker">HIGH SCHOOL FIRST · 高中核心導向</div><h3>本單元學習目標</h3><p>完成本單元後，應能掌握以下核心概念，並運用於圖表判讀、實驗情境與學科題目。</p><ul>'+c.sections.map((s)=>'<li>'+bilingual(s[0])+'</li>').join("")+'</ul><div class="bm-highschool-guide-note"><strong>學習順序：</strong>先理解中文概念與因果關係，再熟悉英文術語；遇到延伸細節時，先確保不影響高中核心概念的掌握。</div></section>';c.sections.forEach((s,i)=>{h+='<section class="lesson-section"><div class="lesson-section-meta"><span>HIGH SCHOOL CORE · 高中核心</span><span>'+String(i+1).padStart(2,"0")+'</span></div><h3><span class="lesson-section-index">'+String(i+1).padStart(2,"0")+'</span><span>'+bilingual(s[0])+'</span></h3><div class="lesson-body"><p>'+bilingual(s[1])+'</p></div><aside class="lesson-insight"><span class="lesson-insight-label">KEY INSIGHT · 易錯觀念</span><div>'+bilingual(s[2])+'</div></aside></section>'});if(c.visual)h+=c.visual;if(current===11){h+=`
+function renderChapter(){const c=chapters[current];$("#reader").classList.toggle("digestive-reader",current===11);let h='<div class="reader-top"><div class="bm-reader-heading"><div class="bm-reader-breadcrumb"><span>COURSE LIBRARY</span><span>／</span><span>UNIT '+String(current+1).padStart(2,"0")+'</span></div><div class="tag">BIOLOGY MASTER / COURSE READER</div><h2>'+c.title+'</h2><div class="lead">'+c.en+'</div></div><div class="bm-reader-heading-side"><span class="chip">UNIT '+String(current+1).padStart(2,"0")+' <i>/</i> '+String(chapters.length).padStart(2,"0")+'</span><button class="bm-reader-print" type="button" onclick="window.print()" aria-label="列印目前教材">↗ <span>列印教材</span></button></div></div><div class="bm-reader-progress"><div class="bm-reader-progress-meta"><span>YOUR PLACE IN THE CURRICULUM</span><strong>'+Math.round((current+1)/chapters.length*100)+'%</strong></div><div class="bm-reader-progress-track"><span style="width:'+((current+1)/chapters.length*100)+'%"></span></div></div><p class="lead bm-reader-description">'+c.desc+'</p>';h+='<section class="bm-highschool-guide" aria-label="高中學習導引"><div class="bm-highschool-guide-kicker">HIGH SCHOOL FIRST · 高中核心導向</div><h3>本單元學習目標</h3><p>完成本單元後，應能掌握以下核心概念，並運用於圖表判讀、實驗情境與學科題目。</p><ul>'+c.sections.map((s)=>'<li>'+bilingual(s[0])+'</li>').join("")+'</ul><div class="bm-highschool-guide-note"><strong>學習順序：</strong>先理解中文概念與因果關係，再熟悉英文術語；遇到延伸細節時，先確保不影響高中核心概念的掌握。</div></section>';c.sections.forEach((s,i)=>{h+='<section class="lesson-section"><div class="lesson-section-meta"><span>HIGH SCHOOL CORE · 高中核心</span><span>'+String(i+1).padStart(2,"0")+'</span></div><h3><span class="lesson-section-index">'+String(i+1).padStart(2,"0")+'</span><span>'+bilingual(s[0])+'</span></h3><div class="lesson-body"><p>'+bilingual(s[1])+'</p></div><aside class="lesson-insight"><span class="lesson-insight-label">KEY INSIGHT · 易錯觀念</span><div>'+bilingual(s[2])+'</div></aside></section>'});if(c.visual)h+=c.visual;if(current===11){h+=`
 <section class="digestive-lab" aria-labelledby="digestiveLabTitle">
   <div class="digestive-lab-head"><span class="figure-label">INTERACTIVE PHYSIOLOGY LAB · 01</span><h3 id="digestiveLabTitle">消化酵素實驗室｜Digestive Enzyme Lab</h3><p>選擇酵素，查看它的分泌來源、作用位置、受質、產物與活化方式。膽汁也列入比較，避免把乳化作用誤認為酵素水解。</p></div>
   <div class="digestive-lab-grid">
@@ -2112,11 +2112,43 @@ function renderChapter(){const c=chapters[current];$("#reader").classList.toggle
   </div>
 </section>
 `;}if(current===11){h+=`<section class="interactive-intestine"><h3>Interactive Atlas｜小腸互動圖譜</h3><p>選擇構造或生理機制，查看位置、功能與考試關鍵。</p><div class="atlas-tabs"><button type="button" class="atlas-tab active" data-atlas="0">十二指腸</button><button type="button" class="atlas-tab" data-atlas="1">空腸</button><button type="button" class="atlas-tab" data-atlas="2">迴腸</button><button type="button" class="atlas-tab" data-atlas="3">絨毛與乳糜管</button><button type="button" class="atlas-tab" data-atlas="4">單醣運輸</button><button type="button" class="atlas-tab" data-atlas="5">脂質運輸</button><button type="button" class="atlas-tab" data-atlas="6">腸道免疫</button></div><article class="atlas-panel"><div class="atlas-kicker" id="atlasKicker">REGION 01</div><h4 id="atlasTitle">十二指腸 Duodenum</h4><p id="atlasBody">接收胃排出的酸性食糜，接受胰液與膽汁；分泌素促進碳酸氫根分泌以中和胃酸。</p><div class="atlas-key" id="atlasKey">考點：Brunner's glands、Secretin、HCO₃⁻</div></article></section><section class="reference-panel"><h3>公開參考資源與考題方向</h3><p>下列資源用於核對生理概念、建立考點索引與練習方向；本站的教學文字與練習題為重新編寫。</p><ul><li><a href="https://www.ceec.edu.tw/" target="_blank" rel="noopener">大學入學考試中心（CEEC）</a>：查找學測、分科測驗簡章與公開試題資訊。</li><li><a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/23-introduction" target="_blank" rel="noopener">OpenStax Anatomy &amp; Physiology 2e｜The Digestive System</a>：免費公開教材，可核對消化道解剖與生理。</li><li><a href="https://openstax.org/books/biology-2e/pages/1-introduction" target="_blank" rel="noopener">OpenStax Biology 2e</a>：免費公開普通生物教材，適合延伸細胞、分子與生理概念。</li></ul><p class="reference-note">題庫整理原則：依公開考試範圍歸納概念與常見題型，再製作原創題目；不整批複製受著作權保護的講義或題庫。</p></section>`}h+='<div class="diagram"><h4>機制流程圖｜'+c.diagram[0]+'</h4><div class="flow">'+c.diagram.slice(1).map((n,i)=>'<div class="node"><b>'+n+'</b></div>'+(i<c.diagram.length-2?'<div class="arrow">→</div>':'')).join("")+'</div><div class="caption">概念示意圖：依流程閱讀各步驟，實際生理機制請搭配文字與表格理解。</div></div>';h+='<h3>重點整理表</h3><div class="tablewrap"><table><tbody>'+c.table.map((r,i)=>'<tr>'+r.map(x=>i===0?'<th>'+bilingual(x)+'</th>':'<td>'+bilingual(x)+'</td>').join("")+'</tr>').join("")+'</tbody></table></div>';if(c.supplementalContent&&c.supplementalContent.length){c.supplementalContent.forEach(extra=>{if(extra.diagram&&extra.diagram.length){h+='<div class="diagram supplemental-diagram"><h4>延伸圖解｜'+bilingual(extra.title)+' · '+bilingual(extra.diagram[0])+'</h4><div class="flow">'+extra.diagram.slice(1).map((n,i)=>'<div class="node"><b>'+bilingual(n)+'</b></div>'+(i<extra.diagram.length-2?'<div class="arrow">→</div>':'')).join("")+'</div></div>'}if(extra.table&&extra.table.length){h+='<h3>延伸整理表｜'+bilingual(extra.title)+'</h3><div class="tablewrap"><table><tbody>'+extra.table.map((r,i)=>'<tr>'+r.map(x=>i===0?'<th>'+bilingual(x)+'</th>':'<td>'+bilingual(x)+'</td>').join("")+'</tr>').join("")+'</tbody></table></div>'}})};h+='<h3>本單元英文關鍵詞</h3><div class="termchips">'+c.terms.map(t=>'<span class="chip">'+(englishToChinese.has(t)?englishToChinese.get(t)+'（'+t+'）':t)+'</span>').join("")+'</div><section class="video-study"><h3>影音補充學習（YouTube Video Study）</h3><p>可搜尋本單元相關教學影片，也可貼上指定影片網址直接嵌入。</p><a class="btn alt" href="https://www.youtube.com/results?search_query='+encodeURIComponent(c.title+' '+c.en+' biology lesson')+'" target="_blank" rel="noopener">搜尋本單元 YouTube 影片 ↗</a><div class="video-controls"><input id="ytInput" type="url" placeholder="貼上 YouTube 影片網址"><button class="btn" id="ytLoad" type="button">嵌入影片</button></div><div id="ytPlayer" class="video-frame" hidden></div><div class="video-note">部分影片可能關閉嵌入功能，屆時可改在 YouTube 開啟；本站不會自動播放。</div></section><div class="chapter-foot"><button class="btn alt" '+(current===0?'disabled':'')+' onclick="go(-1)">← 上一單元</button><button class="btn" '+(current===chapters.length-1?'disabled':'')+' onclick="go(1)">下一單元 →</button></div>';$("#reader").innerHTML=h;
+// Floating writing controls: separate from the lesson flow, like the instant lookup widget.
+document.getElementById("bm-inline-ink-controls")?.remove();
+let inkStyle=document.getElementById("bm-inline-ink-floating-style");
+if(!inkStyle){
+ inkStyle=document.createElement("style");inkStyle.id="bm-inline-ink-floating-style";
+ inkStyle.textContent=`
+ #bm-inline-ink-controls{position:fixed;right:22px;bottom:92px;z-index:9997;font-family:inherit}
+ #bm-inline-ink-controls .bm-ink-launch{width:48px;height:48px;border:1px solid #d8ddd1;border-radius:50%;background:#304a38;color:#fff;box-shadow:0 5px 22px #18291c30;font-size:22px;cursor:pointer}
+ #bm-inline-ink-controls .bm-ink-panel{position:absolute;right:0;bottom:58px;width:min(340px,calc(100vw - 28px));max-height:min(70vh,560px);overflow:auto;padding:15px;border:1px solid #d9ddd3;border-radius:12px;background:#fbfaf6;color:#27352c;box-shadow:0 12px 38px #17251d30}
+ #bm-inline-ink-controls .bm-ink-panel[hidden]{display:none}
+ #bm-inline-ink-controls .bm-ink-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+ #bm-inline-ink-controls .bm-ink-head strong{font-size:14px;color:#304a38}
+ #bm-inline-ink-controls .bm-ink-close{border:0;background:transparent;font-size:23px;color:#657262;cursor:pointer}
+ #bm-inline-ink-controls .bm-inline-ink-toolrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:9px 0}
+ #bm-inline-ink-controls button:not(.bm-ink-launch):not(.bm-ink-close){border:1px solid #d8ddd1;border-radius:7px;padding:7px 10px;background:#fff;color:#344438;font:inherit;font-size:12px;cursor:pointer}
+ #bm-inline-ink-controls .bm-ink-mode.active,#bm-inline-ink-controls #bmInlineInkToggle[aria-pressed=true]{background:#304a38!important;color:white!important;border-color:#304a38!important}
+ #bm-inline-ink-controls label{display:flex;align-items:center;gap:5px;font-size:11px;color:#687565}
+ #bm-inline-ink-controls input[type=color]{width:28px;height:25px;padding:0;border:0;background:transparent}
+ #bm-inline-ink-controls input[type=range]{width:78px}
+ #bm-inline-ink-controls #bmInlineInkStatus{display:block;margin-top:8px;font-size:11px;line-height:1.5;color:#6c776b}
+ .bm-inline-ink-canvas{touch-action:none!important}
+ body.bm-ink-writing-active{overflow:hidden!important;overscroll-behavior:none!important;touch-action:none!important}
+ @media(max-width:560px){#bm-inline-ink-controls{right:12px;bottom:82px}#bm-inline-ink-controls .bm-ink-panel{width:min(320px,calc(100vw - 24px))}}
+ `;
+ document.head.appendChild(inkStyle);
+}
+const inkRoot=document.createElement("aside");inkRoot.id="bm-inline-ink-controls";
+inkRoot.innerHTML='<button class="bm-ink-launch" type="button" aria-label="開啟隨手記工具" aria-expanded="false" title="隨手記">✎</button><section class="bm-ink-panel" hidden aria-label="懸浮書寫工具"><div class="bm-ink-head"><strong>隨手記 · 手寫工具</strong><button class="bm-ink-close" type="button" aria-label="收合工具">×</button></div><button class="btn alt" id="bmInlineInkToggle" type="button" aria-pressed="false">開始書寫</button><div class="bm-inline-ink-toolrow"><button class="bm-ink-mode active" id="bmInlineInkPen" type="button" aria-pressed="true">✎ 筆</button><button class="bm-ink-mode" id="bmInlineInkEraser" type="button" aria-pressed="false">⌫ 橡皮擦</button><label>筆色 <input id="bmInlineInkColor" type="color" value="#d14b36" aria-label="筆色"></label><label>粗細 <input id="bmInlineInkWidth" type="range" min="1" max="8" value="3" aria-label="筆畫粗細"></label></div><div class="bm-inline-ink-toolrow"><button id="bmInlineInkUndo" type="button">復原</button><button id="bmInlineInkClear" type="button">清除本課筆跡</button></div><span id="bmInlineInkStatus" role="status">僅接受觸控筆；書寫時會鎖定頁面滑動。</span></section>';
+document.body.appendChild(inkRoot);
+const inkLaunch=inkRoot.querySelector(".bm-ink-launch"),inkPanel=inkRoot.querySelector(".bm-ink-panel");
+inkLaunch.addEventListener("click",()=>{inkPanel.hidden=!inkPanel.hidden;inkLaunch.setAttribute("aria-expanded",String(!inkPanel.hidden));});
+inkRoot.querySelector(".bm-ink-close").addEventListener("click",()=>{inkPanel.hidden=true;inkLaunch.setAttribute("aria-expanded","false");});
 const inkToggle=$("#bmInlineInkToggle"),inkStatus=$("#bmInlineInkStatus");
 if(inkToggle&&inkStatus){
  const inkColor=$("#bmInlineInkColor"),inkWidth=$("#bmInlineInkWidth"),sections=[...document.querySelectorAll("#reader .lesson-section")];
  const penButton=$("#bmInlineInkPen"),eraserButton=$("#bmInlineInkEraser");
- let enabled=false,mode="pen",activeCanvas=null,activeStroke=null,strokesBySection=new Map();
+ let enabled=false,mode="pen",activeCanvas=null,activeStroke=null,strokesBySection=new Map(),lastPenTap=null;
  const persist=(index,strokes)=>{try{localStorage.setItem("biology-master-inline-ink-"+current+"-"+index,JSON.stringify(strokes));inkStatus.textContent="已自動儲存本課筆跡";}catch(e){inkStatus.textContent="儲存失敗：瀏覽器空間不足";}};
  sections.forEach((section,index)=>{
   section.style.position="relative";
@@ -2124,11 +2156,24 @@ if(inkToggle&&inkStatus){
   section.appendChild(canvas);const ctx=canvas.getContext("2d");
   let strokes=[];try{const saved=JSON.parse(localStorage.getItem("biology-master-inline-ink-"+current+"-"+index)||"[]");strokes=Array.isArray(saved)?saved:[];}catch(e){}
   strokesBySection.set(index,strokes);
-  const resize=()=>{const r=section.getBoundingClientRect();const dpr=Math.max(1,devicePixelRatio||1);canvas.width=Math.round(r.width*dpr);canvas.height=Math.round(r.height*dpr);canvas.style.width=r.width+"px";canvas.style.height=r.height+"px";ctx.setTransform(dpr,0,0,dpr,0,0);draw();};
   const draw=()=>{const r=section.getBoundingClientRect();ctx.clearRect(0,0,r.width,r.height);strokes.forEach(st=>{if(!st.points?.length)return;ctx.save();ctx.globalCompositeOperation=st.mode==="eraser"?"destination-out":"source-over";ctx.beginPath();ctx.strokeStyle=st.color||"#d14b36";ctx.lineWidth=st.width||3;ctx.lineCap="round";ctx.lineJoin="round";ctx.moveTo(st.points[0].x,st.points[0].y);st.points.slice(1).forEach(p=>ctx.lineTo(p.x,p.y));if(st.points.length===1)ctx.lineTo(st.points[0].x+.2,st.points[0].y+.2);ctx.stroke();ctx.restore();});};
+  const resize=()=>{const r=section.getBoundingClientRect();const dpr=Math.max(1,devicePixelRatio||1);canvas.width=Math.round(r.width*dpr);canvas.height=Math.round(r.height*dpr);canvas.style.width=r.width+"px";canvas.style.height=r.height+"px";ctx.setTransform(dpr,0,0,dpr,0,0);draw();};
   const point=e=>{const r=canvas.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top};};
-  canvas.addEventListener("pointerdown",e=>{if(!enabled||e.pointerType!=="pen")return;e.preventDefault();canvas.setPointerCapture(e.pointerId);activeCanvas=canvas;activeStroke={mode,color:inkColor.value,width:mode==="eraser"?Math.max(18,Number(inkWidth.value)*5):Number(inkWidth.value),points:[point(e)]};strokes.push(activeStroke);draw();});
-  canvas.addEventListener("pointermove",e=>{if(e.pointerType!=="pen"||activeCanvas!==canvas||!activeStroke)return;e.preventDefault();(e.getCoalescedEvents?.()||[e]).forEach(ev=>activeStroke.points.push(point(ev)));draw();});
+  canvas.addEventListener("pointerdown",e=>{
+   if(!enabled||e.pointerType!=="pen")return;
+   e.preventDefault();
+   const p=point(e),now=performance.now();
+   if(lastPenTap&&now-lastPenTap.time<360&&Math.hypot(p.x-lastPenTap.point.x,p.y-lastPenTap.point.y)<28&&!lastPenTap.moved){
+    const prev=lastPenTap;
+    if(prev.stroke&&prev.canvasStrokes[prev.canvasStrokes.length-1]===prev.stroke){prev.canvasStrokes.pop();prev.redraw();prev.persist();}
+    lastPenTap=null;setMode(mode==="pen"?"eraser":"pen");inkStatus.textContent=mode==="eraser"?"筆尖快速連點兩下：已切換橡皮擦":"筆尖快速連點兩下：已切換畫筆";return;
+   }
+   canvas.setPointerCapture(e.pointerId);activeCanvas=canvas;
+   activeStroke={mode,color:inkColor.value,width:mode==="eraser"?Math.max(18,Number(inkWidth.value)*5):Number(inkWidth.value),points:[p]};
+   strokes.push(activeStroke);draw();
+   lastPenTap={time:now,point:p,moved:false,stroke:activeStroke,canvasStrokes:strokes,canvas,redraw:draw,persist:()=>persist(index,strokes)};
+  });
+  canvas.addEventListener("pointermove",e=>{if(e.pointerType!=="pen"||activeCanvas!==canvas||!activeStroke)return;e.preventDefault();const events=e.getCoalescedEvents?.()||[e];events.forEach(ev=>{const p=point(ev);activeStroke.points.push(p);if(lastPenTap&&lastPenTap.stroke===activeStroke&&Math.hypot(p.x-lastPenTap.point.x,p.y-lastPenTap.point.y)>4)lastPenTap.moved=true;});draw();});
   const finish=()=>{if(activeCanvas===canvas&&activeStroke){activeStroke=null;activeCanvas=null;persist(index,strokes);}};
   canvas.addEventListener("pointerup",finish);canvas.addEventListener("pointercancel",finish);canvas.addEventListener("lostpointercapture",finish);
   canvas._bmUndo=()=>{strokes.pop();draw();persist(index,strokes);};canvas._bmClear=()=>{strokes=[];draw();persist(index,strokes);};
@@ -2136,14 +2181,388 @@ if(inkToggle&&inkStatus){
   requestAnimationFrame(resize);
  });
  const canvases=()=>sections.map(x=>x.querySelector(".bm-inline-ink-canvas")).filter(Boolean);
- const setMode=value=>{mode=value;penButton?.classList.toggle("active",value==="pen");eraserButton?.classList.toggle("active",value==="eraser");penButton?.setAttribute("aria-pressed",String(value==="pen"));eraserButton?.setAttribute("aria-pressed",String(value==="eraser"));inkStatus.textContent=value==="pen"?"筆模式：只接受觸控筆輸入":"橡皮擦模式：只擦除手寫筆跡";};
- const setEnabled=value=>{enabled=value;inkToggle.setAttribute("aria-pressed",String(value));inkToggle.textContent=value?"完成書寫":"開始書寫";canvases().forEach(c=>{c.style.pointerEvents=value?"auto":"none";c.style.touchAction="pan-y";});inkStatus.textContent=value?"書寫模式已開啟：僅觸控筆可寫，手指可滑動頁面":"筆跡會依小節自動保存";};
+ const setMode=value=>{mode=value;penButton?.classList.toggle("active",value==="pen");eraserButton?.classList.toggle("active",value==="eraser");penButton?.setAttribute("aria-pressed",String(value==="pen"));eraserButton?.setAttribute("aria-pressed",String(value==="eraser"));inkStatus.textContent=value==="pen"?"畫筆模式：僅觸控筆可書寫":"橡皮擦模式：僅擦除手寫筆跡";};
+ const setEnabled=value=>{enabled=value;inkToggle.setAttribute("aria-pressed",String(value));inkToggle.textContent=value?"完成書寫":"開始書寫";document.body.classList.toggle("bm-ink-writing-active",value);canvases().forEach(c=>{c.style.pointerEvents=value?"auto":"none";c.style.touchAction=value?"none":"pan-y";});inkStatus.textContent=value?"書寫模式已開啟：手指不會寫入，頁面滑動已鎖定；點「完成書寫」恢復滑動。":"筆跡會依小節自動保存；僅接受觸控筆。";};
  inkToggle.addEventListener("click",()=>setEnabled(!enabled));
  penButton?.addEventListener("click",()=>setMode("pen"));eraserButton?.addEventListener("click",()=>setMode("eraser"));
- $("#bmInlineInkUndo").addEventListener("click",()=>{if(activeCanvas&&activeCanvas._bmUndo)activeCanvas._bmUndo();else{for(let i=canvases().length-1;i>=0;i--){const c=canvases()[i];if(strokesBySection.get(i)?.length){c._bmUndo();break;}}}});
+ $("#bmInlineInkUndo").addEventListener("click",()=>{for(let i=canvases().length-1;i>=0;i--){const c=canvases()[i];if(strokesBySection.get(i)?.length){c._bmUndo();break;}}});
  $("#bmInlineInkClear").addEventListener("click",()=>{if(!confirm("確定清除本課所有手寫標註？"))return;canvases().forEach(c=>c._bmClear());});
  setMode("pen");setEnabled(false);
-}
+}else{document.body.classList.remove("bm-ink-writing-active");}
+
+
+/* Comprehensive cross-chapter terminology expansion: each entry is [English term, Chinese term, bilingual definition]. */
+Object.assign(glossary,{
+"生命科學與生物化學":[
+["Emergent properties","湧現性","中文詳解：系統組成部分互相作用後，整體呈現出單一部分不具備的新性質，例如細胞的生命特徵。English: Novel properties that arise from interactions among components of a system."],
+["Reductionism","還原論","中文詳解：將複雜系統拆解成較小部分研究的方法；有助分析機制，但仍需整合層級理解整體。English: An approach that studies complex systems by analyzing their component parts."],
+["Systems biology","系統生物學","中文詳解：整合分子、細胞、個體與環境層級資料，研究生物網絡及其動態行為。English: The integrated study of biological networks and interactions across levels of organization."],
+["Feedback mechanism","回饋機制","中文詳解：系統輸出反過來影響輸入或調控過程；可分負回饋與正回饋。English: A process in which a system output influences its own regulation."],
+["Negative feedback","負回饋","中文詳解：反應抵銷原始變化，使受調節變數回到設定範圍，是恆定調節最常見方式。English: A regulatory response that counteracts an initial change."],
+["Positive feedback","正回饋","中文詳解：反應放大原始變化，通常需有終止事件，例如分娩時催產素促進子宮收縮。English: A response that amplifies an initial change until a terminating event occurs."],
+["Amphipathic","兩親性","中文詳解：同一分子同時具有親水與疏水區域，例如磷脂，因此能自組裝形成膜。English: Having both hydrophilic and hydrophobic regions."],
+["Hydrophobic interaction","疏水作用","中文詳解：非極性分子在水中傾向聚集，減少與水接觸，是膜形成與蛋白質摺疊的重要因素。English: The tendency of nonpolar groups to cluster in aqueous environments."],
+["Buffer","緩衝液","中文詳解：含弱酸及其共軛鹼或弱鹼及其共軛酸，可減少少量酸鹼加入造成的 pH 變化。English: A solution that resists changes in pH after small additions of acid or base."],
+["Isomer","異構物","中文詳解：分子式相同但原子連接方式或空間排列不同的化合物，可能具有不同生物功能。English: Compounds with the same molecular formula but different structures."],
+["Enantiomer","對映異構物","中文詳解：互為鏡像且不能重疊的立體異構物；酵素通常具有立體專一性。English: Nonsuperimposable mirror-image stereoisomers."],
+["Functional group","官能基","中文詳解：決定有機分子特定化學性質的原子團，例如羥基、羧基、胺基與磷酸基。English: A specific group of atoms that confers characteristic chemical properties."],
+["Disulfide bridge","雙硫鍵","中文詳解：兩個半胱胺酸側鏈氧化形成的共價鍵，可穩定蛋白質三級或四級結構。English: A covalent bond between two cysteine residues that stabilizes protein structure."],
+["Denaturation","變性","中文詳解：蛋白質或核酸的天然構形遭破壞，可能由高溫、極端 pH 或化學物質造成；通常不等同肽鍵斷裂。English: Loss of native molecular structure, often causing loss of biological activity."],
+["Cohesion","凝聚性","中文詳解：同種分子間的吸引力；水分子間氫鍵使水柱能在木質部維持連續。English: Attraction between molecules of the same substance."],
+["Adhesion","附著性","中文詳解：不同物質分子間的吸引力；水與木質部細胞壁作用有助水分上升。English: Attraction between molecules of different substances."]
+],
+"細胞學與胞器":[
+["Nuclear envelope","核膜","中文詳解：包圍真核細胞核的雙層膜，具有核孔複合體，調控 RNA 與蛋白質進出。English: The double membrane surrounding the nucleus, perforated by nuclear pore complexes."],
+["Nuclear pore complex","核孔複合體","中文詳解：由多種核孔蛋白組成，選擇性調節蛋白質、RNA 與核糖核蛋白複合體運輸。English: A protein assembly that controls transport across the nuclear envelope."],
+["Chromatin","染色質","中文詳解：由 DNA、組蛋白及其他蛋白質組成，包裝真核細胞核中的遺傳物質。English: DNA associated with histones and other proteins in the nucleus."],
+["Peroxisome","過氧化體","中文詳解：含氧化酶與過氧化氫酶，可分解脂肪酸並處理過氧化氫等活性物質。English: An organelle involved in oxidative metabolism and hydrogen peroxide detoxification."],
+["Glyoxysome","乙醛酸循環體","中文詳解：植物種子萌發時常見的特殊過氧化體，協助將脂質分解產物轉為可供合成醣類的中間物。English: A specialized plant microbody that supports conversion of stored lipids into carbohydrate precursors."],
+["Central vacuole","中央液胞","中文詳解：成熟植物細胞的大型液胞，儲存溶質並維持膨壓，亦參與分解與離子平衡。English: The large plant-cell vacuole that stores solutes and maintains turgor pressure."],
+["Tonoplast","液胞膜","中文詳解：包圍植物液胞的選擇性通透膜，利用運輸蛋白調節液胞內離子與代謝物。English: The membrane surrounding a vacuole and regulating exchange with the cytosol."],
+["Plasmodesma","胞間連絲","中文詳解：穿過植物細胞壁、連接相鄰細胞細胞質的通道，可進行物質與訊息交流。English: Cytoplasmic channels connecting adjacent plant cells through their cell walls."],
+["Cell plate","細胞板","中文詳解：植物細胞胞質分裂時由囊泡融合形成，逐漸發展為新細胞壁。English: A vesicle-derived structure that develops into the new cell wall during plant cytokinesis."],
+["Centrosome","中心體","中文詳解：動物細胞主要微管組織中心，通常含一對中心粒，參與紡錘體形成。English: The main microtubule-organizing center in many animal cells."],
+["Centriole","中心粒","中文詳解：由九組微管三聯體構成的圓柱構造，常成對位於中心體，也可形成纖毛基體。English: A cylindrical structure of nine microtubule triplets found in centrosomes and basal bodies."],
+["Basal body","基體","中文詳解：位於纖毛或鞭毛基部、組織微管排列的構造，結構與中心粒相似。English: A microtubule-organizing structure that anchors a cilium or flagellum."],
+["Microtubule","微管","中文詳解：由微管蛋白構成的細胞骨架成分，參與細胞形狀、胞器運輸及染色體分離。English: Tubulin polymers involved in intracellular transport, cell shape, and chromosome movement."],
+["Microfilament","微絲","中文詳解：主要由肌動蛋白構成，參與細胞移動、肌肉收縮及胞質分裂。English: Actin filaments that support cell movement, contraction, and cytokinesis."],
+["Intermediate filament","中間絲","中文詳解：直徑介於微管與微絲之間的細胞骨架纖維，提供機械強度並穩定細胞核位置。English: Cytoskeletal fibers that provide mechanical strength and structural stability."],
+["Autophagy","自噬作用","中文詳解：細胞將受損胞器或細胞質成分包入自噬體，再送至溶體分解回收的過程。English: A lysosome-dependent process that degrades and recycles cellular components."]
+],
+"細胞膜與物質運輸":[
+["Carrier protein","載體蛋白","中文詳解：與特定溶質結合後改變構形，使溶質跨膜移動；可參與促進性擴散或主動運輸。English: A membrane protein that transports solutes by undergoing conformational changes."],
+["Channel protein","通道蛋白","中文詳解：形成親水性孔道，使特定離子或水沿電化學梯度通過膜。English: A membrane protein that forms a selective pore for ions or water."],
+["Ligand-gated channel","配體閘控通道","中文詳解：受配體結合控制開關的離子通道，常見於突觸後膜。English: An ion channel opened or closed by ligand binding."],
+["Voltage-gated channel","電壓閘控通道","中文詳解：感受膜電位變化而開關的離子通道，是神經動作電位的重要基礎。English: An ion channel whose gating responds to changes in membrane potential."],
+["Mechanically gated channel","機械閘控通道","中文詳解：受膜張力、壓力或牽拉刺激控制，可參與觸覺與聽覺感受。English: A channel activated by mechanical force or membrane deformation."],
+["Uniport","單向運輸","中文詳解：單一運輸蛋白只運送一種溶質跨膜，不與另一種溶質耦合。English: Transport of one solute species by a membrane carrier."],
+["Symport","同向運輸","中文詳解：兩種或多種溶質沿相同方向跨膜，其中一種沿梯度移動可驅動另一種逆梯度運輸。English: Coupled transport of two or more solutes in the same direction."],
+["Antiport","反向運輸","中文詳解：兩種溶質以相反方向跨膜運輸，常用一種離子梯度驅動另一種物質移動。English: Coupled transport of solutes in opposite directions across a membrane."],
+["Primary active transport","初級主動運輸","中文詳解：運輸蛋白直接利用 ATP 水解或其他能量來源，將物質逆電化學梯度運送。English: Active transport powered directly by an energy source such as ATP hydrolysis."],
+["Secondary active transport","次級主動運輸","中文詳解：不直接水解 ATP，而利用另一種離子先前建立的電化學梯度提供運輸能量。English: Transport driven by an ion gradient established by primary active transport."],
+["Electrogenic transport","生電性運輸","中文詳解：運輸造成跨膜淨電荷移動，因而影響膜電位，例如鈉鉀幫浦。English: Transport that produces a net movement of electrical charge across a membrane."],
+["Receptor-mediated endocytosis","受器媒介胞吞","中文詳解：配體先與膜受器結合，再集中於被覆小窩形成囊泡，具高度選擇性。English: Selective uptake of ligands through receptor binding and vesicle formation."],
+["Clathrin-coated vesicle","網格蛋白被覆囊泡","中文詳解：由 clathrin 協助塑形的運輸囊泡，常參與受器媒介胞吞及細胞內運輸。English: A transport vesicle whose formation is driven by clathrin coat proteins."],
+["Membrane potential","膜電位","中文詳解：細胞膜兩側電位差，受離子濃度差及膜對不同離子的通透性影響。English: The electrical potential difference across a biological membrane."],
+["Electrochemical equilibrium","電化學平衡","中文詳解：離子的化學濃度梯度與電位梯度互相抵銷時，離子不再有淨移動。English: A state in which chemical and electrical driving forces for an ion balance."],
+["Flaccid cell","萎軟細胞","中文詳解：植物細胞在缺乏足夠膨壓時呈現的狀態，常見於等張或水勢平衡環境。English: A plant cell that lacks substantial turgor pressure."]
+],
+"酵素與細胞呼吸":[
+["Michaelis-Menten kinetics","米氏動力學","中文詳解：描述許多酵素反應速率隨受質濃度變化的模型，常以 Km 與 Vmax 表示。English: A model describing the dependence of enzyme reaction rate on substrate concentration."],
+["Michaelis constant (Km)","米氏常數","中文詳解：在簡化米氏模型中，反應速率達 Vmax 一半時的受質濃度；常用來描述酵素與受質的表觀關係。English: The substrate concentration at which the reaction rate is half of Vmax in Michaelis-Menten kinetics."],
+["Maximum velocity (Vmax)","最大反應速率","中文詳解：在特定酵素濃度下，受質飽和時可達到的反應速率上限。English: The maximum rate achieved when an enzyme is saturated with substrate."],
+["Turnover number (kcat)","催化常數","中文詳解：每個酵素活性位在受質飽和時每秒可完成的催化循環數。English: The number of substrate molecules converted per enzyme active site per second at saturation."],
+["Cofactor","輔因子","中文詳解：酵素作用所需的非蛋白質成分，可為金屬離子或有機輔酶。English: A nonprotein component required for the activity of some enzymes."],
+["Coenzyme","輔酶","中文詳解：可攜帶電子或化學基團的有機輔因子，例如 NAD⁺、FAD 與輔酶 A。English: An organic cofactor that assists enzyme-catalyzed reactions."],
+["Prosthetic group","輔基","中文詳解：緊密或永久結合於蛋白質的非蛋白質功能基團，例如部分酵素中的血基質。English: A tightly bound nonprotein component essential to a protein's function."],
+["Feedback inhibition","回饋抑制","中文詳解：代謝途徑終產物抑制前段關鍵酵素，避免過量合成並節省能量。English: Regulation in which a pathway end product inhibits an earlier enzyme."],
+["Substrate-level phosphorylation","受質層級磷酸化","中文詳解：高能磷酸基直接由代謝中間物轉移至 ADP 或 GDP 形成 ATP 或 GTP。English: Direct formation of ATP or GTP by transfer of phosphate from a metabolic intermediate."],
+["Oxidative phosphorylation","氧化磷酸化","中文詳解：電子傳遞鏈建立質子電化學梯度，再由 ATP 合成酶利用梯度合成 ATP。English: ATP production driven by electron transport and a proton-motive force."],
+["Proton-motive force","質子動力","中文詳解：膜兩側質子濃度差與電位差所形成的能量，可驅動 ATP 合成或運輸。English: The electrochemical energy stored in a proton gradient across a membrane."],
+["Glyceraldehyde-3-phosphate (G3P)","甘油醛-3-磷酸","中文詳解：糖解作用中的三碳中間物，也可在光合作用卡爾文循環中生成，是多種代謝途徑的交會點。English: A three-carbon phosphorylated intermediate in glycolysis and the Calvin cycle."],
+["Acetyl-CoA","乙醯輔酶 A","中文詳解：攜帶乙醯基的高能硫酯化合物，將醣類、脂質與部分胺基酸代謝連接至檸檬酸循環。English: An activated acetyl-group carrier that feeds carbon into the citric acid cycle."],
+["Lactate dehydrogenase","乳酸去氫酶","中文詳解：催化丙酮酸與乳酸互轉，同時使 NADH 與 NAD⁺互相轉換，幫助缺氧時維持糖解作用。English: An enzyme that catalyzes interconversion of pyruvate and lactate with NADH/NAD+."],
+["Uncoupling protein","解偶聯蛋白","中文詳解：使質子回流不經 ATP 合成酶，將部分氧化能量以熱形式釋放，例如棕色脂肪的 UCP1。English: A protein that dissipates the proton gradient without ATP synthesis, releasing energy as heat."]
+],
+"光合作用":[
+["Antenna complex","集光複合體","中文詳解：由色素與蛋白質組成，吸收光子並將激發能傳遞至反應中心。English: Pigment-protein complexes that capture light and transfer excitation energy to reaction centers."],
+["Reaction center","反應中心","中文詳解：光系統中發生電荷分離的核心色素蛋白區域，將光能轉為電子傳遞能量。English: The pigment-protein core where light-driven charge separation initiates electron transfer."],
+["P680","P680 反應中心葉綠素","中文詳解：光系統 II 的特殊葉綠素 a 對，最大吸收峰約在 680 nm，參與電子供應與水分解連結。English: The special chlorophyll a pair at the reaction center of photosystem II."],
+["P700","P700 反應中心葉綠素","中文詳解：光系統 I 的特殊葉綠素 a 對，最大吸收峰約在 700 nm，將高能電子傳給鐵氧還蛋白。English: The special chlorophyll a pair at the reaction center of photosystem I."],
+["Plastoquinone","質體醌","中文詳解：位於類囊體膜中的脂溶性電子載體，可接收光系統 II 電子並攜帶質子。English: A lipid-soluble electron carrier that transfers electrons from photosystem II toward cytochrome b6f."],
+["Cytochrome b6f complex","細胞色素 b6f 複合體","中文詳解：類囊體膜電子傳遞複合體，將電子由質體醌傳向質體藍素並協助建立質子梯度。English: A thylakoid membrane complex that transfers electrons and contributes to proton translocation."],
+["Plastocyanin","質體藍素","中文詳解：含銅的可溶性電子載體，在類囊體腔中將電子由 b6f 複合體傳給光系統 I。English: A copper-containing protein that carries electrons to photosystem I."],
+["Ferredoxin","鐵氧還蛋白","中文詳解：含鐵硫中心的電子載體，可將光系統 I 電子傳給 NADP⁺還原酶。English: An iron-sulfur protein that transfers electrons from photosystem I to ferredoxin-NADP+ reductase."],
+["Ferredoxin-NADP+ reductase","鐵氧還蛋白－NADP⁺還原酶","中文詳解：催化 NADP⁺接受電子與質子形成 NADPH，是線性電子流的末端酵素。English: The enzyme that reduces NADP+ to NADPH using electrons from ferredoxin."],
+["Cyclic electron flow","循環電子流","中文詳解：光系統 I 電子回流至電子傳遞鏈，增加 ATP 產生而不淨生成 NADPH 或氧氣。English: Electron flow around photosystem I that increases ATP production without net NADPH or O2 formation."],
+["Photorespiration","光呼吸","中文詳解：Rubisco 將氧氣而非二氧化碳加到 RuBP 後引發的回收途徑，消耗能量並降低碳固定效率。English: A pathway initiated when Rubisco oxygenates RuBP, consuming energy and releasing previously fixed carbon."],
+["Bundle-sheath cell","維管束鞘細胞","中文詳解：C4 植物中圍繞葉脈的細胞，常進行較高濃度 CO₂ 下的卡爾文循環。English: Cells surrounding leaf vascular bundles where the Calvin cycle commonly operates in C4 plants."],
+["Mesophyll cell","葉肉細胞","中文詳解：葉片內含葉綠體的主要光合細胞；C4 植物先在此進行初步 CO₂ 固定。English: Photosynthetic leaf cells where initial carbon fixation occurs in C4 plants."],
+["Phosphoglycolate","磷酸乙醇酸","中文詳解：Rubisco 氧化 RuBP 時產生的二碳化合物，需經光呼吸回收途徑處理。English: A two-carbon product formed by the oxygenase activity of Rubisco."],
+["Compensation point","補償點","中文詳解：光合作用與呼吸作用速率相等時的光強度或 CO₂ 條件，淨氣體交換為零。English: The condition at which photosynthetic carbon gain equals respiratory carbon loss."],
+["Action spectrum","作用光譜","中文詳解：不同波長光對光合作用效率的影響曲線，可與色素吸收光譜比較。English: A plot showing the effectiveness of different wavelengths in driving photosynthesis."]
+],
+"細胞分裂與生殖":[
+["G1 phase","G1 期","中文詳解：細胞週期中 DNA 複製前的生長階段，細胞合成 RNA、蛋白質並評估是否進入 S 期。English: The first gap phase when a cell grows and prepares for DNA replication."],
+["G2 phase","G2 期","中文詳解：DNA 複製後、進入有絲分裂前的階段，進行生長並檢查 DNA 複製與損傷。English: The post-replication phase in which a cell prepares for mitosis."],
+["Kinetochore","動粒","中文詳解：染色體著絲點區域組成的蛋白質複合體，提供紡錘微管附著位置。English: A protein complex at the centromere that attaches chromosomes to spindle microtubules."],
+["Metaphase plate","赤道板","中文詳解：中期染色體排列形成的假想平面，並非實際存在的細胞構造。English: The imaginary plane where chromosomes align during metaphase."],
+["Chiasma","交叉點","中文詳解：減數分裂前期 I 中同源染色體非姊妹染色分體發生互換後可見的交叉位置。English: A visible crossover point between homologous nonsister chromatids."],
+["Cohesin","黏連蛋白","中文詳解：維持姊妹染色分體連結的蛋白質複合體，在適當階段被切解除去。English: A protein complex that holds sister chromatids together."],
+["Separase","分離酶","中文詳解：在後期啟動時切割 cohesin 的蛋白酶，使姊妹染色分體得以分離。English: A protease that cleaves cohesin to permit sister chromatid separation."],
+["Anaphase-promoting complex (APC/C)","後期促進複合體","中文詳解：泛素連接酶複合體，促進 securin 與部分週期蛋白降解，推動細胞進入後期。English: An E3 ubiquitin ligase that triggers anaphase by targeting regulatory proteins for degradation."],
+["Synaptonemal complex","聯會複合體","中文詳解：減數分裂前期 I 暫時連接同源染色體的蛋白質結構，協助配對與互換。English: A protein structure that aligns homologous chromosomes during meiotic prophase I."],
+["Nondisjunction","不分離","中文詳解：同源染色體或姊妹染色分體未能正常分離，可能造成配子染色體數目異常。English: Failure of homologous chromosomes or sister chromatids to separate properly."],
+["Aneuploidy","非整倍體","中文詳解：個別染色體增加或減少，而非整套染色體倍增，例如三染色體或單染色體。English: An abnormal chromosome number involving the gain or loss of individual chromosomes."],
+["Polyploidy","多倍體","中文詳解：細胞具有三套或更多完整染色體組，常見於植物演化與育種。English: The condition of having more than two complete chromosome sets."],
+["Synapsis","聯會","中文詳解：減數分裂前期 I 同源染色體彼此配對的過程，為互換提供條件。English: Pairing of homologous chromosomes during meiotic prophase I."],
+["Cytokinesis","胞質分裂","中文詳解：核分裂後將細胞質分隔成子細胞；動物細胞形成分裂溝，植物細胞形成細胞板。English: Division of the cytoplasm to produce separate daughter cells."],
+["Quiescent phase (G0)","G0 靜止期","中文詳解：細胞暫時或長期離開增殖週期的狀態，仍可能執行正常代謝功能。English: A nondividing state in which cells remain metabolically active."]
+],
+"遺傳學":[
+["Testcross","測交","中文詳解：將未知顯性表型個體與純合隱性個體交配，藉子代表型推測未知基因型。English: A cross with a homozygous recessive individual to determine an unknown genotype."],
+["Dihybrid cross","雙因子雜交","中文詳解：同時追蹤兩個基因座的遺傳；在獨立分配與完全顯性等條件下，F2 表型比例可為 9:3:3:1。English: A genetic cross that follows inheritance of two traits."],
+["Incomplete dominance","不完全顯性","中文詳解：雜合子表型介於兩種純合子之間，不代表等位基因在分子層級融合。English: An inheritance pattern in which the heterozygote has an intermediate phenotype."],
+["Codominance","共顯性","中文詳解：雜合子中兩種等位基因的表現都可被辨認，例如 ABO 血型的 IA 與 IB。English: An inheritance pattern in which both alleles are fully expressed in a heterozygote."],
+["Multiple alleles","複等位基因","中文詳解：族群中同一基因座存在兩種以上等位基因，但單一二倍體個體通常最多帶有兩種。English: More than two allele forms of a gene exist within a population."],
+["Epistasis","上位作用","中文詳解：一個基因座的等位基因影響另一基因座的表現型，可能改變孟德爾比例。English: Interaction in which one gene locus modifies the phenotypic effect of another locus."],
+["Pleiotropy","多效性","中文詳解：單一基因影響多種表型特徵，常因基因產物參與多個生理路徑。English: The influence of one gene on multiple phenotypic traits."],
+["Polygenic inheritance","多基因遺傳","中文詳解：多個基因共同影響同一性狀，常呈連續變異，且容易受環境影響。English: Inheritance in which multiple genes contribute to a single trait."],
+["Quantitative trait locus (QTL)","數量性狀基因座","中文詳解：與連續性狀變異有統計關聯的染色體區域，未必只包含單一因果基因。English: A genomic region associated with variation in a quantitative trait."],
+["Linkage disequilibrium","連鎖不平衡","中文詳解：族群中不同基因座等位基因組合頻率偏離隨機獨立組合的狀態。English: Nonrandom association of alleles at different loci in a population."],
+["Recombination frequency","重組率","中文詳解：重組型子代占總子代的比例，可用於估算同一染色體上基因間的遺傳距離。English: The proportion of recombinant offspring, used to estimate genetic distance."],
+["Sex-linked inheritance","性聯遺傳","中文詳解：基因位於性染色體上所呈現的遺傳模式，常見 X 聯與 Y 聯性狀。English: Inheritance of traits controlled by genes located on sex chromosomes."],
+["Pedigree","系譜圖","中文詳解：以標準符號呈現家族成員及性狀分布，用來推測遺傳模式與基因型。English: A diagram tracing a trait through multiple generations of a family."],
+["Penetrance","外顯率","中文詳解：具有特定基因型的人中，實際表現相應表型的比例。English: The proportion of individuals with a genotype who express the associated phenotype."],
+["Expressivity","表現度","中文詳解：具有相關基因型且表現性狀者，其表型表現程度的差異。English: The degree or intensity with which a genotype is expressed phenotypically."]
+],
+"分子生物學":[
+["Semiconservative replication","半保留複製","中文詳解：DNA 複製後，每個子代 DNA 分子各含一股親代舊鏈與一股新合成鏈。English: DNA replication in which each daughter molecule contains one parental and one newly synthesized strand."],
+["Replication fork","複製叉","中文詳解：DNA 雙股被解開後形成的 Y 形區域，是 DNA 聚合酶等複製蛋白工作的場所。English: The Y-shaped region where parental DNA strands are unwound and copied."],
+["Leading strand","前導股","中文詳解：以連續方式朝複製叉前進方向合成的 DNA 新股，仍需引子啟動。English: The daughter DNA strand synthesized continuously toward the replication fork."],
+["Lagging strand","落後股","中文詳解：因 DNA 聚合酶只能沿 5′→3′方向合成，而以岡崎片段不連續合成的 DNA 新股。English: The daughter strand synthesized discontinuously as Okazaki fragments."],
+["Okazaki fragment","岡崎片段","中文詳解：落後股上短段 DNA，之後由 DNA 連接酶封合成完整鏈。English: Short DNA segments synthesized on the lagging strand during replication."],
+["DNA helicase","DNA 解旋酶","中文詳解：利用 ATP 等能量解開 DNA 雙股間的氫鍵，使複製叉向前推進。English: An enzyme that unwinds the DNA double helix during replication."],
+["DNA primase","DNA 引子酶","中文詳解：合成短 RNA 引子，提供 DNA 聚合酶可延伸的 3′-OH 端。English: An enzyme that synthesizes short RNA primers for DNA polymerase."],
+["DNA ligase","DNA 連接酶","中文詳解：催化 DNA 骨架中相鄰片段間磷酸二酯鍵形成，連接岡崎片段。English: An enzyme that seals breaks in the DNA sugar-phosphate backbone."],
+["Telomerase","端粒酶","中文詳解：以自身 RNA 作為模板延長染色體端粒，解決線性染色體末端複製問題。English: A ribonucleoprotein enzyme that extends chromosome ends using an internal RNA template."],
+["Transcription","轉錄","中文詳解：以 DNA 為模板合成 RNA 的過程，真核細胞主要在細胞核內進行。English: Synthesis of RNA using a DNA template."],
+["RNA polymerase","RNA 聚合酶","中文詳解：讀取 DNA 模板股並以 5′→3′方向合成 RNA，不需要 RNA 引子。English: An enzyme that synthesizes RNA from a DNA template."],
+["Spliceosome","剪接體","中文詳解：由 snRNP 與蛋白質組成的複合體，移除前體 mRNA 內含子並連接外顯子。English: A ribonucleoprotein complex that removes introns from pre-mRNA."],
+["Codon","密碼子","中文詳解：mRNA 上連續三個核苷酸構成的單位，指定胺基酸或翻譯終止訊號。English: A three-nucleotide sequence in mRNA that specifies an amino acid or stop signal."],
+["Anticodon","反密碼子","中文詳解：tRNA 上與 mRNA 密碼子互補配對的三核苷酸序列。English: A three-nucleotide sequence in tRNA that pairs with an mRNA codon."],
+["Polyribosome (polysome)","多核糖體","中文詳解：多個核糖體同時翻譯同一條 mRNA，可提升蛋白質合成效率。English: Multiple ribosomes translating a single mRNA molecule simultaneously."]
+],
+"基因表現調控與表觀遺傳":[
+["Chromatin remodeling","染色質重塑","中文詳解：利用 ATP 依賴性複合體改變核小體位置或組成，調節 DNA 可接近性。English: ATP-dependent alteration of nucleosome positioning or composition to regulate DNA accessibility."],
+["Nucleosome","核小體","中文詳解：DNA 繞在組蛋白八聚體外形成的基本包裝單位，影響基因可轉錄程度。English: The basic chromatin unit consisting of DNA wrapped around a histone octamer."],
+["Histone code","組蛋白密碼","中文詳解：組蛋白尾端多種化學修飾的組合，可招募調控蛋白並影響染色質狀態。English: Combinations of histone modifications that influence chromatin function."],
+["CpG island","CpG 島","中文詳解：DNA 中 CpG 二核苷酸密度較高的區域，常位於基因啟動子附近並參與甲基化調控。English: A genomic region enriched in CpG sites, often near gene promoters."],
+["DNA demethylation","DNA 去甲基化","中文詳解：移除 DNA 上甲基標記的過程，可改變轉錄調控狀態；被動與主動途徑皆可能參與。English: Removal of methylation marks from DNA, potentially altering gene regulation."],
+["Insulator","絕緣子序列","中文詳解：可限制增強子對特定啟動子的作用範圍，或阻隔異染色質擴散的調控 DNA 元件。English: A regulatory DNA element that can block enhancer-promoter communication or heterochromatin spreading."],
+["Mediator complex","媒介體複合體","中文詳解：連接轉錄因子與 RNA 聚合酶 II 基礎轉錄機器的大型蛋白質複合體。English: A multiprotein complex that links transcription factors to RNA polymerase II."],
+["RNA interference (RNAi)","RNA 干擾","中文詳解：利用小 RNA 引導蛋白質複合體辨識目標 RNA，造成降解或翻譯抑制。English: Gene silencing directed by small RNAs that guide sequence-specific RNA targeting."],
+["Small interfering RNA (siRNA)","小干擾 RNA","中文詳解：通常由雙股 RNA 加工而來，導引 RISC 辨識互補 mRNA 並促進切割。English: A short RNA that guides RISC to complementary target RNA for cleavage."],
+["Small nuclear RNA (snRNA)","小核 RNA","中文詳解：與蛋白質形成 snRNP，參與真核前體 mRNA 剪接。English: A nuclear RNA component of snRNPs involved in pre-mRNA splicing."],
+["Long noncoding RNA (lncRNA)","長鏈非編碼 RNA","中文詳解：長度通常超過 200 個核苷酸且不以蛋白質為主要產物，可參與染色質、轉錄及 RNA 調控。English: A long RNA that does not encode a protein and can regulate gene expression."],
+["Alternative promoter","替代啟動子","中文詳解：同一基因可使用不同啟動子起始轉錄，產生不同轉錄本或組織特異性表現。English: An alternative transcription start region that can produce distinct transcripts."],
+["RNA editing","RNA 編輯","中文詳解：RNA 轉錄後核苷酸序列被改變的過程，可影響密碼子、剪接或 RNA 功能。English: Post-transcriptional alteration of an RNA nucleotide sequence."],
+["Translational repression","轉譯抑制","中文詳解：調控因子阻止核糖體起始或延伸，使 mRNA 雖存在卻不產生相應蛋白質。English: Regulation that reduces protein synthesis from an mRNA."],
+["Epigenetic inheritance","表觀遺傳傳遞","中文詳解：不改變 DNA 鹼基序列的調控狀態在細胞分裂或世代間維持傳遞。English: Transmission of gene-regulatory states without changes in DNA sequence."]
+],
+"生物科技":[
+["Polymerase chain reaction (PCR)","聚合酶連鎖反應","中文詳解：透過變性、引子退火與延伸三步驟，在體外大量擴增特定 DNA 片段。English: A method for exponential amplification of a defined DNA segment."],
+["Reverse transcription PCR (RT-PCR)","反轉錄聚合酶連鎖反應","中文詳解：先以反轉錄酶將 RNA 轉成 cDNA，再以 PCR 擴增，常用於分析 RNA 表現。English: PCR preceded by conversion of RNA into complementary DNA."],
+["Quantitative PCR (qPCR)","即時定量 PCR","中文詳解：利用螢光訊號追蹤擴增過程，可估算起始核酸量；RT-qPCR 常用於 RNA 表現分析。English: PCR that monitors amplification in real time to quantify nucleic acid."],
+["Gel electrophoresis","凝膠電泳","中文詳解：利用電場使帶電分子在凝膠中移動，常依 DNA 片段大小分離。English: A technique that separates charged molecules through a gel under an electric field."],
+["Restriction endonuclease","限制酶","中文詳解：辨識特定 DNA 序列並切割磷酸二酯骨架，可產生平端或黏性末端。English: An enzyme that cleaves DNA at or near specific recognition sequences."],
+["DNA ligation","DNA 接合","中文詳解：利用 DNA 連接酶將 DNA 片段末端連接，常用於重組 DNA 建構。English: Enzymatic joining of DNA fragments through phosphodiester bond formation."],
+["Plasmid vector","質體載體","中文詳解：可在宿主細胞中複製的小型 DNA 分子，常攜帶目的基因與選殖標記。English: A small replicating DNA molecule used to carry foreign genetic material."],
+["Selectable marker","可選標記","中文詳解：使成功取得載體的細胞能在特定條件下被辨識或選出，例如抗生素抗性基因。English: A genetic feature that allows identification or selection of transformed cells."],
+["Transformation","轉形作用","中文詳解：細胞攝取外源 DNA 的過程；細菌自然轉形與實驗室轉形皆可發生。English: Uptake of external DNA by a cell."],
+["Transfection","轉染","中文詳解：將核酸導入真核細胞的技術，可使用脂質、電穿孔或其他載體。English: Introduction of nucleic acids into eukaryotic cells by nonviral methods."],
+["CRISPR-Cas9","CRISPR-Cas9 基因編輯","中文詳解：利用導引 RNA 將 Cas9 核酸酶帶至目標序列，造成 DNA 切割，再由細胞修復機制產生編輯。English: A genome-editing system in which guide RNA directs Cas9 to a target DNA sequence."],
+["Guide RNA (gRNA)","導引 RNA","中文詳解：提供序列辨識資訊，使 CRISPR 相關蛋白定位至目標核酸。English: An RNA molecule that directs a CRISPR-associated protein to a target sequence."],
+["Sanger sequencing","桑格定序","中文詳解：利用雙去氧核苷酸造成鏈終止，依片段長度推定 DNA 鹼基順序。English: A DNA sequencing method based on chain termination by dideoxynucleotides."],
+["Next-generation sequencing (NGS)","次世代定序","中文詳解：同時大量讀取 DNA 或 RNA 片段的高通量定序技術。English: High-throughput sequencing technologies that read many nucleic acid fragments in parallel."],
+["Single-cell sequencing","單細胞定序","中文詳解：以單一細胞為單位分析基因體或轉錄體，可揭示組織內細胞異質性。English: Sequencing-based analysis of genomic or transcriptomic information from individual cells."]
+],
+"呼吸與氣體交換":[
+["Partial pressure","分壓","中文詳解：混合氣體中某一氣體所貢獻的壓力，決定氣體擴散方向的重要因素。English: The pressure contributed by an individual gas in a mixture."],
+["Alveolar ventilation","肺泡通氣量","中文詳解：每分鐘真正進入可進行氣體交換肺泡的新鮮空氣量，需扣除死腔通氣。English: The volume of fresh air reaching gas-exchanging alveoli per minute."],
+["Dead space","死腔","中文詳解：進入呼吸道但未參與有效氣體交換的空氣體積，可分解剖死腔與生理死腔。English: Ventilated air that does not participate effectively in gas exchange."],
+["Tidal volume","潮氣容積","中文詳解：一次平靜吸氣或呼氣的空氣量，會隨體型與活動狀態改變。English: The volume of air inhaled or exhaled during a normal breath."],
+["Inspiratory reserve volume","吸氣儲備量","中文詳解：平靜吸氣後仍可額外吸入的最大空氣量。English: The additional volume that can be inhaled after a normal inspiration."],
+["Expiratory reserve volume","呼氣儲備量","中文詳解：平靜呼氣後仍可額外呼出的最大空氣量。English: The additional volume that can be exhaled after a normal expiration."],
+["Residual volume","殘氣量","中文詳解：最大呼氣後仍留在肺內的空氣量，可避免肺泡完全塌陷。English: The air remaining in the lungs after maximal expiration."],
+["Vital capacity","肺活量","中文詳解：最大吸氣後可呼出的最大空氣量，等於潮氣容積加吸氣與呼氣儲備量。English: The maximum volume exhaled after a maximal inspiration."],
+["Functional residual capacity","功能性肺餘量","中文詳解：平靜呼氣結束時肺內剩餘空氣量，等於呼氣儲備量加殘氣量。English: The volume remaining in the lungs after a normal expiration."],
+["Surfactant","肺表面活性物質","中文詳解：由第二型肺泡細胞分泌，降低肺泡液氣界面表面張力，避免肺泡塌陷並降低呼吸功。English: A substance that lowers alveolar surface tension and helps prevent collapse."],
+["Type I alveolar cell","第一型肺泡細胞","中文詳解：扁平薄型肺泡上皮細胞，覆蓋大部分肺泡表面，構成氣體交換屏障。English: Thin squamous cells that form most of the alveolar gas-exchange surface."],
+["Type II alveolar cell","第二型肺泡細胞","中文詳解：分泌肺表面活性物質，亦可增殖並補充受損肺泡上皮細胞。English: Alveolar cells that secrete surfactant and can regenerate alveolar epithelium."],
+["Bohr effect","波耳效應","中文詳解：CO₂ 增加或 pH 降低會降低血紅素對氧的親和力，促進組織釋氧。English: Reduced hemoglobin oxygen affinity at higher CO2 or lower pH."],
+["Haldane effect","海爾登效應","中文詳解：血紅素去氧後較能攜帶 CO₂ 與 H⁺，有助組織端運輸 CO₂；肺部氧合則促進 CO₂ 釋放。English: Deoxygenated hemoglobin carries more carbon dioxide and hydrogen ions."],
+["Oxygen dissociation curve","氧解離曲線","中文詳解：描述血紅素氧飽和度與氧分壓關係的 S 形曲線，可反映協同結合。English: The sigmoidal relationship between hemoglobin oxygen saturation and oxygen partial pressure."],
+["Central chemoreceptor","中樞化學受器","中文詳解：位於延腦附近，主要感受腦脊髓液 pH 變化，間接反映 CO₂ 水準。English: Receptors near the medulla that respond mainly to changes in cerebrospinal-fluid pH."]
+],
+"循環系統與血液":[
+["Cardiac cycle","心動週期","中文詳解：一次心跳中舒張與收縮事件的完整序列，包含心房收縮、心室收縮及整體舒張。English: The sequence of atrial and ventricular contraction and relaxation during one heartbeat."],
+["Stroke volume","搏出量","中文詳解：每次心室收縮射出的血液體積，受前負荷、後負荷及收縮力影響。English: The volume of blood ejected by a ventricle with each contraction."],
+["Cardiac output","心輸出量","中文詳解：每分鐘單側心室輸出的血量，等於心率乘以搏出量。English: The volume of blood pumped by a ventricle per minute."],
+["Ejection fraction","射出分率","中文詳解：心室舒張末期容積中每次收縮被射出的比例，是心室收縮功能指標之一。English: The fraction of end-diastolic ventricular volume ejected during systole."],
+["Preload","前負荷","中文詳解：心室收縮前肌纖維被拉伸的程度，常以舒張末期容積或壓力近似。English: The myocardial stretch before contraction, related to end-diastolic filling."],
+["Afterload","後負荷","中文詳解：心室射血時需克服的壓力或阻力，動脈壓升高通常會增加左心室後負荷。English: The pressure or resistance a ventricle must overcome to eject blood."],
+["Frank-Starling mechanism","法蘭克－史達林機制","中文詳解：在生理範圍內，心室舒張充盈增加會使心肌伸展並提高收縮力量，協調回心血量與輸出量。English: Increased ventricular filling produces a stronger contraction within physiological limits."],
+["Sinoatrial node","竇房結","中文詳解：右心房的主要起搏點，可自發產生電訊號並啟動正常心臟節律。English: The primary pacemaker that initiates the normal cardiac rhythm."],
+["Atrioventricular node","房室結","中文詳解：延遲心房傳來的電訊號，使心室有時間完成充血，再傳至希氏束。English: A conduction structure that delays impulses before they enter the ventricles."],
+["Bundle of His","希氏束","中文詳解：將房室結訊號傳入心室中隔，再經左右束支與浦肯野纖維傳導。English: The atrioventricular conduction bundle that carries impulses into the ventricles."],
+["Purkinje fiber","浦肯野纖維","中文詳解：心室傳導系統的特化心肌纖維，可快速傳遞訊號使心室協調收縮。English: Specialized conducting fibers that rapidly distribute impulses through the ventricles."],
+["Baroreceptor","壓力受器","中文詳解：感受血管壁伸展與血壓變化的機械受器，主要位於頸動脈竇與主動脈弓。English: Stretch-sensitive receptors that detect changes in arterial pressure."],
+["Hematocrit","血比容","中文詳解：全血中紅血球所占體積比例，會受紅血球數量與血漿體積影響。English: The proportion of blood volume occupied by red blood cells."],
+["Reticulocyte","網狀紅血球","中文詳解：尚未完全成熟、仍含殘餘 RNA 的紅血球，比例可反映骨髓造血反應。English: An immature red blood cell containing residual RNA."],
+["Hemostasis","止血","中文詳解：血管受損後透過血管收縮、血小板栓與凝血反應減少出血。English: The physiological process that prevents blood loss after vascular injury."],
+["Fibrinolysis","纖維蛋白溶解","中文詳解：以 plasmin 分解纖維蛋白血栓，協助血管修復後移除凝塊。English: Enzymatic breakdown of fibrin clots, primarily by plasmin."]
+],
+"排泄與滲透調節":[
+["Nephron","腎元","中文詳解：腎臟的基本功能單位，由腎小體與腎小管構成，負責過濾、再吸收與分泌。English: The functional unit of the kidney responsible for filtration and tubular processing."],
+["Glomerulus","腎絲球","中文詳解：腎小體內由微血管構成的毛細血管球，血漿中的水與小分子可被過濾。English: A tuft of capillaries where blood plasma is filtered into Bowman's capsule."],
+["Bowman's capsule","鮑氏囊","中文詳解：包圍腎絲球的雙層囊狀構造，接收腎絲球濾液並導入近曲小管。English: The cup-shaped structure that collects filtrate from the glomerulus."],
+["Proximal convoluted tubule","近曲小管","中文詳解：腎小管最前段，回收大部分水、鈉、葡萄糖、胺基酸與碳酸氫根。English: The nephron segment that reabsorbs most filtered nutrients, ions, and water."],
+["Loop of Henle","亨利氏環","中文詳解：包含降支與升支，藉不同水與鹽通透性建立腎髓質滲透梯度。English: A nephron loop that establishes the medullary osmotic gradient."],
+["Distal convoluted tubule","遠曲小管","中文詳解：參與鈉、鉀、鈣與酸鹼調節，受醛固酮及副甲狀腺素等訊號影響。English: A nephron segment involved in regulated ion and acid-base balance."],
+["Collecting duct","集尿管","中文詳解：接收多個腎元濾液，受抗利尿激素調節水通透性，決定尿液濃縮程度。English: A duct that adjusts final urine concentration under hormonal control."],
+["Filtration barrier","過濾屏障","中文詳解：由有窗孔內皮、基底膜及足細胞裂隙膜構成，限制血球與多數大蛋白通過。English: The glomerular barrier that permits water and small solutes while restricting cells and large proteins."],
+["Glomerular filtration rate (GFR)","腎絲球過濾率","中文詳解：單位時間內所有腎絲球形成濾液的總量，是評估腎功能的重要指標。English: The total volume of filtrate produced by all glomeruli per unit time."],
+["Countercurrent multiplier","逆流倍增機制","中文詳解：亨利氏環降支與升支的差異運輸建立髓質滲透梯度，協助濃縮尿液。English: The process by which the loop of Henle establishes a medullary osmotic gradient."],
+["Countercurrent exchanger","逆流交換機制","中文詳解：直小血管以逆流方式交換水與溶質，維持腎髓質已建立的滲透梯度。English: The vasa recta exchange that helps preserve the medullary osmotic gradient."],
+["Atrial natriuretic peptide (ANP)","心房利鈉胜肽","中文詳解：心房壁受伸展時釋放，可促進鈉與水排出並抑制部分腎素－血管張力素系統作用。English: A cardiac hormone that promotes sodium and water excretion."],
+["Urea","尿素","中文詳解：胺基酸分解產生的含氮廢物，由肝臟尿素循環形成，再由腎臟排出。English: A nitrogenous waste product synthesized in the liver and excreted by the kidneys."],
+["Ammonotelism","氨排泄型","中文詳解：以氨作為主要含氮廢物排出的方式，需大量水稀釋，常見於許多水生動物。English: Excretion of nitrogenous waste primarily as ammonia."],
+["Uricotelism","尿酸排泄型","中文詳解：以尿酸排出氮廢物，耗水較少但合成成本較高，常見於鳥類、爬蟲類與昆蟲。English: Excretion of nitrogenous waste primarily as uric acid."]
+],
+"神經系統與感覺":[
+["Resting membrane potential","靜止膜電位","中文詳解：未受刺激神經元膜內相對膜外呈負電位，主要由離子梯度與選擇性通透性形成。English: The voltage across a neuron membrane when it is not actively signaling."],
+["Action potential","動作電位","中文詳解：膜電位快速且短暫的反轉，依賴電壓閘控鈉與鉀通道，沿軸突傳播。English: A rapid, transient reversal of membrane potential that propagates along an excitable membrane."],
+["Threshold potential","閾值電位","中文詳解：足以啟動再生性動作電位的膜電位門檻；未達閾值通常不會產生完整動作電位。English: The membrane potential at which regenerative action-potential firing is initiated."],
+["Depolarization","去極化","中文詳解：膜內外電位差減小，神經元常因 Na⁺進入而使膜內變得較不負。English: A reduction in membrane polarization, often caused by sodium influx in neurons."],
+["Repolarization","再極化","中文詳解：動作電位後膜電位回復接近靜止值，主要與鉀離子外流及鈉通道失活有關。English: Return of the membrane potential toward its resting level after depolarization."],
+["Hyperpolarization","過極化","中文詳解：膜電位短暫比靜止值更負，常因鉀通道延遲關閉或氯離子通透性增加。English: A membrane potential more negative than the resting level."],
+["Saltatory conduction","跳躍式傳導","中文詳解：有髓軸突的動作電位在郎飛結間再生，提升傳導速度並降低離子交換範圍。English: Rapid impulse propagation between nodes of Ranvier in myelinated axons."],
+["Node of Ranvier","郎飛結","中文詳解：髓鞘間裸露的軸突區域，富含電壓閘控離子通道。English: A gap between myelin segments where action potentials are regenerated."],
+["Synaptic cleft","突觸間隙","中文詳解：化學突觸中突觸前與突觸後細胞間的狹窄空間，神經傳遞物質需擴散通過。English: The narrow extracellular gap between presynaptic and postsynaptic cells."],
+["Neurotransmitter","神經傳遞物質","中文詳解：由神經元釋放、與受器結合並改變目標細胞活動的化學訊號。English: A chemical messenger released by neurons to influence target cells."],
+["Acetylcholine","乙醯膽鹼","中文詳解：常見神經傳遞物質，作用於神經肌肉接合處、自律神經節及多種中樞突觸。English: A neurotransmitter used at neuromuscular junctions and many central and autonomic synapses."],
+["GABA","γ-胺基丁酸","中文詳解：哺乳類中樞神經系統主要抑制性神經傳遞物質之一，常增加氯離子或鉀離子導通。English: A major inhibitory neurotransmitter in the mammalian central nervous system."],
+["Glutamate","麩胺酸","中文詳解：中樞神經系統主要興奮性神經傳遞物質，參與突觸可塑性與學習記憶。English: The principal excitatory neurotransmitter in the central nervous system."],
+["Temporal summation","時間加成","中文詳解：同一突觸在短時間內連續釋放訊號，使突觸後電位累積。English: Summation of postsynaptic potentials arriving repeatedly over a short time."],
+["Spatial summation","空間加成","中文詳解：不同突觸同時輸入的突觸後電位在軸丘整合，決定是否達到動作電位閾值。English: Integration of postsynaptic potentials from multiple synapses at the same time."],
+["Proprioceptor","本體感受器","中文詳解：感受肌肉長度、張力與關節位置的受器，提供身體姿勢與動作資訊。English: A sensory receptor that detects body position and movement."]
+],
+"內分泌與恆定":[
+["Hypothalamic-pituitary axis","下視丘－腦垂腺軸","中文詳解：下視丘透過釋放或抑制激素調節腦垂腺，再影響周邊內分泌腺。English: A neuroendocrine system linking hypothalamic signals to pituitary and peripheral glands."],
+["Tropic hormone","促激素","中文詳解：作用於其他內分泌腺並促使其分泌激素，例如促甲狀腺激素。English: A hormone that stimulates another endocrine gland."],
+["Thyroid-stimulating hormone (TSH)","促甲狀腺激素","中文詳解：由腦垂腺前葉分泌，刺激甲狀腺合成與釋放甲狀腺素。English: A pituitary hormone that stimulates thyroid hormone production."],
+["Adrenocorticotropic hormone (ACTH)","促腎上腺皮質激素","中文詳解：由腦垂腺前葉分泌，刺激腎上腺皮質分泌糖皮質激素。English: A pituitary hormone that stimulates the adrenal cortex."],
+["Cortisol","皮質醇","中文詳解：腎上腺皮質分泌的糖皮質激素，參與壓力反應、血糖調節及免疫調控。English: A glucocorticoid involved in stress responses, metabolism, and immune regulation."],
+["Epinephrine","腎上腺素","中文詳解：腎上腺髓質分泌的兒茶酚胺，提高心率與能量動員，參與急性壓力反應。English: A catecholamine that supports rapid sympathetic fight-or-flight responses."],
+["Thyroxine (T4)","甲狀腺素","中文詳解：甲狀腺分泌的主要含碘激素之一，可在周邊組織轉為活性較高的 T3。English: A major thyroid hormone that can be converted to the more active T3."],
+["Triiodothyronine (T3)","三碘甲狀腺素","中文詳解：甲狀腺激素中生物活性較高者，影響基礎代謝、發育與多種器官功能。English: The biologically more active thyroid hormone that regulates metabolism and development."],
+["Parathyroid hormone (PTH)","副甲狀腺素","中文詳解：血鈣降低時增加分泌，促進骨鈣動員、腎臟鈣再吸收及活化維生素 D。English: A hormone that raises blood calcium through actions on bone, kidney, and vitamin D metabolism."],
+["Insulin receptor","胰島素受器","中文詳解：具有酪胺酸激酶活性的膜受器，與胰島素結合後啟動細胞內訊息傳遞。English: A receptor tyrosine kinase activated by insulin binding."],
+["Glucagon","升糖素","中文詳解：胰臟 α 細胞分泌，促進肝醣分解與糖質新生，提高血糖。English: A pancreatic hormone that raises blood glucose by stimulating hepatic glucose production."],
+["Leptin","瘦素","中文詳解：主要由脂肪細胞分泌，向下視丘傳遞能量儲存訊息並參與食慾調節。English: An adipose-derived hormone that signals energy stores to the hypothalamus."],
+["Melatonin","褪黑激素","中文詳解：松果體在黑暗時分泌增加，參與晝夜節律與睡眠時間調控。English: A pineal hormone that helps regulate circadian timing."],
+["Circadian rhythm","晝夜節律","中文詳解：接近 24 小時的內在生理週期，可受光照等環境線索校時。English: An approximately 24-hour endogenous biological rhythm."],
+["Second messenger","第二訊息分子","中文詳解：受器活化後在細胞內傳遞訊號的小分子或離子，例如 cAMP、Ca²⁺與 IP3。English: An intracellular signaling molecule that relays signals from activated receptors."]
+],
+"免疫系統":[
+["Antigen-presenting cell (APC)","抗原呈現細胞","中文詳解：攝取並處理抗原，再以 MHC 分子呈現胜肽給 T 細胞，例如樹突細胞、巨噬細胞與 B 細胞。English: A cell that processes antigen and displays peptide fragments on MHC molecules."],
+["Major histocompatibility complex (MHC)","主要組織相容性複合體","中文詳解：細胞表面呈現抗原胜肽的分子；MHC I 多呈現細胞內來源抗原，MHC II 多呈現胞外攝取抗原。English: Molecules that display peptide antigens for T-cell recognition."],
+["MHC class I","第一類 MHC","中文詳解：多數有核細胞表現，呈現細胞內來源胜肽給 CD8⁺細胞毒性 T 細胞。English: MHC molecules that present intracellular peptides to CD8 T cells."],
+["MHC class II","第二類 MHC","中文詳解：主要由專業抗原呈現細胞表現，呈現胞外攝取抗原給 CD4⁺輔助型 T 細胞。English: MHC molecules that present extracellularly derived peptides to CD4 T cells."],
+["Clonal selection","克隆選擇","中文詳解：抗原選擇能特異辨識它的淋巴球，使其活化並增殖形成克隆。English: Antigen-driven activation and expansion of lymphocytes with matching receptors."],
+["Clonal expansion","克隆增殖","中文詳解：活化的 B 或 T 細胞快速分裂，產生大量具有相同抗原專一性的細胞。English: Proliferation of activated lymphocytes into many antigen-specific cells."],
+["Plasma cell","漿細胞","中文詳解：由活化 B 細胞分化而來，專門大量分泌抗體。English: A differentiated B cell specialized for antibody secretion."],
+["Memory B cell","記憶 B 細胞","中文詳解：初次免疫反應後保留的 B 細胞，遇到相同抗原可快速產生次級反應。English: A long-lived B cell that supports a faster response upon re-exposure to antigen."],
+["Cytotoxic T cell","細胞毒性 T 細胞","中文詳解：通常為 CD8⁺ T 細胞，可辨識 MHC I 上的抗原並誘導受感染或異常細胞死亡。English: A T cell that kills target cells displaying specific peptides on MHC class I."],
+["Helper T cell","輔助型 T 細胞","中文詳解：通常為 CD4⁺ T 細胞，透過細胞激素協調 B 細胞、巨噬細胞及其他免疫細胞。English: A CD4 T cell that coordinates immune responses through cytokine signaling."],
+["Regulatory T cell","調節型 T 細胞","中文詳解：抑制過度免疫反應並維持免疫耐受，降低對自身組織的攻擊。English: A T-cell subset that suppresses excessive immune responses and supports tolerance."],
+["Complement system","補體系統","中文詳解：血漿蛋白級聯反應，可促進調理作用、發炎及膜攻擊複合體形成。English: A cascade of plasma proteins that enhances inflammation, opsonization, and pathogen lysis."],
+["Opsonization","調理作用","中文詳解：抗體或補體包覆病原體，使吞噬細胞更容易辨識並吞噬。English: Coating of pathogens to enhance recognition and phagocytosis."],
+["Clonal deletion","克隆刪除","中文詳解：發育中的淋巴球若強烈辨識自身抗原，可能被誘導凋亡以建立中樞耐受。English: Elimination of self-reactive lymphocytes during immune development."],
+["Immunological memory","免疫記憶","中文詳解：初次免疫後保留記憶細胞，使再次遇到相同抗原時反應更快且通常更強。English: The capacity of the adaptive immune system to respond more rapidly after prior exposure."]
+],
+"生殖與發育":[
+["Gonad","性腺","中文詳解：產生配子並分泌性類固醇激素的器官，脊椎動物主要為睪丸與卵巢。English: An organ that produces gametes and sex hormones."],
+["Spermatogenesis","精子生成","中文詳解：精原細胞經有絲分裂、減數分裂及分化形成精子的過程。English: The process by which spermatogonia develop into mature sperm cells."],
+["Oogenesis","卵子生成","中文詳解：卵原細胞經生長與減數分裂形成卵細胞，細胞質分配不均，通常只形成一個大型功能性卵。English: The process of egg development involving unequal cytoplasmic division."],
+["Sertoli cell","塞托利氏細胞","中文詳解：位於曲細精管內，支持生殖細胞發育、形成血睪屏障並分泌抑制素。English: A testicular support cell that nurtures developing sperm and forms the blood-testis barrier."],
+["Leydig cell","萊迪希氏細胞","中文詳解：位於睪丸間質，受 LH 刺激分泌睪固酮。English: An interstitial testicular cell that produces testosterone in response to LH."],
+["Corpus luteum","黃體","中文詳解：排卵後由濾泡殘餘形成，主要分泌黃體素以維持子宮內膜。English: The post-ovulatory follicular structure that secretes progesterone."],
+["Blastocyst","囊胚","中文詳解：哺乳類早期胚胎階段，含內細胞團、滋養層及囊胚腔，之後進行著床。English: An early mammalian embryo containing an inner cell mass, trophoblast, and blastocoel."],
+["Gastrulation","原腸胚形成","中文詳解：胚胎細胞大規模移動與重排，形成外胚層、中胚層及內胚層。English: The developmental process that establishes the three primary germ layers."],
+["Neurulation","神經胚形成","中文詳解：脊椎動物外胚層形成神經板並閉合成神經管，後續發育為中樞神經系統。English: Formation of the neural tube from the embryonic neural plate."],
+["Organogenesis","器官形成","中文詳解：胚層細胞分化與形態發生，逐步形成各種器官及器官系統。English: The developmental process through which organs form from embryonic tissues."],
+["Induction","胚胎誘導","中文詳解：一群細胞釋放訊號影響鄰近細胞命運，促使其分化成特定組織。English: Signaling by one embryonic tissue that influences the developmental fate of another."],
+["Morphogen","形態素","中文詳解：以濃度梯度方式作用，使細胞依接收到的濃度不同而採取不同發育命運的訊號分子。English: A signaling molecule that specifies cell fates in a concentration-dependent manner."],
+["Apoptosis","細胞凋亡","中文詳解：受基因調控的程序性細胞死亡，參與胚胎塑形、組織更新及異常細胞清除。English: Programmed cell death that shapes tissues and removes unwanted cells."],
+["Placenta","胎盤","中文詳解：母體與胚胎／胎兒間進行氣體、養分、廢物交換及激素分泌的暫時性器官。English: A temporary organ that mediates exchange and endocrine signaling between mother and fetus."],
+["Amniotic fluid","羊水","中文詳解：包圍胚胎／胎兒的液體，可緩衝外力、維持環境並提供活動空間。English: Fluid surrounding the embryo or fetus that cushions and supports development."]
+],
+"植物學":[
+["Apical meristem","頂端分生組織","中文詳解：位於根與莖頂端，細胞持續分裂並造成植物初級生長與器官形成。English: A meristem at root and shoot tips responsible for primary growth."],
+["Lateral meristem","側生分生組織","中文詳解：包括維管形成層與木栓形成層，促進莖與根加粗的次級生長。English: Meristems such as vascular and cork cambia that produce secondary growth."],
+["Vascular cambium","維管形成層","中文詳解：側生分生組織，向內形成次生木質部、向外形成次生韌皮部。English: A lateral meristem that produces secondary xylem inward and secondary phloem outward."],
+["Cork cambium","木栓形成層","中文詳解：產生木栓細胞形成周皮，取代老化器官表皮的保護功能。English: A lateral meristem that produces cork cells as part of the periderm."],
+["Periderm","周皮","中文詳解：木栓形成層、木栓及栓內層構成的次級保護組織，取代表皮。English: The secondary protective tissue consisting of cork cambium, cork, and phelloderm."],
+["Endodermis","內皮層","中文詳解：根皮層最內側一層細胞，具有凱氏帶，可控制水與溶質進入中柱。English: The innermost cortical layer that regulates entry into the vascular cylinder."],
+["Casparian strip","凱氏帶","中文詳解：內皮層細胞壁上的木質素與栓質沉積帶，阻止水沿細胞壁自由通過並迫使選擇性跨膜。English: A lignin- and suberin-rich band that blocks apoplastic flow through the endodermis."],
+["Pericycle","周鞘","中文詳解：位於內皮層內側的中柱外圍細胞層，可形成側根，也參與部分次級生長。English: The cell layer just inside the endodermis that gives rise to lateral roots."],
+["Stele","中柱","中文詳解：根或莖中央的維管組織及相關組織區域，包含木質部、韌皮部與周鞘等。English: The central vascular cylinder of a root or stem."],
+["Sieve-tube element","篩管分子","中文詳解：被子植物韌皮部主要運輸細胞，成熟時缺乏細胞核，端壁形成篩板。English: A living phloem cell specialized for translocation of sugars and other solutes."],
+["Companion cell","伴細胞","中文詳解：與篩管分子緊密連接，提供代謝支持並參與韌皮部裝載與卸載。English: A nucleated phloem cell that supports sieve-tube elements metabolically."],
+["Tracheid","管胞","中文詳解：木質部細長死細胞，具有木質化次生壁，經紋孔進行水分傳導與支持。English: A water-conducting xylem cell with lignified walls and pits."],
+["Vessel element","導管分子","中文詳解：被子植物木質部常見的短而寬細胞，端壁穿孔後連成導管。English: A xylem cell whose perforated end walls join to form vessels."],
+["Transpiration pull","蒸散拉力","中文詳解：葉片水分蒸散造成水勢下降，透過水分子凝聚力拉動木質部水柱向上。English: The tension generated by transpiration that pulls water upward through xylem."],
+["Pressure-flow hypothesis","壓力流假說","中文詳解：韌皮部源端裝載糖造成滲透吸水與膨壓上升，推動汁液流向庫端。English: A model in which pressure differences drive phloem sap from sources to sinks."],
+["Photoperiodism","光週期現象","中文詳解：植物依感受的日長或夜長調節開花等發育反應，常由葉片的光敏素與隱花色素系統參與。English: Plant responses to the relative lengths of day and night."]
+],
+"演化與分類":[
+["Natural selection","天擇","中文詳解：可遺傳性狀造成繁殖成功差異，使相關等位基因在族群中的頻率隨世代改變。English: Differential reproductive success associated with heritable variation."],
+["Genetic drift","遺傳漂變","中文詳解：等位基因頻率因隨機抽樣而改變，在小族群中特別明顯。English: Random changes in allele frequencies due to sampling effects."],
+["Founder effect","創始者效應","中文詳解：少數個體建立新族群時，只攜帶原族群部分遺傳變異，造成頻率偏移。English: Genetic drift caused when a new population is founded by a small number of individuals."],
+["Bottleneck effect","瓶頸效應","中文詳解：族群數量突然大幅下降後，倖存者的基因組成不一定代表原族群，造成遺傳多樣性降低。English: Loss of genetic variation after a population is drastically reduced."],
+["Gene flow","基因流","中文詳解：個體遷移並繁殖，使等位基因在不同族群間移動，通常降低族群間差異。English: Movement of alleles between populations through migration and reproduction."],
+["Mutation pressure","突變壓力","中文詳解：新突變不斷產生，使族群中出現新的等位基因，是遺傳變異的根本來源之一。English: Changes in allele frequencies caused by recurrent mutation."],
+["Hardy-Weinberg equilibrium","哈溫平衡","中文詳解：在大族群、隨機交配、無突變、無遷移且無天擇等條件下，等位基因與基因型頻率維持穩定。English: A population-genetic model in which allele and genotype frequencies remain constant under specified assumptions."],
+["Adaptive radiation","適應輻射","中文詳解：共同祖先的譜系快速分化，適應不同生態棲位並形成多種物種。English: Rapid diversification of a lineage into species adapted to different ecological niches."],
+["Convergent evolution","趨同演化","中文詳解：親緣較遠的生物因相似選汰壓力獨立演化出相似特徵。English: Independent evolution of similar traits in distantly related lineages."],
+["Divergent evolution","分歧演化","中文詳解：共同祖先的族群因環境或選汰壓力不同，逐漸形成不同特徵。English: Evolutionary divergence of related lineages from a common ancestor."],
+["Homologous structure","同源構造","中文詳解：源自共同祖先的構造，即使現今功能不同仍可具有相似基本結構。English: Structures inherited from a common ancestor, potentially with different functions."],
+["Analogous structure","同功構造","中文詳解：功能相似但演化來源不同的構造，通常由趨同演化形成。English: Structures with similar functions that evolved independently."],
+["Vestigial structure","痕跡器官","中文詳解：祖先具有重要功能、現今功能減弱或改變的構造，仍可能保留其他用途。English: A reduced or modified structure inherited from ancestors."],
+["Speciation","物種形成","中文詳解：族群間基因交流減少並逐漸累積差異，最終形成生殖隔離或不同物種。English: The evolutionary process by which populations become distinct species."],
+["Reproductive isolation","生殖隔離","中文詳解：阻止不同族群成功交配或產生可育後代的機制，可分合子前與合子後隔離。English: Barriers that prevent gene flow through successful reproduction."],
+["Phylogenetic tree","親緣演化樹","中文詳解：以分支表示物種或基因譜系的共同祖先關係，分支點代表推定的共同祖先。English: A branching diagram representing hypothesized evolutionary relationships."]
+],
+"生態學":[
+["Niche","生態棲位","中文詳解：物種利用資源、環境需求及在群集中的功能角色，不等同於單純生活地點。English: The ecological role and resource-use pattern of a species."],
+["Fundamental niche","基礎棲位","中文詳解：在沒有生物交互作用限制下，物種理論上可利用的環境與資源範圍。English: The full range of conditions and resources a species could use without biotic constraints."],
+["Realized niche","實現棲位","中文詳解：受到競爭、捕食、寄生等生物交互作用限制後，物種實際利用的棲位。English: The portion of the fundamental niche actually occupied under biotic interactions."],
+["Carrying capacity","環境容納量","中文詳解：在特定環境條件與資源限制下，環境可長期支持的族群規模。English: The population size an environment can sustain over time."],
+["Density-dependent factor","密度依賴因子","中文詳解：影響強度會隨族群密度改變的因素，例如競爭、疾病與寄生。English: A factor whose effect changes with population density."],
+["Density-independent factor","密度非依賴因子","中文詳解：影響不直接取決於族群密度的因素，例如極端氣候或自然災害。English: A factor that affects populations regardless of their density."],
+["Ecological succession","生態演替","中文詳解：群集組成隨時間改變的過程，可分為初級演替與次級演替。English: The directional change in community composition over time."],
+["Primary succession","初級演替","中文詳解：在缺乏土壤的新生基質上開始的演替，例如新形成的火山岩地表。English: Succession beginning on a surface without preexisting soil."],
+["Secondary succession","次級演替","中文詳解：原有群集受干擾後，在土壤仍存在的地點重新建立群集。English: Community recovery after disturbance where soil remains."],
+["Keystone species","關鍵種","中文詳解：相對於其數量或生物量，對群集結構有不成比例重大影響的物種。English: A species with a disproportionately large effect on community structure."],
+["Trophic cascade","營養階層連鎖效應","中文詳解：高營養階層變化透過食物網向下影響多個營養階層與生態過程。English: Indirect effects across multiple trophic levels caused by changes at one level."],
+["Biomagnification","生物放大作用","中文詳解：難分解且易累積的污染物沿食物鏈向高營養階層濃度增加。English: Increasing concentration of persistent substances at higher trophic levels."],
+["Bioaccumulation","生物累積","中文詳解：物質由環境或食物進入個體的速率高於排除速率，使體內濃度隨時間增加。English: Buildup of a substance in an organism when uptake exceeds elimination."],
+["Net primary productivity (NPP)","淨初級生產力","中文詳解：生產者固定的總能量扣除自身呼吸消耗後，供生長與其他營養階層利用的能量。English: Gross primary production minus producer respiration."],
+["Gross primary productivity (GPP)","總初級生產力","中文詳解：生產者單位時間固定有機碳或能量的總量，尚未扣除自身呼吸。English: The total rate at which producers capture energy or fix carbon."],
+["Ecological footprint","生態足跡","中文詳解：估算人類消費所需生產土地與吸收廢棄物能力的指標，常用全球公頃表示。English: An estimate of biologically productive area required to support resource use and waste absorption."]
+],
+"實驗與科學探究":[
+["Null hypothesis","虛無假設","中文詳解：假設處理組與對照組之間沒有指定差異或關聯，統計檢定通常評估資料是否足以拒絕它。English: A hypothesis stating that no specified effect or association exists."],
+["Alternative hypothesis","對立假設","中文詳解：與虛無假設相對，主張存在差異或關聯，可設定單尾或雙尾。English: A hypothesis that an effect or association exists."],
+["Independent variable","自變因","中文詳解：研究者主動操縱或分組比較的變數，用來檢驗其對結果的影響。English: The variable manipulated or categorized by the researcher."],
+["Dependent variable","應變因","中文詳解：研究中測量的結果變數，用以評估自變因可能造成的影響。English: The measured outcome used to assess an effect."],
+["Controlled variable","控制變因","中文詳解：實驗中刻意維持相同的條件，避免成為混淆因素。English: A factor kept constant to reduce alternative explanations."],
+["Confounding variable","混淆變因","中文詳解：同時與自變因及應變因相關，可能造成錯誤因果解釋的第三變數。English: A variable associated with both the predictor and outcome that can distort inference."],
+["Random assignment","隨機分派","中文詳解：將實驗單位隨機分配至不同處理組，降低已知與未知因素造成的系統性差異。English: Assignment of experimental units to groups by chance."],
+["Random sampling","隨機抽樣","中文詳解：從目標母群體以隨機方式選取樣本，提高樣本代表性並降低選樣偏差。English: Selection of sample members through a random process."],
+["Replication","重複實驗","中文詳解：增加獨立實驗單位或重複試驗，以估計變異並提高結果可靠性。English: Repeating measurements or experiments to assess variability and reliability."],
+["Technical replicate","技術重複","中文詳解：對同一樣本重複測量，主要評估儀器或操作測量誤差，不等同獨立生物樣本。English: Repeated measurements of the same sample to assess technical variability."],
+["Biological replicate","生物重複","中文詳解：使用不同個體或獨立生物樣本重複實驗，用以估計生物個體間變異。English: Independent biological samples used to estimate biological variability."],
+["Standard deviation","標準差","中文詳解：描述資料相對平均值的離散程度，數值越大代表資料分散程度通常越高。English: A measure of dispersion of observations around the mean."],
+["Standard error","標準誤","中文詳解：統計量抽樣分布的標準差；平均數標準誤常為樣本標準差除以樣本數平方根。English: The standard deviation of a statistic's sampling distribution."],
+["Confidence interval","信賴區間","中文詳解：依指定信賴水準與統計模型建立的參數合理範圍；不應解讀為固定參數有某機率落在已算出的區間。English: An interval estimate constructed by a procedure with a specified long-run coverage rate."],
+["P-value","P 值","中文詳解：在虛無假設及模型條件成立時，觀察到目前或更極端資料的機率；不是虛無假設為真的機率。English: The probability, under the null model, of data at least as extreme as observed."],
+["Effect size","效果量","中文詳解：量化差異或關聯的大小，補充顯著性檢定無法直接呈現的實際幅度。English: A quantitative measure of the magnitude of an effect or association."]
+]
+});
+
 initQuickTermLookup();if(current===11){
 const enzymeData={
 salivary:["MOUTH · SALIVARY GLANDS","唾液澱粉酶 Salivary amylase","開始澱粉的化學消化，切斷澱粉中的部分 α-1,4 糖苷鍵。","唾液腺分泌；口腔中作用，進入胃後逐漸受酸抑制。","澱粉（amylose、amylopectin 的 α-1,4 鍵）","麥芽糖、麥芽寡糖與含 α-1,6 分支的糊精；不是直接全部變成葡萄糖。","接近中性 pH 時較適合；胃內低 pH 會使其失活。"],

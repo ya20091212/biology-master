@@ -121,7 +121,7 @@ console.log('V8 editorial design layer and accessibility safeguards verified.');
 
 
 
-const chapterTitles = [...chapterBlock.matchAll(/\\{(?:title|"title")\\s*:\\s*"([^"]+)"/g)].map(match => match[1]);
+const chapterTitles = [...chapterBlock.matchAll(/\{(?:title|"title")\s*:\s*"([^"]+)"/g)].map(match => match[1]);
 assert.equal(chapterTitles.length, 25, 'Chapter title parser must detect all 25 units');
 assert.equal(chapterTitles[8], '植物的生殖、發育與世代交替', 'Unit 9 must be plant reproduction');
 assert.equal(chapterTitles[9], '基因表現調控與表觀遺傳', 'Unit 10 must be gene regulation');

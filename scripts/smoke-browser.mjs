@@ -183,14 +183,6 @@ try {
   if (!(await page.locator("#enzymeName").innerText()).includes("Trypsin")) {
     throw new Error("Digestive enzyme selector did not update the selected enzyme.");
   }
-  await page.locator('.digestive-route-tab[data-route="lipid"]').click();
-  if (!(await page.locator("#routeExplanation").innerText()).includes("乳糜微粒") ||
-      !(await page.locator("#routeFlow").innerText()).includes("Lacteal")) {
-    throw new Error("Lipid absorption route did not update its explanation and transport path.");
-  }
-  // Re-render Unit 12 to isolate the hormone and atlas controls from
-  // the route panel's innerHTML updates, then verify their own DOM exists.
-  await page.evaluate(() => renderChapter());
   const secretinTab = page.locator('#reader .digestive-hormone-tab[data-hormone="secretin"]');
   if (await secretinTab.count() !== 1) {
     throw new Error("Secretin control is missing from the rendered Unit 12 reader.");
@@ -199,6 +191,11 @@ try {
   if (!(await page.locator("#hormoneName").innerText()).includes("Secretin") ||
       !(await page.locator("#hormoneAction").innerText()).includes("HCO₃")) {
     throw new Error("Secretin hormone interaction did not update its physiology details.");
+  }
+  await page.locator('.digestive-route-tab[data-route="lipid"]').click();
+  if (!(await page.locator("#routeExplanation").innerText()).includes("乳糜微粒") ||
+      !(await page.locator("#routeFlow").innerText()).includes("Lacteal")) {
+    throw new Error("Lipid absorption route did not update its explanation and transport path.");
   }
   await page.locator("#reader .atlas-tab").nth(2).click();
   if (!(await page.locator("#atlasTitle").innerText()).includes("Ileum")) {

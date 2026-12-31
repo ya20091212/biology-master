@@ -115,16 +115,23 @@ try {
   const unitTwelveHref = await unitTwelveLink.getAttribute("href");
   if (unitTwelveHref !== "?unit=12#course") throw new Error("Unit 12 course link target is incorrect: " + unitTwelveHref);
   await unitTwelveLink.focus();
+  const courseNavigation = page.waitForNavigation({ waitUntil: "domcontentloaded" });
   await page.keyboard.press("Enter");
+  const courseResponse = await courseNavigation;
   await page.waitForLoadState("networkidle");
   await page.waitForTimeout(250);
   const panelState = await page.evaluate(() => ({
     url: location.href,
+    title: document.title,
+    readyState: document.readyState,
+    bodyText: document.body?.innerText?.slice(0,300) || "",
+    scriptCount: document.scripts.length,
     courseActive: document.querySelector("#course")?.classList.contains("bm-panel-active"),
     homeActive: document.querySelector("#bm-home-menu")?.classList.contains("bm-panel-active"),
     panelIds: [...document.querySelectorAll(".bm-app-panel")].map(el => ({id:el.id,active:el.classList.contains("bm-panel-active")})),
     panelBoot: window.__bmPanelBoot || null
   }));
+  panelState.httpStatus = courseResponse?.status() ?? null;
   if (!panelState.courseActive) throw new Error("Direct course route did not activate the course panel: " + JSON.stringify(panelState) + "; pageErrors=" + pageErrors.join(" | "));
   const directCourse = await page.evaluate(() => ({
     url: location.href,

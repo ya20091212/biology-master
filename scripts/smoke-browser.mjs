@@ -59,7 +59,7 @@ try {
   await page.locator("#bmStudyNoteFiles").setInputFiles({
     name: "biology-notes.txt",
     mimeType: "text/plain",
-    buffer: Buffer.from("細胞膜與物質運輸\\n細胞膜具有選擇性通透性。", "utf8")
+    buffer: Buffer.from("細胞膜與物質運輸\n細胞膜具有選擇性通透性。", "utf8")
   });
   await page.locator("#bmStudyImportNotes").click();
   await page.waitForFunction(() => document.querySelector("#bmStudyStatus")?.textContent.includes("已匯入 1 份筆記"));
@@ -70,7 +70,7 @@ try {
     throw new Error("Study Desk did not convert imported text into an editable note.");
   }
   await page.locator("#bmStudyQuestion").fill("細胞膜具有何種通透特性？");
-  await page.locator("#bmStudyChoices").fill("A. 完全通透\\nB. 選擇性通透");
+  await page.locator("#bmStudyChoices").fill("A. 完全通透\nB. 選擇性通透");
   await page.locator("#bmStudyAnswer").selectOption("1");
   await page.locator("#bmStudyAddQuestion").click();
   const savedQuestionCount = await page.evaluate(() =>

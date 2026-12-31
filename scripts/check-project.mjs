@@ -105,7 +105,18 @@ const learningCenterEnd = html.indexOf('</script>', learningCenterStart);
 assert.ok(learningCenterEnd > learningCenterStart, 'Learning-center script terminator was not found');
 const learningCenterScript = html.slice(learningCenterStart, learningCenterEnd);
 const unitMapSource = learningCenterScript.match(/const unitMap=[^;]+;/)?.[0];
-const migrateSource = learningCenterScript.match(/const migrateIndexed=source=>\{[\s\S]*?\};/)?.[0];
+const extractArrowBlock = (source, declaration) => {
+  const start = source.indexOf(declaration);
+  const open = source.indexOf('{', start);
+  if (start < 0 || open < 0) return null;
+  let depth = 0;
+  for (let i = open; i < source.length; i++) {
+    if (source[i] === '{') depth++;
+    else if (source[i] === '}' && --depth === 0) return source.slice(start, i + 1) + ';';
+  }
+  return null;
+};
+const migrateSource = extractArrowBlock(learningCenterScript, 'const migrateIndexed=source=>');
 const remapSource = learningCenterScript.match(/const remapUnitIndexes=source=>Object\.fromEntries\([\s\S]*?\}\)\);/)?.[0];
 assert.ok(unitMapSource && migrateSource && remapSource, 'Learning-center unit migration functions must be present');
 const migrationSandbox = {};

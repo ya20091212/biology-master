@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Biology Master 國中生物超修：以互動模型銜接高中生物，從細胞、DNA 到跨膜運輸建立科學理解。">
+<meta name="theme-color" content="#f4f2eb">
+<title>Junior Advanced Biology｜Biology Master</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;600;700;800&family=Noto+Serif+TC:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f4f2eb;--surface:#fbfaf6;--ink:#202a24;--muted:#68746b;--green:#294536;--leaf:#829477;--line:#deded4;--soft:#e9ede5;--gold:#e9e1cd;--shadow:0 12px 34px #29372a0b}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:var(--paper);color:var(--ink);font-family:"DM Sans","Noto Sans TC",sans-serif;line-height:1.8}
+a{color:inherit;text-decoration:none}button,input{font:inherit}button{cursor:pointer}
+.nav{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:13px clamp(18px,5vw,76px);background:#f7f5efed;backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.brand{font-size:12px;letter-spacing:.13em;font-weight:800;color:var(--green)}.brand span{display:inline-grid;place-items:center;width:30px;height:30px;margin-right:8px;border:1px solid var(--line);border-radius:8px;background:var(--soft)}
+.navlinks{display:flex;gap:clamp(12px,2vw,24px);font-size:12px;color:var(--muted)}.navlinks a:hover{color:var(--green)}
+.hero{padding:clamp(54px,8vw,100px) clamp(22px,9vw,130px) 62px;background:radial-gradient(ellipse at 82% 16%,#e4e8dc,transparent 38%),linear-gradient(110deg,#f4f2eb,#f8f7f2)}
+.eyebrow{font-size:10px;letter-spacing:.22em;font-weight:800;color:#78866e}.hero h1{max-width:850px;margin:15px 0;font-family:"Noto Serif TC",serif;font-size:clamp(36px,6vw,66px);line-height:1.3;font-weight:600;letter-spacing:-1.5px}.hero h1 em{font-style:normal;color:#718267}.hero p{max-width:700px;color:var(--muted);font-size:15px}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:24px}.pill{padding:6px 11px;border:1px solid #d6ddcf;border-radius:99px;background:#fbfaf6;color:#52634f;font-size:11px}
+.section{padding:clamp(38px,5vw,68px) clamp(18px,7vw,100px)}.section-head{max-width:900px;margin-bottom:24px}.section-head h2{margin:5px 0;font-family:"Noto Serif TC",serif;font-size:clamp(25px,3vw,34px);font-weight:600}.section-head p{margin:0;color:var(--muted);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.card{padding:20px;border:1px solid var(--line);border-radius:12px;background:var(--surface);box-shadow:var(--shadow)}.card .num{font-size:10px;letter-spacing:.15em;color:var(--leaf);font-weight:800}.card h3{margin:5px 0;color:var(--green);font-size:17px}.card p{font-size:12px;color:var(--muted);margin:6px 0}.card .level{display:inline-block;margin-top:9px;padding:3px 8px;border-radius:4px;background:var(--soft);color:#52634f;font-size:10px;font-weight:700}
+.lab{border:1px solid var(--line);border-radius:14px;background:var(--surface);box-shadow:var(--shadow);padding:clamp(17px,3vw,28px)}
+.lab h3{margin:0 0 5px;color:var(--green);font-size:19px}.lab-intro{margin:0 0 18px;color:var(--muted);font-size:13px}
+.base-pairs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:16px 0}.base{padding:15px 8px;border:1px solid var(--line);border-radius:9px;background:#f7f7f1;text-align:center}.base strong{display:block;font-size:25px;color:var(--green)}.base small{font-size:10px;color:var(--muted)}
+.pair-controls{display:flex;gap:8px;flex-wrap:wrap}.pair-controls button,.action{padding:10px 14px;border:1px solid #cbd5c6;border-radius:7px;background:#edf1e9;color:#35513b;font-size:12px;font-weight:700}.pair-controls button:hover,.action:hover{background:#dfe8da}
+.feedback{min-height:46px;margin-top:12px;padding:11px 13px;border-radius:8px;background:#f0f2eb;color:#52634f;font-size:13px}.feedback.good{background:#e8f1e5;color:#315b3d}.feedback.warn{background:#f8f0df;color:#795f2c}
+.cell-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:16px;align-items:center}.cell-map{min-height:300px;display:grid;place-items:center;padding:15px;border:1px solid var(--line);border-radius:12px;background:radial-gradient(circle,#f5f5ed,#ecefe7)}
+.cell-svg{width:min(100%,420px);height:auto}.organelle{cursor:pointer;outline:none}.organelle:focus .hit,.organelle:hover .hit{stroke:#294536;stroke-width:4}
+.organelle-info{min-height:220px;padding:20px;border:1px solid var(--line);border-radius:12px;background:#fffefa}.organelle-info h4{margin:4px 0;color:var(--green);font-size:21px}.organelle-info p{font-size:13px;color:var(--muted)}.organelle-info .term{font-size:11px;color:#78866e;font-weight:800;letter-spacing:.12em}
+.lab-controls{display:grid;grid-template-columns:1fr 1fr;gap:18px}.control label{display:flex;justify-content:space-between;gap:10px;font-size:12px;font-weight:700;color:#52634f}.control input{width:100%;accent-color:#6f8968;margin:12px 0}
+.particle-stage{position:relative;display:grid;grid-template-columns:1fr 12px 1fr;gap:4px;min-height:190px;margin-top:20px;padding:10px;border:1px solid var(--line);border-radius:10px;background:#f7f7f1;overflow:hidden}.compartment{position:relative;overflow:hidden;border-radius:6px;background:#e9eee5}.membrane{align-self:stretch;background:repeating-linear-gradient(to bottom,#829477 0 4px,transparent 4px 9px);border-radius:5px}
+.particle{position:absolute;width:8px;height:8px;border-radius:50%;background:#668b65;box-shadow:0 0 0 3px #668b6522}.particle.right{background:#c19b57;box-shadow:0 0 0 3px #c19b5722}
+.lab-caption{font-size:11px;color:var(--muted);margin-top:9px}
+.check-row{display:flex;gap:9px;align-items:flex-start;margin:10px 0;font-size:13px}.check-row input{margin-top:6px;accent-color:var(--green)}
+footer{padding:25px clamp(18px,7vw,100px);border-top:1px solid var(--line);color:#7a857b;font-size:11px}
+:focus-visible{outline:3px solid #547d57;outline-offset:3px}
+@media(max-width:760px){.grid{grid-template-columns:1fr 1fr}.cell-grid{grid-template-columns:1fr}.navlinks{gap:10px;font-size:10px}.hero{padding-inline:22px}}
+@media(max-width:520px){.grid{grid-template-columns:1fr}.nav{padding-inline:12px}.navlinks a:nth-child(2){display:none}.base-pairs{grid-template-columns:repeat(2,1fr)}.lab-controls{grid-template-columns:1fr}.hero h1{font-size:39px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="主要導覽"><a class="brand" href="index.html"><span>BM</span>BIOLOGY MASTER</a><div class="navlinks"><a href="#pathway">學習路徑</a><a href="#dna">DNA 配對</a><a href="#cell">細胞探索</a><a href="#transport">跨膜運輸</a><a href="index.html">返回高中主站 ↗</a></div></nav>
+<header class="hero">
+<div class="eyebrow">JUNIOR ADVANCED BIOLOGY · FOUNDATION TO HIGH SCHOOL</div>
+<h1>從好奇開始，<br><em>提早看見生命的規律。</em></h1>
+<p>這是一條為國中生設計的高中生物銜接路徑。先建立直覺，再理解模型，最後用實驗與證據檢驗想法。不需要先背大量專有名詞，也能逐步走進真正的生物學。</p>
+<div class="pills"><span class="pill">國中自然延伸</span><span class="pill">高中生物先修</span><span class="pill">互動模型</span><span class="pill">無需 AI 即可使用</span></div>
+</header>
+<main>
+<section class="section" id="pathway">
+<div class="section-head"><div class="eyebrow">LEARNING PATHWAY</div><h2>三階段銜接路徑</h2><p>每個階段都包含可觀察的學習目標；先理解現象，再逐步引入高中生物的正式概念。</p></div>
+<div class="grid">
+<article class="card"><div class="num">01 · OBSERVE</div><h3>觀察生命現象</h3><p>細胞為什麼是生命的基本單位？植物如何製造養分？生物如何維持內在環境？從熟悉的現象提出可研究的問題。</p><span class="level">國中延伸</span></article>
+<article class="card"><div class="num">02 · MODEL</div><h3>建立生物模型</h3><p>認識細胞構造、DNA、遺傳訊息與物質運輸。學會用模型解釋看不見的微觀過程，並理解模型的限制。</p><span class="level">高中先修</span></article>
+<article class="card"><div class="num">03 · EXPLAIN</div><h3>用證據解釋</h3><p>讀懂實驗變因、觀察數據與圖表，分辨相關與因果，並以證據支持結論，為高中素養題與科學探究打底。</p><span class="level">進階挑戰</span></article>
+</div>
+</section>
+<section class="section" id="dna">
+<div class="section-head"><div class="eyebrow">INTERACTIVE MODEL 01</div><h2>DNA 鹼基互補配對</h2><p>DNA 的兩股鏈以互補方式配對。選擇一個鹼基，觀察它的配對夥伴，並思考這種規則如何幫助遺傳訊息複製。</p></div>
+<div class="lab">
+<h3>試著完成互補配對</h3><p class="lab-intro">DNA 中 A 與 T 配對，G 與 C 配對。這是 DNA 結構的重要規則，不是隨機排列。</p>
+<div class="base-pairs" aria-label="DNA 配對示意"><div class="base"><strong id="baseA">A</strong><small>腺嘌呤 Adenine</small></div><div class="base"><strong>↔</strong><small>互補配對</small></div><div class="base"><strong id="baseB">T</strong><small id="baseName">胸腺嘧啶 Thymine</small></div><div class="base"><strong id="bond">2</strong><small>氫鍵數（示意）</small></div></div>
+<div class="pair-controls" role="group" aria-label="選擇 DNA 鹼基"><button type="button" data-base="A">選 A</button><button type="button" data-base="T">選 T</button><button type="button" data-base="G">選 G</button><button type="button" data-base="C">選 C</button></div>
+<div class="feedback" id="dnaFeedback" aria-live="polite">目前顯示 A–T 配對。試著切換成 G 或 C，觀察配對如何改變。</div>
+</div>
+</section>
+<section class="section" id="cell">
+<div class="section-head"><div class="eyebrow">INTERACTIVE MODEL 02</div><h2>探索真核細胞</h2><p>點選細胞中的構造，查看它的主要功能。這是簡化示意圖，實際細胞的形狀、比例與構造會因細胞種類而不同。</p></div>
+<div class="cell-grid">
+<div class="cell-map">
+<svg class="cell-svg" viewBox="0 0 440 320" role="img" aria-label="可點選的動物細胞構造示意圖">
+<ellipse cx="220" cy="160" rx="190" ry="132" fill="#e8eee3" stroke="#829477" stroke-width="5"/>
+<ellipse cx="220" cy="160" rx="178" ry="120" fill="#f5f5ed" stroke="#c5d0bf" stroke-width="2"/>
+<g class="organelle" tabindex="0" role="button" data-org="nucleus" aria-label="細胞核"><ellipse class="hit" cx="210" cy="154" rx="58" ry="48" fill="#d7e0d0" stroke="#78906f" stroke-width="2"/><circle cx="222" cy="155" r="17" fill="#9eaf91"/><text x="210" y="220" text-anchor="middle" font-size="12" fill="#405442">細胞核</text></g>
+<g class="organelle" tabindex="0" role="button" data-org="mito" aria-label="粒線體"><ellipse class="hit" cx="105" cy="105" rx="35" ry="17" transform="rotate(-25 105 105)" fill="#e8d9b7" stroke="#b99a5f" stroke-width="2"/><path d="M80 110q10-22 20-5t20-5" fill="none" stroke="#b99a5f" stroke-width="2"/><text x="105" y="80" text-anchor="middle" font-size="11" fill="#405442">粒線體</text></g>
+<g class="organelle" tabindex="0" role="button" data-org="ribosome" aria-label="核糖體"><circle class="hit" cx="315" cy="105" r="10" fill="#78906f"/><circle cx="340" cy="127" r="6" fill="#78906f"/><circle cx="300" cy="133" r="6" fill="#78906f"/><text x="325" y="82" text-anchor="middle" font-size="11" fill="#405442">核糖體</text></g>
+<g class="organelle" tabindex="0" role="button" data-org="membrane" aria-label="細胞膜"><path class="hit" d="M80 224q55 65 145 60t130-56" fill="none" stroke="#829477" stroke-width="8" stroke-linecap="round"/><text x="220" y="302" text-anchor="middle" font-size="11" fill="#405442">細胞膜</text></g>
+<g class="organelle" tabindex="0" role="button" data-org="er" aria-label="內質網"><path class="hit" d="M270 165q28-30 48 0t-2 34q-20 24-42 0t-4-34" fill="none" stroke="#b99a5f" stroke-width="5" stroke-linecap="round"/><text x="318" y="222" text-anchor="middle" font-size="11" fill="#405442">內質網</text></g>
+</svg>
+</div>
+<aside class="organelle-info" id="organelleInfo" aria-live="polite"><div class="term">CELL STRUCTURE</div><h4>選擇一個構造</h4><p>點選左側細胞圖中的細胞核、粒線體、核糖體、內質網或細胞膜，開始探索它們的功能。</p></aside>
+</div>
+</section>
+<section class="section" id="transport">
+<div class="section-head"><div class="eyebrow">VIRTUAL EXPERIMENT 01</div><h2>跨膜運輸：濃度差如何影響擴散？</h2><p>調整膜兩側的粒子數量，觀察粒子由高濃度區往低濃度區淨移動的趨勢。這是概念模型，不代表真實細胞膜的所有運輸機制。</p></div>
+<div class="lab">
+<h3>擴散概念模擬</h3><p class="lab-intro">設定左右兩側的初始粒子數，模型會顯示濃度差與淨移動方向。</p>
+<div class="lab-controls">
+<div class="control"><label for="leftCount">左側粒子數 <output id="leftOut">80</output></label><input id="leftCount" type="range" min="0" max="100" value="80"></div>
+<div class="control"><label for="rightCount">右側粒子數 <output id="rightOut">20</output></label><input id="rightCount" type="range" min="0" max="100" value="20"></div>
+</div>
+<div class="particle-stage" aria-label="左右兩側粒子數量示意"><div class="compartment" id="leftParticles"></div><div class="membrane" aria-hidden="true"></div><div class="compartment" id="rightParticles"></div></div>
+<div class="feedback" id="diffusionFeedback" aria-live="polite">左側濃度較高，粒子整體呈現由左向右的淨擴散趨勢。</div>
+<p class="lab-caption">模型假設兩側體積相同、粒子可自由通過膜；真實細胞膜具有選擇透性，部分物質需要通道蛋白或載體蛋白協助。</p>
+</div>
+</section>
+<section class="section">
+<div class="section-head"><div class="eyebrow">CHECK YOUR UNDERSTANDING</div><h2>快速理解檢核</h2><p>選擇答案後立即查看解析。重點是理解原因，而不是只記住選項。</p></div>
+<div class="lab">
+<h3>下列哪一項最能描述擴散？</h3>
+<div id="quizOptions">
+<label class="check-row"><input type="radio" name="diffQuiz" value="a">粒子只會由低濃度移向高濃度。</label>
+<label class="check-row"><input type="radio" name="diffQuiz" value="b">粒子因隨機運動而產生由高濃度往低濃度的淨移動。</label>
+<label class="check-row"><input type="radio" name="diffQuiz" value="c">所有物質都必須消耗 ATP 才能通過膜。</label>
+</div>
+<button class="action" id="checkQuiz" type="button">檢查答案</button><div class="feedback" id="quizFeedback" aria-live="polite">選擇一個答案，再檢查你的理解。</div>
+</div>
+</section>
+</main>
+<footer><strong>BIOLOGY MASTER · JUNIOR ADVANCED</strong><span>以概念理解、互動模型與證據推理銜接高中生物。</span></footer>
+<script>
+(()=>{
+ const pairs={A:{mate:"T",name:"胸腺嘧啶 Thymine",bond:2},T:{mate:"A",name:"腺嘌呤 Adenine",bond:2},G:{mate:"C",name:"胞嘧啶 Cytosine",bond:3},C:{mate:"G",name:"鳥糞嘌呤 Guanine",bond:3}};
+ const names={A:"腺嘌呤 Adenine",T:"胸腺嘧啶 Thymine",G:"鳥糞嘌呤 Guanine",C:"胞嘧啶 Cytosine"};
+ const dnaFeedback=document.getElementById("dnaFeedback");
+ document.querySelectorAll("[data-base]").forEach(button=>button.addEventListener("click",()=>{
+  const base=button.dataset.base,p=pairs[base];
+  document.getElementById("baseA").textContent=base;document.getElementById("baseB").textContent=p.mate;
+  document.getElementById("baseName").textContent=p.name;document.getElementById("bond").textContent=p.bond;
+  dnaFeedback.textContent=base+"（"+names[base]+"）會與 "+p.mate+"（"+names[p.mate]+"）互補配對，形成 "+p.bond+" 個氫鍵。";
+  dnaFeedback.className="feedback good";
+ }));
+ const organelles={
+  nucleus:["細胞核","保存大部分遺傳物質 DNA，並參與細胞活動的調控。可以把它想成細胞重要的資訊管理中心。","Nucleus"],
+  mito:["粒線體","是細胞進行有氧呼吸、製造大量 ATP 的重要場所。ATP 是細胞常用的能量貨幣。","Mitochondrion"],
+  ribosome:["核糖體","負責依照 mRNA 的訊息合成蛋白質。它可以游離在細胞質中，也可以附著於粗糙內質網。","Ribosome"],
+  membrane:["細胞膜","由磷脂雙層及多種蛋白質構成，具有選擇透性，協助細胞控制物質進出與接收訊息。","Cell membrane"],
+  er:["內質網","粗糙內質網參與蛋白質合成與加工；平滑內質網則參與脂質合成及部分物質代謝。","Endoplasmic reticulum"]
+ };
+ function showOrganelle(key){const item=organelles[key];if(!item)return;document.getElementById("organelleInfo").innerHTML='<div class="term">'+item[2]+'</div><h4>'+item[0]+'</h4><p>'+item[1]+'</p>';}
+ document.querySelectorAll("[data-org]").forEach(el=>{el.addEventListener("click",()=>showOrganelle(el.dataset.org));el.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();showOrganelle(el.dataset.org);}});});
+ const left=document.getElementById("leftCount"),right=document.getElementById("rightCount");
+ function drawParticles(host,count,side){host.innerHTML="";const total=Math.round(count/4);for(let i=0;i<total;i++){const dot=document.createElement("span");dot.className="particle"+(side==="right"?" right":"");dot.style.left=(5+((i*37+11)%89))+"%";dot.style.top=(5+((i*53+17)%88))+"%";host.append(dot);}}
+ function updateDiffusion(){const l=Number(left.value),r=Number(right.value);document.getElementById("leftOut").textContent=l;document.getElementById("rightOut").textContent=r;drawParticles(document.getElementById("leftParticles"),l,"left");drawParticles(document.getElementById("rightParticles"),r,"right");const f=document.getElementById("diffusionFeedback");if(l===r){f.textContent="兩側濃度相同，沒有淨擴散方向；粒子仍持續隨機運動。";f.className="feedback";}else{const side=l>r?"左側":"右側",direction=l>r?"左向右":"右向左";f.textContent=side+"濃度較高，粒子整體呈現由"+direction+"的淨擴散趨勢。";f.className="feedback good";}}
+ left.addEventListener("input",updateDiffusion);right.addEventListener("input",updateDiffusion);updateDiffusion();
+ document.getElementById("checkQuiz").addEventListener("click",()=>{const selected=document.querySelector('input[name="diffQuiz"]:checked');const f=document.getElementById("quizFeedback");if(!selected){f.textContent="請先選擇一個答案。";f.className="feedback warn";return;}if(selected.value==="b"){f.textContent="正確。粒子持續隨機運動；當存在濃度差時，整體會呈現由高濃度往低濃度的淨移動。";f.className="feedback good";}else{f.textContent="再想一想：擴散不需要粒子刻意朝某個方向移動，而是大量隨機運動累積後形成淨移動。";f.className="feedback warn";}});
+})();
+</script>
+</body></html>

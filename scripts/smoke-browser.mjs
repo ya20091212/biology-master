@@ -68,7 +68,8 @@ try {
   if (unitCount !== 25) throw new Error("Expected 25 course units but found " + unitCount);
 
   // High-school material stays visible first; optional advanced material is collapsed until requested.
-  await page.locator("#course").scrollIntoViewIfNeeded();
+  await page.locator('.bm-nav-links a[href="#course"]').click();
+  await page.waitForFunction(() => document.querySelector("#course")?.classList.contains("bm-panel-active"));
   await page.waitForSelector("#reader .bm-advanced-learning");
   const advancedPanel = page.locator("#reader .bm-advanced-learning").first();
   if (await advancedPanel.evaluate(el => el.open)) throw new Error("Advanced content must be collapsed by default so the high-school core remains primary.");
@@ -77,6 +78,10 @@ try {
   if (!(await advancedPanel.innerText()).includes("生物奧林匹亞")) throw new Error("Advanced extension panel is missing its Olympiad content label.");
 
   // Verify that every learning-center unit is a real course entry, not a decorative tile.
+  await page.locator(".bm-nav-home").click();
+  await page.waitForSelector("#bm-home-menu.bm-home-editorial.bm-panel-active");
+  await page.locator('#bm-home-menu a.bm-home-tile[href="#bm-learning-center"]').click();
+  await page.waitForFunction(() => document.querySelector("#bm-learning-center")?.classList.contains("bm-panel-active"));
   await page.locator("#bm-learning-center").scrollIntoViewIfNeeded();
   await page.waitForFunction(() => document.querySelectorAll("#bmLcUnits a.bm-lc-open-unit").length === 25);
   const learningEntries = await page.locator("#bmLcUnits a.bm-lc-open-unit").evaluateAll(links =>

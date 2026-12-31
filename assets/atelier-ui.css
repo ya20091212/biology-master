@@ -217,3 +217,61 @@ body.bm-dark #course .reader .video-study{background:#202d23;border-color:#3a4b3
  #course .reader .chapter-foot{flex-direction:column}
  #course .reader .chapter-foot .btn{width:100%}
 }
+
+
+/* Digestive unit — visible redesign; cache version 20261231-digestive-ui2 */
+#course .reader.digestive-reader{max-width:none;padding:clamp(18px,3vw,38px);background:#f8f7f0;border:1px solid #e2e1d6;box-shadow:0 18px 55px rgba(37,55,40,.07)}
+#course .reader.digestive-reader .reader-top{position:relative;align-items:center;padding:clamp(22px,3vw,36px);margin:-1px -1px 24px;background:linear-gradient(118deg,#213e30 0%,#365943 58%,#71866c 100%);border:0;color:#fff;overflow:hidden}
+#course .reader.digestive-reader .reader-top:after{content:"DIGESTIVE PHYSIOLOGY";position:absolute;right:20px;bottom:-13px;color:rgba(255,255,255,.09);font:800 clamp(28px,5vw,64px)/1 var(--sans);letter-spacing:.04em;white-space:nowrap;pointer-events:none}
+#course .reader.digestive-reader .reader-top .tag{color:#d4dfcb}
+#course .reader.digestive-reader .reader-top .tag:before{background:#d1bb83}
+#course .reader.digestive-reader .reader-top h2{color:#fff;font-size:clamp(29px,4vw,43px)}
+#course .reader.digestive-reader .reader-top .lead{color:#dbe5d6}
+#course .reader.digestive-reader .reader-top .chip{position:relative;z-index:1;background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.22);color:#fff}
+#course .reader.digestive-reader>.lead{max-width:none;padding:18px 22px;background:#eef1e8;border:1px solid #dfe5d8;border-left:3px solid #819776;color:#455b48;font-size:14px}
+#course .reader.digestive-reader .lesson-section{display:grid;grid-template-columns:minmax(0,1fr);margin:0 0 15px;padding:20px 22px 18px;border:1px solid #e5e5da;border-radius:10px;background:#fffefa;box-shadow:0 5px 18px rgba(37,55,40,.035);transition:transform .2s ease,box-shadow .2s ease}
+#course .reader.digestive-reader .lesson-section:hover{transform:translateY(-2px);box-shadow:0 12px 25px rgba(37,55,40,.07)}
+#course .reader.digestive-reader .lesson-section-meta{color:#899681}
+#course .reader.digestive-reader .lesson-section h3{font-size:clamp(18px,2.1vw,23px)}
+#course .reader.digestive-reader .lesson-insight{border-radius:7px;background:#f3f3eb}
+#course .reader.digestive-reader .digestive-atlas{margin:32px 0 18px;padding:clamp(17px,2.4vw,28px);background:#f0f2e9;border:1px solid #dfe4d8;border-radius:12px}
+#course .reader.digestive-reader .digestive-atlas>h3{margin:0 0 7px;padding:0;border:0;color:#2b4935;font:700 clamp(20px,2.5vw,26px)/1.4 var(--serif)}
+#course .reader.digestive-reader .digestive-atlas>.atlas-intro{max-width:760px;margin:0 0 22px;color:#677568;font-size:12px;line-height:1.9}
+#course .reader.digestive-reader .bio-figures{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:stretch}
+#course .reader.digestive-reader .bio-figure{min-width:0;margin:0;padding:16px;background:#fff;border:1px solid #e0e4d9;border-radius:9px;box-shadow:0 5px 16px rgba(34,52,38,.045);overflow:hidden}
+#course .reader.digestive-reader .bio-figure svg{display:block;width:100%;height:auto;max-height:360px}
+#course .reader.digestive-reader .bio-figure figcaption{margin-top:12px;padding-top:10px;border-top:1px solid #edf0e8;color:#657366;font-size:11px;line-height:1.8}
+#course .reader.digestive-reader .figure-label{font-size:9px;letter-spacing:.13em;color:#8b967f;font-weight:800}
+#course .reader.digestive-reader .digestive-enzyme-table{min-width:680px;border-collapse:separate;border-spacing:0}
+#course .reader.digestive-reader .digestive-enzyme-table th{white-space:normal}
+#course .reader.digestive-reader .digestive-enzyme-table tbody tr:nth-child(even){background:#f8f8f2}
+#course .reader.digestive-reader .digestive-enzyme-table tbody tr:hover{background:#edf2e9}
+#course .reader.digestive-reader .interactive-intestine{margin:28px 0;padding:clamp(18px,2.5vw,28px);background:#233f30;color:#f4f5ed;border:0;border-radius:12px;box-shadow:0 12px 28px rgba(30,53,38,.12)}
+#course .reader.digestive-reader .interactive-intestine>h3{margin:0 0 6px;padding:0;border:0;color:#fff;font:700 22px/1.4 var(--serif)}
+#course .reader.digestive-reader .interactive-intestine>p{color:#d0ddce;font-size:12px}
+#course .reader.digestive-reader .atlas-tab{background:rgba(255,255,255,.08);border-color:#819783;color:#edf3e8;border-radius:6px;font-size:11px}
+#course .reader.digestive-reader .atlas-tab.active{background:#e4e9d9;border-color:#e4e9d9;color:#294632}
+#course .reader.digestive-reader .atlas-panel{background:#f8f8f1;border:0;border-radius:8px;color:#304634}
+#course .reader.digestive-reader .atlas-panel h4{color:#294632}
+#course .reader.digestive-reader .atlas-key{background:#e9efe3;border-left-color:#7b9671;color:#36543b}
+#course .reader.digestive-reader .reference-panel{background:#f1f1e9;border-color:#dfe2d7;border-radius:10px}
+#course .reader.digestive-reader .chapter-foot{margin-top:30px}
+body.bm-dark #course .reader.digestive-reader{background:#17231b;border-color:#344438}
+body.bm-dark #course .reader.digestive-reader .reader-top{background:linear-gradient(118deg,#17291f,#294633 58%,#465f49)}
+body.bm-dark #course .reader.digestive-reader>.lead{background:#26362a;border-color:#3c5140;color:#dce6d8}
+body.bm-dark #course .reader.digestive-reader .lesson-section{background:#1e2b21;border-color:#3a4a3c}
+body.bm-dark #course .reader.digestive-reader .digestive-atlas{background:#202e23;border-color:#3b4b3d}
+body.bm-dark #course .reader.digestive-reader .bio-figure{background:#f8faf6;color:#24372a}
+body.bm-dark #course .reader.digestive-reader .bio-figure figcaption{color:#536456}
+body.bm-dark #course .reader.digestive-reader .reference-panel{background:#202e23;border-color:#3b4b3d}
+@media(max-width:760px){
+ #course .reader.digestive-reader{padding:13px}
+ #course .reader.digestive-reader .reader-top{margin:-1px -1px 18px;padding:22px 17px}
+ #course .reader.digestive-reader .reader-top:after{font-size:30px;right:8px}
+ #course .reader.digestive-reader .bio-figures{grid-template-columns:1fr}
+ #course .reader.digestive-reader .bio-figure{padding:12px}
+ #course .reader.digestive-reader .digestive-atlas{padding:14px}
+ #course .reader.digestive-reader .interactive-intestine{padding:16px}
+ #course .reader.digestive-reader .atlas-tabs{gap:6px}
+ #course .reader.digestive-reader .atlas-tab{padding:8px 10px;font-size:10px}
+}

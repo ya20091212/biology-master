@@ -13,10 +13,11 @@
   const qChoices = $('#bmStudyChoices');
   const qAnswer = $('#bmStudyAnswer');
   const qExplain = $('#bmStudyExplain');
+  const qUnit = $('#bmStudyUnit');
   const questionList = $('#bmStudyQuestionList');
   const notePreview = $('#bmStudyNotePreview');
   const exportArea = $('#bmStudyPrintArea');
-  const questions = [];
+  const questions = (() => { try { return JSON.parse(localStorage.getItem('bm-study-question-bank') || '[]'); } catch { return []; } })();
   let extractedFiles = [];
 
   const setStatus = (message, busy = false) => {
@@ -145,6 +146,8 @@
     questions.forEach((q, i) => {
       const card = document.createElement('article'); card.className = 'bm-study-qcard';
       const h = document.createElement('h4'); h.textContent = (i+1) + '. ' + q.question;
+      const unit = document.createElement('small'); unit.className = 'bm-study-unit-label'; unit.textContent = q.unit || '未分類';
+      card.append(unit);
       const p = document.createElement('p'); p.textContent = q.choices.map((c,j) => String.fromCharCode(65+j)+'. '+c).join('　');
       card.append(h,p);
       questionList.append(card);
@@ -160,9 +163,10 @@
     if (!qText.value.trim() || choices.length < 2 || !Number.isInteger(answer) || answer < 0 || answer >= choices.length) {
       setStatus('請填入題幹、至少兩個選項，並確認答案編號有效。'); return;
     }
-    questions.push({ question:qText.value.trim(), choices, answer, explain:qExplain.value.trim() });
+    questions.push({ question:qText.value.trim(), choices, answer, explain:qExplain.value.trim(), unit:qUnit?.value || '未分類', createdAt:Date.now() });
+    try { localStorage.setItem('bm-study-question-bank', JSON.stringify(questions)); } catch {}
     qText.value=''; qChoices.value=''; qExplain.value='';
-    renderQuestions(); setStatus('已加入題目。答案頁會獨立列印，方便在 Goodnotes 作答。');
+    renderQuestions(); setStatus('已加入題庫並儲存在此裝置。答案頁會獨立列印，方便在 Goodnotes 作答。');
   });
 
   note.addEventListener('input', () => {
@@ -191,5 +195,52 @@
   }
   $('#bmStudyExportNotes').addEventListener('click', () => print('notes'));
   $('#bmStudyExportQuestions').addEventListener('click', () => print('questions'));
+
+  // AI solver calls a user-deployed server endpoint. Never store provider keys in this static site.
+  const aiEndpoint = $('#bmAiEndpoint');
+  const aiQuestion = $('#bmAiQuestion');
+  const aiImage = $('#bmAiImage');
+  const aiAnswer = $('#bmAiAnswer');
+  const aiMode = $('#bmAiMode');
+  const aiUnit = $('#bmAiUnit');
+  const aiStatus = $('#bmAiStatus');
+  const savedEndpoint = localStorage.getItem('bm-ai-solver-endpoint') || '';
+  if (aiEndpoint) aiEndpoint.value = savedEndpoint;
+  $('#bmAiSaveEndpoint')?.addEventListener('click', () => {
+    const value = aiEndpoint.value.trim();
+    if (value && !/^https:\/\//i.test(value)) { aiStatus.textContent = '請填入 HTTPS Worker API 網址。'; return; }
+    localStorage.setItem('bm-ai-solver-endpoint', value);
+    aiStatus.textContent = value ? '已儲存 API 連線網址。' : '已清除 API 連線網址。';
+  });
+  $('#bmAiSolve')?.addEventListener('click', async () => {
+    const endpoint = aiEndpoint.value.trim();
+    const question = aiQuestion.value.trim();
+    const imageFile = aiImage.files?.[0];
+    if (!endpoint) { aiStatus.textContent = '尚未設定 AI Worker 網址。請先完成下方連線設定。'; return; }
+    if (!question && !imageFile) { aiStatus.textContent = '請輸入題目或上傳題目照片。'; return; }
+    const button = $('#bmAiSolve'); button.disabled = true; button.textContent = '正在分析題目…';
+    aiStatus.textContent = '正在整理題目條件並產生解題步驟。';
+    aiAnswer.textContent = '';
+    try {
+      let image = null;
+      if (imageFile) image = await new Promise((resolve,reject) => {
+        const reader = new FileReader(); reader.onload = () => resolve(reader.result); reader.onerror = reject; reader.readAsDataURL(imageFile);
+      });
+      const response = await fetch(endpoint, {
+        method:'POST', headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({question, image, unit:aiUnit.value, mode:aiMode.value, language:'zh-TW', level:'advanced-high-school'})
+      });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(data.error || ('HTTP ' + response.status));
+      const answer = data.answer || data.output_text || data.result;
+      if (!answer) throw new Error('AI 服務沒有回傳可顯示的解答。');
+      aiAnswer.textContent = answer;
+      aiStatus.textContent = '解題完成。請核對題目條件、單位及計算過程。';
+    } catch (error) {
+      aiStatus.textContent = '解題失敗：' + error.message + '。請檢查 Worker 網址、部署狀態及 API 額度。';
+    } finally { button.disabled = false; button.textContent = '開始解題'; }
+  });
+  $('#bmAiClear')?.addEventListener('click', () => { aiQuestion.value=''; aiImage.value=''; aiAnswer.textContent=''; aiStatus.textContent='已清除本次題目。'; });
+
   renderQuestions();
 })();

@@ -2577,7 +2577,7 @@ if(inkToggle&&inkStatus){
    strokes.push(activeStroke);draw();
    lastPenTap={time:now,point:p,moved:false,stroke:activeStroke,canvasStrokes:strokes,canvas,redraw:draw,persist:()=>persist(index,strokes)};
   });
-  canvas.addEventListener("pointermove",e=>{if(e.pointerType!=="pen"||activeCanvas!==canvas||!activeStroke)return;e.preventDefault();const events=e.getCoalescedEvents?.()||[e];events.forEach(ev=>{const p=point(ev);activeStroke.points.push(p);if(lastPenTap&&lastPenTap.stroke===activeStroke&&Math.hypot(p.x-lastPenTap.point.x,p.y-lastPenTap.point.y)>4)lastPenTap.moved=true;});draw();});
+  canvas.addEventListener("pointermove",e=>{if(e.pointerType!=="pen"||activeCanvas!==canvas||!activeStroke)return;e.preventDefault();const coalesced=e.getCoalescedEvents?.();const events=coalesced&&coalesced.length?coalesced:[e];events.forEach(ev=>{const p=point(ev);activeStroke.points.push(p);if(lastPenTap&&lastPenTap.stroke===activeStroke&&Math.hypot(p.x-lastPenTap.point.x,p.y-lastPenTap.point.y)>4)lastPenTap.moved=true;});draw();});
   const finish=()=>{if(activeCanvas===canvas&&activeStroke){activeStroke=null;activeCanvas=null;persist(index,strokes);}};
   canvas.addEventListener("pointerup",finish);canvas.addEventListener("pointercancel",finish);canvas.addEventListener("lostpointercapture",finish);
   canvas._bmUndo=()=>{strokes.pop();draw();persist(index,strokes);};canvas._bmClear=()=>{strokes=[];draw();persist(index,strokes);};

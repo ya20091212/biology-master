@@ -121,20 +121,23 @@ try {
 
   // Open every course unit once so the smoke test catches empty or broken lesson renders,
   // not only a correct chapter count and the representative Unit 10 lesson.
+  let previousUnitTitle = "";
   for (let unitIndex = 0; unitIndex < unitCount; unitIndex += 1) {
     const unitButton = page.locator("#chapterList .chapter").nth(unitIndex);
     const unitLabel = (await unitButton.innerText()).trim();
     await unitButton.scrollIntoViewIfNeeded();
     await unitButton.click();
-    await page.waitForFunction(() =>
-      Boolean(document.querySelector("#reader h2")?.textContent?.trim())
-    );
+    await page.waitForFunction(previous => {
+      const title = document.querySelector("#reader h2")?.textContent?.trim();
+      return Boolean(title && title !== previous);
+    }, previousUnitTitle);
     const renderedTitle = (await page.locator("#reader h2").first().innerText()).trim();
     const renderedContent = (await page.locator("#reader").innerText()).trim();
     if (!renderedTitle || renderedContent.length < 50) {
       throw new Error("Course unit did not render usable lesson content: " +
         (unitLabel || "unit " + (unitIndex + 1)) + " / " + renderedTitle);
     }
+    previousUnitTitle = renderedTitle;
   }
 
   const unitTenButton = page.locator("#chapterList .chapter").nth(9);

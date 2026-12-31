@@ -27,7 +27,7 @@ try {
       chapterButtons: document.querySelectorAll("#chapterList .chapter").length,
       chapterListText: document.querySelector("#chapterList")?.innerText || "",
       readerText: document.querySelector("#reader")?.innerText?.slice(0, 300) || "",
-      courseSearchPresent: Boolean(document.querySelector("#chapterSearch")
+      courseSearchPresent: Boolean(document.querySelector("#chapterSearch"))
     }));
     throw new Error("Course navigation did not initialize. State=" + JSON.stringify(state) +
       "; pageErrors=" + pageErrors.join(" | ") + "; cause=" + error.message);

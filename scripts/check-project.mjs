@@ -102,6 +102,7 @@ sectionCounts.forEach((count, index) => assert.ok(count >= 6,
 console.log('High-school core depth verified:', sectionCounts.length, 'units; minimum sections per unit:', Math.min(...sectionCounts));
 
 assert.match(html, /open\.href="\?unit="\+\(i\+1\)\+"#course"/, 'Every learning-center unit must open its corresponding course directly');
+assert.match(html, /label\.className="name bm-lc-unit-title-link";label\.href="\?unit="\+\(i\+1\)\+"#course"/, 'Learning-center unit titles must be direct course links');
 assert.match(html, /requestedUnit=new URLSearchParams\(location\.search\)\.get\("unit"\)/, 'Direct unit routes must activate the course panel on initial load');
 assert.match(html, /const routeQuery=id==="course"\?location\.search:"";/, 'Panel navigation must preserve the selected unit query while the course is active');
 assert.match(html, /高中課程掌握度｜25 個正式單元/, 'Learning center must prioritize the high-school curriculum');

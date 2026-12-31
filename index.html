@@ -1242,9 +1242,9 @@ const bilingual = value => {
     const match=zhEnEntries.find(([zh])=>source.startsWith(zh,i));
     if(!match){out+=source[i++];continue;}
     const [zh,en]=match,tail=source.slice(i+zh.length);
-    const existing=tail.match(/^[\\s（(：:·-]*([^）)\\n，。；、]*)/);
-    const alreadyWritten=existing&&existing[1].trim().toLowerCase().startsWith(String(en).trim().toLowerCase());
-    if(/^（[^）]+）/.test(tail)||/^\\([^)]{1,100}\\)/.test(tail)||alreadyWritten)out+=zh;
+    const trimmedTail=tail.trimStart();
+    const alreadyWritten=trimmedTail.toLowerCase().startsWith(String(en).trim().toLowerCase());
+    if(trimmedTail.startsWith("（")||trimmedTail.startsWith("(")||alreadyWritten)out+=zh;
     else out+=zh+"（"+en+"）";
     i+=zh.length;
   }

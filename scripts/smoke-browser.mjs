@@ -183,6 +183,11 @@ try {
   await unitTwelveButton.click();
   const unitTitle = await page.locator("#reader h2").first().textContent();
   if (!unitTitle?.includes("消化與營養吸收")) throw new Error("Unit 12 did not open correctly: " + unitTitle);
+  const digestiveDuplicateIds = await page.evaluate(() => {
+    const ids=[...document.querySelectorAll("#reader [id]")].map(el=>el.id);
+    return [...new Set(ids.filter((id,index)=>ids.indexOf(id)!==index))];
+  });
+  if(digestiveDuplicateIds.length)throw new Error("Duplicate IDs in digestive chapter: "+digestiveDuplicateIds.join(", "));
 
   // Verify floating writing tools, fixed layout, touch rejection, page lock, eraser and pen-tip double tap.
   const inkRoot = page.locator("#bm-inline-ink-controls");

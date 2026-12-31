@@ -2226,7 +2226,7 @@ body.bm-dark .bm-lc-wrong-item strong,body.bm-dark .bm-lc-wrong-item p{color:#d1
 <script id="bm-learning-center-script">
 (function(){
  const $=id=>document.getElementById(id);
- const units=["生命科學與生物化學","細胞學與胞器","細胞膜與物質運輸","酵素、細胞呼吸與發酵","光合作用與植物能量轉換","細胞週期、分裂與生殖","遺傳學與孟德爾定律","分子生物學：DNA、RNA 與蛋白質","生物科技與基因工程","消化與營養吸收","呼吸與氣體交換","循環系統與血液","內分泌與體內恆定","排泄與滲透調節","神經系統與感覺","免疫系統與疾病防禦","生殖、發育與生命史","植物構造與運輸","植物生理與反應","演化與族群遺傳","生物多樣性與分類","生態學與環境","實驗設計與科學探究"];
+ const units=["生命科學與生物化學","細胞學與胞器","細胞膜與物質運輸","酵素、細胞呼吸與發酵","光合作用與植物能量轉換","細胞週期、分裂與生殖","遺傳學與孟德爾定律","分子生物學：DNA、RNA 與蛋白質","植物的生殖、發育與世代交替","基因表現調控與表觀遺傳","生物科技與基因工程","消化與營養吸收","呼吸與氣體交換","循環系統與血液","內分泌與體內恆定","排泄與滲透調節","神經系統與感覺","免疫系統與疾病防禦","生殖、發育與生命史","植物構造與運輸","植物生理與反應","演化與族群遺傳","生物多樣性與分類","生態學與環境","實驗設計與科學探究"];
  const unitMap=oldIndex=>oldIndex;
  const migrateIndexed=source=>{const result={};for(const [key,value] of Object.entries(source||{})){const n=Number(key);if(!Number.isInteger(n)||String(n)!==key){result[key]=value;continue;}const target=String(unitMap(n));if(result[target]===undefined)result[target]=value;else if(typeof value==="number")result[target]=Math.max(Number(result[target])||0,value);else if(value&&typeof value==="object")result[target]={correct:(Number(result[target].correct)||0)+(Number(value.correct)||0),attempts:(Number(result[target].attempts)||0)+(Number(value.attempts)||0),streak:Math.max(Number(result[target].streak)||0,Number(value.streak)||0)};}return result;};
  const cards=[

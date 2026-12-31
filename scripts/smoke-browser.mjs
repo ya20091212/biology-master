@@ -31,7 +31,7 @@ try {
   }
 
   for (const selector of [
-    "#bm-study-desk", "#course", "#quiz", "#glossary",
+    "#bm-study-desk", "#bm-exam-cram", "#course", "#quiz", "#glossary",
     "#bm4-lab", "#bm5-3d", "#bm-learning-center",
     "#bmAiEndpoint", "#bmAiQuestion", "#bmAiSolve"
   ]) {
@@ -57,9 +57,20 @@ try {
   if (unitCount !== 25) throw new Error("Expected 25 course units but found " + unitCount);
   await page.screenshot({ path: screenshotDir + "/homepage-desktop.png", fullPage: true });
 
+  await page.locator('#bm-home-menu a.bm-home-tile[href="#bm-exam-cram"]').click();
+  await page.waitForFunction(() => document.querySelector("#bm-exam-cram")?.classList.contains("bm-panel-active"));
+  if (await page.locator("#bmExamUnit option").count() !== 25) throw new Error("Exam cram center should provide all 25 units.");
+  if (await page.locator("#bmExamConcepts .bm-exam-concept").count() < 1) throw new Error("Exam cram center did not render unit concepts.");
+  await page.locator("#bmExamUnit").selectOption("11");
+  if (!(await page.locator("#bmExamUnitTitle").innerText()).includes("消化與營養吸收")) throw new Error("Exam cram unit selector did not load the correct chapter.");
+  if (!(await page.locator("#bmExamConcepts").innerText()).includes("消化")) throw new Error("Exam cram review content for digestion is missing.");
+  await page.locator("#bmExamOpenCourse").click();
+  await page.waitForFunction(() => document.querySelector("#course")?.classList.contains("bm-panel-active"));
+
   // Exercise the Study Desk import and local question-bank persistence.
   await page.locator('#bm-home-menu a.bm-home-tile[href="#bm-study-desk"]').click();
   await page.waitForFunction(() => document.querySelector("#bm-study-desk")?.classList.contains("bm-panel-active"));
+  if (await page.locator("#bmTeacherAnalyze").count() !== 1) throw new Error("Teacher-note AI analysis control is missing.");
   await page.locator("#bmStudyNoteFiles").setInputFiles({
     name: "biology-notes.txt",
     mimeType: "text/plain",
@@ -286,13 +297,19 @@ try {
   const timerPanel = page.locator("#bm-study-timer");
   if (!(await timerPanel.evaluate(el => el.classList.contains("open")))) throw new Error("Pomodoro timer did not open.");
   if ((await page.locator("#bmTimerTime").innerText()) !== "25:00") throw new Error("Pomodoro focus duration should default to 25 minutes.");
+  await page.locator("#bmTimerFocusMinutes").fill("37");
+  await page.locator("#bmTimerFocusMinutes").dispatchEvent("change");
+  if ((await page.locator("#bmTimerTime").innerText()) !== "37:00") throw new Error("Custom Pomodoro focus duration was not applied.");
+  await page.locator("#bmTimerBreakMinutes").fill("8");
+  await page.locator("#bmTimerBreakMinutes").dispatchEvent("change");
   await page.locator('#bm-study-timer [data-mode="break"]').click();
+  if ((await page.locator("#bmTimerTime").innerText()) !== "08:00") throw new Error("Custom Pomodoro break duration was not applied.");
   if ((await page.locator("#bmTimerTime").innerText()) !== "05:00") throw new Error("Pomodoro break mode should be five minutes.");
   await page.locator("#bmTimerStart").click();
   if ((await page.locator("#bmTimerStart").innerText()) !== "暫停") throw new Error("Pomodoro timer did not start.");
   await page.locator("#bmTimerStart").click();
   await page.locator("#bmTimerReset").click();
-  if ((await page.locator("#bmTimerTime").innerText()) !== "05:00") throw new Error("Pomodoro timer reset failed.");
+  if ((await page.locator("#bmTimerTime").innerText()) !== "08:00") throw new Error("Pomodoro timer reset failed.");
   const memoButton = page.locator("#bmNotabilityExport");
   if (!(await memoButton.innerText()).includes("筆記")) throw new Error("Quick memo shortcut label is missing.");
   await memoButton.click();

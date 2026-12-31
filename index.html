@@ -4181,13 +4181,18 @@ body.bm-dark .bm-lc-wrong-item strong,body.bm-dark .bm-lc-wrong-item p{color:#d1
   document.addEventListener("click",event=>{
     const link=event.target.closest("a[href]");
     if(!link)return;
-    let url;
-    try{url=new URL(link.href,location.href);}catch(_){return;}
-    if(url.origin!==location.origin||url.pathname!==location.pathname)return;
-    const id=url.hash.slice(1);
+    let target;
+    try{target=new URL(link.href,location.href);}catch(_){return;}
+    if(target.origin!==location.origin||target.pathname!==location.pathname)return;
+    const id=target.hash.slice(1);
     if(!ids.includes(id)&&id!=="bm-home-menu")return;
     event.preventDefault();
-    show(id,{search:url.search,unit:url.searchParams.get("unit"),push:true});
+    if(link.matches("a.bm-lc-open-unit,a.bm-lc-unit-title-link")){
+      history.replaceState(null,"",target.pathname+target.search+target.hash);
+      show(id,{updateUrl:false,search:target.search,unit:target.searchParams.get("unit")});
+    }else{
+      show(id,{search:target.search,unit:target.searchParams.get("unit"),push:true});
+    }
   },true);
   all.slice(1).forEach(panel=>{
     if(panel.id==="bm-learning-center"||panel.querySelector(":scope > .bm-app-back"))return;

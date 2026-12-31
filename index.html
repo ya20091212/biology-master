@@ -2192,7 +2192,7 @@ body.bm-dark .bm-lc-wrong-item strong,body.bm-dark .bm-lc-wrong-item p{color:#d1
  {unit:9,q:"In the lac operon, what does allolactose do when lactose is available?",opts:["It strengthens repressor binding to the operator","It binds the repressor and reduces its ability to bind the operator","It destroys RNA polymerase","It stops translation of every gene"],a:1,why:"異乳糖與抑制蛋白結合，使抑制蛋白不易結合操縱區，乳糖操縱組的轉錄因此可以增加。"},
  {unit:24,q:"A student changes light intensity while measuring the rate of photosynthesis. What is light intensity in this experiment?",opts:["Dependent variable","Independent variable","Controlled result","Random error"],a:1,why:"研究者主動操縱的因素是自變因；測量到的光合作用速率則是應變因。"}
  ];
- const KEY="bm-learning-center-v3";
+ const KEY="bm-learning-center-v4";
  const remapUnitIndexes=source=>Object.fromEntries(Object.entries(source||{}).map(([key,value])=>{const n=Number(key),numeric=Number.isInteger(n)&&String(n)===key;return [numeric?(n<8?n:n+2):key,value]}));
  let data={mastery:{},review:{},quizHistory:[],unitStats:{},wrongQuestions:[]},index=0,flipped=false,quiz=null;
  const levels=["未開始","學習中","熟悉","熟練","精通"];
@@ -2200,6 +2200,11 @@ body.bm-dark .bm-lc-wrong-item strong,body.bm-dark .bm-lc-wrong-item p{color:#d1
   const raw=localStorage.getItem(KEY);
   if(raw){const p=JSON.parse(raw);if(p&&p.mastery&&p.review&&Array.isArray(p.quizHistory))data=p;}
   else{
+   const oldV3=JSON.parse(localStorage.getItem("bm-learning-center-v3")||"null");
+   if(oldV3&&oldV3.mastery&&oldV3.review&&Array.isArray(oldV3.quizHistory)){
+    data={mastery:migrateIndexed(oldV3.mastery),review:oldV3.review,quizHistory:oldV3.quizHistory.slice(0,30),unitStats:migrateIndexed(oldV3.unitStats||{}),wrongQuestions:Array.isArray(oldV3.wrongQuestions)?oldV3.wrongQuestions:[]};
+    localStorage.setItem(KEY,JSON.stringify(data));
+   }else{
    const oldV2=JSON.parse(localStorage.getItem("bm-learning-center-v2")||"null");
    if(oldV2&&oldV2.mastery&&oldV2.review&&Array.isArray(oldV2.quizHistory)){
     data={mastery:migrateIndexed(remapUnitIndexes(oldV2.mastery)),review:oldV2.review,quizHistory:oldV2.quizHistory.slice(0,30),unitStats:migrateIndexed(remapUnitIndexes(oldV2.unitStats||{})),wrongQuestions:[]};
@@ -2207,6 +2212,7 @@ body.bm-dark .bm-lc-wrong-item strong,body.bm-dark .bm-lc-wrong-item p{color:#d1
    }else{
     const oldV1=JSON.parse(localStorage.getItem("bm-learning-center-v1")||"null");
     if(oldV1&&oldV1.review)data.review=oldV1.review;
+   }
    }
   }
  }catch(e){}
@@ -2338,7 +2344,7 @@ body.bm-dark .bm-lc-wrong-item strong,body.bm-dark .bm-lc-wrong-item p{color:#d1
  $("bmLcImport").addEventListener("change",async e=>{
   const file=e.target.files&&e.target.files[0];if(!file)return;
   try{const parsed=JSON.parse(await file.text()),incoming=parsed.data;if(parsed.product!=="Biology Master"||!incoming||!incoming.mastery||!incoming.review||!Array.isArray(incoming.quizHistory))throw new Error("format");
-   const legacy=Number(parsed.version||2)<3;data={mastery:migrateIndexed(legacy?remapUnitIndexes(incoming.mastery):incoming.mastery),review:incoming.review,quizHistory:incoming.quizHistory.slice(0,30),unitStats:migrateIndexed(legacy?remapUnitIndexes(incoming.unitStats||{}):(incoming.unitStats||{})),wrongQuestions:Array.isArray(incoming.wrongQuestions)?incoming.wrongQuestions:[]};save();drawUnits();drawCard();drawOverview();renderWrongQuestions();$("bmLcBackupStatus").textContent="備份還原完成。";
+   const version=Number(parsed.version||2),legacy=version<3,needsUnitMigration=version<4;data={mastery:needsUnitMigration?migrateIndexed(legacy?remapUnitIndexes(incoming.mastery):incoming.mastery):incoming.mastery,review:incoming.review,quizHistory:incoming.quizHistory.slice(0,30),unitStats:needsUnitMigration?migrateIndexed(legacy?remapUnitIndexes(incoming.unitStats||{}):(incoming.unitStats||{})):(incoming.unitStats||{}),wrongQuestions:Array.isArray(incoming.wrongQuestions)?incoming.wrongQuestions:[]};save();drawUnits();drawCard();drawOverview();renderWrongQuestions();$("bmLcBackupStatus").textContent="備份還原完成。";
   }catch(err){$("bmLcBackupStatus").textContent="匯入失敗：請選擇 Biology Master 匯出的有效 JSON 備份。"}finally{e.target.value=""}
  });
  drawConceptMap();drawUnits();drawCard();drawOverview();renderWrongQuestions();

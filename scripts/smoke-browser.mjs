@@ -313,6 +313,10 @@ try {
       !(await sgltEntry.innerText()).includes("次級主動運輸")) {
     throw new Error("The expanded glossary is missing the detailed SGLT1 bilingual definition.");
   }
+  await page.locator("#termSearch").fill("Hepatic portal vein");
+  if (!(await page.locator("#glossaryEnhanced .vocab-card").first().innerText()).includes("肝門靜脈")) {
+    throw new Error("The glossary is missing the canonical Hepatic portal vein entry.");
+  }
   await page.locator("#termSearch").fill("");
   await page.locator("#vocabUnit").selectOption("消化與營養吸收");
   await page.locator('a[href="#course"]').first().click();

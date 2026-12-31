@@ -417,3 +417,5 @@ body.bm-dark .bm-home-editorial .bm-home-desc{color:#b8c6b3}
 body.bm-dark .bm-home-editorial .bm-home-feature{background:#315b40!important;border-color:#507557!important}
 body.bm-dark .bm-home-cta-secondary{background:#26392b;color:#e0ebdc;border-color:#4b614d}
 body.bm-dark .bm-art-note{background:#26392b;color:#d7e6d2;border-color:#4b614d}
+
+/* Integration verification: homepage refinement remains isolated from course modules. */

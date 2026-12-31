@@ -85,6 +85,34 @@ try {
   await page.locator("#bm-study-desk .bm-app-back").click();
   await page.waitForFunction(() => document.querySelector("#bm-home-menu")?.classList.contains("bm-panel-active"));
 
+  // Exercise Learning Center backup restore and malformed-file rejection.
+  await page.locator('#bm-home-menu a.bm-home-tile[href="#bm-learning-center"]').click();
+  await page.waitForFunction(() => document.querySelector("#bm-learning-center")?.classList.contains("bm-panel-active"));
+  const validBackup = {
+    product: "Biology Master",
+    version: 4,
+    exportedAt: "2026-12-31T00:00:00.000Z",
+    data: { mastery: { "0": 2 }, review: {}, quizHistory: [], unitStats: {}, wrongQuestions: [] }
+  };
+  await page.locator("#bmLcImport").setInputFiles({
+    name: "biology-master-learning-backup.json",
+    mimeType: "application/json",
+    buffer: Buffer.from(JSON.stringify(validBackup), "utf8")
+  });
+  await page.waitForFunction(() => document.querySelector("#bmLcBackupStatus")?.textContent.includes("備份還原完成"));
+  const restoredMastery = await page.evaluate(() => JSON.parse(localStorage.getItem("bm-learning-center-v4") || "{}").mastery?.["0"]);
+  if (restoredMastery !== 2) throw new Error("Learning Center did not restore the valid backup data.");
+  await page.locator("#bmLcImport").setInputFiles({
+    name: "invalid-backup.json",
+    mimeType: "application/json",
+    buffer: Buffer.from(JSON.stringify({ product: "Other App", version: 4, data: {} }), "utf8")
+  });
+  await page.waitForFunction(() => document.querySelector("#bmLcBackupStatus")?.textContent.includes("匯入失敗"));
+  const masteryAfterInvalid = await page.evaluate(() => JSON.parse(localStorage.getItem("bm-learning-center-v4") || "{}").mastery?.["0"]);
+  if (masteryAfterInvalid !== 2) throw new Error("Invalid backup import changed existing Learning Center data.");
+  await page.locator("#bm-learning-center .bm-app-back").click();
+  await page.waitForFunction(() => document.querySelector("#bm-home-menu")?.classList.contains("bm-panel-active"));
+
   // Exercise the real app-panel navigation and a representative long-form lesson.
   const courseCta = page.locator('#bm-home-menu a.bm-home-tile[href="#course"]');
   await courseCta.click();
@@ -124,7 +152,7 @@ try {
   await page.locator("#course .bm-app-back").click();
   await page.waitForFunction(() => document.querySelector("#bm-home-menu")?.classList.contains("bm-panel-active"));
   if (pageErrors.length) throw new Error("Browser runtime errors: " + pageErrors.join(" | "));
-  console.log("Browser smoke test passed: V7 typography, Study Desk TXT import and title parsing, question persistence, homepage, 23 units, Unit 10, panel navigation, 1024/820/768/390px layouts. Screenshots saved to artifacts/interface-review.");
+  console.log("Browser smoke test passed: V7 typography, Study Desk import and persistence, Learning Center backup restore and invalid-file protection, homepage, 23 units, Unit 10, panel navigation, 1024/820/768/390px layouts. Screenshots saved to artifacts/interface-review.");
 } finally {
   await browser.close();
 }

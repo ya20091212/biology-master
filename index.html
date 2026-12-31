@@ -2543,7 +2543,7 @@ if(!inkStyle){
  document.head.appendChild(inkStyle);
 }
 const inkRoot=document.createElement("aside");inkRoot.id="bm-inline-ink-controls";
-inkRoot.innerHTML='<button class="bm-ink-launch" type="button" aria-label="開啟隨手記工具" aria-expanded="false" title="隨手記">✎</button><section class="bm-ink-panel" hidden aria-label="懸浮書寫工具"><div class="bm-ink-head"><strong>隨手記 · 手寫工具</strong><button class="bm-ink-close" type="button" aria-label="收合工具">×</button></div><button class="btn alt" id="bmInlineInkToggle" type="button" aria-pressed="false">開始書寫</button><div class="bm-inline-ink-toolrow"><button class="bm-ink-mode active" id="bmInlineInkPen" type="button" aria-pressed="true">✎ 筆</button><button class="bm-ink-mode" id="bmInlineInkEraser" type="button" aria-pressed="false">⌫ 橡皮擦</button><label>筆色 <input id="bmInlineInkColor" type="color" value="#d14b36" aria-label="筆色"></label><label>粗細 <input id="bmInlineInkWidth" type="range" min="1" max="8" value="3" aria-label="筆畫粗細"></label></div><div class="bm-inline-ink-toolrow"><button id="bmInlineInkUndo" type="button">復原</button><button id="bmInlineInkClear" type="button">清除本課筆跡</button></div><span id="bmInlineInkStatus" role="status">僅接受觸控筆；書寫時仍可用手指滑動頁面。</span></section>';
+inkRoot.innerHTML='<button class="bm-ink-launch" type="button" aria-label="開啟隨手記工具" aria-expanded="false" title="隨手記">✎</button><section class="bm-ink-panel" hidden aria-label="懸浮書寫工具"><div class="bm-ink-head"><strong>隨手記 · 手寫工具</strong><button class="bm-ink-close" type="button" aria-label="收合工具">×</button></div><button class="btn alt" id="bmInlineInkToggle" type="button" aria-pressed="false">開始書寫</button><div class="bm-inline-ink-toolrow"><button class="bm-ink-mode active" id="bmInlineInkPen" type="button" aria-pressed="true">✎ 原子筆</button><button class="bm-ink-mode" id="bmInlineInkHighlighter" type="button" aria-pressed="false">▰ 螢光筆</button><button class="bm-ink-mode" id="bmInlineInkEraser" type="button" aria-pressed="false">⌫ 橡皮擦</button><label>筆色 <input id="bmInlineInkColor" type="color" value="#ffe45c" aria-label="筆色"></label><label>粗細 <input id="bmInlineInkWidth" type="range" min="1" max="8" value="3" aria-label="筆畫粗細"></label></div><div class="bm-inline-ink-toolrow"><button id="bmInlineInkUndo" type="button">復原</button><button id="bmInlineInkClear" type="button">清除本課筆跡</button></div><span id="bmInlineInkStatus" role="status">僅接受觸控筆；書寫時仍可用手指滑動頁面。</span></section>';
 document.body.appendChild(inkRoot);
 const inkLaunch=inkRoot.querySelector(".bm-ink-launch"),inkPanel=inkRoot.querySelector(".bm-ink-panel");
 inkLaunch.addEventListener("click",()=>{inkPanel.hidden=!inkPanel.hidden;inkLaunch.setAttribute("aria-expanded",String(!inkPanel.hidden));});
@@ -2551,7 +2551,7 @@ inkRoot.querySelector(".bm-ink-close").addEventListener("click",()=>{inkPanel.hi
 const inkToggle=$("#bmInlineInkToggle"),inkStatus=$("#bmInlineInkStatus");
 if(inkToggle&&inkStatus){
  const inkColor=$("#bmInlineInkColor"),inkWidth=$("#bmInlineInkWidth"),sections=[...document.querySelectorAll("#reader .lesson-section")];
- const penButton=$("#bmInlineInkPen"),eraserButton=$("#bmInlineInkEraser");
+ const penButton=$("#bmInlineInkPen"),highlighterButton=$("#bmInlineInkHighlighter"),eraserButton=$("#bmInlineInkEraser");
  let enabled=false,mode="pen",activeCanvas=null,activeStroke=null,strokesBySection=new Map(),lastPenTap=null;
  const persist=(index,strokes)=>{try{localStorage.setItem("biology-master-inline-ink-"+current+"-"+index,JSON.stringify(strokes));inkStatus.textContent="已自動儲存本課筆跡";}catch(e){inkStatus.textContent="儲存失敗：瀏覽器空間不足";}};
  sections.forEach((section,index)=>{
@@ -2573,7 +2573,7 @@ if(inkToggle&&inkStatus){
     lastPenTap=null;setMode(mode==="pen"?"eraser":"pen");inkStatus.textContent=mode==="eraser"?"筆尖快速連點兩下：已切換橡皮擦":"筆尖快速連點兩下：已切換畫筆";return;
    }
    canvas.setPointerCapture(e.pointerId);activeCanvas=canvas;
-   activeStroke={mode,color:inkColor.value,width:mode==="eraser"?Math.max(18,Number(inkWidth.value)*5):Number(inkWidth.value),points:[p]};
+   activeStroke={mode,color:inkColor.value,width:mode==="eraser"?Math.max(18,Number(inkWidth.value)*5):mode==="highlighter"?Math.max(12,Number(inkWidth.value)*5):Number(inkWidth.value),points:[p]};
    strokes.push(activeStroke);draw();
    lastPenTap={time:now,point:p,moved:false,stroke:activeStroke,canvasStrokes:strokes,canvas,redraw:draw,persist:()=>persist(index,strokes)};
   });
@@ -2585,10 +2585,10 @@ if(inkToggle&&inkStatus){
   requestAnimationFrame(resize);
  });
  const canvases=()=>sections.map(x=>x.querySelector(".bm-inline-ink-canvas")).filter(Boolean);
- const setMode=value=>{mode=value;penButton?.classList.toggle("active",value==="pen");eraserButton?.classList.toggle("active",value==="eraser");penButton?.setAttribute("aria-pressed",String(value==="pen"));eraserButton?.setAttribute("aria-pressed",String(value==="eraser"));inkStatus.textContent=value==="pen"?"畫筆模式：僅觸控筆可書寫":"橡皮擦模式：僅擦除手寫筆跡";};
+ const setMode=value=>{mode=value;[[penButton,"pen"],[highlighterButton,"highlighter"],[eraserButton,"eraser"]].forEach(([b,m])=>{b?.classList.toggle("active",value===m);b?.setAttribute("aria-pressed",String(value===m));});inkStatus.textContent=value==="pen"?"原子筆模式：清晰實線書寫":value==="highlighter"?"螢光筆模式：半透明標記重點":"橡皮擦模式：僅擦除手寫筆跡";};
  const setEnabled=value=>{enabled=value;inkToggle.setAttribute("aria-pressed",String(value));inkToggle.textContent=value?"完成書寫":"開始書寫";document.body.classList.toggle("bm-ink-writing-active",value);canvases().forEach(c=>{c.style.pointerEvents=value?"auto":"none";c.style.touchAction=value?"pan-y pinch-zoom":"pan-y pinch-zoom";});inkStatus.textContent=value?"書寫模式已開啟：觸控筆可寫字，手指仍可上下滑動頁面。":"筆跡會依小節自動保存；僅接受觸控筆。";};
  inkToggle.addEventListener("click",()=>setEnabled(!enabled));
- penButton?.addEventListener("click",()=>setMode("pen"));eraserButton?.addEventListener("click",()=>setMode("eraser"));
+ penButton?.addEventListener("click",()=>setMode("pen"));highlighterButton?.addEventListener("click",()=>setMode("highlighter"));eraserButton?.addEventListener("click",()=>setMode("eraser"));
  $("#bmInlineInkUndo").addEventListener("click",()=>{for(let i=canvases().length-1;i>=0;i--){const c=canvases()[i];if(strokesBySection.get(i)?.length){c._bmUndo();break;}}});
  $("#bmInlineInkClear").addEventListener("click",()=>{if(!confirm("確定清除本課所有手寫標註？"))return;canvases().forEach(c=>c._bmClear());});
  setMode("pen");setEnabled(false);
@@ -3036,7 +3036,7 @@ body.bm-dark .atlas-stage svg .hotspot text{fill:#eef5eb}
 <div class="bm-progress" id="bmProgress"></div>
 <div class="bm-tools" aria-label="快速工具">
 <button class="bm-tool" id="bmCommandOpen" title="快速搜尋 (⌘/Ctrl + K)" aria-label="開啟快速搜尋">⌕</button>
-<button class="bm-tool" id="bmTheme" title="切換深色模式" aria-label="切換深色模式">☾</button>
+<button class="bm-tool" id="bmStudyTimer" title="番茄鐘讀書計時器" aria-label="開啟讀書計時器">◷<small>計時</small></button>
 <button class="bm-tool" id="bmFocus" title="專注閱讀模式" aria-label="切換專注閱讀">◫</button>
 <button class="bm-tool" id="bmTop" title="回到頂端" aria-label="回到頂端">↑</button>
 <button class="bm-tool" id="bmNotabilityExport" title="開啟即時備忘錄" aria-label="開啟即時備忘錄">✎<small>筆記</small></button>
@@ -3048,6 +3048,45 @@ body.bm-dark .atlas-stage svg .hotspot text{fill:#eef5eb}
 (function(){
 const $=s=>document.querySelector(s);
 const body=document.body,progress=$("#bmProgress");
+const timerStyle=document.createElement("style");
+timerStyle.textContent=`
+#bm-study-timer{position:fixed;right:78px;bottom:20px;z-index:2147483002;width:min(300px,calc(100vw - 104px));padding:18px;border:1px solid rgba(255,255,255,.7);border-radius:18px;background:rgba(250,252,248,.92);backdrop-filter:blur(22px) saturate(150%);-webkit-backdrop-filter:blur(22px) saturate(150%);box-shadow:0 20px 65px rgba(20,38,29,.22);color:#26382b;display:none}
+#bm-study-timer.open{display:block}
+#bm-study-timer .bm-timer-head{display:flex;align-items:center;justify-content:space-between;font-size:12px;font-weight:700;letter-spacing:.04em}
+#bm-study-timer .bm-timer-close{border:0;background:transparent;font-size:21px;color:#647464;cursor:pointer}
+#bm-study-timer .bm-timer-mode{font-size:11px;color:#718071;margin-top:13px;text-align:center}
+#bm-study-timer .bm-timer-time{font:600 48px/1.2 "DM Sans",sans-serif;letter-spacing:2px;text-align:center;margin:5px 0 12px;font-variant-numeric:tabular-nums}
+#bm-study-timer .bm-timer-progress{height:5px;background:#e4e9e1;border-radius:9px;overflow:hidden}
+#bm-study-timer .bm-timer-progress span{display:block;height:100%;width:100%;background:#7e9d70;transition:width .3s}
+#bm-study-timer .bm-timer-actions{display:flex;gap:7px;margin-top:15px}
+#bm-study-timer button{cursor:pointer}
+#bm-study-timer .bm-timer-actions button{flex:1;border:1px solid #d8e0d5;border-radius:9px;padding:9px 7px;background:#f2f5ef;color:#344c38;font-size:12px}
+#bm-study-timer .bm-timer-actions button.primary{background:#365b40;color:white;border-color:#365b40}
+#bm-study-timer .bm-timer-switch{display:flex;gap:7px;margin-top:10px}
+#bm-study-timer .bm-timer-switch button{flex:1;border:0;border-radius:8px;padding:8px;background:transparent;color:#758274;font-size:11px}
+#bm-study-timer .bm-timer-switch button.active{background:#e6eee2;color:#34543a;font-weight:700}
+#bm-study-timer .bm-timer-hint{text-align:center;color:#899589;font-size:10px;margin-top:11px}
+body.bm-dark #bm-study-timer{background:rgba(29,43,33,.94);color:#e3ece1}
+@media(max-width:560px){#bm-study-timer{right:60px;bottom:12px;width:calc(100vw - 76px)}}
+`;
+document.head.appendChild(timerStyle);
+const timerPanel=document.createElement("aside");timerPanel.id="bm-study-timer";timerPanel.setAttribute("aria-label","番茄鐘讀書計時器");
+timerPanel.innerHTML='<div class="bm-timer-head"><span>FOCUS TIMER · 番茄鐘</span><button class="bm-timer-close" type="button" aria-label="關閉計時器">×</button></div><div class="bm-timer-switch"><button type="button" data-mode="focus" class="active">專注 25 分鐘</button><button type="button" data-mode="break">休息 5 分鐘</button></div><div class="bm-timer-mode" id="bmTimerModeLabel">專注時間 · 保持節奏</div><div class="bm-timer-time" id="bmTimerTime">25:00</div><div class="bm-timer-progress"><span id="bmTimerProgress"></span></div><div class="bm-timer-actions"><button class="primary" id="bmTimerStart" type="button">開始</button><button id="bmTimerReset" type="button">重設</button></div><div class="bm-timer-hint" id="bmTimerHint">完成一輪專注後，記得讓眼睛休息。</div>';
+document.body.appendChild(timerPanel);
+const timerButton=$("#bmStudyTimer"),timerTime=$("#bmTimerTime"),timerProgress=$("#bmTimerProgress"),timerStart=$("#bmTimerStart"),timerReset=$("#bmTimerReset"),timerModeLabel=$("#bmTimerModeLabel"),timerHint=$("#bmTimerHint");
+let timerMode="focus",timerDuration=25*60,timerRemaining=timerDuration,timerDeadline=0,timerInterval=null;
+const fmtTimer=n=>String(Math.floor(n/60)).padStart(2,"0")+":"+String(n%60).padStart(2,"0");
+const renderTimer=()=>{timerTime.textContent=fmtTimer(timerRemaining);timerProgress.style.width=(timerRemaining/timerDuration*100)+"%";timerStart.textContent=timerInterval?"暫停":"開始";timerModeLabel.textContent=timerMode==="focus"?"專注時間 · 保持節奏":"休息時間 · 放鬆眼睛與肩頸";};
+const stopTimer=()=>{if(timerInterval){clearInterval(timerInterval);timerInterval=null;}};
+const tickTimer=()=>{timerRemaining=Math.max(0,Math.ceil((timerDeadline-Date.now())/1000));if(timerRemaining<=0){stopTimer();timerHint.textContent=timerMode==="focus"?"專注完成！可以切換到 5 分鐘休息。":"休息結束！準備開始下一輪專注。";}renderTimer();};
+const resetTimer=()=>{stopTimer();timerRemaining=timerDuration;timerHint.textContent="完成一輪專注後，記得讓眼睛休息。";renderTimer();};
+timerButton.addEventListener("click",()=>timerPanel.classList.toggle("open"));
+timerPanel.querySelector(".bm-timer-close").addEventListener("click",()=>timerPanel.classList.remove("open"));
+timerPanel.querySelectorAll("[data-mode]").forEach(b=>b.addEventListener("click",()=>{timerMode=b.dataset.mode;timerDuration=(timerMode==="focus"?25:5)*60;timerPanel.querySelectorAll("[data-mode]").forEach(x=>x.classList.toggle("active",x===b));resetTimer();}));
+timerStart.addEventListener("click",()=>{if(timerInterval){stopTimer();renderTimer();return;}if(timerRemaining<=0)timerRemaining=timerDuration;timerDeadline=Date.now()+timerRemaining*1000;timerInterval=setInterval(tickTimer,250);renderTimer();});
+timerReset.addEventListener("click",resetTimer);
+renderTimer();
+
 const memoStyle=document.createElement("style");
 memoStyle.textContent=`
 #bm-instant-memo{position:fixed;right:78px;bottom:20px;z-index:2147483001;width:min(390px,calc(100vw - 104px));height:min(470px,68vh);min-height:250px;border:1px solid rgba(255,255,255,.62);border-radius:18px;background:rgba(250,252,248,.88);backdrop-filter:blur(24px) saturate(155%);-webkit-backdrop-filter:blur(24px) saturate(155%);box-shadow:0 22px 70px rgba(20,38,29,.24);display:flex;flex-direction:column;overflow:hidden;opacity:0;transform:translateY(22px) scale(.98);pointer-events:none;transition:opacity .22s ease,transform .22s ease;color:#26382b}
@@ -3081,11 +3120,6 @@ let memoSaveTimer;
 memoText.addEventListener("input",()=>{clearTimeout(memoSaveTimer);memoStatus.textContent="正在儲存…";memoSaveTimer=setTimeout(()=>{try{localStorage.setItem("biology-master-quick-note",memoText.value);memoStatus.textContent="已自動儲存於此裝置"}catch(e){memoStatus.textContent="儲存失敗：瀏覽器空間不足"}},180);});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&memo.classList.contains("open"))closeMemo();});
 
-const savedTheme=(()=>{try{return localStorage.getItem("bm3-theme")}catch(e){return null}})();
-if(savedTheme==="dark")body.classList.add("bm-dark");
-function syncTheme(){const b=$("#bmTheme");if(b)b.textContent=body.classList.contains("bm-dark")?"☀":"☾"}
-syncTheme();
-$("#bmTheme").addEventListener("click",()=>{body.classList.toggle("bm-dark");try{localStorage.setItem("bm3-theme",body.classList.contains("bm-dark")?"dark":"light")}catch(e){}syncTheme()});
 $("#bmFocus").addEventListener("click",()=>{body.classList.toggle("bm-focus");$("#bmFocus").textContent=body.classList.contains("bm-focus")?"⊞":"◫";if(body.classList.contains("bm-focus"))$("#course").scrollIntoView({behavior:"smooth"})});
 $("#bmTop").addEventListener("click",()=>window.scrollTo({top:0,behavior:"smooth"}));
 function updateProgress(){const max=document.documentElement.scrollHeight-innerHeight;progress.style.width=(max>0?Math.min(100,scrollY/max*100):0)+"%"}

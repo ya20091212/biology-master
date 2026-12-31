@@ -124,26 +124,26 @@ body.bm-dark #course .reader :is(.digestive-lab-note,.digestive-hormone-note){ba
 
 /* V10.2 · persistent floating glass terminology lookup */
 .bm-quick-term{
-  position:fixed!important;right:24px!important;top:50%!important;bottom:auto!important;
+  position:fixed!important;right:18px!important;left:auto!important;top:50%!important;bottom:auto!important;
   transform:translateY(-50%);z-index:2147483000!important;
   font-family:"DM Sans","Noto Sans TC",sans-serif;isolation:isolate
 }
 .bm-quick-term-launch{
   display:flex;align-items:center;gap:9px;border:1px solid rgba(255,255,255,.48);
   border-radius:999px;padding:13px 17px;
-  background:rgba(34,76,51,.72);backdrop-filter:blur(18px) saturate(155%);
+  background:rgba(34,76,51,.58);backdrop-filter:blur(20px) saturate(155%);
   -webkit-backdrop-filter:blur(18px) saturate(155%);color:#fff;
   font-size:13px;font-weight:700;font-family:inherit;letter-spacing:.02em;
   box-shadow:0 8px 30px rgba(17,39,25,.2),inset 0 1px rgba(255,255,255,.22);
   cursor:pointer;transition:transform .18s ease,background .18s ease,box-shadow .18s ease
 }
-.bm-quick-term-launch:hover{transform:translateX(-3px);background:rgba(34,76,51,.88);box-shadow:0 12px 34px rgba(17,39,25,.25)}
+.bm-quick-term-launch:hover{transform:translateX(-3px);background:rgba(34,76,51,.76);box-shadow:0 12px 34px rgba(17,39,25,.25)}
 .bm-quick-term-launch span{font-size:20px;line-height:1}
 .bm-quick-term-panel{
   position:absolute;right:calc(100% + 12px);top:50%;bottom:auto;transform:translateY(-50%);
   width:min(410px,calc(100vw - 92px));max-height:min(76vh,680px);overflow:auto;padding:19px;
   border:1px solid rgba(255,255,255,.55);border-radius:19px;
-  background:rgba(249,252,248,.82);backdrop-filter:blur(24px) saturate(160%);
+  background:rgba(249,252,248,.72);backdrop-filter:blur(26px) saturate(160%);
   -webkit-backdrop-filter:blur(24px) saturate(160%);color:#203126;
   box-shadow:0 20px 65px rgba(20,38,29,.22),inset 0 1px rgba(255,255,255,.6)
 }
@@ -179,9 +179,9 @@ body.bm-dark .bm-quick-term-result strong{color:#d0e4cd}
 body.bm-dark .bm-quick-term-definition,body.bm-dark .bm-quick-term-empty{background:rgba(38,56,42,.9);border-color:#435b46;color:#d7e4d4}
 body.bm-dark .bm-quick-term-definition p{color:#d2dfd0}
 @media(max-width:640px){
- .bm-quick-term{right:10px!important;top:auto!important;bottom:18px!important;transform:none}
+ .bm-quick-term{right:10px!important;left:auto!important;top:50%!important;bottom:auto!important;transform:translateY(-50%)!important}
  .bm-quick-term-launch{padding:11px 14px;font-size:12px}
- .bm-quick-term-panel{right:0;top:auto;bottom:calc(100% + 12px);transform:none;width:min(410px,calc(100vw - 24px));max-height:72vh;padding:15px}
+ .bm-quick-term-panel{right:calc(100% + 10px);left:auto;top:50%;bottom:auto;transform:translateY(-50%);width:min(410px,calc(100vw - 76px));max-height:76vh;padding:15px}
  .bm-quick-term-search{grid-template-columns:1fr}
  .bm-quick-term-selection{justify-self:start}
 }

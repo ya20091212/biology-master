@@ -168,3 +168,14 @@ body.bm-dark .quizarea,body.bm-dark #bm4-lab{background:#19251c}
 @media(forced-colors:active){
   .bm-home-tile,.sidebar,.reader,.quiz,.bm-study-card{border:1px solid CanvasText}
 }
+
+/* V5 explainable learning path */
+.bm-lc-path-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0 20px}
+.bm-lc-path-item{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:16px;border:1px solid var(--bm-line);border-radius:13px;background:var(--bm-surface-soft)}
+.bm-lc-path-step{font-size:9px;font-weight:800;letter-spacing:.13em;color:var(--bm-accent)}
+.bm-lc-path-item strong{font-size:14px;color:var(--bm-ink)}
+.bm-lc-path-en{font-size:10px;color:var(--bm-muted)}
+.bm-lc-path-item p{flex:1;margin:2px 0 8px;font-size:11px;line-height:1.7;color:var(--bm-ink-soft)}
+.bm-lc-path-item button{width:100%}
+.bm-lc-path-empty{padding:14px;border:1px dashed var(--bm-line);border-radius:11px;color:var(--bm-ink-soft);font-size:12px}
+@media(max-width:760px){.bm-lc-path-list{grid-template-columns:1fr}.bm-lc-path-item{padding:14px}}

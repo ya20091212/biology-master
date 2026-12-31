@@ -1,15 +1,31 @@
 import { chromium } from "playwright";
+import fs from "node:fs";
 
 const browser = await chromium.launch({ headless: true });
 const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
 const pageErrors = [];
+const screenshotDir = "artifacts/interface-review";
+fs.mkdirSync(screenshotDir, { recursive: true });
 page.on("pageerror", error => pageErrors.push(error.message));
 
 try {
-  const response = await page.goto("http://127.0.0.1:4173/", { waitUntil: "domcontentloaded" });
+  const response = await page.goto("http://127.0.0.1:4173/", { waitUntil: "networkidle" });
   if (!response?.ok()) throw new Error("Homepage did not return HTTP 200.");
 
   await page.waitForSelector("#bm-home-menu.bm-home-editorial.bm-panel-active");
+  const v7Stylesheet = await page.evaluate(() =>
+    [...document.styleSheets].some(sheet => sheet.href?.includes("biology-interface-v7.css"))
+  );
+  if (!v7Stylesheet) throw new Error("V7 stylesheet did not load in the browser.");
+  const visualTokens = await page.evaluate(() => ({
+    background: getComputedStyle(document.body).backgroundColor,
+    font: getComputedStyle(document.body).fontFamily,
+    heroFont: getComputedStyle(document.querySelector(".bm-home-intro h1")).fontFamily
+  }));
+  if (!visualTokens.font.includes("DM Sans") || !visualTokens.heroFont.includes("Noto Serif TC")) {
+    throw new Error("V7 typography tokens are not applied: " + JSON.stringify(visualTokens));
+  }
+
   for (const selector of [
     "#bm-study-desk", "#course", "#quiz", "#glossary",
     "#bm4-lab", "#bm5-3d", "#bm-learning-center",
@@ -35,9 +51,69 @@ try {
 
   const unitCount = await page.locator("#chapterList .chapter").count();
   if (unitCount !== 23) throw new Error("Expected 23 course units but found " + unitCount);
+  await page.screenshot({ path: screenshotDir + "/homepage-desktop.png", fullPage: true });
 
-  // The site uses an app-panel router: course content is intentionally hidden until
-  // the homepage curriculum tile is selected. Exercise the real user navigation.
+  // Exercise the Study Desk import and local question-bank persistence.
+  await page.locator('#bm-home-menu a.bm-home-tile[href="#bm-study-desk"]').click();
+  await page.waitForFunction(() => document.querySelector("#bm-study-desk")?.classList.contains("bm-panel-active"));
+  await page.locator("#bmStudyNoteFiles").setInputFiles({
+    name: "biology-notes.txt",
+    mimeType: "text/plain",
+    buffer: Buffer.from("細胞膜與物質運輸\n細胞膜具有選擇性通透性。", "utf8")
+  });
+  await page.locator("#bmStudyImportNotes").click();
+  await page.waitForFunction(() => document.querySelector("#bmStudyStatus")?.textContent.includes("已匯入 1 份筆記"));
+  if (await page.locator("#bmStudyTitle").inputValue() !== "biology-notes") {
+    throw new Error("Study Desk did not remove the imported file extension from the note title.");
+  }
+  if (!(await page.locator("#bmStudyNote").inputValue()).includes("細胞膜具有選擇性通透性")) {
+    throw new Error("Study Desk did not convert imported text into an editable note.");
+  }
+  await page.locator("#bmStudyQuestion").fill("細胞膜具有何種通透特性？");
+  await page.locator("#bmStudyChoices").fill("A. 完全通透\nB. 選擇性通透");
+  await page.locator("#bmStudyAnswer").selectOption("1");
+  await page.locator("#bmStudyAddQuestion").click();
+  const savedQuestionCount = await page.evaluate(() =>
+    JSON.parse(localStorage.getItem("bm-study-question-bank") || "[]").length
+  );
+  if (savedQuestionCount !== 1) throw new Error("Study Desk question bank did not persist the new question.");
+  await page.reload({ waitUntil: "networkidle" });
+  await page.waitForFunction(() => document.querySelector("#bm-study-desk")?.classList.contains("bm-panel-active"));
+  if (!(await page.locator("#bmStudyQuestionList").innerText()).includes("細胞膜具有何種通透特性")) {
+    throw new Error("Study Desk did not restore the saved question after reload.");
+  }
+  await page.locator("#bm-study-desk .bm-app-back").click();
+  await page.waitForFunction(() => document.querySelector("#bm-home-menu")?.classList.contains("bm-panel-active"));
+
+  // Exercise Learning Center backup restore and malformed-file rejection.
+  await page.locator('#bm-home-menu a.bm-home-tile[href="#bm-learning-center"]').click();
+  await page.waitForFunction(() => document.querySelector("#bm-learning-center")?.classList.contains("bm-panel-active"));
+  const validBackup = {
+    product: "Biology Master",
+    version: 4,
+    exportedAt: "2026-12-31T00:00:00.000Z",
+    data: { mastery: { "0": 2 }, review: {}, quizHistory: [], unitStats: {}, wrongQuestions: [] }
+  };
+  await page.locator("#bmLcImport").setInputFiles({
+    name: "biology-master-learning-backup.json",
+    mimeType: "application/json",
+    buffer: Buffer.from(JSON.stringify(validBackup), "utf8")
+  });
+  await page.waitForFunction(() => document.querySelector("#bmLcBackupStatus")?.textContent.includes("備份還原完成"));
+  const restoredMastery = await page.evaluate(() => JSON.parse(localStorage.getItem("bm-learning-center-v4") || "{}").mastery?.["0"]);
+  if (restoredMastery !== 2) throw new Error("Learning Center did not restore the valid backup data.");
+  await page.locator("#bmLcImport").setInputFiles({
+    name: "invalid-backup.json",
+    mimeType: "application/json",
+    buffer: Buffer.from(JSON.stringify({ product: "Other App", version: 4, data: {} }), "utf8")
+  });
+  await page.waitForFunction(() => document.querySelector("#bmLcBackupStatus")?.textContent.includes("匯入失敗"));
+  const masteryAfterInvalid = await page.evaluate(() => JSON.parse(localStorage.getItem("bm-learning-center-v4") || "{}").mastery?.["0"]);
+  if (masteryAfterInvalid !== 2) throw new Error("Invalid backup import changed existing Learning Center data.");
+  await page.locator("#bm-learning-center .bm-app-back").click();
+  await page.waitForFunction(() => document.querySelector("#bm-home-menu")?.classList.contains("bm-panel-active"));
+
+  // Exercise the real app-panel navigation and a representative long-form lesson.
   const courseCta = page.locator('#bm-home-menu a.bm-home-tile[href="#course"]');
   await courseCta.click();
   await page.waitForFunction(() => document.querySelector("#course")?.classList.contains("bm-panel-active"));
@@ -87,6 +163,7 @@ try {
       !(await page.locator("#hormoneAction").innerText()).includes("HCO₃⁻")) {
     throw new Error("Secretin interaction did not update its bicarbonate-secretion explanation.");
   }
+
 
   // Exercise the main study workflows without relying on external APIs or user files.
   const quizTile = page.locator('#bm-home-menu a.bm-home-tile[href="#quiz"]');
@@ -138,20 +215,40 @@ try {
     throw new Error("Physiology lab did not switch to the neuron simulation.");
   }
 
-  await page.setViewportSize({ width: 390, height: 844 });
-  await page.waitForTimeout(250);
-  const mobileWidth = await page.evaluate(() => ({
-    viewport: document.documentElement.clientWidth,
-    document: document.documentElement.scrollWidth
-  }));
-  if (mobileWidth.document > mobileWidth.viewport + 2) {
-    throw new Error("Horizontal overflow at 390px: " + JSON.stringify(mobileWidth));
+
+  // Return to Unit 10 before testing tablet and phone layouts.
+  await page.locator("#bm4-lab .bm-app-back").click();
+  await page.waitForFunction(() => document.querySelector("#bm-home-menu")?.classList.contains("bm-panel-active"));
+  await page.locator('#bm-home-menu a.bm-home-tile[href="#course"]').click();
+  await page.waitForFunction(() => document.querySelector("#course")?.classList.contains("bm-panel-active"));
+  await page.locator("#chapterList .chapter").nth(9).click();
+  await page.waitForFunction(() => document.querySelector("#reader")?.classList.contains("digestive-reader"));
+
+  // Tablet and phone checks: verify no horizontal clipping on actual rendered panels.
+  for (const width of [1024, 820, 768, 390]) {
+    await page.setViewportSize({ width, height: width <= 390 ? 844 : 1024 });
+    await page.waitForTimeout(120);
+    const dimensions = await page.evaluate(() => ({
+      viewport: document.documentElement.clientWidth,
+      document: document.documentElement.scrollWidth,
+      course: Math.round(document.querySelector("#course").getBoundingClientRect().width),
+      reader: Math.round(document.querySelector("#reader").getBoundingClientRect().width)
+    }));
+    if (dimensions.document > dimensions.viewport + 2) {
+      throw new Error("Horizontal overflow at " + width + "px: " + JSON.stringify(dimensions));
+    }
+    if (dimensions.course > dimensions.viewport + 2 || dimensions.reader > dimensions.course + 2) {
+      throw new Error("Course panel geometry is invalid at " + width + "px: " + JSON.stringify(dimensions));
+    }
+    if (width === 820) {
+      await page.screenshot({ path: screenshotDir + "/unit-10-tablet-820.png", fullPage: true });
+    }
   }
 
   await page.locator("#course .bm-app-back").click();
   await page.waitForFunction(() => document.querySelector("#bm-home-menu")?.classList.contains("bm-panel-active"));
   if (pageErrors.length) throw new Error("Browser runtime errors: " + pageErrors.join(" | "));
-  console.log("Browser regression passed: homepage, 23-unit navigation, Unit 10 digestion, quiz feedback, glossary search, Study Desk editing, flashcards, physiology tabs, panel navigation, and 390px layout.");
+  console.log("Browser smoke test passed: V7 typography, Study Desk import and persistence, Learning Center backup restore and invalid-file protection, homepage, 23 units, Unit 10, panel navigation, 1024/820/768/390px layouts. Screenshots saved to artifacts/interface-review.");
 } finally {
   await browser.close();
 }

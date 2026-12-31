@@ -4153,7 +4153,8 @@ body.bm-dark .bm-lc-wrong-item strong,body.bm-dark .bm-lc-wrong-item p{color:#d1
       if(active)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");
     });
     if(options.updateUrl!==false){
-      const query=id==="course"?(options.search!==undefined?options.search:location.search):"";
+      const routeQuery=id==="course"?location.search:"";
+      const query=id==="course"?(options.search!==undefined?options.search:routeQuery):"";
       const next=location.pathname+query+"#"+id;
       if(location.pathname+location.search+location.hash!==next){
         if(options.push)history.pushState({bmPanel:id},"",next);
@@ -4173,8 +4174,8 @@ body.bm-dark .bm-lc-wrong-item strong,body.bm-dark .bm-lc-wrong-item p{color:#d1
   }
   function routeFromLocation(){
     const id=location.hash.slice(1);
-    const unit=new URLSearchParams(location.search).get("unit");
-    show(ids.includes(id)?id:(unit?"course":"bm-home-menu"),{updateUrl:false,scroll:false,unit:unit||null});
+    const requestedUnit=new URLSearchParams(location.search).get("unit");
+    show(ids.includes(id)?id:(requestedUnit?"course":"bm-home-menu"),{updateUrl:false,scroll:false,unit:requestedUnit||null});
   }
   // Capture-phase delegation handles every menu/card/nav link consistently.
   document.addEventListener("click",event=>{

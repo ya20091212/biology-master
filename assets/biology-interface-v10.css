@@ -1,0 +1,168 @@
+/* Biology Master V10 — cohesive product UI and accessibility refinement.
+   Additive layer: preserves existing content, IDs and interaction logic. */
+:root{
+  --bm10-ink:#20362a;
+  --bm10-muted:#68766a;
+  --bm10-line:#dce3d9;
+  --bm10-surface:#fbfcf8;
+  --bm10-accent:#315b40;
+  --bm10-focus:#a36e32;
+}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{font-feature-settings:"kern" 1,"liga" 1;text-rendering:optimizeLegibility}
+.bm-global-nav{gap:clamp(12px,2vw,28px)}
+.bm-nav-links{min-width:0;scrollbar-width:thin;scrollbar-color:#a9b7a4 transparent}
+.bm-nav-links a{white-space:nowrap}
+.bm-home-editorial .bm-home-hero{isolation:isolate}
+.bm-home-editorial .bm-home-intro{max-width:690px}
+.bm-home-editorial .bm-home-grid{align-items:stretch}
+.bm-home-editorial .bm-home-tile{min-width:0}
+.bm-home-editorial .bm-home-title{max-width:100%;text-wrap:balance}
+.bm-home-editorial .bm-home-desc{max-width:48ch}
+.section>.head{max-width:1320px}
+#course .reader{line-height:1.8}
+#course .reader p,#course .reader li{max-width:88ch}
+#course .reader img{height:auto;max-width:100%}
+#course .reader .tablewrap{overscroll-behavior-inline:contain}
+#course .reader button,#bm4-lab button{touch-action:manipulation}
+#course .reader :is(button,input,select,textarea,a):focus-visible,
+#bm4-lab :is(button,input,select,textarea,a):focus-visible,
+.bm-global-nav a:focus-visible,.bm-home-editorial a:focus-visible{
+  outline:3px solid var(--bm10-focus);outline-offset:3px
+}
+#course .reader :is(button,select,input){min-height:40px}
+#course .reader .digestive-atlas{margin-block:28px}
+#course .reader .digestive-gallery{align-items:start}
+#course .reader .digestive-gallery .bio-figure{min-width:0}
+#course .reader .digestive-gallery img{display:block;width:100%;height:auto;object-fit:contain}
+#course .reader .digestive-lab,
+#course .reader .digestive-route-lab,
+#course .reader .digestive-hormone-lab,
+#course .reader .interactive-intestine{
+  margin:26px 0;padding:clamp(17px,2.6vw,28px);
+  border:1px solid var(--bm10-line);border-radius:5px;
+  background:linear-gradient(145deg,#fbfcf8 0%,#f0f4ed 100%);
+  box-shadow:0 12px 32px rgba(29,54,36,.045)
+}
+#course .reader :is(.digestive-lab-head,.digestive-hormone-head) p{max-width:72ch;color:#647267}
+#course .reader :is(.digestive-choice,.digestive-route-tab,.digestive-hormone-tab,.atlas-tab){
+  min-height:42px;border:1px solid #d8e1d5;border-radius:3px;
+  background:#fff;color:#405846;transition:background .18s,border-color .18s,transform .18s
+}
+#course .reader :is(.digestive-choice,.digestive-route-tab,.digestive-hormone-tab,.atlas-tab):hover{
+  border-color:#9cad98;background:#f5f8f2
+}
+#course .reader :is(.digestive-choice,.digestive-route-tab,.digestive-hormone-tab,.atlas-tab).active{
+  border-color:#426b4b;background:#e5eee3;color:#203d29;
+  box-shadow:inset 0 0 0 1px rgba(66,107,75,.12)
+}
+#course .reader .digestive-detail,
+#course .reader .digestive-hormone-detail,
+#course .reader .atlas-panel{
+  border:1px solid #e0e7dd;border-radius:4px;background:rgba(255,255,255,.82);
+  padding:clamp(16px,2.3vw,24px)
+}
+#course .reader .digestive-route-flow{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:9px}
+#course .reader .digestive-route-flow span{
+  padding:9px 12px;border:1px solid #dbe4d8;border-radius:3px;
+  background:#fff;color:#405846;font-size:11px
+}
+#course .reader .digestive-route-flow b{color:#789075}
+#course .reader .digestive-lab-note,
+#course .reader .digestive-hormone-note{
+  margin-top:17px;padding:13px 15px;border-left:3px solid #a7b796;
+  background:#edf2e9;color:#4c604e;font-size:12px;line-height:1.9
+}
+#course .reader .digestive-enzyme-table{width:100%;min-width:560px}
+#course .reader .digestive-enzyme-table th{background:#e8eee5}
+#course .reader .reference-panel{overflow-wrap:anywhere}
+body.bm-dark #course .reader :is(.digestive-lab,.digestive-route-lab,.digestive-hormone-lab,.interactive-intestine){
+  background:linear-gradient(145deg,#1b2a20,#202f24);border-color:#3a4c3d
+}
+body.bm-dark #course .reader :is(.digestive-choice,.digestive-route-tab,.digestive-hormone-tab,.atlas-tab){
+  background:#202e23;color:#dce8d9;border-color:#405443
+}
+body.bm-dark #course .reader :is(.digestive-choice,.digestive-route-tab,.digestive-hormone-tab,.atlas-tab).active{
+  background:#304735;border-color:#829c7d;color:#f0f5ed
+}
+body.bm-dark #course .reader :is(.digestive-detail,.digestive-hormone-detail,.atlas-panel){
+  background:#1d2b21;border-color:#405443;color:#e0e9de
+}
+body.bm-dark #course .reader .digestive-route-flow span{background:#253629;border-color:#405443;color:#e0e9de}
+body.bm-dark #course .reader :is(.digestive-lab-note,.digestive-hormone-note){background:#293b2d;color:#dce8d9;border-color:#91a487}
+@media(max-width:900px){
+  .bm-global-nav{align-items:center}
+  .bm-nav-links{flex:1;overflow-x:auto;overscroll-behavior-inline:contain}
+  .bm-nav-links a{padding-inline:2px}
+}
+@media(max-width:640px){
+  html{scroll-padding-top:64px}
+  .bm-global-nav{min-height:56px;gap:9px}
+  .bm-nav-brand{flex:0 0 auto;font-size:9px}
+  .bm-nav-links{gap:14px;padding:3px 1px}
+  .bm-nav-links a{font-size:10px}
+  .bm-nav-home{flex:0 0 30px}
+  #course .reader :is(.digestive-lab,.digestive-route-lab,.digestive-hormone-lab,.interactive-intestine){padding:15px;margin:19px 0}
+  #course .reader .digestive-route-flow{justify-content:flex-start}
+  #course .reader .digestive-route-flow b{display:none}
+  #course .reader .digestive-route-flow span{flex:1 1 42%;min-width:0}
+  #course .reader .digestive-gallery{grid-template-columns:1fr}
+}
+@media(max-width:380px){
+  .bm-nav-brand{font-size:8px;letter-spacing:.08em}
+  .bm-nav-links{gap:11px}
+  .bm-nav-links a{font-size:9px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*:before,*:after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}
+}
+@media(forced-colors:active){
+  :is(a,button,input,select,textarea):focus-visible{outline:2px solid Highlight}
+}
+
+
+/* V10.1 · in-reader instant terminology lookup */
+.bm-quick-term{position:fixed;right:22px;bottom:22px;z-index:1000;font-family:"DM Sans","Noto Sans TC",sans-serif}
+.bm-quick-term-launch{display:flex;align-items:center;gap:9px;border:1px solid #d5e1d2;border-radius:999px;padding:12px 17px;background:#234b35;color:#fff;font-size:13px;font-weight:700;font-family:inherit;letter-spacing:.02em;box-shadow:0 9px 30px #17291d2b;cursor:pointer;transition:transform .18s ease,box-shadow .18s ease}
+.bm-quick-term-launch:hover{transform:translateY(-2px);box-shadow:0 13px 34px #17291d38}
+.bm-quick-term-launch span{font-size:20px;line-height:1}
+.bm-quick-term-panel{position:absolute;right:0;bottom:58px;width:min(410px,calc(100vw - 28px));max-height:min(70vh,650px);overflow:auto;padding:19px;border:1px solid #dce6d9;border-radius:17px;background:#fff;color:#203126;box-shadow:0 20px 65px #14261d30}
+.bm-quick-term-panel[hidden]{display:none}
+.bm-quick-term-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:16px}
+.bm-quick-term-head span{font-size:9px;letter-spacing:.16em;color:#789078;font-weight:800}
+.bm-quick-term-head h3{margin:5px 0 0;font-size:19px;color:#284b35}
+.bm-quick-term-close{width:30px;height:30px;border:1px solid #e1e8df;border-radius:50%;background:#f7f9f5;color:#526452;font-size:21px;cursor:pointer}
+.bm-quick-term-panel>label{display:block;margin-bottom:7px;font-size:11px;font-weight:700;color:#536a56}
+.bm-quick-term-search{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px}
+.bm-quick-term-search input{min-width:0;width:100%;padding:11px 12px;border:1px solid #d7e1d5;border-radius:9px;background:#fbfcfa;color:#24382a;font:inherit;font-size:13px}
+.bm-quick-term-search input:focus-visible{outline:2px solid #729477;outline-offset:2px}
+.bm-quick-term-selection{padding:8px 10px;border:1px solid #d7e1d5;border-radius:9px;background:#edf3eb;color:#31533a;font-size:10px;font-weight:700;cursor:pointer}
+.bm-quick-term-hint{margin:9px 0 11px;color:#78877b;font-size:10px;line-height:1.6}
+.bm-quick-term-results{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.bm-quick-term-result{display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:9px 10px;border:1px solid #e1e9df;border-radius:8px;background:#fff;text-align:left;cursor:pointer}
+.bm-quick-term-result:hover,.bm-quick-term-result:focus-visible{border-color:#91ad91;background:#f4f8f2}
+.bm-quick-term-result strong{font-size:11px;color:#315b3d}
+.bm-quick-term-result span{font-size:10px;color:#78877b}
+.bm-quick-term-definition{grid-column:1/-1;margin-top:4px;padding:13px;border:1px solid #dce8d8;border-radius:10px;background:#f5f8f3}
+.bm-quick-term-unit{font-size:9px;letter-spacing:.05em;color:#7a8b79}
+.bm-quick-term-definition h4{margin:5px 0 2px;font-size:16px;color:#2e5238}
+.bm-quick-term-zh{font-size:12px;font-weight:700;color:#6b806a}
+.bm-quick-term-definition p{margin:8px 0 0;font-size:12px;line-height:1.7;color:#405344}
+.bm-quick-term-empty{grid-column:1/-1;margin:5px 0;padding:12px;border-radius:8px;background:#f5f7f3;color:#758276;font-size:11px;line-height:1.6}
+.bm-quick-term-web{display:inline-block;margin-top:12px;color:#47744d;font-size:11px;font-weight:700;text-decoration:none}
+.bm-quick-term-web:hover{text-decoration:underline}
+body.bm-dark .bm-quick-term-panel{background:#1d2b21;color:#e3ece1;border-color:#435b46}
+body.bm-dark .bm-quick-term-head h3,body.bm-dark .bm-quick-term-definition h4{color:#d8e8d6}
+body.bm-dark .bm-quick-term-search input{background:#26382a;color:#edf4eb;border-color:#50684f}
+body.bm-dark .bm-quick-term-result{background:#253629;border-color:#435b46}
+body.bm-dark .bm-quick-term-result strong{color:#d0e4cd}
+body.bm-dark .bm-quick-term-definition,body.bm-dark .bm-quick-term-empty{background:#26382a;border-color:#435b46;color:#d7e4d4}
+body.bm-dark .bm-quick-term-definition p{color:#d2dfd0}
+@media(max-width:640px){
+ .bm-quick-term{right:12px;bottom:12px}
+ .bm-quick-term-launch{padding:10px 14px;font-size:12px}
+ .bm-quick-term-panel{bottom:52px;padding:15px;max-height:72vh}
+ .bm-quick-term-search{grid-template-columns:1fr}
+ .bm-quick-term-selection{justify-self:start}
+}

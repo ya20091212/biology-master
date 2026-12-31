@@ -12,7 +12,7 @@ const interfaceCssPath = path.join(root, 'assets', 'biology-interface-v8.css');
 assert.ok(fs.existsSync(interfaceCssPath), 'V8 interface stylesheet must exist');
 assert.ok(html.includes('biology-interface-v8.css'), 'V8 interface stylesheet must be loaded by the production page');
 const interfaceCss = fs.readFileSync(interfaceCssPath, 'utf8');
-for (const token of ['.bm-home-editorial .bm-home-hero', '.bm-global-nav', '.reader', 'body.bm-dark', '@media(max-width:700px)', '@media(prefers-reduced-motion:reduce)']) {
+for (const token of ['.bm-home-editorial .bm-home-hero', '.bm-global-nav', '.reader', 'body.bm-dark', '@media(max-width:600px)', '@media(prefers-reduced-motion:reduce)']) {
   assert.ok(interfaceCss.includes(token), 'V8 interface layer is missing required design coverage: ' + token);
 }
 

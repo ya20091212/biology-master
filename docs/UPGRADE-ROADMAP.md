@@ -58,3 +58,10 @@ A phase is not ready to merge into `main` until the existing core content and wo
 - Course reader now derives a unit learning-goal list from its actual section headings, labels lesson sections as high-school core, and gives a clear concept-first / terminology-second study sequence.
 - Responsive styling keeps the learning guide readable on phones and tablets.
 - This is a learning-orientation and reading-hierarchy improvement, not a claim that every existing paragraph has already been audited against every local curriculum edition. Content-level curriculum mapping and exam-item review remain subsequent work.
+
+
+## Visual quality gate (2026-12-31)
+
+- Added a V5.1 editorial refinement pass: stronger typographic hierarchy, higher contrast, deliberate whitespace, a restrained forest-green feature surface, and less generic card treatment.
+- Responsive composition is explicitly reworked for desktop, tablet, and mobile breakpoints.
+- Visual acceptance is not yet claimed: actual browser/device review, image/art-direction review, and interaction-state checks remain release blockers. The design should be evaluated as a complete interface, not judged from CSS checks alone.

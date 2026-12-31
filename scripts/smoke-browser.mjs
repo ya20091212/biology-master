@@ -89,6 +89,22 @@ try {
   );
   const titleLinks = await page.locator("#bmLcUnits a.bm-lc-unit-title-link").count();
   if (titleLinks !== 25) throw new Error("Every learning-center unit title must itself be clickable.");
+  await page.waitForFunction(() =>
+    document.querySelector("#bmLcUnitFilter")?.value === "all" &&
+    document.querySelector("#bmLcQuestionCount")?.textContent.includes("220")
+  );
+  const diagnosticSummary = await page.evaluate(() => ({
+    selected: document.querySelector("#bmLcUnitFilter")?.value,
+    total: document.querySelector("#bmLcQuestionCount")?.textContent,
+    intro: document.querySelector("#bmLcUnitFilter")?.options[1]?.textContent,
+    cell: document.querySelector("#bmLcUnitFilter")?.options[2]?.textContent,
+    digestion: document.querySelector("#bmLcUnitFilter")?.options[12]?.textContent
+  }));
+  if (diagnosticSummary.selected !== "all" || !diagnosticSummary.total.includes("220") ||
+      !diagnosticSummary.intro.includes("4/100") || !diagnosticSummary.cell.includes("4/100") ||
+      !diagnosticSummary.digestion.includes("122/100")) {
+    throw new Error("Diagnostic bank must default to all units and show accurate per-unit counts: " + JSON.stringify(diagnosticSummary));
+  }
   const learningEntries = await page.locator("#bmLcUnits a.bm-lc-open-unit").evaluateAll(links =>
     links.map(link => ({ href: link.getAttribute("href"), label: link.textContent.trim(), aria: link.getAttribute("aria-label") }))
   );

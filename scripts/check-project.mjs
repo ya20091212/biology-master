@@ -62,3 +62,20 @@ console.log('Local stylesheet asset references verified.');
 assert.ok(html.includes('HIGH SCHOOL FIRST') && html.includes('本單元學習目標') && html.includes('HIGH SCHOOL CORE'), 'High-school-first learning guide must be present');
 console.log('High-school-first learning guide verified.');
 console.log('Core feature entry points verified.');
+
+const designPath = path.join(root, 'assets/biology-design-system.css');
+assert.ok(fs.existsSync(designPath), 'V5 design system stylesheet must exist');
+const design = fs.readFileSync(designPath, 'utf8');
+for (const [pattern, message] of [
+  [/--bm-page\s*:/, 'Design tokens must define the page surface'],
+  [/--bm-green\s*:/, 'Design tokens must define the primary green'],
+  [/\.bm-home-hero\s*\{/, 'Editorial homepage hero styles are required'],
+  [/\.bm-home-grid\s*\{/, 'Responsive homepage navigation grid styles are required'],
+  [/\.reader\s*\{/, 'Course reader styles are required'],
+  [/body\.bm-dark/, 'Dark-mode styles are required'],
+  [/:focus-visible/, 'Visible keyboard focus styles are required'],
+  [/@media\s*\(max-width:\s*700px\)/, 'Mobile breakpoint styles are required'],
+  [/@media\s*\(prefers-reduced-motion:\s*reduce\)/, 'Reduced-motion support is required'],
+  [/@media\s*\(forced-colors:\s*active\)/, 'Forced-colors accessibility support is required']
+]) assert.match(design, pattern, message);
+console.log('Design-system tokens, responsive breakpoints, dark mode, and accessibility safeguards verified.');

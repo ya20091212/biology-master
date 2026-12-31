@@ -3762,4 +3762,61 @@ body.bm-dark .bm-lc-wrong-item strong,body.bm-dark .bm-lc-wrong-item p{color:#d1
 @media(max-width:560px){.bm-course-notes-head{gap:8px}.bm-course-notes-head h3{font-size:19px!important}.bm-course-notes-foot{align-items:flex-start;flex-direction:column}}
 @media print{.bm-course-notes{break-inside:avoid}#bmCourseNoteInput{background:#fff;min-height:150px}}
 </style>
+<script id="bm-exam-cram-script">
+(function(){
+  const $=id=>document.getElementById(id);
+  const unitSelect=$('bmExamUnit'),conceptHost=$('bmExamConcepts'),status=$('bmExamStatus'),questionHost=$('bmExamQuestions'),scoreLabel=$('bmExamScore');
+  if(!unitSelect||!Array.isArray(chapters))return;
+  const STORE='biology-master-unit-exams-v1';
+  let examStore={};try{examStore=JSON.parse(localStorage.getItem(STORE)||'{}')||{};}catch(e){}
+  let current=0,answers={};
+  chapters.forEach((chapter,index)=>{const option=document.createElement('option');option.value=String(index);option.textContent=String(index+1).padStart(2,'0')+' · '+chapter.title+' / '+chapter.en;unitSelect.append(option);});
+  function renderUnit(index){
+    current=Math.max(0,Math.min(chapters.length-1,Number(index)||0));
+    const chapter=chapters[current];
+    $('bmExamUnitNumber').textContent='UNIT '+String(current+1).padStart(2,'0');
+    $('bmExamUnitTitle').textContent=chapter.title;$('bmExamUnitEn').textContent=chapter.en+' · '+chapter.desc;
+    conceptHost.replaceChildren();
+    chapter.sections.forEach((section,i)=>{const card=document.createElement('article');card.className='bm-exam-concept';const heading=document.createElement('h4');heading.textContent=String(i+1).padStart(2,'0')+' · '+section[0];const body=document.createElement('p');body.textContent=section[1];const trap=document.createElement('div');trap.className='trap';trap.textContent='易錯提醒｜'+section[2];card.append(heading,body,trap);conceptHost.append(card);});
+    const stored=examStore[String(current)];answers={};renderTest(stored&&Array.isArray(stored.questions)?stored.questions:[]);
+    status.textContent='已載入本單元 '+chapter.sections.length+' 組核心概念與易錯提醒。建議依左側 60 分鐘節奏完成複習。';
+    $('bmExamGenerate').textContent=stored&&stored.questions?'重新生成本單元測驗':'AI 生成本單元 10 題測驗';
+  }
+  function renderTest(items){
+    questionHost.replaceChildren();scoreLabel.textContent='';
+    $('bmExamTestIntro').textContent=items.length?'本單元測驗共 '+items.length+' 題。作答後會顯示答案與解析。':'本單元已備妥核心重點。尚未生成專屬測驗，請按「AI 生成本單元 10 題測驗」建立依據本單元教材的試卷。';
+    items.forEach((q,i)=>{
+      const card=document.createElement('article');card.className='bm-exam-question';const heading=document.createElement('h4');heading.textContent=(i+1)+'. '+q.question;card.append(heading);
+      const options=document.createElement('div');
+      (q.choices||[]).forEach((choice,j)=>{const button=document.createElement('button');button.type='button';button.className='bm-exam-option';button.textContent=String.fromCharCode(65+j)+'. '+choice;
+        button.addEventListener('click',()=>{if(answers[i]!==undefined)return;answers[i]=j;const correct=Number(q.answer)===j;button.classList.add(correct?'correct':'incorrect');[...options.children].forEach((el,k)=>{el.disabled=true;if(k===Number(q.answer))el.classList.add('correct');});const explanation=document.createElement('div');explanation.className='bm-exam-explanation';explanation.textContent=(correct?'答對了。':'再檢查這個觀念。')+' 正確答案：'+String.fromCharCode(65+Number(q.answer))+'。'+(q.explanation||'');card.append(explanation);const done=Object.keys(answers).length;const score=items.reduce((sum,item,k)=>sum+(answers[k]!==undefined&&answers[k]===Number(item.answer)?1:0),0);scoreLabel.textContent=done===items.length?'測驗完成：'+score+'/'+items.length+' 題正確':'已作答 '+done+'/'+items.length+' · 目前答對 '+score+' 題';});
+        options.append(button);});
+      card.append(options);questionHost.append(card);
+    });
+  }
+  unitSelect.addEventListener('change',()=>{try{localStorage.setItem('biology-master-exam-last-unit',unitSelect.value);}catch(e){}renderUnit(unitSelect.value);});
+  $('bmExamRetry').addEventListener('click',()=>renderUnit(current));
+  $('bmExamOpenCourse').addEventListener('click',()=>{const link=document.querySelector('a[href="#course"]');if(link)link.click();});
+  $('bmExamGenerate').addEventListener('click',async()=>{
+    const endpoint=($('bmAiEndpoint')&&$('bmAiEndpoint').value.trim())||localStorage.getItem('biology-master-gemini-worker-url')||localStorage.getItem('bm-ai-solver-endpoint')||'';
+    if(!endpoint){status.textContent='尚未設定 Gemini Worker。請先到「學習工作台 → AI 解題服務連線設定」完成設定。';return;}
+    const chapter=chapters[current],material=chapter.title+'\n'+chapter.en+'\n'+chapter.desc+'\n\n'+chapter.sections.map((x,i)=>(i+1)+'. '+x[0]+'\n核心：'+x[1]+'\n易錯：'+x[2]).join('\n\n');
+    if(material.length>16000){status.textContent='本單元教材超過單次生成上限，請分段整理。';return;}
+    const button=$('bmExamGenerate');button.disabled=true;button.textContent='正在命題…';status.textContent='AI 正在依本單元課程內容設計概念題、機制題與易錯題。';
+    try{
+      const response=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({task:'unit-exam',unit:chapter.title+' / '+chapter.en,question:material,subject:'高中生物'})});
+      const payload=await response.json().catch(()=>({}));if(!response.ok)throw new Error(payload.error||('HTTP '+response.status));
+      const raw=String(payload.answer||'').trim().replace(/^\x60\x60\x60(?:json)?\s*/i,'').replace(/\s*\x60\x60\x60$/,'');
+      const result=JSON.parse(raw);if(!Array.isArray(result.questions)||!result.questions.length)throw new Error('模型沒有產生有效題目。');
+      const valid=result.questions.filter(q=>typeof q.question==='string'&&Array.isArray(q.choices)&&q.choices.length===4&&Number.isInteger(Number(q.answer))&&Number(q.answer)>=0&&Number(q.answer)<4&&typeof q.explanation==='string');
+      if(!valid.length)throw new Error('生成的題目格式不完整，請重新生成。');
+      examStore[String(current)]={title:result.title||chapter.title+' 單元測驗',coverage:result.coverage||[],questions:valid,createdAt:Date.now()};localStorage.setItem(STORE,JSON.stringify(examStore));renderTest(valid);
+      status.textContent='已為「'+chapter.title+'」建立 '+valid.length+' 題專屬測驗，並儲存在此裝置。請核對解析與課堂版本。';button.textContent='重新生成本單元測驗';
+    }catch(error){status.textContent='測驗生成失敗：'+error.message+'。請確認 Worker 已更新、Gemini API 已設定。';}
+    finally{button.disabled=false;}
+  });
+  let initial=0;try{initial=Number(localStorage.getItem('biology-master-exam-last-unit'))||0;}catch(e){}
+  unitSelect.value=String(Math.min(chapters.length-1,initial));renderUnit(initial);
+})();
+</script>
 </body></html>

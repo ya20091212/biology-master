@@ -502,7 +502,100 @@ body.bm-dark .bm-nav-home{border-color:#46594a}
 
 </style><link rel="stylesheet" href="assets/biology-3d.css?v=20261230-hra">
 <link rel="stylesheet" href="assets/atelier-ui.css?v=20261231-digestive-ui6">
+<style id="bm-home-complete-redesign">
+
+/* Homepage complete redesign — layout, hierarchy, navigation and responsive behavior */
+.bm-global-nav{position:sticky;top:0;z-index:100;min-height:64px;padding:0 max(22px,calc((100vw - 1240px)/2));background:rgba(247,246,240,.96);border-bottom:1px solid #deded4;box-shadow:0 5px 22px rgba(37,51,39,.045)}
+.bm-nav-brand{font-size:10px;letter-spacing:.14em;color:#2d4533}
+.bm-nav-brand span{width:30px;height:30px;background:#edf0e8;border-color:#cbd4c5;color:#435b43}
+.bm-nav-links{gap:clamp(14px,2.1vw,27px)}
+.bm-nav-links a{font-size:11px;color:#687367;padding:23px 0}
+.bm-nav-links a.active{color:#2e4935;font-weight:700}
+.bm-nav-links a.active:after{right:0}
+.bm-nav-home{width:31px;height:31px;border-radius:50%;font-size:15px}
+.bm-home-menu{width:100%;max-width:none;min-height:calc(100svh - 64px);margin:0;padding:0 clamp(24px,6vw,90px) 26px;background:radial-gradient(ellipse at 79% 20%,rgba(218,226,211,.72),transparent 32%),linear-gradient(135deg,#f5f3ec 0%,#f4f2eb 52%,#eeefe7 100%);overflow:hidden}
+.bm-masthead{max-width:1240px;margin:0 auto;padding:17px 0 15px;border-bottom:1px solid rgba(205,210,197,.8)}
+.bm-wordmark{font-size:9px;letter-spacing:.18em}
+.bm-wordmark-symbol{width:28px;height:28px;font-size:10px}
+.bm-masthead-meta{gap:18px;font-size:8px}
+.bm-home-hero{max-width:1240px;min-height:clamp(330px,39vw,450px);padding:clamp(35px,5vw,65px) 0 24px;grid-template-columns:minmax(0,1.12fr) minmax(300px,.88fr);gap:clamp(20px,5vw,76px)}
+.bm-home-intro{max-width:670px}
+.bm-home-kicker{font-size:9px;letter-spacing:.22em}
+.bm-home-intro h1{font-size:clamp(54px,7vw,88px);line-height:1.08;letter-spacing:-.055em;margin:19px 0 20px}
+.bm-home-intro p{max-width:560px;font-size:14px;line-height:2.1;color:#697367}
+.bm-hero-actions{margin-top:28px}
+.bm-hero-art{width:min(100%,380px);filter:drop-shadow(0 14px 35px rgba(51,69,48,.035))}
+.bm-art-orbit{border-color:#cbd4c5}
+.bm-orbit-two{border-color:#bfcab9}
+.bm-art-core{background:linear-gradient(145deg,#eef1e9,#e1e8dd);border-color:#cbd6c7}
+.bm-art-label{box-shadow:0 5px 15px rgba(41,57,43,.035);font-size:8px}
+.bm-home-grid{max-width:1240px;width:100%;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:5px auto 0}
+.bm-home-tile,.bm-home-tile:nth-child(1),.bm-home-tile:nth-child(2),.bm-home-tile:nth-child(n+3){grid-column:auto;min-height:148px;padding:19px 21px;background:rgba(251,250,246,.88);border:1px solid #dedfd5;box-shadow:0 5px 20px rgba(39,53,40,.025)}
+.bm-home-tile:hover{background:#fff;border-color:#aebca7;box-shadow:0 12px 28px rgba(39,53,40,.07);transform:translateY(-3px)}
+.bm-home-tile:focus-visible{outline:2px solid #71876b;outline-offset:3px}
+.bm-home-no{font-size:8px;letter-spacing:.19em;color:#829078}
+.bm-home-title{font-size:20px;margin:17px 0 3px;letter-spacing:-.02em}
+.bm-home-desc{font-size:10px;line-height:1.8;color:#737b70;max-width:300px}
+.bm-home-arrow{right:17px;bottom:14px;font-size:19px}
+.bm-home-principles{width:100%;max-width:1240px;margin:24px auto 0;padding:17px 0;border-top:1px solid #dcded4;border-bottom:1px solid #dcded4;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.bm-principle{display:flex;align-items:center;gap:12px;min-width:0}
+.bm-principle-no{display:grid;place-items:center;flex:0 0 27px;height:27px;border:1px solid #d2d9cc;border-radius:50%;color:#71836b;font:700 8px "DM Sans",sans-serif}
+.bm-principle strong{display:block;color:#435544;font:600 10px "DM Sans",sans-serif;letter-spacing:.025em}
+.bm-principle small{display:block;margin-top:3px;color:#8a8e82;font-size:9px;line-height:1.5}
+.bm-home-footer{max-width:1240px;width:100%;margin:0 auto;padding-top:17px;font-size:8px;letter-spacing:.13em}
+@media(max-width:900px){
+ .bm-global-nav{padding-inline:20px}.bm-nav-links{gap:13px}
+ .bm-nav-links a{font-size:10px}
+ .bm-home-menu{padding-inline:28px}
+ .bm-home-hero{min-height:340px;grid-template-columns:minmax(0,1.1fr) minmax(230px,.9fr);gap:18px}
+ .bm-home-intro h1{font-size:clamp(49px,7vw,68px)}
+ .bm-hero-art{width:min(100%,300px)}
+ .bm-home-tile,.bm-home-tile:nth-child(1),.bm-home-tile:nth-child(2),.bm-home-tile:nth-child(n+3){min-height:140px;padding:17px}
+ .bm-home-title{font-size:18px}
+}
+@media(max-width:700px){
+ .bm-global-nav{min-height:54px;padding:0 14px;gap:10px}
+ .bm-nav-brand{font-size:8px;letter-spacing:.07em;gap:6px}
+ .bm-nav-brand span{width:25px;height:25px}
+ .bm-nav-links{gap:15px}
+ .bm-nav-links a{font-size:10px;padding:18px 0}
+ .bm-home-menu{min-height:calc(100svh - 54px);padding:0 18px 20px}
+ .bm-masthead{padding:13px 0}
+ .bm-masthead-meta{font-size:7px;gap:9px;letter-spacing:.08em}
+ .bm-masthead-meta>span:first-child{display:none}
+ .bm-home-hero{min-height:0;padding:43px 0 22px;grid-template-columns:1fr;gap:0}
+ .bm-home-intro h1{font-size:clamp(52px,11vw,70px);margin:15px 0}
+ .bm-home-intro p{font-size:12px;line-height:1.95;max-width:500px}
+ .bm-hero-actions{margin-top:21px}
+ .bm-hero-art{display:none}
+ .bm-home-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .bm-home-tile,.bm-home-tile:nth-child(1),.bm-home-tile:nth-child(2),.bm-home-tile:nth-child(n+3){min-height:137px;padding:15px}
+ .bm-home-tile:first-child{grid-column:span 2;min-height:126px}
+ .bm-home-title{font-size:17px;margin-top:14px}
+ .bm-home-desc{font-size:9px;line-height:1.7}
+ .bm-home-principles{grid-template-columns:1fr;gap:11px;margin-top:18px;padding:15px 0}
+ .bm-principle{gap:10px}
+ .bm-home-footer{margin-top:16px;gap:8px;font-size:7px;letter-spacing:.07em}
+}
+@media(max-width:390px){
+ .bm-nav-links{gap:12px}.bm-nav-links a{font-size:9px}
+ .bm-home-menu{padding-inline:14px}
+ .bm-home-intro h1{font-size:48px}
+ .bm-home-tile,.bm-home-tile:nth-child(1),.bm-home-tile:nth-child(2),.bm-home-tile:nth-child(n+3){padding:13px;min-height:130px}
+ .bm-home-title{font-size:16px}
+ .bm-home-footer{font-size:6px}
+}
+@media(prefers-reduced-motion:reduce){.bm-home-tile,.bm-home-tile:hover,.bm-home-arrow,.bm-nav-links a:after{transition:none;transform:none}}
+
+</style>
 </head><body>
+<nav class="bm-global-nav" aria-label="主要導覽">
+  <a class="bm-nav-brand" href="#bm-home-menu"><span>BM</span> BIOLOGY MASTER</a>
+  <div class="bm-nav-links">
+    <a href="#bm-study-desk">工作台</a><a href="#course">課程</a><a href="#quiz">題庫</a><a href="#glossary">術語庫</a><a href="#bm-learning-center">學習中心</a><a href="#bm4-lab">實驗室</a>
+  </div>
+  <a class="bm-nav-home" href="#bm-home-menu" aria-label="回到首頁">↑</a>
+</nav>
 <section id="bm-home-menu" class="bm-home-menu">
   <header class="bm-masthead">
     <a class="bm-wordmark" href="#bm-home-menu" aria-label="Biology Master 首頁"><span class="bm-wordmark-symbol">B<span>M</span></span><span>BIOLOGY <i>MASTER</i></span></a>
@@ -524,15 +617,14 @@ body.bm-dark .bm-nav-home{border-color:#46594a}
     <a class="bm-home-tile" href="#bm-learning-center"><span class="bm-home-no">05 / LEARNING CENTER</span><span class="bm-home-title">個人學習中心</span><span class="bm-home-desc">雙語單字卡、學習進度追蹤與資料備份</span><span class="bm-home-arrow">↗</span></a>
     <a class="bm-home-tile" href="#bm4-lab"><span class="bm-home-no">06 / LAB</span><span class="bm-home-title">互動生理實驗室</span><span class="bm-home-desc">探索器官模型與生理流程</span><span class="bm-home-arrow">↗</span></a>
   </div>
-  <div class="bm-home-footer"><span>FIELD NOTES · BIOLOGY MASTER</span><span>SELECT A SPACE TO BEGIN</span></div>
-</section>
-<nav class="bm-global-nav" aria-label="主要導覽">
-  <a class="bm-nav-brand" href="#bm-home-menu"><span>BM</span> BIOLOGY MASTER</a>
-  <div class="bm-nav-links">
-    <a href="#bm-study-desk">工作台</a><a href="#course">課程</a><a href="#quiz">題庫</a><a href="#glossary">術語庫</a><a href="#bm-learning-center">學習中心</a><a href="#bm4-lab">實驗室</a>
+  <div class="bm-home-principles" aria-label="平台學習特色">
+    <div class="bm-principle"><span class="bm-principle-no">01</span><div><strong>Understand deeply</strong><small>理解機制，而非只背誦名詞</small></div></div>
+    <div class="bm-principle"><span class="bm-principle-no">02</span><div><strong>Learn bilingually</strong><small>建立中文概念與英文術語連結</small></div></div>
+    <div class="bm-principle"><span class="bm-principle-no">03</span><div><strong>Practice actively</strong><small>透過測驗與複習檢驗理解</small></div></div>
   </div>
-  <a class="bm-nav-home" href="#bm-home-menu" aria-label="回到首頁">↑</a>
-</nav>
+  <div class="bm-home-footer"><span>FIELD NOTES · BIOLOGY MASTER</span><span>BUILT FOR CURIOUS MINDS · ZH / EN</span></div>
+</section>
+
 <section class="section" id="bm-study-desk">
 <div class="head"><div><div class="eyebrow">STUDY DESK · IMPORT · REVIEW · EXPORT</div><h2>Study Desk｜教材整理與 Goodnotes 工作台</h2><p>匯入課堂教材、辨識照片文字、整理筆記，再把筆記或練習卷輸出成 PDF。</p></div></div>
 <div class="bm-study-grid">

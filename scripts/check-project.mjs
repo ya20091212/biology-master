@@ -31,11 +31,28 @@ for (const id of requiredIds) {
 
 const start = html.indexOf('const chapters = [');
 assert.ok(start >= 0, 'Curriculum data array was not found');
-const end = html.indexOf('\n];', start);
-assert.ok(end > start, 'Curriculum data array terminator was not found');
-const chapterBlock = html.slice(start, end);
-const unitCount = (chapterBlock.match(/\{(?:title|\"title\"):/g) || []).length;
-assert.equal(unitCount, 25, 'The runtime curriculum must contain exactly 25 canonical units');
+const arrayStart = html.indexOf('[', start);
+let bracketDepth = 0, braceDepth = 0, quote = null, escaped = false, lineComment = false, blockComment = false;
+let objectStart = -1, arrayEnd = -1;
+const chapterObjects = [], templateTick = String.fromCharCode(96);
+for (let i = arrayStart; i < html.length; i++) {
+  const c = html[i], n = html[i + 1];
+  if (lineComment) { if (c === '\n') lineComment = false; continue; }
+  if (blockComment) { if (c === '*' && n === '/') { blockComment = false; i++; } continue; }
+  if (quote) { if (escaped) escaped = false; else if (c === '\\') escaped = true; else if (c === quote) quote = null; continue; }
+  if (c === '/' && n === '/') { lineComment = true; i++; continue; }
+  if (c === '/' && n === '*') { blockComment = true; i++; continue; }
+  if (c === '"' || c === "'" || c === templateTick) { quote = c; continue; }
+  if (c === '[') { bracketDepth++; continue; }
+  if (c === ']') { bracketDepth--; if (bracketDepth === 0) { arrayEnd = i; break; } continue; }
+  if (bracketDepth === 1 && c === '{' && braceDepth === 0) objectStart = i;
+  if (c === '{') braceDepth++;
+  if (c === '}') { braceDepth--; if (bracketDepth === 1 && braceDepth === 0 && objectStart >= 0) { chapterObjects.push(html.slice(objectStart, i + 1)); objectStart = -1; } }
+}
+assert.ok(arrayEnd > arrayStart, 'Curriculum data array terminator was not found');
+const chapterBlock = html.slice(start, arrayEnd + 1);
+const unitCount = chapterObjects.length;
+assert.equal(unitCount, 25, 'The runtime curriculum must contain exactly 25 top-level canonical units');
 console.log('Curriculum units detected:', unitCount);
 
 const scriptPattern = /<script\b([^>]*)>([\s\S]*?)<\/script>/gi;
@@ -104,7 +121,11 @@ console.log('V8 editorial design layer and accessibility safeguards verified.');
 
 
 
-const chapterTitles = [...chapterBlock.matchAll(/\{(?:title|\"title\"):"([^"]+)"/g)].map(match => match[1]);
+const chapterTitles = chapterObjects.map((chapter, index) => {
+  const match = chapter.match(/(?:^|[,\\s{])(?:title|\"title\")\\s*:\\s*\"([^\"]+)\"/);
+  assert.ok(match, 'Canonical curriculum unit ' + (index + 1) + ' must have a title');
+  return match[1];
+});
 assert.equal(chapterTitles.length, 25, 'Chapter title parser must detect all 25 units');
 assert.equal(chapterTitles[8], '植物的生殖、發育與世代交替', 'Unit 9 must be plant reproduction');
 assert.equal(chapterTitles[9], '基因表現調控與表觀遺傳', 'Unit 10 must be gene regulation');

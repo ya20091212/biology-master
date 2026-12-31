@@ -417,16 +417,20 @@ try {
   const lookupLaunch = page.locator("#bm-quick-term-lookup .bm-quick-term-launch");
   if (await lookupLaunch.count() !== 1) throw new Error("Instant terminology lookup launcher is missing.");
   const lookupRoot = page.locator("#bm-quick-term-lookup");
+  const penRoot = page.locator("#bm-inline-ink-controls");
+  if (await penRoot.count() !== 1) throw new Error("Pen tools launcher is missing from the right-side dock.");
   const lookupPosition = await lookupRoot.evaluate(el => {
     const r = el.getBoundingClientRect(), cs = getComputedStyle(el), button = el.querySelector(".bm-quick-term-launch");
-    return { position: cs.position, right: innerWidth-r.right, centerY: r.top+r.height/2,
-      viewportCenterY: innerHeight/2, background: getComputedStyle(button).backgroundColor,
-      blur: getComputedStyle(button).backdropFilter };
+    const pen = document.querySelector("#bm-inline-ink-controls").getBoundingClientRect();
+    return { position: cs.position, right: innerWidth-r.right, penRight: innerWidth-pen.right,
+      centerY: r.top+r.height/2, penCenterY: pen.top+pen.height/2,
+      background: getComputedStyle(button).backgroundColor, blur: getComputedStyle(button).backdropFilter };
   });
   if (lookupPosition.position !== "fixed" || lookupPosition.right > 25 ||
-      Math.abs(lookupPosition.centerY-lookupPosition.viewportCenterY) > 3 ||
-      !(Number(lookupPosition.background.match(/rgba\([^,]+,[^,]+,[^,]+,\s*([0-9.]+)\)/)?.[1]) < 1) || lookupPosition.blur === "none") {
-    throw new Error("Instant lookup must stay fixed at the translucent right-side center: " + JSON.stringify(lookupPosition));
+      Math.abs(lookupPosition.right-lookupPosition.penRight) > 1 ||
+      Math.abs((lookupPosition.centerY-lookupPosition.penCenterY)-60) > 3 ||
+      !(Number(lookupPosition.background.match(/rgba\\([^,]+,[^,]+,[^,]+,\\s*([0-9.]+)\\)/)?.[1]) < 1) || lookupPosition.blur === "none") {
+    throw new Error("Instant lookup must be right-aligned with the pen, directly below it: " + JSON.stringify(lookupPosition));
   }
   const lookupBefore = await lookupRoot.boundingBox();
   await lookupLaunch.dispatchEvent("pointerdown", { pointerId: 91, pointerType: "mouse", button: 0, clientX: lookupBefore.x+10, clientY: lookupBefore.y+10 });

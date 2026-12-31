@@ -97,6 +97,48 @@ body{font-family:"DM Sans","Noto Sans TC",sans-serif;background:var(--bg);color:
 .bm-ai-setup summary{cursor:pointer;font-weight:700;color:#3f5944}
 .bm-ai-setup p{line-height:1.8}
 @media(max-width:760px){.bm-ai-controls{grid-template-columns:1fr}.bm-study-grid{grid-template-columns:1fr}.top nav{overflow:auto;white-space:nowrap;max-width:70vw}.hero{padding-top:48px}}
+
+/* Study Desk — restrained editorial interface */
+#bm-study-desk{background:linear-gradient(180deg,#f1f0e9 0%,#f4f2eb 100%);position:relative}
+#bm-study-desk>.head{max-width:1180px;margin:0 auto 28px;padding-bottom:20px;border-bottom:1px solid #d9d8ce}
+#bm-study-desk>.head .eyebrow{font-size:10px;letter-spacing:.2em;color:#7c846f}
+#bm-study-desk>.head h2{font-family:"Noto Serif TC","Noto Sans TC",serif;font-size:clamp(25px,3vw,35px);font-weight:600;letter-spacing:-.7px;color:#28392e}
+#bm-study-desk>.head p{font-size:13px;color:#73796f}
+#bm-study-desk .bm-study-grid,#bm-study-desk .bm-ai-section{max-width:1180px;margin:0 auto}
+#bm-study-desk .bm-study-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+#bm-study-desk .bm-study-card{background:#fbfaf6;border:1px solid #deded4;border-radius:4px;box-shadow:0 10px 32px rgba(36,43,34,.045);padding:clamp(18px,2.4vw,28px)}
+#bm-study-desk .bm-study-card h3{font-family:"Noto Serif TC","Noto Sans TC",serif;color:#304a38;font-size:18px;font-weight:600;letter-spacing:-.2px}
+#bm-study-desk .bm-study-card>p{font-size:12px;line-height:1.85;color:#74796f}
+#bm-study-desk .bm-study-label{font-size:11px;letter-spacing:.025em;color:#555f54;margin:15px 0 6px}
+#bm-study-desk .bm-study-card input[type=file],#bm-study-desk .bm-study-card input[type=text],#bm-study-desk .bm-study-card input[type=url],#bm-study-desk .bm-study-card textarea,#bm-study-desk .bm-study-card select{background:#f6f5ef;border:1px solid #dfded5;border-radius:3px;color:#27352c;padding:11px 12px;font-size:13px;outline:none;transition:border-color .18s,box-shadow .18s}
+#bm-study-desk .bm-study-card textarea{line-height:1.8}
+#bm-study-desk .bm-study-card input:focus,#bm-study-desk .bm-study-card textarea:focus,#bm-study-desk .bm-study-card select:focus{border-color:#87967b;box-shadow:0 0 0 3px rgba(135,150,123,.12)}
+#bm-study-desk .bm-study-card .btn{border-radius:3px;background:#354d3a;font-size:12px;font-weight:600;box-shadow:none}
+#bm-study-desk .bm-study-card .btn.alt{background:#e8e8df;color:#3f5141}
+#bm-study-desk .bm-study-card .btn:hover{transform:translateY(-1px)}
+#bm-study-desk .bm-study-status{background:#efefe8;border:1px solid #e0dfd6;border-radius:3px;color:#5d665b;padding:11px 13px;line-height:1.65}
+#bm-study-desk .bm-study-qcard{background:#f7f6f0;border:1px solid #e1dfd6;border-radius:3px}
+#bm-study-desk .bm-ai-section{margin-top:20px}
+#bm-study-desk .bm-ai-card{padding:clamp(20px,3vw,34px);background:#f9f8f3;border-color:#d9d8ce;box-shadow:0 14px 38px rgba(36,43,34,.055)}
+#bm-study-desk .bm-ai-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;padding-bottom:19px;margin-bottom:5px;border-bottom:1px solid #e2e0d7}
+#bm-study-desk .bm-ai-kicker{font-size:9px;letter-spacing:.2em;color:#899078;font-weight:700}
+#bm-study-desk .bm-ai-heading h3{font-family:"Noto Serif TC","Noto Sans TC",serif;font-size:24px;margin:5px 0;color:#293b2e}
+#bm-study-desk .bm-ai-heading p{font-size:12px;color:#74796f}
+#bm-study-desk .bm-ai-mark{font-family:"DM Sans",sans-serif;font-size:11px;letter-spacing:.12em;color:#9a9a8a;border:1px solid #deded4;padding:8px 10px}
+#bm-study-desk .bm-ai-controls{display:grid;grid-template-columns:1.5fr 1fr;gap:14px}
+#bm-study-desk .bm-ai-actions{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+#bm-study-desk .bm-ai-answer-wrap{margin-top:18px;border:1px solid #deded4;background:#f4f3ed;padding:18px}
+#bm-study-desk .bm-ai-answer-label{font-size:9px;letter-spacing:.18em;color:#7c846f;font-weight:800;margin-bottom:12px}
+#bm-study-desk .bm-ai-answer{white-space:pre-wrap;overflow-wrap:anywhere;margin:0;color:#27352c;font:13px/1.9 "DM Sans","Noto Sans TC",sans-serif;min-height:90px}
+#bm-study-desk .bm-ai-setup{margin-top:16px;border-top:1px solid #e1dfd6;padding-top:13px;color:#5e685e;font-size:12px}
+#bm-study-desk .bm-ai-setup summary{cursor:pointer;font-weight:700;color:#465847}
+@media(max-width:760px){#bm-study-desk .bm-study-grid{grid-template-columns:1fr}#bm-study-desk .bm-ai-controls{grid-template-columns:1fr}#bm-study-desk .bm-ai-mark{display:none}}
+body.bm-dark #bm-study-desk{background:#151d17}
+body.bm-dark #bm-study-desk>.head h2,body.bm-dark #bm-study-desk .bm-study-card h3,body.bm-dark #bm-study-desk .bm-ai-heading h3{color:#dce7d9}
+body.bm-dark #bm-study-desk .bm-study-card,body.bm-dark #bm-study-desk .bm-ai-card{background:#1b261e;border-color:#354438}
+body.bm-dark #bm-study-desk .bm-study-card input,body.bm-dark #bm-study-desk .bm-study-card textarea,body.bm-dark #bm-study-desk .bm-study-card select,body.bm-dark #bm-study-desk .bm-ai-answer-wrap{background:#172119;color:#e3ebe0;border-color:#3a493c}
+body.bm-dark #bm-study-desk .bm-ai-answer{color:#e3ebe0}
+body.bm-dark #bm-study-desk .bm-study-status{background:#253329;color:#dce7d9;border-color:#3a493c}
 </style><link rel="stylesheet" href="assets/biology-3d.css?v=20261230-hra">
 </head><body>
 <header class="top"><a class="brand" href="#">biology<span>master</span></a><nav><a href="#bm-study-desk">Study Desk</a><a href="#course">完整課程</a><a href="#quiz">英文題庫</a><a href="#glossary">術語庫</a><a href="#bm4-lab">互動模擬</a></nav></header>
@@ -147,6 +189,7 @@ body{font-family:"DM Sans","Noto Sans TC",sans-serif;background:var(--bg);color:
 </div>
 <div class="bm-ai-section"><article class="bm-study-card bm-ai-card">
     <div class="bm-ai-heading"><div><span class="bm-ai-kicker">BIOLOGY MASTER · AI TUTOR</span><h3>④ AI 解題研究室</h3><p>貼上題目或上傳照片，取得觀念提示或完整推導。</p></div><span class="bm-ai-mark">BM / 04</span></div>
+    <label class="bm-study-label" for="bmAiSubject">解題科目</label><select id="bmAiSubject"><option value="生物">生物學 Biology</option><option value="化學">化學 Chemistry</option><option value="物理">物理 Physics</option><option value="數學">數學 Mathematics</option><option value="跨科整合">跨科整合</option></select>
     <label class="bm-study-label" for="bmAiQuestion">題目內容</label>
     <textarea id="bmAiQuestion" rows="5" placeholder="貼上生物、化學、物理或數學題目……"></textarea>
     <label class="bm-study-label" for="bmAiImage">題目照片／考卷截圖（可選）</label>
@@ -155,7 +198,7 @@ body{font-family:"DM Sans","Noto Sans TC",sans-serif;background:var(--bg);color:
       <div><label class="bm-study-label" for="bmAiUnit">學習單元</label><select id="bmAiUnit"><option value="生命科學與生物化學">01 · 生命科學與生物化學</option><option value="細胞學與胞器">02 · 細胞學與胞器</option><option value="細胞膜與物質運輸">03 · 細胞膜與物質運輸</option><option value="酵素、細胞呼吸與發酵">04 · 酵素、細胞呼吸與發酵</option><option value="光合作用與植物能量轉換">05 · 光合作用與植物能量轉換</option><option value="細胞週期、分裂與生殖">06 · 細胞週期、分裂與生殖</option><option value="遺傳學與孟德爾定律">07 · 遺傳學與孟德爾定律</option><option value="分子生物學：DNA、RNA 與蛋白質">08 · 分子生物學：DNA、RNA 與蛋白質</option><option value="生物科技與基因工程">09 · 生物科技與基因工程</option><option value="消化與營養吸收">10 · 消化與營養吸收</option><option value="呼吸與氣體交換">11 · 呼吸與氣體交換</option><option value="循環系統與血液">12 · 循環系統與血液</option><option value="內分泌與體內恆定">13 · 內分泌與體內恆定</option><option value="排泄與滲透調節">14 · 排泄與滲透調節</option><option value="神經系統與感覺">15 · 神經系統與感覺</option><option value="免疫系統與疾病防禦">16 · 免疫系統與疾病防禦</option><option value="生殖、發育與生命史">17 · 生殖、發育與生命史</option><option value="植物構造與運輸">18 · 植物構造與運輸</option><option value="植物生理與反應">19 · 植物生理與反應</option><option value="演化與族群遺傳">20 · 演化與族群遺傳</option><option value="生物多樣性與分類">21 · 生物多樣性與分類</option><option value="生態學與環境">22 · 生態學與環境</option><option value="實驗設計與科學探究">23 · 實驗設計與科學探究</option></select></div>
       <div><label class="bm-study-label" for="bmAiMode">解題方式</label><select id="bmAiMode"><option value="full">完整詳解</option><option value="hint">提示引導</option></select></div>
     </div>
-    <div class="bm-ai-actions"><button class="btn" id="bmAiSolve" type="button">開始解題</button><button class="btn alt" id="bmAiClear" type="button">清除</button></div>
+    <div class="bm-ai-actions"><button class="btn" id="bmAiSolve" type="button">開始解題</button><button class="btn alt" id="bmAiClear" type="button">清除題目</button><button class="btn alt" id="bmAiCopy" type="button">複製解答</button></div>
     <div id="bmAiStatus" class="bm-study-status" role="status">AI 服務尚未連線。</div>
     <div class="bm-ai-answer-wrap"><div class="bm-ai-answer-label">SOLUTION / 解題過程</div><pre id="bmAiAnswer" class="bm-ai-answer">解題結果會顯示在這裡。</pre></div>
     <details class="bm-ai-setup"><summary>AI 服務連線設定</summary><p>網站使用安全的伺服器端 Worker 轉接 AI。請先部署專案內的 worker/ai-solver-cloudflare.js，並在 Worker 設定 OPENAI_API_KEY Secret；不要把 API Key 貼在這個網站。</p><label class="bm-study-label" for="bmAiEndpoint">Worker HTTPS 網址</label><input id="bmAiEndpoint" type="url" placeholder="https://your-worker.your-subdomain.workers.dev"><button class="btn alt" id="bmAiSaveEndpoint" type="button">儲存連線網址</button></details>

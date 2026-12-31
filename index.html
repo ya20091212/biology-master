@@ -1594,7 +1594,7 @@ chapters[9].visual += `
 </div>
 </section>`;
 // Replace earlier hand-drawn digestive SVGs with established medical/anatomy teaching figures.
-chapters[9].visual = `
+chapters[9].visual += `
 <section class="digestive-atlas digestive-source-atlas">
   <h3>Medical Anatomy Atlas｜消化系統醫學解剖圖譜</h3>
   <p class="atlas-intro">以下圖片改採美國國家衛生研究院 NIDDK 與 OpenStax 人體解剖教材圖版。請依圖中真實器官位置、組織層次與標示學習；示意圖並非人體實際比例。</p>
@@ -1718,11 +1718,12 @@ cck:["DUODENUM / JEJUNUM · I CELLS","膽囊收縮素 Cholecystokinin (CCK)","CC
 gip:["DUODENUM / JEJUNUM · K CELLS","葡萄糖依賴性促胰島素多肽 GIP","GIP 是腸泌素（incretin）之一，讓進食後的胰島素反應更有效率。","十二指腸與空腸 K 細胞（K cells）","口服葡萄糖、脂肪酸與部分胺基酸進入小腸。","以葡萄糖依賴方式促進胰臟 β 細胞分泌胰島素。","腸道營養刺激 → GIP → 胰島素；屬於 incretin effect 的一環。"],
 glp1:["ILEUM / COLON · L CELLS","類升糖素胜肽-1 GLP-1","GLP-1 是腸泌素之一，將腸道營養訊號連結到胰島素分泌與胃排空調節。","迴腸與結腸 L 細胞（L cells）","食物營養素進入腸道，尤其葡萄糖與脂質相關訊號。","以葡萄糖依賴方式促進胰島素、抑制升糖素，並減慢胃排空。","GLP-1 可同時影響胰島與胃排空；與 GIP 一樣屬 incretin。"]
 };
-document.querySelectorAll(".digestive-hormone-tab").forEach(btn=>btn.addEventListener("click",()=>{
+document.addEventListener("click",event=>{
+const btn=event.target.closest(".digestive-hormone-tab");if(!btn)return;
 const d=hormoneData[btn.dataset.hormone];if(!d)return;
 document.querySelectorAll(".digestive-hormone-tab").forEach(x=>{const active=x===btn;x.classList.toggle("active",active);x.setAttribute("aria-pressed",String(active))});
 ["#hormoneOrigin","#hormoneName","#hormoneSummary","#hormoneCell","#hormoneStimulus","#hormoneAction","#hormoneClue"].forEach((sel,i)=>$(sel).textContent=d[i]);
-}));
+});
 const atlas=[["REGION 01","十二指腸 Duodenum","接收胃排出的酸性食糜，接受胰液與膽汁；分泌素促進碳酸氫根分泌以中和胃酸。","Brunner's glands · Secretin · HCO₃⁻"],["REGION 02","空腸 Jejunum","環狀皺襞與絨毛相當發達，是多種單醣、胺基酸、脂質及其他營養素大量吸收的重要區域。","Plicae circulares · Villi · Nutrient absorption"],["REGION 03","迴腸 Ileum","末端迴腸回收膽鹽，並吸收維生素 B₁₂－內在因子複合體；派氏斑參與腸道免疫。","Bile salt recycling · Intrinsic factor · Peyer's patches"],["VILLUS","絨毛與乳糜管 Villus and lacteal","絨毛上皮下方有微血管網與中央乳糜管。單醣和胺基酸主要進微血管；多數長鏈脂質包裝成乳糜微粒後進乳糜管。","Capillary · Lacteal · Chylomicron"],["MEMBRANE TRANSPORT","單醣運輸 Monosaccharide transport","SGLT1 以 Na⁺梯度共同運輸葡萄糖與半乳糖；GLUT5 運送果糖；GLUT2 協助單醣由基底外側離開細胞。Na⁺/K⁺-ATPase 維持 Na⁺梯度。","SGLT1 · GLUT5 · GLUT2 · Na⁺/K⁺-ATPase"],["LIPID TRANSPORT","脂質運輸 Lipid transport","膽鹽協助形成混合微膠粒；脂質進入腸上皮後重新酯化並組裝成乳糜微粒，再經乳糜管、淋巴回到血液。","Bile salts · Mixed micelle · Chylomicron"],["GUT IMMUNITY","腸道免疫 Gut-associated lymphoid tissue","派氏斑是腸道相關淋巴組織；M 細胞協助取樣腸腔抗原，黏膜免疫需兼顧防禦病原與維持對食物、共生菌的耐受。","GALT · M cell · Peyer's patches · IgA"]];document.querySelectorAll(".atlas-tab").forEach(b=>b.addEventListener("click",()=>{const d=atlas[Number(b.dataset.atlas)];document.querySelectorAll(".atlas-tab").forEach(x=>x.classList.toggle("active",x===b));$("#atlasKicker").textContent=d[0];$("#atlasTitle").textContent=d[1];$("#atlasBody").textContent=d[2];$("#atlasKey").textContent="考點："+d[3]}))}const b=$("#ytLoad"),i=$("#ytInput"),p=$("#ytPlayer");if(b)b.onclick=()=>{let id="";try{const u=new URL(i.value.trim());if(u.hostname==="youtu.be")id=u.pathname.slice(1).split("/")[0];else if(u.hostname.endsWith("youtube.com")){if(u.pathname==="/watch")id=u.searchParams.get("v")||"";else if(u.pathname.startsWith("/embed/")||u.pathname.startsWith("/shorts/"))id=u.pathname.split("/")[2]||""}}catch(e){}if(!/^[A-Za-z0-9_-]{11}$/.test(id)){alert("請貼上有效的 YouTube 影片網址。");return}p.hidden=false;p.innerHTML="<iframe src=\"https://www.youtube-nocookie.com/embed/"+id+"\" title=\"YouTube biology lesson\" loading=\"lazy\" referrerpolicy=\"strict-origin-when-cross-origin\" allow=\"accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\" allowfullscreen></iframe>"} }
 function jumpToChapter(n){current=n;renderList("");renderChapter();document.querySelector("#course").scrollIntoView({behavior:"smooth"});document.querySelectorAll(".chapter").forEach((b,i)=>b.classList.toggle("active",i===n))}
 function go(d){current=Math.max(0,Math.min(chapters.length-1,current+d));renderList($("#chapterSearch").value);renderChapter();$("#course").scrollIntoView({behavior:"smooth"})}

@@ -92,7 +92,7 @@ try {
   )) throw new Error("Learning center must provide 25 direct, correctly indexed course entries: " + JSON.stringify(learningEntries));
   await page.locator('#bmLcUnits a.bm-lc-open-unit[href*="unit=12"]').click();
   await page.waitForFunction(() => new URLSearchParams(location.search).get("unit") === "12");
-  await page.waitForSelector("#course");
+  await page.waitForFunction(() => document.querySelector("#course")?.classList.contains("bm-panel-active"));
   const directCourse = await page.evaluate(() => ({
     unit: new URLSearchParams(location.search).get("unit"),
     reader: document.querySelector("#reader")?.innerText?.slice(0, 500) || "",

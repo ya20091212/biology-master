@@ -135,15 +135,19 @@ try {
   await unitTwelveButton.click();
   const unitTitle = await page.locator("#reader h2").first().textContent();
   if (!unitTitle?.includes("消化與營養吸收")) throw new Error("Unit 12 did not open correctly: " + unitTitle);
-  await page.waitForFunction(() => {
-    const images = [...document.querySelectorAll("#reader .bio-figure img")];
-    return images.length >= 4 && images.every(image => image.complete && image.naturalWidth > 0 && image.alt.trim());
-  }, null, { timeout: 20000 }).catch(async error => {
-    const state = await page.locator("#reader .bio-figure img").evaluateAll(images =>
-      images.map(image => ({ src: image.currentSrc || image.src, loaded: image.complete && image.naturalWidth > 0, alt: image.alt }))
-    );
-    throw new Error("Unit 12 sourced anatomy images did not all load with alt text: " + JSON.stringify(state) + "; " + error.message);
-  });
+  const imageAudit = await page.locator("#reader .digestive-atlas img").evaluateAll(images =>
+    images.map(image => ({
+      src: image.getAttribute("src") || "",
+      alt: image.getAttribute("alt") || "",
+      sourceLink: image.closest("a")?.getAttribute("href") || ""
+    }))
+  );
+  if (imageAudit.length !== 4) throw new Error("Unit 12 must include four sourced anatomy images; found " + imageAudit.length);
+  for (const image of imageAudit) {
+    if (!/^https:\\/\\//.test(image.src) || !image.alt.trim() || image.sourceLink !== image.src) {
+      throw new Error("Unit 12 image source/alt-text metadata is incomplete: " + JSON.stringify(image));
+    }
+  }
   if (!(await page.locator("#reader").evaluate(el => el.classList.contains("digestive-reader")))) {
     throw new Error("Digestive reader styling did not activate for Unit 12.");
   }

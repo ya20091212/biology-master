@@ -53,6 +53,54 @@ assert.ok(arrayEnd > arrayStart, 'Curriculum data array terminator was not found
 const chapterBlock = html.slice(start, arrayEnd + 1);
 const unitCount = chapterObjects.length;
 assert.equal(unitCount, 25, 'The runtime curriculum must contain exactly 25 top-level canonical units');
+function matchingDelimiter(source, start, open, close) {
+  let depth = 0, quote = null, escaped = false;
+  for (let i = start; i < source.length; i++) {
+    const c = source[i];
+    if (quote) { if (escaped) escaped = false; else if (c === '\\\\') escaped = true; else if (c === quote) quote = null; continue; }
+    if (c === '"' || c === "'" || c === String.fromCharCode(96)) { quote = c; continue; }
+    if (c === open) depth++;
+    else if (c === close && --depth === 0) return i;
+  }
+  return -1;
+}
+function countSectionItems(arraySource) {
+  let depth = 0, quote = null, escaped = false, count = 0;
+  for (let i = 0; i < arraySource.length; i++) {
+    const c = arraySource[i];
+    if (quote) { if (escaped) escaped = false; else if (c === '\\\\') escaped = true; else if (c === quote) quote = null; continue; }
+    if (c === '"' || c === "'" || c === String.fromCharCode(96)) { quote = c; continue; }
+    if (c === '[') { if (depth === 1) count++; depth++; }
+    else if (c === ']') depth--;
+  }
+  return count;
+}
+const sectionCounts = chapterObjects.map((object, index) => {
+  const match = /(?:sections|"sections")\\s*:\\s*\\[/.exec(object);
+  assert.ok(match, 'Unit ' + (index + 1) + ' must define core lesson sections');
+  const start = match.index + match[0].lastIndexOf('[');
+  const end = matchingDelimiter(object, start, '[', ']');
+  assert.ok(end > start, 'Unit ' + (index + 1) + ' core section array must be valid');
+  return countSectionItems(object.slice(start, end + 1));
+});
+const chapterDataEnd = html.indexOf('const englishToChinese = new Map();', arrayEnd);
+const sectionPushPattern = /chapters\\[(\\d+)\\]\\.sections\\.push\\(/g;
+for (const match of html.slice(arrayEnd + 1, chapterDataEnd).matchAll(sectionPushPattern)) {
+  const absoluteOpen = arrayEnd + 1 + match.index + match[0].lastIndexOf('(');
+  const absoluteEnd = matchingDelimiter(html, absoluteOpen, '(', ')');
+  assert.ok(absoluteEnd > absoluteOpen, 'Section expansion call must be syntactically complete');
+  const argument = html.slice(absoluteOpen + 1, absoluteEnd);
+  const firstArray = argument.indexOf('[');
+  if (firstArray < 0) continue;
+  const isSpreadList = argument.slice(0, firstArray).includes('...');
+  const listEnd = matchingDelimiter(argument, firstArray, '[', ']');
+  if (isSpreadList) sectionCounts[Number(match[1])] += countSectionItems(argument.slice(firstArray, listEnd + 1));
+  else sectionCounts[Number(match[1])]++;
+}
+sectionCounts.forEach((count, index) => assert.ok(count >= 6,
+  'Unit ' + (index + 1) + ' must have at least six high-school core lesson sections; found ' + count));
+console.log('High-school core depth verified:', sectionCounts.length, 'units; minimum sections per unit:', Math.min(...sectionCounts));
+
 assert.match(html, /open\.href="\?unit="\+\(i\+1\)\+"#course"/, 'Every learning-center unit must open its corresponding course directly');
 assert.match(html, /高中課程掌握度｜25 個正式單元/, 'Learning center must prioritize the high-school curriculum');
 assert.doesNotMatch(html, /23 個正式課程單元|0 \/ 23/, 'Stale 23-unit learning-center labels must not remain');

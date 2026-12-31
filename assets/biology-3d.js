@@ -63,7 +63,23 @@ if (root && root.querySelector('.bm5-view')) {
   const group = new THREE.Group(); scene.add(group);
   let active='heart', progress=0, playing=true, last=0, elapsed=0;
   let updateScene=()=>{}, cleanups=[];
-  const clear=()=>{while(group.children.length){const o=group.children.pop();o.traverse?.(x=>{x.geometry?.dispose?.()});}cleanups=[]};
+  const sharedMaterials = new Set(Object.values(mats));
+  const clear=()=>{
+    for (const object of [...group.children]) {
+      object.traverse?.(item => {
+        item.geometry?.dispose?.();
+        const materials = Array.isArray(item.material) ? item.material : [item.material];
+        for (const material of materials) {
+          if (!material || sharedMaterials.has(material)) continue;
+          material.map?.dispose?.();
+          material.dispose?.();
+        }
+      });
+      group.remove(object);
+    }
+    cleanups.forEach(dispose => { try { dispose(); } catch (error) { console.warn('3D cleanup failed:', error); } });
+    cleanups=[];
+  };
   const addLabel=(text,pos,color='#eaf8f4')=>{
     const c=document.createElement('canvas');c.width=512;c.height=128;const x=c.getContext('2d');
     x.font='bold 42px Arial';x.fillStyle=color;x.textAlign='center';x.fillText(text,256,78);

@@ -83,7 +83,12 @@ try {
   await page.locator('#bm-home-menu a.bm-home-tile[href="#bm-learning-center"]').click();
   await page.waitForFunction(() => document.querySelector("#bm-learning-center")?.classList.contains("bm-panel-active"));
   await page.locator("#bm-learning-center").scrollIntoViewIfNeeded();
-  await page.waitForFunction(() => document.querySelectorAll("#bmLcUnits a.bm-lc-open-unit").length === 25);
+  await page.waitForFunction(() =>
+    document.querySelectorAll("#bmLcUnits a.bm-lc-open-unit").length === 25 &&
+    document.querySelectorAll("#bmLcUnits a.bm-lc-unit-title-link").length === 25
+  );
+  const titleLinks = await page.locator("#bmLcUnits a.bm-lc-unit-title-link").count();
+  if (titleLinks !== 25) throw new Error("Every learning-center unit title must itself be clickable.");
   const learningEntries = await page.locator("#bmLcUnits a.bm-lc-open-unit").evaluateAll(links =>
     links.map(link => ({ href: link.getAttribute("href"), label: link.textContent.trim(), aria: link.getAttribute("aria-label") }))
   );

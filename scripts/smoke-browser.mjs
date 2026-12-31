@@ -315,6 +315,8 @@ try {
   }
   await page.locator("#termSearch").fill("");
   await page.locator("#vocabUnit").selectOption("消化與營養吸收");
+  await page.locator('a[href="#course"]').first().click();
+  await page.waitForFunction(() => document.querySelector("#course")?.classList.contains("bm-panel-active"));
 
   // Tablet and phone checks: verify no horizontal clipping on actual rendered panels.
   for (const width of [1024, 820, 768, 390, 360]) {

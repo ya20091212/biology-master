@@ -66,6 +66,31 @@ try {
 
   const unitCount = await page.locator("#chapterList .chapter").count();
   if (unitCount !== 25) throw new Error("Expected 25 course units but found " + unitCount);
+
+  // Verify that every learning-center unit is a real course entry, not a decorative tile.
+  const learningPage = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+  await learningPage.goto("http://127.0.0.1:4173/", { waitUntil: "networkidle" });
+  await learningPage.locator("#bm-learning-center").scrollIntoViewIfNeeded();
+  await learningPage.waitForFunction(() => document.querySelectorAll("#bmLcUnits a.bm-lc-open-unit").length === 25);
+  const learningEntries = await learningPage.locator("#bmLcUnits a.bm-lc-open-unit").evaluateAll(links =>
+    links.map(link => ({ href: link.getAttribute("href"), label: link.textContent.trim(), aria: link.getAttribute("aria-label") }))
+  );
+  if (learningEntries.length !== 25 || learningEntries.some((entry, index) =>
+    !entry.href.includes("unit=" + (index + 1)) || !entry.aria || !entry.label.includes("進入課程")
+  )) throw new Error("Learning center must provide 25 direct, correctly indexed course entries: " + JSON.stringify(learningEntries));
+  await learningPage.locator('#bmLcUnits a.bm-lc-open-unit[href*="unit=12"]').click();
+  await learningPage.waitForFunction(() => new URLSearchParams(location.search).get("unit") === "12");
+  await learningPage.waitForSelector("#course");
+  const directCourse = await learningPage.evaluate(() => ({
+    unit: new URLSearchParams(location.search).get("unit"),
+    reader: document.querySelector("#reader")?.innerText?.slice(0, 500) || "",
+    heading: document.querySelector("#course")?.innerText?.slice(0, 200) || ""
+  }));
+  if (directCourse.unit !== "12" || !/消化與營養吸收/.test(directCourse.reader + directCourse.heading)) {
+    throw new Error("Learning-center entry did not open the selected course unit: " + JSON.stringify(directCourse));
+  }
+  await learningPage.close();
+
   await page.screenshot({ path: screenshotDir + "/homepage-desktop.png", fullPage: true });
 
   await page.locator('#bm-home-menu a.bm-home-tile[href="#bm-exam-cram"]').click();

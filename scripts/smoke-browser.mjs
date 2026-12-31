@@ -202,9 +202,14 @@ try {
   await page.waitForFunction(() => document.querySelector("#bm-home-menu")?.classList.contains("bm-panel-active"));
   await page.locator('#bm-home-menu a.bm-home-tile[href="#bm-learning-center"]').click();
   await page.waitForFunction(() => document.querySelector("#bm-learning-center")?.classList.contains("bm-panel-active"));
+  const flashcardPrompt = await page.locator("#bmLcMeaning").innerText();
   await page.locator("#bmLcFlip").click();
-  const flashcardStatus = await page.locator("#bmLcCardStatus").innerText();
-  if (!flashcardStatus.trim()) throw new Error("Learning-center flashcard did not respond to flip.");
+  const flashcardMeaning = await page.locator("#bmLcMeaning").innerText();
+  const flashcardDefinition = await page.locator("#bmLcDefinition").innerText();
+  if (flashcardMeaning === flashcardPrompt || flashcardMeaning.includes("先在心中") ||
+      flashcardDefinition.includes("翻開卡片")) {
+    throw new Error("Learning-center flashcard did not reveal its meaning and definition.");
+  }
 
   await page.locator("#bm-learning-center .bm-app-back").click();
   await page.waitForFunction(() => document.querySelector("#bm-home-menu")?.classList.contains("bm-panel-active"));

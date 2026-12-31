@@ -224,6 +224,23 @@ try {
   if (inkStrokes.length !== 2 || inkStrokes[1].mode !== "eraser") {
     throw new Error("Eraser mode did not save an erasing stroke.");
   }
+  await page.locator("#bmInlineInkHighlighter").click();
+  await page.evaluate(() => {
+    const canvas = document.querySelector("#reader .lesson-section .bm-inline-ink-canvas");
+    const r = canvas.getBoundingClientRect(), x = r.left + 120, y = r.top + 120;
+    const dispatch = (type, px) => canvas.dispatchEvent(new PointerEvent(type, {
+      bubbles:true,cancelable:true,pointerId:731,pointerType:"pen",clientX:px,clientY:y,
+      buttons:type==="pointerup"?0:1
+    }));
+    dispatch("pointerdown",x);dispatch("pointermove",x+42);dispatch("pointerup",x+42);
+  });
+  inkStrokes = await page.evaluate(key => JSON.parse(localStorage.getItem(key) || "[]"), storageKey);
+  if (inkStrokes.length !== 3 || inkStrokes[2].mode !== "highlighter" || inkStrokes[2].width < 12) {
+    throw new Error("Highlighter mode did not save a broad translucent marker stroke.");
+  }
+  if (await page.locator("#bmInlineInkHighlighter").getAttribute("aria-pressed") !== "true") {
+    throw new Error("Highlighter mode selection state is incorrect.");
+  }
   await page.locator("#bmInlineInkPen").click();
   await page.waitForTimeout(420);
   await page.evaluate(() => {
@@ -247,6 +264,20 @@ try {
   if (await inkPanel.isVisible()) throw new Error("Floating writing panel did not collapse.");
 
   // The former chapter-export shortcut is now a persistent quick memo.
+
+  const timerButton = page.locator("#bmStudyTimer");
+  if (await timerButton.count() !== 1) throw new Error("Pomodoro study timer shortcut is missing.");
+  await timerButton.click();
+  const timerPanel = page.locator("#bm-study-timer");
+  if (!(await timerPanel.evaluate(el => el.classList.contains("open")))) throw new Error("Pomodoro timer did not open.");
+  if ((await page.locator("#bmTimerTime").innerText()) !== "25:00") throw new Error("Pomodoro focus duration should default to 25 minutes.");
+  await page.locator('#bm-study-timer [data-mode="break"]').click();
+  if ((await page.locator("#bmTimerTime").innerText()) !== "05:00") throw new Error("Pomodoro break mode should be five minutes.");
+  await page.locator("#bmTimerStart").click();
+  if ((await page.locator("#bmTimerStart").innerText()) !== "暫停") throw new Error("Pomodoro timer did not start.");
+  await page.locator("#bmTimerStart").click();
+  await page.locator("#bmTimerReset").click();
+  if ((await page.locator("#bmTimerTime").innerText()) !== "05:00") throw new Error("Pomodoro timer reset failed.");
   const memoButton = page.locator("#bmNotabilityExport");
   if (!(await memoButton.innerText()).includes("筆記")) throw new Error("Quick memo shortcut label is missing.");
   await memoButton.click();

@@ -3943,6 +3943,19 @@ body.bm-dark .bm-lc-wrong-item strong,body.bm-dark .bm-lc-wrong-item p{color:#d1
   window.addEventListener("pageshow",activateFromRoute);
 })();
 </script>
+<script id="bm-panel-route-fallback">
+(function(){
+ const ids=["bm-study-desk","bm-exam-cram","course","quiz","glossary","bm4-lab","bm-learning-center"];
+ function activate(){
+  const menu=document.getElementById("bm-home-menu");if(!menu)return;
+  const panels=ids.map(id=>document.getElementById(id)).filter(Boolean);
+  const hash=location.hash.slice(1),unit=new URLSearchParams(location.search).get("unit");
+  const target=ids.includes(hash)?hash:(unit?"course":"bm-home-menu");
+  [menu,...panels].forEach(el=>{el.classList.add("bm-app-panel");el.classList.toggle("bm-panel-active",el.id===target);});
+ }
+ activate();window.addEventListener("pageshow",activate);
+})();
+</script>
 <script src="assets/study-workbench.js?v=20261231-importfirst6"></script>
 
 <script id="BM_GEMINI_AI_WIRING">

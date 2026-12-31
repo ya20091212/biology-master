@@ -124,8 +124,7 @@
       setStatus('已匯入 ' + chosen.length + ' 份筆記，並建立可編輯的整理稿。');
     } catch (error) { setStatus('筆記匯入失敗：' + error.message); }
   });
-  const dropTarget = root.querySelector('.bm-import-drop');
-  if (dropTarget) {
+  root.querySelectorAll('.bm-import-drop').forEach(dropTarget => {
     ['dragenter','dragover'].forEach(type => dropTarget.addEventListener(type, event => {
       event.preventDefault(); dropTarget.classList.add('is-dragging');
     }));
@@ -133,12 +132,16 @@
       event.preventDefault(); dropTarget.classList.remove('is-dragging');
       if (type === 'drop' && event.dataTransfer?.files?.length) {
         const input = dropTarget.querySelector('input[type=file]');
-        if (input && event.dataTransfer.files.length) {
-          try { input.files = event.dataTransfer.files; } catch {}
-        }
+        if (!input) return;
+        try {
+          input.files = event.dataTransfer.files;
+          input.dispatchEvent(new Event('change', { bubbles:true }));
+          const actionId = input.id === 'bmStudyNoteFiles' ? 'bmStudyImportNotes' : input.id === 'bmStudyImages' ? 'bmStudyOCR' : 'bmStudyImport';
+          root.querySelector('#' + actionId)?.click();
+        } catch { setStatus('無法讀取拖放檔案，請改用選取檔案。'); }
       }
     }));
-  }
+  });
 \n  $('#bmStudyOCR').addEventListener('click', async () => {
     const chosen = [...(images.files || [])];
     if (!chosen.length) { setStatus('請先選擇照片或截圖。'); return; }

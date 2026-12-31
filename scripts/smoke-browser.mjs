@@ -41,6 +41,18 @@ try {
     throw new Error("V8 typography tokens are not applied: " + JSON.stringify(visualTokens));
   }
 
+  // The top navigation must open the original Learning Center section, not a redesigned or blank substitute.
+  await page.locator('.bm-nav-links a[href="#bm-learning-center"]').click();
+  await page.waitForFunction(() => document.querySelector("#bm-learning-center")?.classList.contains("bm-panel-active"));
+  if (!(await page.locator("#bm-learning-center .bm-lc-grid").isVisible())) {
+    throw new Error("Top navigation did not reveal the original Learning Center layout.");
+  }
+  if (await page.locator("#bm-learning-center .bm-app-back").count() !== 0) {
+    throw new Error("The original Learning Center layout must not receive an injected back button.");
+  }
+  await page.locator(".bm-nav-brand").click();
+  await page.waitForFunction(() => document.querySelector("#bm-home-menu")?.classList.contains("bm-panel-active"));
+
   for (const selector of [
     "#bm-study-desk", "#bm-exam-cram", "#course", "#quiz", "#glossary",
     "#bm4-lab", "#bm5-3d", "#bm-learning-center",

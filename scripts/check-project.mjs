@@ -103,7 +103,7 @@ console.log('High-school core depth verified:', sectionCounts.length, 'units; mi
 
 assert.match(html, /open\.href="\?unit="\+\(i\+1\)\+"#course"/, 'Every learning-center unit must open its corresponding course directly');
 assert.match(html, /requestedUnit=new URLSearchParams\(location\.search\)\.get\("unit"\)/, 'Direct unit routes must activate the course panel on initial load');
-assert.match(html, /location\.pathname\+location\.search\+"#"\+id/, 'Panel navigation must preserve the selected unit query parameter');
+assert.match(html, /const routeQuery=id==="course"\?location\.search:"";/, 'Panel navigation must preserve the selected unit query while the course is active');
 assert.match(html, /高中課程掌握度｜25 個正式單元/, 'Learning center must prioritize the high-school curriculum');
 assert.doesNotMatch(html, /23 個正式課程單元|0 \/ 23/, 'Stale 23-unit learning-center labels must not remain');
 for (const concept of ['內共生學說與胞器起源','膜運輸蛋白與電化學梯度','細胞呼吸的階段與能量轉換','C3、C4 與 CAM 植物的碳固定策略','連鎖、互換與重組率','肺通氣與胸腔壓力變化','心動週期與心音','ADH、醛固酮與水鹽平衡','突觸傳遞與神經整合','適應性免疫與免疫記憶','哈溫平衡與族群遺傳','能量流與物質循環','圖表、統計與證據解讀','酸鹼值、緩衝液與生物分子官能基','細胞骨架與細胞連結','胞吞、胞吐與大分子運輸','ATP、氧化還原與代謝耦聯','光合色素、作用光譜與限制因子','有絲分裂與減數分裂的功能比較','非孟德爾遺傳與性聯性狀','重組 DNA 的確認與表現','呼吸中樞與化學感受調節','ABO、Rh 血型與輸血相容性','甲狀腺激素與鈣離子恆定','腎臟血流與濾過調節','感覺受器與訊號轉導','疫苗、免疫記憶與群體保護','月經週期與荷爾蒙變化','物種形成與生殖隔離','同源構造、同功構造與演化證據','研究結論與可重現性']) {

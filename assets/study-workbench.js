@@ -184,11 +184,14 @@
     notePreview.innerHTML = '<h1>' + escapeHtml(title.value.trim() || '複習筆記') + '</h1>' +
       '<p class="bm-study-meta">Biology Master Study Desk · 個人編修筆記</p>' +
       note.value.split(/\n{2,}/).map(p => '<p>' + escapeHtml(p).replace(/\n/g, '<br>') + '</p>').join('');
+    saveNotes();
   });
   title.addEventListener('input', () => {
     const first = notePreview.querySelector('h1');
     if (first) first.textContent = title.value.trim() || '複習筆記';
+    saveNotes();
   });
+  if (note.value) note.dispatchEvent(new Event('input'));
 
   function print(kind) {
     if (kind === 'notes' && !note.value.trim()) { setStatus('請先整理筆記。'); return; }

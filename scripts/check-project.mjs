@@ -36,8 +36,6 @@ assert.ok(end > start, 'Curriculum data array terminator was not found');
 const chapterBlock = html.slice(start, end);
 const unitCount = (chapterBlock.match(/\{(?:title|\"title\"):/g) || []).length;
 assert.equal(unitCount, 25, 'The runtime curriculum must contain exactly 25 canonical units');
-assert.equal(chapterTitles[8], '植物的生殖、發育與世代交替', 'Unit 9 must be plant reproduction');
-assert.equal(chapterTitles[9], '基因表現調控與表觀遺傳', 'Unit 10 must be gene regulation');
 console.log('Curriculum units detected:', unitCount);
 
 const scriptPattern = /<script\b([^>]*)>([\s\S]*?)<\/script>/gi;
@@ -106,7 +104,10 @@ console.log('V8 editorial design layer and accessibility safeguards verified.');
 
 
 
-const chapterTitles = [...chapterBlock.matchAll(/\{title:"([^"]+)"/g)].map(match => match[1]);
+const chapterTitles = [...chapterBlock.matchAll(/\{(?:title|\"title\"):"([^"]+)"/g)].map(match => match[1]);
+assert.equal(chapterTitles.length, 25, 'Chapter title parser must detect all 25 units');
+assert.equal(chapterTitles[8], '植物的生殖、發育與世代交替', 'Unit 9 must be plant reproduction');
+assert.equal(chapterTitles[9], '基因表現調控與表觀遺傳', 'Unit 10 must be gene regulation');
 const digestionIndex = chapterTitles.indexOf('消化與營養吸收');
 assert.equal(digestionIndex, 11, 'Digestion & Nutrient Absorption must remain curriculum unit 12 (zero-based index 11)');
 assert.match(html, /classList\.toggle\("digestive-reader",current===11\)/, 'Digestive reader styling must follow the digestion unit');

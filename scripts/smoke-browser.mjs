@@ -522,6 +522,8 @@ try {
 
   await page.locator("#course .bm-app-back").click();
   await page.waitForFunction(() => document.querySelector("#bm-home-menu")?.classList.contains("bm-panel-active"));
+  const lookupClose = page.locator(".bm-quick-term-close");
+  if (await lookupClose.isVisible()) await lookupClose.click();
   await page.locator('#bm-home-menu a.bm-home-tile[href="#bm-exam-cram"]').click();
   await page.waitForFunction(() => document.querySelector("#bm-exam-cram")?.classList.contains("bm-panel-active"));
   for (const width of [390,360]) {

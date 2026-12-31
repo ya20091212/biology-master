@@ -39,7 +39,7 @@ Run these checks on the release candidate in current desktop Chrome/Safari and m
 - [ ] Verify the Worker health/configuration endpoint and test both text and image questions.
 - [ ] Confirm useful error messages for missing secrets, invalid requests, and upstream API failures.
 
-**Current known status:** the Worker source and deployment instructions exist in the repository, but the Worker has not been confirmed deployed and the Gemini secret has not been verified. The AI feature must not be described as operational until these checks pass.
+**Current known status:** the release-candidate branch contains the Worker source, health endpoint, Wrangler configuration, and deployment guide. The Worker itself has not been confirmed deployed, and the Gemini Secret has not been verified. The AI feature must not be described as operational until these checks pass.
 
 ## Release decision
 

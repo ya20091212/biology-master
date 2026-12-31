@@ -691,6 +691,7 @@ body.bm-dark .bm-reader-progress,body.bm-dark #course .lesson-insight{background
 @media(prefers-reduced-motion:reduce){.bm-home-tile,.bm-home-tile:hover,.bm-home-arrow,.bm-nav-links a:after{transition:none;transform:none}}
 
 </style>
+<link rel="stylesheet" href="assets/biology-design-system.css?v=20261231-v5-ui1">
 </head><body>
 <nav class="bm-global-nav" aria-label="主要導覽">
   <a class="bm-nav-brand" href="#bm-home-menu"><span>BM</span> BIOLOGY MASTER</a>
@@ -699,26 +700,82 @@ body.bm-dark .bm-reader-progress,body.bm-dark #course .lesson-insight{background
   </div>
   <a class="bm-nav-home" href="#bm-home-menu" aria-label="回到首頁">↑</a>
 </nav>
-<section id="bm-home-menu" class="bm-home-menu">
+<section id="bm-home-menu" class="bm-home-menu bm-home-editorial">
   <header class="bm-masthead">
     <a class="bm-wordmark" href="#bm-home-menu" aria-label="Biology Master 首頁"><span class="bm-wordmark-symbol">B<span>M</span></span><span>BIOLOGY <i>MASTER</i></span></a>
     <div class="bm-masthead-meta"><span>AN ADVANCED BIOLOGY LEARNING PLATFORM</span><span class="bm-live-dot">BILINGUAL · ZH / EN</span></div>
   </header>
   <div class="bm-home-hero">
-    <div class="bm-home-intro"><span class="bm-home-kicker">A CLEARER WAY TO UNDERSTAND LIFE</span><h1>Study with<br><em>understanding.</em></h1><p>從分子機制到生態系統，以清晰的架構、雙語教材與主動練習，建立真正能運用的生物學理解。</p><div class="bm-hero-actions"><span class="bm-hero-index">01 — 06</span><span class="bm-hero-rule"></span><span class="bm-hero-caption">EXPLORE YOUR LEARNING SPACE</span></div></div>
-    <aside class="bm-hero-art" aria-label="生物學概念裝飾圖">
-      <div class="bm-art-orbit bm-orbit-one"></div><div class="bm-art-orbit bm-orbit-two"></div><div class="bm-art-core"><span>生命</span><small>生命系統</small></div>
-      <span class="bm-art-label bm-art-label-a">CELL / 細胞</span><span class="bm-art-label bm-art-label-b">GENE / 基因</span><span class="bm-art-label bm-art-label-c">SYSTEM / 系統</span>
-      <span class="bm-art-cross bm-cross-a">＋</span><span class="bm-art-cross bm-cross-b">＋</span>
+    <div class="bm-home-intro">
+      <span class="bm-home-kicker">BIOLOGY MASTER · HIGH SCHOOL FIRST</span>
+      <h1>把生命的運作，<br><em>學得清楚。</em></h1>
+      <p class="bm-home-lead-en">Understand the logic of life.</p>
+      <p>從細胞、遺傳到人體與生態系，循序建立高中生物核心概念。透過雙語教材、視覺化模型與主動練習，把知識連成真正能運用的理解。</p>
+      <div class="bm-home-cta">
+        <a class="bm-home-cta-primary" href="#course">探索高中課程 <span aria-hidden="true">↗</span></a>
+        <a class="bm-home-cta-secondary" href="#bm-study-desk">開啟學習工作台 <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="bm-hero-actions"><span class="bm-hero-index">LEARN · CONNECT · APPLY</span><span class="bm-hero-rule"></span><span class="bm-hero-caption">A MORE THOUGHTFUL WAY TO STUDY BIOLOGY</span></div>
+    </div>
+    <aside class="bm-hero-art bm-cell-art" aria-label="細胞結構的抽象科學插圖">
+      <div class="bm-cell-art-frame">
+        <div class="bm-cell-art-topline"><span>FIG. 01</span><span>THE LIVING CELL</span></div>
+        <svg class="bm-cell-illustration" viewBox="0 0 520 440" role="img" aria-labelledby="bmCellTitle bmCellDesc">
+          <title id="bmCellTitle">細胞結構示意插圖</title>
+          <desc id="bmCellDesc">以抽象科學插畫呈現細胞膜、細胞核、粒線體與細胞質。</desc>
+          <defs>
+            <linearGradient id="bmCellFill" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e6eddf"/><stop offset="1" stop-color="#cbd9c8"/></linearGradient>
+            <linearGradient id="bmNucleusFill" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#789477"/><stop offset="1" stop-color="#3e674d"/></linearGradient>
+            <linearGradient id="bmMitoFill" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e4cda0"/><stop offset="1" stop-color="#b78e59"/></linearGradient>
+            <filter id="bmCellShadow" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="12" stdDeviation="13" flood-color="#243c2c" flood-opacity=".12"/></filter>
+          </defs>
+          <circle cx="260" cy="215" r="174" fill="none" stroke="#9cad99" stroke-width="1" stroke-dasharray="3 8"/>
+          <circle cx="260" cy="215" r="151" fill="url(#bmCellFill)" stroke="#66836b" stroke-width="5" filter="url(#bmCellShadow)"/>
+          <circle cx="260" cy="215" r="140" fill="none" stroke="#f8f8ef" stroke-width="2" opacity=".9"/>
+          <path d="M150 128c26-31 71-49 113-47 59 2 111 42 126 95" fill="none" stroke="#fff" stroke-width="3" opacity=".55" stroke-linecap="round"/>
+          <ellipse cx="258" cy="211" rx="72" ry="67" fill="url(#bmNucleusFill)" stroke="#315b40" stroke-width="3"/>
+          <ellipse cx="258" cy="211" rx="54" ry="49" fill="none" stroke="#d9e5d4" stroke-width="2" opacity=".7"/>
+          <circle cx="278" cy="196" r="17" fill="#d5dfc8" opacity=".88"/>
+          <path d="M225 229c13-20 28-19 42-2 12 15 25 13 34-2" fill="none" stroke="#dbe6d5" stroke-width="3" stroke-linecap="round"/>
+          <g fill="url(#bmMitoFill)" stroke="#8f744d" stroke-width="2">
+            <ellipse cx="155" cy="218" rx="38" ry="19" transform="rotate(-25 155 218)"/>
+            <ellipse cx="342" cy="271" rx="38" ry="18" transform="rotate(24 342 271)"/>
+            <ellipse cx="321" cy="135" rx="29" ry="14" transform="rotate(-18 321 135)"/>
+          </g>
+          <g fill="none" stroke="#866d4c" stroke-width="2" stroke-linecap="round">
+            <path d="M128 218q12-19 22 0t22 0t16-1"/>
+            <path d="M315 270q13-18 25 0t24 0t16 0"/>
+            <path d="M301 135q10-13 19 0t18 0t12 0"/>
+          </g>
+          <g fill="#55765a">
+            <circle cx="196" cy="119" r="4"/><circle cx="211" cy="105" r="3"/><circle cx="365" cy="202" r="4"/><circle cx="370" cy="219" r="3"/><circle cx="205" cy="302" r="4"/><circle cx="224" cy="315" r="3"/><circle cx="295" cy="311" r="3"/>
+          </g>
+          <g fill="none" stroke="#7b9278" stroke-width="1.5">
+            <path d="M102 119H40v-26"/><path d="M330 87h83v-26"/><path d="M379 286h77v27"/>
+          </g>
+          <g fill="#365a40" font-family="DM Sans, sans-serif" font-size="11" letter-spacing="1.4">
+            <text x="35" y="82">MEMBRANE</text><text x="352" y="49">NUCLEUS</text><text x="395" y="333">ORGANELLES</text>
+          </g>
+          <g fill="#7e967b"><circle cx="102" cy="119" r="4"/><circle cx="330" cy="87" r="4"/><circle cx="379" cy="286" r="4"/></g>
+        </svg>
+        <div class="bm-cell-art-caption"><span>STRUCTURE</span><span>FUNCTION</span><span>CONNECTION</span></div>
+      </div>
+      <span class="bm-art-note bm-art-note-a">CELL / 細胞</span>
+      <span class="bm-art-note bm-art-note-b">SYSTEM / 系統</span>
     </aside>
   </div>
+  <div class="bm-home-proof" aria-label="平台學習架構">
+    <div><strong>23</strong><span>高中生物核心單元</span></div>
+    <div><strong>ZH ↔ EN</strong><span>雙語概念與專業術語</span></div>
+    <div><strong>MODEL → APPLY</strong><span>視覺化理解與主動練習</span></div>
+  </div>
   <div class="bm-home-grid">
-    <a class="bm-home-tile bm-home-feature" href="#bm-study-desk"><span class="bm-home-no">01 / WORKSPACE</span><span class="bm-home-title">學習工作台</span><span class="bm-home-desc">匯入講義、管理筆記、建立練習卷與匯出 PDF</span><span class="bm-home-arrow">↗</span></a>
-    <a class="bm-home-tile" href="#course"><span class="bm-home-no">02 / CURRICULUM</span><span class="bm-home-title">完整生物課程</span><span class="bm-home-desc">依單元閱讀高中生物教材</span><span class="bm-home-arrow">↗</span></a>
-    <a class="bm-home-tile" href="#quiz"><span class="bm-home-no">03 / PRACTICE</span><span class="bm-home-title">英文題庫</span><span class="bm-home-desc">英文題幹、圖表判讀與詳解</span><span class="bm-home-arrow">↗</span></a>
-    <a class="bm-home-tile" href="#glossary"><span class="bm-home-no">04 / GLOSSARY</span><span class="bm-home-title">專業術語庫</span><span class="bm-home-desc">中英對照、搜尋與單元分類</span><span class="bm-home-arrow">↗</span></a>
-    <a class="bm-home-tile" href="#bm-learning-center"><span class="bm-home-no">05 / LEARNING CENTER</span><span class="bm-home-title">個人學習中心</span><span class="bm-home-desc">雙語單字卡、學習進度追蹤與資料備份</span><span class="bm-home-arrow">↗</span></a>
-    <a class="bm-home-tile" href="#bm4-lab"><span class="bm-home-no">06 / LAB</span><span class="bm-home-title">互動生理實驗室</span><span class="bm-home-desc">探索器官模型與生理流程</span><span class="bm-home-arrow">↗</span></a>
+    <a class="bm-home-tile bm-home-feature" href="#course"><span class="bm-home-no">01 / CURRICULUM</span><span class="bm-home-title">高中生物完整課程</span><span class="bm-home-desc">以 23 個核心單元建立完整知識架構，從細胞與遺傳延伸至人體、生態與演化。</span><span class="bm-home-arrow">↗</span></a>
+    <a class="bm-home-tile" href="#bm-study-desk"><span class="bm-home-no">02 / WORKSPACE</span><span class="bm-home-title">學習工作台</span><span class="bm-home-desc">匯入教材、整理筆記、建立練習卷與匯出 PDF。</span><span class="bm-home-arrow">↗</span></a>
+    <a class="bm-home-tile" href="#quiz"><span class="bm-home-no">03 / PRACTICE</span><span class="bm-home-title">英文題庫</span><span class="bm-home-desc">英文題幹、圖表判讀與逐題解析。</span><span class="bm-home-arrow">↗</span></a>
+    <a class="bm-home-tile" href="#glossary"><span class="bm-home-no">04 / GLOSSARY</span><span class="bm-home-title">專業術語庫</span><span class="bm-home-desc">中英對照、搜尋與單元分類。</span><span class="bm-home-arrow">↗</span></a>
+    <a class="bm-home-tile" href="#bm-learning-center"><span class="bm-home-no">05 / LEARNING CENTER</span><span class="bm-home-title">個人學習中心</span><span class="bm-home-desc">雙語單字卡、學習進度追蹤與資料備份。</span><span class="bm-home-arrow">↗</span></a>
+    <a class="bm-home-tile" href="#bm4-lab"><span class="bm-home-no">06 / LAB</span><span class="bm-home-title">互動生理實驗室</span><span class="bm-home-desc">探索器官模型與生理流程。</span><span class="bm-home-arrow">↗</span></a>
   </div>
   <div class="bm-home-principles" aria-label="平台學習特色">
     <div class="bm-principle"><span class="bm-principle-no">01</span><div><strong>Understand deeply</strong><small>理解機制，而非只背誦名詞</small></div></div>
@@ -765,7 +822,7 @@ body.bm-dark .bm-reader-progress,body.bm-dark #course .lesson-insight{background
     <textarea id="bmStudyQuestion" rows="2" placeholder="輸入題幹"></textarea>
     <label class="bm-study-label" for="bmStudyChoices">選項（每行一個）</label>
     <textarea id="bmStudyChoices" rows="4" placeholder="A. 選項一&#10;B. 選項二&#10;C. 選項三&#10;D. 選項四"></textarea>
-    <label class="bm-study-label" for="bmStudyUnit">所屬單元</label><select id="bmStudyUnit"><option value="生命科學與生物化學">01 · 生命科學與生物化學</option><option value="細胞學與胞器">02 · 細胞學與胞器</option><option value="細胞膜與物質運輸">03 · 細胞膜與物質運輸</option><option value="酵素、細胞呼吸與發酵">04 · 酵素、細胞呼吸與發酵</option><option value="光合作用與植物能量轉換">05 · 光合作用與植物能量轉換</option><option value="細胞週期、分裂與生殖">06 · 細胞週期、分裂與生殖</option><option value="遺傳學與孟德爾定律">07 · 遺傳學與孟德爾定律</option><option value="分子生物學：DNA、RNA 與蛋白質">08 · 分子生物學：DNA、RNA 與蛋白質</option><option value="植物的生殖、發育與世代交替">09 · 植物的生殖、發育與世代交替</option><option value="基因表現調控與表觀遺傳">10 · 基因表現調控與表觀遺傳</option><option value="生物科技與基因工程">11 · 生物科技與基因工程</option><option value="消化與營養吸收">12 · 消化與營養吸收</option><option value="呼吸與氣體交換">13 · 呼吸與氣體交換</option><option value="循環系統與血液">14 · 循環系統與血液</option><option value="內分泌與體內恆定">15 · 內分泌與體內恆定</option><option value="排泄與滲透調節">16 · 排泄與滲透調節</option><option value="神經系統與感覺">17 · 神經系統與感覺</option><option value="免疫系統與疾病防禦">18 · 免疫系統與疾病防禦</option><option value="生殖、發育與生命史">19 · 生殖、發育與生命史</option><option value="植物構造與運輸">20 · 植物構造與運輸</option><option value="植物生理與反應">21 · 植物生理與反應</option><option value="演化與族群遺傳">22 · 演化與族群遺傳</option><option value="生物多樣性與分類">23 · 生物多樣性與分類</option><option value="生態學與環境">24 · 生態學與環境</option><option value="實驗設計與科學探究">25 · 實驗設計與科學探究</option></select>
+    <label class="bm-study-label" for="bmStudyUnit">所屬單元</label><select id="bmStudyUnit"><option value="生命科學與生物化學">01 · 生命科學與生物化學</option><option value="細胞學與胞器">02 · 細胞學與胞器</option><option value="細胞膜與物質運輸">03 · 細胞膜與物質運輸</option><option value="酵素、細胞呼吸與發酵">04 · 酵素、細胞呼吸與發酵</option><option value="光合作用與植物能量轉換">05 · 光合作用與植物能量轉換</option><option value="細胞週期、分裂與生殖">06 · 細胞週期、分裂與生殖</option><option value="遺傳學與孟德爾定律">07 · 遺傳學與孟德爾定律</option><option value="分子生物學：DNA、RNA 與蛋白質">08 · 分子生物學：DNA、RNA 與蛋白質</option><option value="生物科技與基因工程">09 · 生物科技與基因工程</option><option value="消化與營養吸收">10 · 消化與營養吸收</option><option value="呼吸與氣體交換">11 · 呼吸與氣體交換</option><option value="循環系統與血液">12 · 循環系統與血液</option><option value="內分泌與體內恆定">13 · 內分泌與體內恆定</option><option value="排泄與滲透調節">14 · 排泄與滲透調節</option><option value="神經系統與感覺">15 · 神經系統與感覺</option><option value="免疫系統與疾病防禦">16 · 免疫系統與疾病防禦</option><option value="生殖、發育與生命史">17 · 生殖、發育與生命史</option><option value="植物構造與運輸">18 · 植物構造與運輸</option><option value="植物生理與反應">19 · 植物生理與反應</option><option value="演化與族群遺傳">20 · 演化與族群遺傳</option><option value="生物多樣性與分類">21 · 生物多樣性與分類</option><option value="生態學與環境">22 · 生態學與環境</option><option value="實驗設計與科學探究">23 · 實驗設計與科學探究</option></select>
     <label class="bm-study-label" for="bmStudyAnswer">正確答案</label>
     <select id="bmStudyAnswer"><option value="0">A</option><option value="1">B</option><option value="2">C</option><option value="3">D</option></select>
     <label class="bm-study-label" for="bmStudyExplain">解析</label>
@@ -797,8 +854,8 @@ body.bm-dark .bm-reader-progress,body.bm-dark #course .lesson-insight{background
   <div id="bmStudyAnswerKey" class="bm-study-answer-key"></div>
 </div>
 </section>
-<section class="section" id="course"><div class="head"><div><div class="eyebrow">THE BIOLOGY MASTER CURRICULUM · 01—25</div><h2>高中生物完整課程</h2><p>從生命分子到生態系統。以核心概念、視覺化圖表、易錯觀念與雙語術語，建立完整知識架構。</p></div><label class="bm-course-search-wrap"><span>SEARCH THE CURRICULUM</span><input class="search" id="chapterSearch" type="search" placeholder="搜尋單元、英文術語或概念…" aria-label="搜尋生物課程單元與概念"></label></div><div class="bm-course-overview"><div><span class="bm-course-overview-label">YOUR LEARNING PATH</span><strong>從基礎原理，走向系統思考</strong></div><div class="bm-course-overview-meta"><span><b id="bmCourseUnitCount">25</b> UNITS</span><span>ZH / EN</span><span>ADVANCED HIGH SCHOOL</span></div></div><div class="layout"><aside class="sidebar" aria-label="課程單元導覽"><div class="bm-curriculum-heading"><div class="bm-curriculum-heading-top"><div><div class="side-title">COURSE CONTENTS</div><span class="bm-curriculum-sub">課程目錄 · UNIT INDEX</span></div><span class="bm-curriculum-total-badge" id="bmCurriculumBadge">25 UNITS</span></div><div class="bm-curriculum-track"><span id="bmCurriculumProgress"></span></div><div class="bm-curriculum-count"><span id="bmCurriculumCurrent">UNIT 01</span><span id="bmCurriculumTotal">25 UNITS</span></div></div><div class="bm-course-sidebar-search"><span>FIND A UNIT</span><span class="bm-search-shortcut">⌕</span></div><div id="chapterList" aria-label="生物課程單元"></div><div class="bm-sidebar-foot"><span>BM / CURRICULUM</span><span>ZH · EN</span></div></aside><article class="reader" id="reader" aria-live="polite" aria-label="課程教材內容"></article></div></section>
-<section class="section quizarea" id="quiz"><div class="head"><div><div class="eyebrow">ENGLISH BIOLOGY PRACTICE</div><h2>英文學測／分科風格題庫</h2><p>原創仿考題，練習英文題幹、圖表判讀與科學推理；非官方歷屆試題。</p></div></div><div class="quiz-filter"><label for="qfilter">依主題練習｜Topic</label><select id="qfilter"><option value="ALL">全部主題</option></select><span id="qfilterCount">共 137 題</span></div><div class="quiz"><div class="quizmeta"><span id="qtopic">QUESTION</span><span id="qscore">答對 0 題</span></div><h3 id="question"></h3><div id="choices"></div><div class="explain" id="explain" hidden></div><p><button class="btn" id="next" disabled>下一題</button> <button class="btn alt" id="restart">重新作答</button></p></div><div class="quiz-review"><div class="quiz-review-head"><h3>題庫錯題本｜Question Review</h3><span id="mainWrongCount">0 題</span></div><p class="quiz-review-note">答錯的題目會自動收錄；重新答對後會從錯題本移除。資料保存在目前瀏覽器。</p><div id="mainWrongList"></div><div class="quiz-review-actions"><button class="btn" id="mainWrongRetry" disabled>重新練習錯題</button><button class="btn alt" id="mainWrongClear" disabled>清空錯題本</button></div></div></section>
+<section class="section" id="course"><div class="head"><div><div class="eyebrow">THE BIOLOGY MASTER CURRICULUM · 01—23</div><h2>高中生物完整課程</h2><p>從生命分子到生態系統。以核心概念、視覺化圖表、易錯觀念與雙語術語，建立完整知識架構。</p></div><label class="bm-course-search-wrap"><span>SEARCH THE CURRICULUM</span><input class="search" id="chapterSearch" type="search" placeholder="搜尋單元、英文術語或概念…" aria-label="搜尋生物課程單元與概念"></label></div><div class="bm-course-overview"><div><span class="bm-course-overview-label">YOUR LEARNING PATH</span><strong>從基礎原理，走向系統思考</strong></div><div class="bm-course-overview-meta"><span><b id="bmCourseUnitCount">23</b> UNITS</span><span>ZH / EN</span><span>ADVANCED HIGH SCHOOL</span></div></div><div class="layout"><aside class="sidebar" aria-label="課程單元導覽"><div class="bm-curriculum-heading"><div class="bm-curriculum-heading-top"><div><div class="side-title">COURSE CONTENTS</div><span class="bm-curriculum-sub">課程目錄 · UNIT INDEX</span></div><span class="bm-curriculum-total-badge" id="bmCurriculumBadge">23 UNITS</span></div><div class="bm-curriculum-track"><span id="bmCurriculumProgress"></span></div><div class="bm-curriculum-count"><span id="bmCurriculumCurrent">UNIT 01</span><span id="bmCurriculumTotal">23 UNITS</span></div></div><div class="bm-course-sidebar-search"><span>FIND A UNIT</span><span class="bm-search-shortcut">⌕</span></div><div id="chapterList" aria-label="生物課程單元"></div><div class="bm-sidebar-foot"><span>BM / CURRICULUM</span><span>ZH · EN</span></div></aside><article class="reader" id="reader" aria-live="polite" aria-label="課程教材內容"></article></div></section>
+<section class="section quizarea" id="quiz"><div class="head"><div><div class="eyebrow">ENGLISH BIOLOGY PRACTICE</div><h2>英文學測／分科風格題庫</h2><p>原創仿考題，練習英文題幹、圖表判讀與科學推理；非官方歷屆試題。</p></div></div><div class="quiz-filter"><label for="qfilter">依主題練習｜Topic</label><select id="qfilter"><option value="ALL">全部主題</option></select><span id="qfilterCount">題庫載入中…</span></div><div class="quiz"><div class="quizmeta"><span id="qtopic">QUESTION</span><span id="qscore">答對 0 題</span></div><h3 id="question"></h3><div id="choices"></div><div class="explain" id="explain" hidden></div><p><button class="btn" id="next" disabled>下一題</button> <button class="btn alt" id="restart">重新作答</button></p></div><div class="quiz-review"><div class="quiz-review-head"><h3>題庫錯題本｜Question Review</h3><span id="mainWrongCount">0 題</span></div><p class="quiz-review-note">答錯的題目會自動收錄；重新答對後會從錯題本移除。資料保存在目前瀏覽器。</p><div id="mainWrongList"></div><div class="quiz-review-actions"><button class="btn" id="mainWrongRetry" disabled>重新練習錯題</button><button class="btn alt" id="mainWrongClear" disabled>清空錯題本</button></div></div></section>
 <section class="section" id="glossary"><div class="head"><div><div class="eyebrow">UNIT-BASED TERMINOLOGY</div><h2>分單元英文術語庫</h2><p>可搜尋中文、英文、縮寫或定義；每個詞條包含精簡英文定義與中文解釋。</p></div><input class="search" id="termSearch" placeholder="搜尋術語／中文／縮寫…"></div><div id="termGroups"></div></section>
 <!-- Biology Master 4.0: Interactive Physiology Lab -->
 <style id="bm4-style">
@@ -974,7 +1031,8 @@ score();
 </script>
 <section class="end"><div class="eyebrow">BIOLOGY IS THE STUDY OF LIFE</div><h2>把知識連成完整的生命科學。</h2><p>理解機制、看懂圖表、熟悉英文，才能真正掌握生物。</p><a class="btn alt" href="#course">回到課程 ↗</a></section><footer><span>© 2026 BIOLOGY MASTER</span><span>高中完整課程 · 科學班延伸 · Bilingual Terminology</span></footer>
 <script>
-const chapters = [{title:"生命科學與生物化學",en:"Life Science & Biochemistry",desc:"生命特徵、科學方法、水與生物分子",sections:[
+const chapters = [
+{title:"生命科學與生物化學",en:"Life Science & Biochemistry",desc:"生命特徵、科學方法、水與生物分子",sections:[
 ["生命的共同特徵","生命具有細胞性、代謝、生長與發育、感應與反應、恆定性、繁殖及演化等特徵。這些特徵需整體判斷，不能只用「會動」或「會繁殖」定義生命。病毒含有核酸並能演化，但需利用宿主細胞複製，缺乏獨立代謝系統，因此其生命地位具爭議。生物層級由小到大可整理為分子、胞器、細胞、組織、器官、器官系統、個體、族群、群集、生態系與生物圈。","層級組織是生物學的重要架構：細胞是生命基本單位；族群是同種生物在同一時間、地點的集合；群集包含不同物種族群。"],
 ["水與生命","水分子具極性，氧端部分帶負電、氫端部分帶正電，分子間可形成氫鍵。氫鍵造成水的凝聚性、附著性、高比熱、高汽化熱與良好溶劑能力。高比熱使水溫不易劇烈變化；汽化時帶走大量熱，有助蒸散散熱；凝聚性有助木質部水柱連續。冰的密度小於液態水，因此浮冰可隔絕下方水體。","水是極性溶劑，但非所有物質都能溶於水；非極性分子通常疏水。"],
 ["生物大分子","醣類由單醣組成，可提供能量或形成結構；脂質包含三酸甘油酯、磷脂與類固醇；蛋白質由胺基酸以胜肽鍵連結；核酸由核苷酸組成。縮合反應通常移除水並形成共價鍵，水解則加入水使鍵斷裂。蛋白質功能取決於胺基酸序列及其摺疊形成的立體構形。","澱粉與肝醣是儲能多醣；纖維素是植物細胞壁主要成分；磷脂具親水頭與疏水尾，形成膜的基礎。"]
@@ -1014,8 +1072,6 @@ const chapters = [{title:"生命科學與生物化學",en:"Life Science & Bioche
 ["轉錄與 RNA 加工","轉錄由 RNA 聚合酶以 DNA 模板股合成 RNA。真核生物初級轉錄本通常需經 5′端加帽、3′端加 poly-A 尾及剪接，移除內含子並連接外顯子，形成成熟 mRNA。","不同剪接方式可使同一基因產生不同 mRNA，增加蛋白質多樣性。"],
 ["轉譯與基因表現","核糖體讀取 mRNA 密碼子，tRNA 以反密碼子配對並攜帶胺基酸。起始密碼子通常為 AUG；終止密碼子包括 UAA、UAG、UGA。胺基酸依序形成多肽，之後摺疊與修飾形成具功能的蛋白質。","突變可能是沉默、錯義、無義或移碼突變；其影響取決於位置、序列及蛋白質功能。"]
 ,["DNA 複製的分子機制與校對","複製起點形成複製泡與複製叉；拓樸異構酶減少 DNA 解旋造成的扭轉張力，單股結合蛋白穩定分開的模板股。引子酶先合成 RNA 引子，DNA 聚合酶再延長新股。前導股連續合成，落後股以岡崎片段不連續合成，之後移除引子、補上 DNA 並由連接酶封口。許多 DNA 聚合酶具有校對功能，可降低複製錯誤率。","DNA 聚合酶延長方向為 5′→3′；模板股讀取方向為 3′→5′。複製叉兩側的合成方式不同，是常見圖表題考點。"],["基因、基因組與染色質","基因是可產生功能性 RNA 或蛋白質產物的 DNA 序列；基因組是細胞或個體所含的整套遺傳物質。真核 DNA 與組蛋白形成核小體，再進一步組成染色質。染色質較鬆散的區域通常較容易被轉錄機器接近；高度凝縮區域通常較不活躍，但仍須視細胞類型與調控狀態而定。","並非所有基因都會在所有細胞中表現；不同細胞具有大致相同基因組，卻因基因表現模式不同而形成不同功能。"],["RNA 的多樣性與功能","mRNA 將蛋白質編碼資訊帶到核糖體；tRNA 攜帶胺基酸並以反密碼子辨識密碼子；rRNA 是核糖體的重要結構與催化成分。另有 miRNA、siRNA 等非編碼 RNA，可參與轉錄後調控，影響特定 mRNA 的穩定性或翻譯。","RNA 不只是 DNA 到蛋白質之間的中間產物；不同 RNA 在基因表現、催化與調控中扮演多種角色。"],["基因突變、DNA 修復與遺傳變異","突變可發生於生殖系細胞或體細胞；只有能進入下一代的生殖系變異，才會直接成為族群遺傳變異來源。點突變可能造成同義、錯義或無義變化；插入與缺失若非三的倍數，可能造成閱讀框移動。細胞具有錯配修復、鹼基切除修復與核苷酸切除修復等機制，以維持基因組穩定。","突變不必然有害，也可能中性或在特定環境下有利；效果取決於位置、細胞種類、蛋白質功能及環境。"]],diagram:["中心法則（典型資訊流）","DNA","複製 → DNA","轉錄 → RNA","轉譯 → 多肽","蛋白質功能與表現型"],table:[["過程","模板","產物","主要機制"],["DNA 複製","DNA","DNA","DNA polymerase"],["轉錄","DNA","RNA","RNA polymerase"],["轉譯","mRNA","多肽","核糖體與 tRNA"],["複製相關酵素","解旋酶、引子酶、DNA 聚合酶、連接酶","分開模板、起始合成、延長 DNA、連接片段"],["RNA 類型","mRNA、tRNA、rRNA、miRNA","編碼資訊、攜帶胺基酸、構成核糖體、調控基因表現"],["突變類型","同義、錯義、無義、移碼","依核苷酸改變及其對閱讀框／胺基酸序列的影響分類"],["DNA 修復","錯配修復、鹼基切除、核苷酸切除","辨識並修正複製或環境造成的 DNA 損傷"]],terms:["DNA","RNA","Nucleotide","Semiconservative replication","Helicase","DNA polymerase","Ligase","Leading strand","Lagging strand","Okazaki fragment","Transcription","RNA polymerase","Intron","Exon","RNA splicing","Translation","Codon","Anticodon","Start codon","Stop codon","Mutation","Frameshift","Topoisomerase","Single-strand binding protein","Primase","RNA primer","Replication fork","Replication bubble","Proofreading","Genome","Chromatin","Histone","Nucleosome","Messenger RNA (mRNA)","Transfer RNA (tRNA)","Ribosomal RNA (rRNA)","MicroRNA (miRNA)","Small interfering RNA (siRNA)","Synonymous mutation","Missense mutation","Nonsense mutation","Frameshift mutation","Mismatch repair","Base excision repair","Nucleotide excision repair"]},
-{"title":"植物的生殖、發育與世代交替","en":"Plant Reproduction, Development & Alternation of Generations","desc":"花的構造、授粉、雙重受精、種子果實形成與植物生活史","sections":[["花的構造與被子植物生殖","典型花由萼片、花瓣、雄蕊與雌蕊構成。雄蕊包含花絲與花藥，花藥內形成小孢子；雌蕊包含柱頭、花柱與子房，子房內有胚珠。花粉粒萌發形成花粉管，將精細胞送至胚珠。","花粉粒是雄配子體，不等同於精細胞；胚珠受精後發育成種子，子房通常發育成果實。"],["小孢子與雌、雄配子體形成","花藥中的小孢子母細胞經減數分裂形成單套小孢子，小孢子再經有絲分裂形成花粉粒（雄配子體）。胚珠中的大孢子母細胞經減數分裂形成大孢子，通常只有一個功能性大孢子再經有絲分裂形成胚囊（雌配子體）。","減數分裂產生孢子；配子體以有絲分裂產生配子。不要把小孢子、大孢子與精細胞、卵細胞混為一談。"],["雙重受精與種子形成","花粉管將兩個精細胞送入胚囊；一個精細胞與卵細胞融合形成二倍體合子，另一個與中央細胞中的兩個極核融合，通常形成三倍體胚乳。合子發育成胚，胚珠發育成種子，子房發育成果實。","被子植物的雙重受精同時形成胚與胚乳；胚乳通常為 3n，但不同植物可能有發育差異。"],["植物世代交替與生活史","植物生活史在單套配子體與二倍體孢子體間交替。孢子體經減數分裂產生孢子；孢子經有絲分裂發育成配子體；配子體產生配子，受精形成合子，再發育成孢子體。苔蘚植物配子體較顯著，蕨類與種子植物孢子體較顯著。","植物的孢子不是配子；孢子可直接發育成配子體，配子則需受精形成合子。"],["植物生殖方式與種子散播","植物可行有性生殖，也可透過匍匐莖、根莖、塊莖、球莖、鱗莖或扦插等方式進行營養繁殖。種子與果實可藉風、水、動物或自身機制散播，降低親代與幼苗競爭並拓展分布。","營養繁殖通常產生遺傳上相近的後代；有性生殖則透過減數分裂與受精產生遺傳組合變異。"]],"diagram":["被子植物生活史","孢子體（2n）","花藥／胚珠中的母細胞減數分裂","小孢子／大孢子（n）","有絲分裂形成雄／雌配子體","精細胞與卵細胞形成","雙重受精 → 合子（2n）＋胚乳（通常3n）","種子萌發形成新孢子體"],"table":[["構造／階段","染色體套數","主要結果"],["小孢子母細胞","2n","減數分裂形成小孢子"],["小孢子","n","有絲分裂形成花粉粒"],["大孢子母細胞","2n","減數分裂形成大孢子"],["胚囊","n（雌配子體）","含卵細胞與中央細胞"],["合子","2n","發育成胚"],["胚乳","通常 3n","提供胚發育所需養分"]],"terms":["Flower","Sepal","Petal","Stamen","Anther","Filament","Pistil","Stigma","Style","Ovary","Ovule","Pollen grain","Pollen tube","Microspore","Megaspore","Microspore mother cell","Megaspore mother cell","Embryo sac","Double fertilization","Zygote","Endosperm","Embryo","Seed","Fruit","Sporophyte","Gametophyte","Alternation of generations","Spore","Vegetative propagation","Rhizome","Stolon","Tuber","Bulb"]},
-{"title":"基因表現調控與表觀遺傳","en":"Gene Regulation & Epigenetics","desc":"原核操縱組、真核轉錄調控、染色質修飾與細胞分化","sections":[["原核生物的操縱組","操縱組由啟動子、操縱基因及結構基因等調控元件構成，可協調一組相關基因的表現。乳糖操縱組在缺乏乳糖時，抑制蛋白結合操縱區阻礙轉錄；乳糖衍生物異乳糖可與抑制蛋白結合，使其離開操縱區。色胺酸操縱組則屬可抑制型系統，色胺酸充足時促進抑制蛋白作用。","乳糖操縱組是誘導型例子；色胺酸操縱組是抑制型例子。題目須先判斷調控分子是誘導物或輔抑制物。"],["真核生物的轉錄調控","真核基因表現可受啟動子、增強子、沉默子與轉錄因子調節。轉錄因子與 RNA 聚合酶協同作用，決定特定細胞在特定時間是否轉錄某基因。增強子可位於距離啟動子較遠的位置，透過 DNA 迴圈與轉錄複合體互動。","細胞分化主要來自基因表現模式差異，而非每種細胞都具有完全不同的 DNA 序列。"],["表觀遺傳與染色質修飾","DNA 甲基化常與特定基因轉錄降低相關；組蛋白乙醯化通常使染色質較鬆散、較利於轉錄；組蛋白甲基化的效果則依修飾位置而異。這些不改變 DNA 鹼基序列的調控狀態可在細胞分裂後部分維持，也可能受環境與發育訊號影響。","表觀遺傳不是 DNA 序列突變；不同修飾的效果需看作用位置與細胞背景，不能一概而論。"],["轉錄後、轉譯與蛋白質層級調控","基因表現也可在 RNA 剪接、mRNA 輸出與穩定性、miRNA 調控、翻譯效率、蛋白質修飾及蛋白質降解等層級進行。替代性剪接可使一個基因產生不同 mRNA；蛋白質磷酸化等修飾則可快速改變蛋白質活性。","基因表現量不只由轉錄速率決定；若 mRNA 不穩定或蛋白質快速降解，最終產物仍可能很少。"],["基因表現分析與實驗判讀","基因表現可用 RT-PCR 或定量 PCR 分析 RNA 轉錄量；RNA-seq 可較全面比較轉錄體；報導基因可追蹤調控序列活性；免疫轉漬可檢測特定蛋白質。實驗比較須考慮內參照、樣本品質、生物重複與技術重複。","mRNA 量不一定與蛋白質量完全成正比；解讀實驗時要辨認測量的是 DNA、RNA 還是蛋白質。"]],"diagram":["基因表現調控層級","染色質可近性與表觀遺傳","轉錄起始與轉錄因子","RNA 加工與剪接","mRNA 穩定性與輸出","轉譯效率","蛋白質修飾與降解","細胞功能與表現型"],"table":[["調控層級","代表機制","可能影響"],["DNA／染色質","DNA 甲基化、組蛋白修飾","基因可近性與轉錄"],["轉錄","啟動子、增強子、轉錄因子","RNA 合成速率"],["轉錄後","剪接、RNA 編輯、miRNA","mRNA 型態與穩定性"],["轉譯","核糖體結合與翻譯效率","蛋白質合成量"],["蛋白質","磷酸化、泛素化、降解","活性、定位與壽命"]],"terms":["Gene regulation","Operon","Promoter","Operator","Structural gene","Repressor","Inducer","Corepressor","Lac operon","Trp operon","Transcription factor","Enhancer","Silencer","Epigenetics","DNA methylation","Histone acetylation","Histone methylation","Alternative splicing","Transcriptome","RT-PCR","Quantitative PCR (qPCR)","RNA sequencing (RNA-seq)","Reporter gene","Western blot","Ubiquitination"]},
 {title:"生物科技與基因工程",en:"Biotechnology & Genetic Engineering",desc:"PCR、電泳、限制酶、重組 DNA 與基因編輯",sections:[
 ["DNA 分析技術","PCR 利用引子、耐熱 DNA 聚合酶與核苷酸，經變性、引子黏合、延伸反覆擴增目標 DNA。凝膠電泳依核酸大小與電荷特性分離片段；DNA 帶負電，在電場中朝正極移動，小片段通常移動較快。","電泳判讀需比較 DNA ladder；條帶位置反映片段大小，亮度可粗略反映 DNA 量。"],
 ["重組 DNA 與基因表現","限制酶可辨識特定 DNA 序列並切割，DNA 連接酶可連接片段。將目標基因放入載體（如質體），可形成重組 DNA，再導入宿主細胞進行複製或表現。表現載體需考慮啟動子、選殖標記及宿主相容性。","基因轉殖不等於基因編輯；前者引入或表現外來基因，後者可針對基因組特定位置進行改變。"],
@@ -1098,6 +1154,17 @@ const chapters = [{title:"生命科學與生物化學",en:"Life Science & Bioche
 ["推論與研究倫理","假說應能被證據支持或否證；理論是經大量證據支持的解釋架構，不是猜測。研究需誠實報告方法與資料，避免選擇性呈現、偽造或抄襲。涉及人類或動物的研究須遵守倫理規範。","結論應與數據相符，並指出限制、替代解釋及後續可驗證問題。"]
 ],diagram:["實驗研究流程","提出問題與背景研究","形成可檢驗假說","設計實驗：變因、對照、樣本","收集與分析資料","解釋結果、檢查限制","形成結論並重複驗證"],table:[["名詞","定義","例子"],["自變因","研究者操控的因素","光照強度"],["依變因","測量的結果","植物生長速率"],["控制變因","保持一致的因素","水量、土壤、溫度"],["對照組","比較基準","不施加處理的組別"],["重複試驗","增加可靠性","每組多個獨立樣本"]],terms:["Hypothesis","Independent variable","Dependent variable","Controlled variable","Control group","Experimental group","Replication","Randomization","Sample size","Confounding variable","Correlation","Causation","Mean","Median","Standard deviation","Error bar","Confidence interval","Peer review","Reproducibility"]}
 ];
+;
+// Reintegrate legacy advanced topics into their matching canonical units.
+const bmGeneRegulationSupplement = {"title":"基因表現調控與表觀遺傳","en":"Gene Regulation & Epigenetics","desc":"原核操縱組、真核轉錄調控、染色質修飾與細胞分化","sections":[["原核生物的操縱組","操縱組由啟動子、操縱基因及結構基因等調控元件構成，可協調一組相關基因的表現。乳糖操縱組在缺乏乳糖時，抑制蛋白結合操縱區阻礙轉錄；乳糖衍生物異乳糖可與抑制蛋白結合，使其離開操縱區。色胺酸操縱組則屬可抑制型系統，色胺酸充足時促進抑制蛋白作用。","乳糖操縱組是誘導型例子；色胺酸操縱組是抑制型例子。題目須先判斷調控分子是誘導物或輔抑制物。"],["真核生物的轉錄調控","真核基因表現可受啟動子、增強子、沉默子與轉錄因子調節。轉錄因子與 RNA 聚合酶協同作用，決定特定細胞在特定時間是否轉錄某基因。增強子可位於距離啟動子較遠的位置，透過 DNA 迴圈與轉錄複合體互動。","細胞分化主要來自基因表現模式差異，而非每種細胞都具有完全不同的 DNA 序列。"],["表觀遺傳與染色質修飾","DNA 甲基化常與特定基因轉錄降低相關；組蛋白乙醯化通常使染色質較鬆散、較利於轉錄；組蛋白甲基化的效果則依修飾位置而異。這些不改變 DNA 鹼基序列的調控狀態可在細胞分裂後部分維持，也可能受環境與發育訊號影響。","表觀遺傳不是 DNA 序列突變；不同修飾的效果需看作用位置與細胞背景，不能一概而論。"],["轉錄後、轉譯與蛋白質層級調控","基因表現也可在 RNA 剪接、mRNA 輸出與穩定性、miRNA 調控、翻譯效率、蛋白質修飾及蛋白質降解等層級進行。替代性剪接可使一個基因產生不同 mRNA；蛋白質磷酸化等修飾則可快速改變蛋白質活性。","基因表現量不只由轉錄速率決定；若 mRNA 不穩定或蛋白質快速降解，最終產物仍可能很少。"],["基因表現分析與實驗判讀","基因表現可用 RT-PCR 或定量 PCR 分析 RNA 轉錄量；RNA-seq 可較全面比較轉錄體；報導基因可追蹤調控序列活性；免疫轉漬可檢測特定蛋白質。實驗比較須考慮內參照、樣本品質、生物重複與技術重複。","mRNA 量不一定與蛋白質量完全成正比；解讀實驗時要辨認測量的是 DNA、RNA 還是蛋白質。"]],"diagram":["基因表現調控層級","染色質可近性與表觀遺傳","轉錄起始與轉錄因子","RNA 加工與剪接","mRNA 穩定性與輸出","轉譯效率","蛋白質修飾與降解","細胞功能與表現型"],"table":[["調控層級","代表機制","可能影響"],["DNA／染色質","DNA 甲基化、組蛋白修飾","基因可近性與轉錄"],["轉錄","啟動子、增強子、轉錄因子","RNA 合成速率"],["轉錄後","剪接、RNA 編輯、miRNA","mRNA 型態與穩定性"],["轉譯","核糖體結合與翻譯效率","蛋白質合成量"],["蛋白質","磷酸化、泛素化、降解","活性、定位與壽命"]],"terms":["Gene regulation","Operon","Promoter","Operator","Structural gene","Repressor","Inducer","Corepressor","Lac operon","Trp operon","Transcription factor","Enhancer","Silencer","Epigenetics","DNA methylation","Histone acetylation","Histone methylation","Alternative splicing","Transcriptome","RT-PCR","Quantitative PCR (qPCR)","RNA sequencing (RNA-seq)","Reporter gene","Western blot","Ubiquitination"]};
+const bmPlantReproductionSupplement = {"title":"植物的生殖、發育與世代交替","en":"Plant Reproduction, Development & Alternation of Generations","desc":"花的構造、授粉、雙重受精、種子果實形成與植物生活史","sections":[["花的構造與被子植物生殖","典型花由萼片、花瓣、雄蕊與雌蕊構成。雄蕊包含花絲與花藥，花藥內形成小孢子；雌蕊包含柱頭、花柱與子房，子房內有胚珠。花粉粒萌發形成花粉管，將精細胞送至胚珠。","花粉粒是雄配子體，不等同於精細胞；胚珠受精後發育成種子，子房通常發育成果實。"],["小孢子與雌、雄配子體形成","花藥中的小孢子母細胞經減數分裂形成單套小孢子，小孢子再經有絲分裂形成花粉粒（雄配子體）。胚珠中的大孢子母細胞經減數分裂形成大孢子，通常只有一個功能性大孢子再經有絲分裂形成胚囊（雌配子體）。","減數分裂產生孢子；配子體以有絲分裂產生配子。不要把小孢子、大孢子與精細胞、卵細胞混為一談。"],["雙重受精與種子形成","花粉管將兩個精細胞送入胚囊；一個精細胞與卵細胞融合形成二倍體合子，另一個與中央細胞中的兩個極核融合，通常形成三倍體胚乳。合子發育成胚，胚珠發育成種子，子房發育成果實。","被子植物的雙重受精同時形成胚與胚乳；胚乳通常為 3n，但不同植物可能有發育差異。"],["植物世代交替與生活史","植物生活史在單套配子體與二倍體孢子體間交替。孢子體經減數分裂產生孢子；孢子經有絲分裂發育成配子體；配子體產生配子，受精形成合子，再發育成孢子體。苔蘚植物配子體較顯著，蕨類與種子植物孢子體較顯著。","植物的孢子不是配子；孢子可直接發育成配子體，配子則需受精形成合子。"],["植物生殖方式與種子散播","植物可行有性生殖，也可透過匍匐莖、根莖、塊莖、球莖、鱗莖或扦插等方式進行營養繁殖。種子與果實可藉風、水、動物或自身機制散播，降低親代與幼苗競爭並拓展分布。","營養繁殖通常產生遺傳上相近的後代；有性生殖則透過減數分裂與受精產生遺傳組合變異。"]],"diagram":["被子植物生活史","孢子體（2n）","花藥／胚珠中的母細胞減數分裂","小孢子／大孢子（n）","有絲分裂形成雄／雌配子體","精細胞與卵細胞形成","雙重受精 → 合子（2n）＋胚乳（通常3n）","種子萌發形成新孢子體"],"table":[["構造／階段","染色體套數","主要結果"],["小孢子母細胞","2n","減數分裂形成小孢子"],["小孢子","n","有絲分裂形成花粉粒"],["大孢子母細胞","2n","減數分裂形成大孢子"],["胚囊","n（雌配子體）","含卵細胞與中央細胞"],["合子","2n","發育成胚"],["胚乳","通常 3n","提供胚發育所需養分"]],"terms":["Flower","Sepal","Petal","Stamen","Anther","Filament","Pistil","Stigma","Style","Ovary","Ovule","Pollen grain","Pollen tube","Microspore","Megaspore","Microspore mother cell","Megaspore mother cell","Embryo sac","Double fertilization","Zygote","Endosperm","Embryo","Seed","Fruit","Sporophyte","Gametophyte","Alternation of generations","Spore","Vegetative propagation","Rhizome","Stolon","Tuber","Bulb"]};
+chapters[7].sections.push(...bmGeneRegulationSupplement.sections);
+chapters[7].terms.push(...bmGeneRegulationSupplement.terms);
+chapters[7].supplementalContent = [bmGeneRegulationSupplement];
+chapters[16].sections.push(...bmPlantReproductionSupplement.sections);
+chapters[16].terms.push(...bmPlantReproductionSupplement.terms);
+chapters[16].supplementalContent = [bmPlantReproductionSupplement];
+
 const glossary = {
 "生命科學與生物化學":[["Biology","生物學","The scientific study of life."],["Metabolism","代謝","All chemical reactions occurring in an organism."],["Homeostasis","體內恆定","Regulation of internal conditions within functional ranges."],["Stimulus","刺激","A detectable change that can trigger a response."],["Polarity","極性","Unequal distribution of electrical charge in a molecule."],["Hydrogen bond","氫鍵","A weak attraction involving a partially positive hydrogen atom."],["Macromolecule","生物大分子","A large molecule, often built from smaller subunits."],["Monomer","單體","A small molecular unit that can join into a polymer."],["Polymer","聚合物","A molecule composed of repeating or linked subunits."],["Dehydration synthesis","脫水合成","A reaction that joins molecules while releasing water."],["Hydrolysis","水解","Bond cleavage through the addition of water."],["Carbohydrate","醣類","Sugars and their polymers, often used for energy or structure."],["Lipid","脂質","A diverse group of mostly hydrophobic biological molecules."],["Protein","蛋白質","A polymer of amino acids with diverse cellular functions."],["Nucleic acid","核酸","A nucleotide polymer that stores or transmits genetic information."]],
 "細胞學與胞器":[["Cell theory","細胞學說","The principles that cells are basic units of life and arise from pre-existing cells."],["Prokaryote","原核生物","An organism whose cells lack a membrane-bound nucleus."],["Eukaryote","真核生物","An organism whose cells contain a membrane-bound nucleus."],["Nucleus","細胞核","The organelle that houses most eukaryotic DNA."],["Nucleolus","核仁","A nuclear region involved in ribosome subunit production."],["Ribosome","核糖體","The molecular complex that synthesizes polypeptides."],["Rough endoplasmic reticulum","粗糙內質網","Membrane network bearing ribosomes; processes secreted and membrane proteins."],["Smooth endoplasmic reticulum","平滑內質網","Membrane network involved in lipid synthesis and detoxification."],["Golgi apparatus","高基氏體","An organelle that modifies, sorts, and packages molecules."],["Lysosome","溶體","An organelle containing enzymes for intracellular digestion."],["Mitochondrion","粒線體","An organelle central to aerobic cellular respiration."],["Chloroplast","葉綠體","The organelle where photosynthesis occurs."],["Cytoskeleton","細胞骨架","A network supporting cell shape, movement, and intracellular transport."],["Vesicle","囊泡","A membrane-bound sac used for transport or storage."]],
@@ -1173,9 +1240,9 @@ Object.values(glossary).flat().forEach(([en,zh])=>{if(en&&!englishToChinese.has(
 const $=s=>document.querySelector(s);const requestedUnit=Number(new URLSearchParams(location.search).get('unit')||1);let current=Number.isInteger(requestedUnit)?Math.max(0,Math.min(chapters.length-1,requestedUnit-1)):0;
 chapters[0].sections.push(...[["科學探究與實驗設計","科學探究（scientific inquiry）由觀察（observation）、問題、假說（hypothesis）、可檢驗預測（prediction）、資料蒐集與解釋構成。自變因（independent variable）是研究者操弄的因素；依變因（dependent variable）是測量結果；控制變因（controlled variables）應盡量一致；對照組（control group）提供比較基準。重複試驗（replication）、足夠樣本數、隨機分派（random assignment）與盲法（blinding）能降低偏差。","相關（correlation）不等於因果（causation）。混淆變因（confounding variable）可能同時影響兩個變項，讓觀察到的關係看似因果。"],["生物組織層級與湧現性","生物組織層級（levels of biological organization）由原子（atom）、分子（molecule）、胞器（organelle）、細胞（cell）、組織（tissue）、器官（organ）、器官系統（organ system）到個體（organism）。生態層級則包含族群（population）、群集（community）、生態系（ecosystem）與生物圈（biosphere）。湧現性質（emergent properties）是組成部分互相作用而產生、無法只由單一部分完整預測的整體特性。","族群是同一地區的同種個體；群集包含多個物種族群；生態系還包含光、水、溫度與礦物質等非生物因子。"],["水的極性、氫鍵與溫度緩衝","水（water, H₂O）是極性分子（polar molecule）。氧的電負度較高，使 O–H 極性共價鍵（polar covalent bond）的電子偏向氧端，形成部分負電（δ−）；氫端帶部分正電（δ+）。不同水分子之間可形成氫鍵（hydrogen bond）。大量氫鍵共同造成凝聚性（cohesion）、附著性（adhesion）、高比熱（high specific heat）與高汽化熱（high heat of vaporization），支持植物水柱連續、溫度緩衝與蒸發散熱。","水分子內部 O–H 是共價鍵；不同水分子之間才是氫鍵。冰的氫鍵晶格較開放，因此密度通常低於液態水。"],["碳骨架與官能基","碳（carbon）可形成四個共價鍵，構成直鏈、分枝或環狀碳骨架（carbon skeleton）。官能基（functional groups）會改變分子的極性、酸鹼性與反應性：羥基（hydroxyl group, –OH）、羰基（carbonyl group, >C=O）、羧基（carboxyl group, –COOH）、胺基（amino group, –NH₂）、磷酸基（phosphate group）與巰基（sulfhydryl group, –SH）都是重要例子。","羧基常可釋出質子而呈酸性；胺基可接受質子；巰基在特定條件下可形成二硫鍵（disulfide bond），穩定蛋白質構形。"],["生物大分子的形成與分解","脫水合成（dehydration synthesis）或縮合反應（condensation reaction）在形成共價鍵時移除水；水解（hydrolysis）則利用水使共價鍵斷裂。單體（monomer）可連接形成聚合物（polymer），例如胺基酸形成多肽、核苷酸形成核酸。不過脂質（lipids）雖是大型生物分子，通常不是由重複單體串接而成的真正聚合物。","細胞內聚合通常需要酵素、活化分子與能量耦合；並非只把兩個分子放在一起就會自發完成。"],["蛋白質結構與核酸方向性","蛋白質（protein）由胺基酸（amino acids）以胜肽鍵（peptide bond）連接。一級結構（primary structure）是胺基酸序列；二級結構（secondary structure）常見 α 螺旋與 β 摺板；三級結構（tertiary structure）是單一多肽整體摺疊；四級結構（quaternary structure）由多條多肽組合。核酸（nucleic acids）由核苷酸（nucleotides）以磷酸二酯鍵（phosphodiester linkage）連接，具有 5′端與 3′端。","變性（denaturation）通常破壞蛋白質高階構形，不等同於切斷一級結構的胜肽鍵。核苷（nucleoside）只有糖與鹼基；核苷酸另含磷酸基。"]]);
 chapters[0].visual = "<div class=\"bio-figures\"><figure class=\"bio-figure\"><svg viewBox=\"0 0 720 125\" role=\"img\" aria-label=\"Biological organization levels\"><g font-family=\"Arial,sans-serif\" text-anchor=\"middle\"><g fill=\"#eaf1e5\" stroke=\"#8ca982\"><rect x=\"8\" y=\"18\" width=\"96\" height=\"52\" rx=\"8\"/><rect x=\"112\" y=\"18\" width=\"96\" height=\"52\" rx=\"8\"/><rect x=\"216\" y=\"18\" width=\"96\" height=\"52\" rx=\"8\"/><rect x=\"320\" y=\"18\" width=\"96\" height=\"52\" rx=\"8\"/><rect x=\"424\" y=\"18\" width=\"96\" height=\"52\" rx=\"8\"/><rect x=\"528\" y=\"18\" width=\"96\" height=\"52\" rx=\"8\"/><rect x=\"632\" y=\"18\" width=\"80\" height=\"52\" rx=\"8\"/></g><g fill=\"#28533d\" font-size=\"11\"><text x=\"56\" y=\"40\">Molecule</text><text x=\"160\" y=\"40\">Organelle</text><text x=\"264\" y=\"40\">Cell</text><text x=\"368\" y=\"40\">Tissue</text><text x=\"472\" y=\"40\">Organ</text><text x=\"576\" y=\"40\">Organ system</text><text x=\"672\" y=\"40\">Organism</text></g><g fill=\"#63766a\" font-size=\"10\"><text x=\"56\" y=\"57\">分子</text><text x=\"160\" y=\"57\">胞器</text><text x=\"264\" y=\"57\">細胞</text><text x=\"368\" y=\"57\">組織</text><text x=\"472\" y=\"57\">器官</text><text x=\"576\" y=\"57\">器官系統</text><text x=\"672\" y=\"57\">個體</text></g><text x=\"360\" y=\"105\" fill=\"#53675a\" font-size=\"12\">Population 族群 → Community 群集 → Ecosystem 生態系 → Biosphere 生物圈</text></g></svg><figcaption>圖 1｜生物組織層級（levels of biological organization）。</figcaption></figure><figure class=\"bio-figure\"><svg viewBox=\"0 0 720 120\" role=\"img\" aria-label=\"Four biological macromolecules\"><g font-family=\"Arial,sans-serif\" text-anchor=\"middle\"><g fill=\"#eaf1e5\" stroke=\"#9ab38e\"><rect x=\"8\" y=\"8\" width=\"168\" height=\"100\" rx=\"8\"/><rect x=\"188\" y=\"8\" width=\"168\" height=\"100\" rx=\"8\"/><rect x=\"368\" y=\"8\" width=\"168\" height=\"100\" rx=\"8\"/><rect x=\"548\" y=\"8\" width=\"164\" height=\"100\" rx=\"8\"/></g><g fill=\"#28533d\" font-size=\"13\"><text x=\"92\" y=\"34\">Carbohydrate 醣類</text><text x=\"272\" y=\"34\">Lipid 脂質</text><text x=\"452\" y=\"34\">Protein 蛋白質</text><text x=\"630\" y=\"34\">Nucleic acid 核酸</text></g><g fill=\"#63766a\" font-size=\"11\"><text x=\"92\" y=\"76\">糖苷鍵連接醣單位</text><text x=\"272\" y=\"76\">疏水／兩親性結構</text><text x=\"452\" y=\"76\">胺基酸形成多肽</text><text x=\"630\" y=\"76\">核苷酸形成核酸</text></g></g></svg><figcaption>圖 2｜四大類生物分子（biological macromolecules）。脂質通常不是由重複單體構成的真正聚合物。</figcaption></figure></div>";
-const focusContent = [[11,[["醣類消化與吸收（Carbohydrate Digestion and Absorption）","澱粉（starch）在口腔先受唾液澱粉酶（salivary amylase）作用；進入胃後，酸性環境使其逐漸失活。小腸中的胰澱粉酶（pancreatic amylase）繼續分解澱粉，刷狀緣（brush border）的麥芽糖酶、蔗糖酶與乳糖酶再將雙醣分解為單醣。葡萄糖與半乳糖主要經 SGLT1 與鈉離子共同運輸進入腸上皮細胞；果糖主要經 GLUT5 易化擴散進入。單醣再經 GLUT2 等載體進入絨毛微血管，經肝門靜脈（hepatic portal vein）先送往肝臟。","吸收的主要形式是單醣，不是完整澱粉。SGLT1 利用鈉離子梯度，屬次級主動運輸（secondary active transport）；GLUT5 是促進性擴散。"],["蛋白質消化與吸收（Protein Digestion and Absorption）","胃主細胞分泌胃蛋白酶原（pepsinogen），在鹽酸（hydrochloric acid）環境下活化為胃蛋白酶（pepsin），將蛋白質切成較短多肽。胰臟分泌胰蛋白酶原等酵素原，進入小腸後由腸激酶（enteropeptidase）啟動胰蛋白酶（trypsin），再活化其他蛋白酶。腸刷狀緣的胜肽酶進一步產生胺基酸與小胜肽；它們經不同載體進入腸上皮細胞，最後多以胺基酸形式進入微血管。","蛋白酶以酵素原形式分泌可降低胰臟被自身消化的風險；胃蛋白酶在酸性環境作用，胰蛋白酶等則在小腸環境作用。"],["脂質消化、乳化與吸收（Lipid Digestion and Absorption）","肝臟製造的膽汁含膽鹽（bile salts），可將大脂肪滴乳化成小脂滴，增加脂肪酶作用表面積；乳化是物理性分散，不是水解。胰脂肪酶（pancreatic lipase）分解三酸甘油酯，產物與膽鹽形成微膠粒（micelles），將脂質帶到腸上皮表面。脂質進入細胞後重新合成三酸甘油酯，與蛋白質等包裝成乳糜微粒（chylomicrons），通常進入絨毛中央的乳糜管（lacteal），經淋巴回流至血液。","膽汁不是消化酵素。高中常見的長鏈脂肪吸收路徑是乳糜微粒進入淋巴；部分短、中鏈脂肪酸可較直接進入門脈血液。"],["絨毛構造與營養運輸路徑（Villi and Nutrient Transport）","小腸內壁的環狀皺襞（circular folds）、絨毛（villi）及微絨毛（microvilli）層層增加吸收表面積。絨毛內含微血管網與乳糜管。單醣、胺基酸、多數水溶性維生素及礦物質主要進入微血管，再經肝門靜脈送往肝臟；長鏈脂質形成的乳糜微粒主要進入淋巴。水可依滲透梯度移動，離子與營養物質則依載體、濃度梯度及電化學梯度運輸。","不是所有營養物質都先進入淋巴。單醣與胺基酸多走微血管／肝門靜脈；乳糜微粒走乳糜管／淋巴。"],["肝臟代謝與膽鹽循環（Liver Metabolism and Bile Recycling）","肝臟整合吸收後的營養代謝。餐後可進行肝醣合成（glycogenesis）與脂質合成；空腹時可進行肝醣分解（glycogenolysis）及糖質新生（gluconeogenesis），協助維持血糖。肝臟也參與胺基酸代謝、尿素形成、血漿蛋白合成、藥物代謝與膽汁製造。膽鹽多在迴腸再吸收，經門脈回到肝臟再利用，稱為腸肝循環（enterohepatic circulation）。","肝臟製造膽汁；膽囊只負責儲存與濃縮膽汁。"],["消化道的神經與激素調節（Neural and Hormonal Regulation）","腸神經系統（enteric nervous system）、自律神經與胃腸激素共同調節消化。胃泌素（gastrin）促進胃酸分泌；酸性食糜進入十二指腸時，分泌素（secretin）促進胰臟分泌富含碳酸氫根的液體以中和酸；膽囊收縮素（cholecystokinin, CCK）促進胰酵素分泌及膽囊收縮，使膽汁進入小腸。","分泌素主要促進胰液中的碳酸氫根；CCK 主要促進胰酵素分泌與膽囊收縮，是常見比較考點。"]]],[14,[["恆定控制系統的三個環節（Receptor, Control Center and Effector）","恆定控制系統（homeostatic control system）通常包含受器（receptor）、控制中心（control center）與效應器（effector）。受器偵測變數變化；控制中心比較目前狀態與調節目標並整合訊息；效應器執行反應。受調節變數（regulated variable）包括體溫、血糖、血液滲透壓、血鈣與血液 pH。負回饋（negative feedback）會減少最初偏差，使變數維持在適當範圍內。","負回饋的判斷重點是反應是否抵銷最初刺激造成的偏差，不是看反應本身的數值是否增加。"],["體溫恆定與散熱、保熱（Thermoregulation）","下視丘（hypothalamus）整合皮膚與核心溫度訊息。體溫偏高時，皮膚血管擴張（vasodilation）增加皮膚血流，汗液蒸發帶走熱能；體溫偏低時，皮膚血管收縮（vasoconstriction）減少散熱，骨骼肌顫抖（shivering）增加產熱，代謝調節也可提高產熱。增減衣物、尋找陰涼處等行為反應同樣重要。","環境濕度高時汗液較不易蒸發，散熱效率下降。血管擴張是增加散熱；血管收縮是減少熱散失。"],["水分與滲透壓恆定（Osmoregulation）","血液滲透壓升高通常代表體液相對缺水。下視丘的滲透受器（osmoreceptors）促使抗利尿激素（antidiuretic hormone, ADH）釋放增加；ADH 作用於腎臟集合管，使水通道蛋白（aquaporins）增加，提升水再吸收，尿量減少且尿液較濃。體液較稀時，ADH 分泌下降，集合管對水通透性降低，排出較多稀尿；口渴反應也會促進飲水。","ADH 主要調節水再吸收；鈉離子平衡還受到醛固酮等機制調控。"],["腎素—血管張力素—醛固酮系統（RAAS）","腎臟感受到灌流壓或腎小管鈉氯訊號下降時可釋放腎素（renin），促使血管張力素原轉成血管張力素 I，再經血管張力素轉換酶（ACE）形成血管張力素 II。血管張力素 II 促進血管收縮、口渴及醛固酮（aldosterone）分泌。醛固酮作用於遠端腎元，增加鈉再吸收並促進鉀分泌；水常隨鈉滯留，使血容量與血壓上升。","ADH 主要增加水通透性；醛固酮主要調節鈉、鉀運輸。兩者都影響體液量，但直接作用機制不同。"],["血糖恆定：胰島素與升糖素（Blood Glucose Regulation）","餐後血糖升高時，胰島 β 細胞分泌胰島素（insulin），促進骨骼肌與脂肪細胞攝取葡萄糖，並促進肝臟、肌肉合成肝醣，整體降低血糖。空腹時血糖下降，胰島 α 細胞分泌升糖素（glucagon），主要作用於肝臟，促進肝醣分解與糖質新生，使葡萄糖釋入血液。兩種激素作用方向相反，共同維持血糖。","肌肉肝醣主要供肌肉自身使用；肝臟則能將葡萄糖釋入血液以協助維持全身血糖。"],["血鈣恆定（Calcium Homeostasis）","血鈣偏低時，甲狀旁腺（parathyroid glands）分泌副甲狀腺素（parathyroid hormone, PTH），促進骨骼釋鈣、腎臟增加鈣再吸收，並促進活性維生素 D 形成，使腸道吸收鈣增加。血鈣偏高時，降鈣素（calcitonin）在部分情況下可抑制破骨細胞作用。","PTH 使血鈣上升；不要把 PTH 與降鈣素的作用方向混淆。"],["血液酸鹼恆定（Acid–Base Homeostasis）","碳酸氫根緩衝系統（bicarbonate buffer system）透過 CO₂、水、碳酸與碳酸氫根之間的可逆反應緩衝 pH 變化。肺臟藉調整通氣改變 CO₂ 排出量，是較快速的呼吸性調節；腎臟可調整 H⁺ 分泌、碳酸氫根再吸收與新生，是較慢但持續的調節。","通氣增加通常使血中 CO₂ 下降、pH 上升；腎臟則能長期調整酸與鹼的排出及保留。"]]]];focusContent.forEach(([i,a])=>chapters[i].sections.push(...a));
+const focusContent = [[9,[["醣類消化與吸收（Carbohydrate Digestion and Absorption）","澱粉（starch）在口腔先受唾液澱粉酶（salivary amylase）作用；進入胃後，酸性環境使其逐漸失活。小腸中的胰澱粉酶（pancreatic amylase）繼續分解澱粉，刷狀緣（brush border）的麥芽糖酶、蔗糖酶與乳糖酶再將雙醣分解為單醣。葡萄糖與半乳糖主要經 SGLT1 與鈉離子共同運輸進入腸上皮細胞；果糖主要經 GLUT5 易化擴散進入。單醣再經 GLUT2 等載體進入絨毛微血管，經肝門靜脈（hepatic portal vein）先送往肝臟。","吸收的主要形式是單醣，不是完整澱粉。SGLT1 利用鈉離子梯度，屬次級主動運輸（secondary active transport）；GLUT5 是促進性擴散。"],["蛋白質消化與吸收（Protein Digestion and Absorption）","胃主細胞分泌胃蛋白酶原（pepsinogen），在鹽酸（hydrochloric acid）環境下活化為胃蛋白酶（pepsin），將蛋白質切成較短多肽。胰臟分泌胰蛋白酶原等酵素原，進入小腸後由腸激酶（enteropeptidase）啟動胰蛋白酶（trypsin），再活化其他蛋白酶。腸刷狀緣的胜肽酶進一步產生胺基酸與小胜肽；它們經不同載體進入腸上皮細胞，最後多以胺基酸形式進入微血管。","蛋白酶以酵素原形式分泌可降低胰臟被自身消化的風險；胃蛋白酶在酸性環境作用，胰蛋白酶等則在小腸環境作用。"],["脂質消化、乳化與吸收（Lipid Digestion and Absorption）","肝臟製造的膽汁含膽鹽（bile salts），可將大脂肪滴乳化成小脂滴，增加脂肪酶作用表面積；乳化是物理性分散，不是水解。胰脂肪酶（pancreatic lipase）分解三酸甘油酯，產物與膽鹽形成微膠粒（micelles），將脂質帶到腸上皮表面。脂質進入細胞後重新合成三酸甘油酯，與蛋白質等包裝成乳糜微粒（chylomicrons），通常進入絨毛中央的乳糜管（lacteal），經淋巴回流至血液。","膽汁不是消化酵素。高中常見的長鏈脂肪吸收路徑是乳糜微粒進入淋巴；部分短、中鏈脂肪酸可較直接進入門脈血液。"],["絨毛構造與營養運輸路徑（Villi and Nutrient Transport）","小腸內壁的環狀皺襞（circular folds）、絨毛（villi）及微絨毛（microvilli）層層增加吸收表面積。絨毛內含微血管網與乳糜管。單醣、胺基酸、多數水溶性維生素及礦物質主要進入微血管，再經肝門靜脈送往肝臟；長鏈脂質形成的乳糜微粒主要進入淋巴。水可依滲透梯度移動，離子與營養物質則依載體、濃度梯度及電化學梯度運輸。","不是所有營養物質都先進入淋巴。單醣與胺基酸多走微血管／肝門靜脈；乳糜微粒走乳糜管／淋巴。"],["肝臟代謝與膽鹽循環（Liver Metabolism and Bile Recycling）","肝臟整合吸收後的營養代謝。餐後可進行肝醣合成（glycogenesis）與脂質合成；空腹時可進行肝醣分解（glycogenolysis）及糖質新生（gluconeogenesis），協助維持血糖。肝臟也參與胺基酸代謝、尿素形成、血漿蛋白合成、藥物代謝與膽汁製造。膽鹽多在迴腸再吸收，經門脈回到肝臟再利用，稱為腸肝循環（enterohepatic circulation）。","肝臟製造膽汁；膽囊只負責儲存與濃縮膽汁。"],["消化道的神經與激素調節（Neural and Hormonal Regulation）","腸神經系統（enteric nervous system）、自律神經與胃腸激素共同調節消化。胃泌素（gastrin）促進胃酸分泌；酸性食糜進入十二指腸時，分泌素（secretin）促進胰臟分泌富含碳酸氫根的液體以中和酸；膽囊收縮素（cholecystokinin, CCK）促進胰酵素分泌及膽囊收縮，使膽汁進入小腸。","分泌素主要促進胰液中的碳酸氫根；CCK 主要促進胰酵素分泌與膽囊收縮，是常見比較考點。"]]],[12,[["恆定控制系統的三個環節（Receptor, Control Center and Effector）","恆定控制系統（homeostatic control system）通常包含受器（receptor）、控制中心（control center）與效應器（effector）。受器偵測變數變化；控制中心比較目前狀態與調節目標並整合訊息；效應器執行反應。受調節變數（regulated variable）包括體溫、血糖、血液滲透壓、血鈣與血液 pH。負回饋（negative feedback）會減少最初偏差，使變數維持在適當範圍內。","負回饋的判斷重點是反應是否抵銷最初刺激造成的偏差，不是看反應本身的數值是否增加。"],["體溫恆定與散熱、保熱（Thermoregulation）","下視丘（hypothalamus）整合皮膚與核心溫度訊息。體溫偏高時，皮膚血管擴張（vasodilation）增加皮膚血流，汗液蒸發帶走熱能；體溫偏低時，皮膚血管收縮（vasoconstriction）減少散熱，骨骼肌顫抖（shivering）增加產熱，代謝調節也可提高產熱。增減衣物、尋找陰涼處等行為反應同樣重要。","環境濕度高時汗液較不易蒸發，散熱效率下降。血管擴張是增加散熱；血管收縮是減少熱散失。"],["水分與滲透壓恆定（Osmoregulation）","血液滲透壓升高通常代表體液相對缺水。下視丘的滲透受器（osmoreceptors）促使抗利尿激素（antidiuretic hormone, ADH）釋放增加；ADH 作用於腎臟集合管，使水通道蛋白（aquaporins）增加，提升水再吸收，尿量減少且尿液較濃。體液較稀時，ADH 分泌下降，集合管對水通透性降低，排出較多稀尿；口渴反應也會促進飲水。","ADH 主要調節水再吸收；鈉離子平衡還受到醛固酮等機制調控。"],["腎素—血管張力素—醛固酮系統（RAAS）","腎臟感受到灌流壓或腎小管鈉氯訊號下降時可釋放腎素（renin），促使血管張力素原轉成血管張力素 I，再經血管張力素轉換酶（ACE）形成血管張力素 II。血管張力素 II 促進血管收縮、口渴及醛固酮（aldosterone）分泌。醛固酮作用於遠端腎元，增加鈉再吸收並促進鉀分泌；水常隨鈉滯留，使血容量與血壓上升。","ADH 主要增加水通透性；醛固酮主要調節鈉、鉀運輸。兩者都影響體液量，但直接作用機制不同。"],["血糖恆定：胰島素與升糖素（Blood Glucose Regulation）","餐後血糖升高時，胰島 β 細胞分泌胰島素（insulin），促進骨骼肌與脂肪細胞攝取葡萄糖，並促進肝臟、肌肉合成肝醣，整體降低血糖。空腹時血糖下降，胰島 α 細胞分泌升糖素（glucagon），主要作用於肝臟，促進肝醣分解與糖質新生，使葡萄糖釋入血液。兩種激素作用方向相反，共同維持血糖。","肌肉肝醣主要供肌肉自身使用；肝臟則能將葡萄糖釋入血液以協助維持全身血糖。"],["血鈣恆定（Calcium Homeostasis）","血鈣偏低時，甲狀旁腺（parathyroid glands）分泌副甲狀腺素（parathyroid hormone, PTH），促進骨骼釋鈣、腎臟增加鈣再吸收，並促進活性維生素 D 形成，使腸道吸收鈣增加。血鈣偏高時，降鈣素（calcitonin）在部分情況下可抑制破骨細胞作用。","PTH 使血鈣上升；不要把 PTH 與降鈣素的作用方向混淆。"],["血液酸鹼恆定（Acid–Base Homeostasis）","碳酸氫根緩衝系統（bicarbonate buffer system）透過 CO₂、水、碳酸與碳酸氫根之間的可逆反應緩衝 pH 變化。肺臟藉調整通氣改變 CO₂ 排出量，是較快速的呼吸性調節；腎臟可調整 H⁺ 分泌、碳酸氫根再吸收與新生，是較慢但持續的調節。","通氣增加通常使血中 CO₂ 下降、pH 上升；腎臟則能長期調整酸與鹼的排出及保留。"]]]];focusContent.forEach(([i,a])=>chapters[i].sections.push(...a));
 const advancedFocus = [
-[11,[
+[9,[
 ["小腸壁組織與吸收表面（Small Intestinal Histology）","小腸壁由黏膜層（mucosa）、黏膜下層（submucosa）、肌肉層（muscularis externa）與漿膜（serosa）構成。黏膜表面有環狀皺襞、絨毛（villi），吸收細胞頂端再具有微絨毛（microvilli），形成刷狀緣（brush border），逐層增加吸收面積。絨毛上皮主要為單層柱狀上皮，含吸收細胞與分泌黏液的杯狀細胞（goblet cells）；絨毛內有微血管網及乳糜管（lacteal）。","絨毛是黏膜組織突起；微絨毛是單一細胞頂端的細胞膜突起，兩者尺度不同。"],
 ["胃腺細胞與胃液功能（Gastric Glands and Secretions）","胃腺的壁細胞（parietal cells）分泌鹽酸（HCl）與內在因子（intrinsic factor）；主細胞（chief cells）分泌胃蛋白酶原（pepsinogen）；黏液細胞分泌黏液與碳酸氫根，形成保護屏障。胃酸使蛋白質變性、提供胃蛋白酶適合的酸性環境，並降低部分微生物存活率。內在因子與維生素 B12 在迴腸吸收有關。","胃酸本身不是蛋白質水解酵素；切割胜肽鍵的是胃蛋白酶。胃黏膜屏障能避免胃壁受到酸與蛋白酶傷害。"],
 ["消化酵素的最適條件與飽和（Enzyme Optima and Saturation）","消化酵素具有底物專一性（substrate specificity），活性受溫度、pH、酵素濃度與底物濃度影響。唾液澱粉酶適合接近中性的口腔環境；胃蛋白酶適合強酸環境；胰臟酵素則在小腸較中性的環境作用。底物濃度提高時，反應速率通常先增加，直到酵素活性位點接近飽和（saturation）。極端溫度或 pH 可能改變酵素構形並降低活性。","酵素降低活化能，不改變反應的整體自由能差或平衡常數；最適 pH 不代表酵素只在該 pH 才能作用。"],
@@ -1200,15 +1267,15 @@ const advancedFocus = [
 advancedFocus.forEach(([i,a])=>chapters[i].sections.push(...a));
 // Keep renal physiology in Unit 16; endocrine control remains in Unit 15.
 const renalSectionTitles=new Set(["腎元構造與尿液形成（Nephron and Urine Formation）","腎絲球過濾屏障與 GFR（Glomerular Filtration）","腎小管各區段的功能（Tubular Processing）","逆流倍增與逆流交換（Countercurrent Multiplication and Exchange）","ADH 的受器與水通道調節（ADH and Aquaporins）","醛固酮與鈉鉀平衡（Aldosterone and Na⁺/K⁺ Balance）","呼吸與腎臟的酸鹼補償（Respiratory and Renal Compensation）"]);
-const renalSections=chapters[14].sections.filter(section=>renalSectionTitles.has(section[0]));
-chapters[14].sections=chapters[14].sections.filter(section=>!renalSectionTitles.has(section[0]));
-chapters[15].sections.push(...renalSections);
+const renalSections=chapters[12].sections.filter(section=>renalSectionTitles.has(section[0]));
+chapters[12].sections=chapters[12].sections.filter(section=>!renalSectionTitles.has(section[0]));
+chapters[13].sections.push(...renalSections);
 
-chapters[11].terms.push("Brush border","SGLT1","GLUT5","GLUT2","Pepsinogen","Trypsin","Enteropeptidase","Pancreatic lipase","Micelle","Chylomicron","Lacteal","Hepatic portal vein","Enterohepatic circulation","Gastrin","Secretin","Cholecystokinin","Enteric nervous system");chapters[14].terms.push("Receptor","Control center","Effector","Regulated variable","Hypothalamus","Vasodilation","Vasoconstriction","Shivering","Osmoreceptor","Aquaporin","Renin","Angiotensin II","Aldosterone","Parathyroid hormone","Calcitonin","Bicarbonate buffer system");
-chapters[15].terms.push("Glomerular filtration rate (GFR)","Filtration barrier","Podocyte","Proximal tubule","Distal tubule","Vasa recta","Countercurrent multiplication","Countercurrent exchange","AQP2","ENaC","Vasopressin","Renal medulla","Tubular secretion");
+chapters[9].terms.push("Brush border","SGLT1","GLUT5","GLUT2","Pepsinogen","Trypsin","Enteropeptidase","Pancreatic lipase","Micelle","Chylomicron","Lacteal","Hepatic portal vein","Enterohepatic circulation","Gastrin","Secretin","Cholecystokinin","Enteric nervous system");chapters[12].terms.push("Receptor","Control center","Effector","Regulated variable","Hypothalamus","Vasodilation","Vasoconstriction","Shivering","Osmoreceptor","Aquaporin","Renin","Angiotensin II","Aldosterone","Parathyroid hormone","Calcitonin","Bicarbonate buffer system");
+chapters[13].terms.push("Glomerular filtration rate (GFR)","Filtration barrier","Podocyte","Proximal tubule","Distal tubule","Vasa recta","Countercurrent multiplication","Countercurrent exchange","AQP2","ENaC","Vasopressin","Renal medulla","Tubular secretion");
 
 // Comprehensive high-school elective digestion curriculum
-chapters[11].sections.push(
+chapters[9].sections.push(
 ["消化道壁的組織構造與功能分工（Layers of the Alimentary Canal）","消化道從食道至大腸大致具有黏膜層（mucosa）、黏膜下層（submucosa）、肌肉層（muscularis externa）與漿膜或外膜（serosa / adventitia）。黏膜層包含上皮、固有層與黏膜肌層，負責分泌、保護與吸收；黏膜下層含血管、淋巴管及神經叢；肌肉層通常由內環肌與外縱肌組成，藉協調收縮推動內容物。不同區段會依功能調整上皮與腺體構造，例如胃有胃腺，小腸有絨毛，大腸則沒有典型絨毛。","消化道不是一條單純的肌肉管。黏膜負責與腔內物質交換，肌肉層負責推進與混合；小腸絨毛屬黏膜構造。"],
 ["吞嚥、食道運輸與蠕動（Swallowing and Peristalsis）","吞嚥分為口腔期、咽期與食道期。咽期中軟顎上抬以避免食物進入鼻腔，喉部上移且會厭協助保護呼吸道入口。食道以蠕動（peristalsis）將食團送往胃；蠕動是腸壁環狀肌與縱向肌協調收縮形成的推進波。胃與小腸也會出現混合性收縮，使食物與消化液充分接觸。","蠕動的重點是推進方向性的肌肉活動；分節運動（segmentation）主要用來混合小腸內容物，不等同於單向推進。"],
 ["胃的儲存、攪拌與胃排空（Gastric Motility and Emptying）","胃近端可舒張以暫存食物，胃體與胃竇的收縮將食物研磨並與胃液混合形成食糜（chyme）。幽門括約肌調節食糜進入十二指腸的速度。高脂肪或高能量食糜通常會延緩胃排空；十二指腸的酸度、脂質與滲透壓訊號可透過神經及腸道激素回饋調節胃運動。","胃排空不是胃單方面決定；小腸會依接收與消化能力回饋調節進入的速度。"],
@@ -1234,7 +1301,7 @@ chapters[11].sections.push(
 ["消化生理的實驗設計與資料判讀（Experimental Design）","研究澱粉酶活性時，可操控 pH、溫度、底物濃度或酵素濃度，測量單位時間內澱粉減少或產物增加的速率。碘液可用於檢測澱粉是否仍存在；還原糖檢測可搭配適當試劑與加熱條件。實驗需設置不含酵素、煮沸酵素或適當 pH 對照，並控制反應時間、體積及酵素來源。","若要比較 pH 對酵素活性的影響，其他條件必須一致；單次顏色變化不能直接等同於精確反應速率。"],
 ["消化系統常見功能異常的機制（Physiological Disorders）","乳糖酶不足會使乳糖留在腸腔，增加滲透壓並被菌群發酵，可能造成腹脹與腹瀉。膽汁流入受阻可能影響脂質與脂溶性維生素吸收；胰臟外分泌不足會降低多類養分消化效率；小腸絨毛受損則會減少吸收表面積。理解機制時，應區分酵素缺乏、膽汁不足、上皮損傷與運輸蛋白異常。","吸收不良可能來自不同層級；解題時先定位受影響的步驟，再推論哪些養分最可能受到影響。"]
 );
-chapters[11].sections.push(
+chapters[9].sections.push(
 ["小腸的三大區段：十二指腸、空腸與迴腸（Duodenum, Jejunum and Ileum）","小腸由十二指腸（duodenum）、空腸（jejunum）及迴腸（ileum）構成。十二指腸接收胃排出的酸性食糜、胰液與膽汁，是中和胃酸及進行大量化學消化的重要區段；其黏膜下層可見十二指腸腺（Brunner's glands），分泌含碳酸氫根的黏液以保護黏膜。空腸具有明顯環狀皺襞與絨毛，是多種營養素吸收的重要區域。迴腸負責吸收膽鹽與維生素 B12－內在因子複合體，並含有集合淋巴小結（Peyer's patches），參與腸道免疫。三區段之間沒有完全銳利的分界，而是連續過渡。","十二指腸偏重接收與中和、空腸偏重廣泛吸收、迴腸特別要記住膽鹽與 B12 回收；不要把這些功能誤解成只有單一區段才能吸收某種養分。"],
 ["十二指腸如何中和胃酸（Neutralization of Gastric Acid）","胃排出的食糜具有低 pH，若直接長時間接觸小腸上皮會造成損傷，也不利多數胰酵素作用。十二指腸 S 細胞感受到酸性內容物後分泌 secretin，促使胰管細胞分泌富含 HCO₃⁻ 的液體；膽管與十二指腸腺分泌物也可協助中和。碳酸氫根與氫離子反應形成碳酸，之後轉為 CO₂ 與水。小腸腔內 pH 因而上升至較適合胰酵素作用的範圍。","胰臟腺泡細胞主要分泌消化酵素；胰管細胞主要提供富含碳酸氫根的水溶液。這是外分泌胰臟的細胞分工。"],
 ["十二指腸的胰液輸入與膽汁輸入（Pancreatic and Biliary Delivery）","胰液經胰管送入十二指腸；膽汁由肝細胞形成，經肝內與肝外膽管運送，部分先進入膽囊儲存、濃縮，再經膽囊管與總膽管排出。總膽管與主胰管常在接近十二指腸處匯合，經肝胰壺腹及括約肌調節流入。進食脂肪與蛋白質後，CCK 促進膽囊收縮及胰臟酵素分泌；secretin 則促進碳酸氫根分泌。","膽汁不是由胰臟製造，胰液也不是由肝臟製造；記清楚來源、運送管道及激素調節。"],
@@ -1255,8 +1322,8 @@ chapters[11].sections.push(
 ["小腸吸收障礙的定位與推論（Mechanistic Analysis of Malabsorption）","若刷狀緣乳糖酶不足，乳糖無法充分水解，會增加腸腔滲透負荷並被菌群發酵；若絨毛廣泛受損，醣類、胺基酸、脂質、維生素及水分等多種吸收都可能下降；若膽鹽供應不足或脂肪酶功能受損，脂質與脂溶性維生素吸收較易受影響；若末端迴腸功能受損，膽鹽與 B12 回收可能下降。分析題應由受損位置推回受影響機制與營養素。","症狀或單一檢驗結果通常不能單獨定位病因；生物考題重點是建立「構造—功能—結果」的推論鏈。"],
 ["小腸吸收實驗與圖表判讀（Experimental Analysis of Intestinal Absorption）","可利用不同濃度葡萄糖溶液比較上皮模型的吸收速率，觀察載體運輸是否出現飽和；加入 Na⁺梯度干擾條件可測試 SGLT1 相關運輸是否下降；比較有無膽鹽時脂質分散程度，可探討乳化對脂肪酶作用的影響。設計時需設定對照組、控制溫度與時間、使用重複樣本，並區分模型系統與人體生理的限制。","若曲線出現平台，可能代表載體數量或其他步驟成為限制因素；不能只憑曲線就斷言唯一分子機制。"]
 );
-chapters[11].diagram = ["食物由攝取到養分進入循環的整合流程","口腔：咀嚼、唾液澱粉酶啟動澱粉水解","食道：吞嚥與蠕動推進食團","胃：攪拌、HCl、pepsin，形成食糜","十二指腸：胰液 HCO₃⁻ 中和酸；膽汁乳化脂質","小腸刷狀緣：完成雙醣與小胜肽等末端消化","單醣／胺基酸 → 微血管 → 肝門靜脈 → 肝臟","長鏈脂質 → 乳糜微粒 → 乳糜管 → 淋巴 → 血液","大腸：回收水與電解質；菌群發酵部分纖維"];
-chapters[11].table = [
+chapters[9].diagram = ["食物由攝取到養分進入循環的整合流程","口腔：咀嚼、唾液澱粉酶啟動澱粉水解","食道：吞嚥與蠕動推進食團","胃：攪拌、HCl、pepsin，形成食糜","十二指腸：胰液 HCO₃⁻ 中和酸；膽汁乳化脂質","小腸刷狀緣：完成雙醣與小胜肽等末端消化","單醣／胺基酸 → 微血管 → 肝門靜脈 → 肝臟","長鏈脂質 → 乳糜微粒 → 乳糜管 → 淋巴 → 血液","大腸：回收水與電解質；菌群發酵部分纖維"];
+chapters[9].table = [
 ["部位／構造","分泌物或關鍵構造","主要功能與考點"],
 ["口腔與唾液腺","唾液澱粉酶、黏液、HCO₃⁻","潤滑食物；開始澱粉消化"],
 ["食道","環狀肌、縱向肌","蠕動推進；主要不進行化學消化"],
@@ -1268,15 +1335,15 @@ chapters[11].table = [
 ["小腸絨毛","微血管、乳糜管","單醣／胺基酸進血液；長鏈脂質進淋巴"],
 ["大腸","菌群、黏液、電解質運輸","水與電解質回收；產生短鏈脂肪酸"]
 ];
-chapters[11].terms.push("Alimentary canal","Mucosa","Submucosa","Muscularis externa","Serosa","Peristalsis","Segmentation","Swallowing","Gastric emptying","Gastric pit","Parietal cell","Chief cell","Intrinsic factor","Gastrin","Histamine","Somatostatin","Cephalic phase","Gastric phase","Intestinal phase","Amylose","Amylopectin","Maltase","Sucrase","Lactase","Cellulose","Endopeptidase","Exopeptidase","Chymotrypsin","Carboxypeptidase","Zymogen","Colipase","Mixed micelle","Triglyceride","Monoglyceride","Nuclease","Ribonuclease","Deoxyribonuclease","Enterocyte","Goblet cell","Plicae circulares","SGLT1","Na+/K+-ATPase","GLUT5","GLUT2","PepT1","Fat-soluble vitamin","Water-soluble vitamin","Vitamin B12","Short-chain fatty acid","GIP","GLP-1","Enterohepatic circulation","Lactose intolerance","Malabsorption","Chylomicron","Thoracic duct","Portal circulation");
+chapters[9].terms.push("Alimentary canal","Mucosa","Submucosa","Muscularis externa","Serosa","Peristalsis","Segmentation","Swallowing","Gastric emptying","Gastric pit","Parietal cell","Chief cell","Intrinsic factor","Gastrin","Histamine","Somatostatin","Cephalic phase","Gastric phase","Intestinal phase","Amylose","Amylopectin","Maltase","Sucrase","Lactase","Cellulose","Endopeptidase","Exopeptidase","Chymotrypsin","Carboxypeptidase","Zymogen","Colipase","Mixed micelle","Triglyceride","Monoglyceride","Nuclease","Ribonuclease","Deoxyribonuclease","Enterocyte","Goblet cell","Plicae circulares","SGLT1","Na+/K+-ATPase","GLUT5","GLUT2","PepT1","Fat-soluble vitamin","Water-soluble vitamin","Vitamin B12","Short-chain fatty acid","GIP","GLP-1","Enterohepatic circulation","Lactose intolerance","Malabsorption","Chylomicron","Thoracic duct","Portal circulation");
 
-chapters[11].visual = `<div class="bio-figures">
+chapters[9].visual = `<div class="bio-figures">
 <figure class="bio-figure"><svg viewBox="0 0 760 260" role="img" aria-label="Small intestinal villus cross section"><rect x="8" y="8" width="744" height="244" rx="12" fill="#f8faf6" stroke="#d8e2d4"/><path d="M95 220 C70 155 110 55 220 38 C330 20 390 105 370 180 C355 230 270 240 220 238 Z" fill="#f2d1b9" stroke="#bd8b6b" stroke-width="3"/><path d="M130 205 C115 140 155 75 225 62 C295 49 340 110 335 166" fill="none" stroke="#b96f65" stroke-width="9" stroke-linecap="round"/><path d="M155 205 C145 145 180 95 230 84 C280 73 315 120 300 168" fill="none" stroke="#4d91bd" stroke-width="7" stroke-linecap="round"/><path d="M215 205 C190 160 220 125 250 124 C280 124 290 160 270 192" fill="none" stroke="#d4a044" stroke-width="10" stroke-linecap="round"/><g font-family="Arial,sans-serif" fill="#294236"><text x="425" y="48" font-size="17" font-weight="bold">小腸絨毛 Villus</text><text x="425" y="82" font-size="14">上皮細胞 Epithelium</text><path d="M415 86 L335 95" stroke="#4a7652" stroke-width="2"/><text x="425" y="119" font-size="14">微血管 Blood capillaries</text><path d="M415 123 L300 145" stroke="#4a7652" stroke-width="2"/><text x="425" y="156" font-size="14">乳糜管 Lacteal</text><path d="M415 160 L270 164" stroke="#4a7652" stroke-width="2"/><text x="425" y="193" font-size="14">杯狀細胞 Goblet cell</text><path d="M415 197 L365 210" stroke="#4a7652" stroke-width="2"/><text x="425" y="228" font-size="12">絨毛與微絨毛共同擴大吸收表面積。</text></g></svg><figcaption>圖 1｜小腸絨毛剖面示意。顯示上皮、微血管與乳糜管的相對位置，非實際比例。</figcaption></figure>
 <figure class="bio-figure"><svg viewBox="0 0 760 205" role="img" aria-label="Nutrient absorption routes"><rect x="8" y="8" width="744" height="189" rx="12" fill="#f8faf6" stroke="#d8e2d4"/><g font-family="Arial,sans-serif" text-anchor="middle"><rect x="22" y="24" width="155" height="58" rx="8" fill="#e5f0df" stroke="#8baa7d"/><text x="99" y="47" font-size="14" fill="#294d35" font-weight="bold">單醣、胺基酸</text><text x="99" y="66" font-size="11" fill="#45634d">Monosaccharides / AA</text><rect x="211" y="24" width="145" height="58" rx="8" fill="#e5f0df" stroke="#8baa7d"/><text x="283" y="47" font-size="14" fill="#294d35" font-weight="bold">微血管</text><text x="283" y="66" font-size="11" fill="#45634d">Capillary</text><rect x="390" y="24" width="155" height="58" rx="8" fill="#e5f0df" stroke="#8baa7d"/><text x="467" y="47" font-size="14" fill="#294d35" font-weight="bold">肝門靜脈</text><text x="467" y="66" font-size="11" fill="#45634d">Hepatic portal vein</text><rect x="579" y="24" width="155" height="58" rx="8" fill="#d8e9d2" stroke="#8baa7d"/><text x="656" y="47" font-size="14" fill="#294d35" font-weight="bold">肝臟 Liver</text><text x="656" y="66" font-size="11" fill="#45634d">First-pass processing</text><path d="M177 53 H207 M356 53 H386 M545 53 H575" stroke="#487d55" stroke-width="3"/><rect x="22" y="119" width="155" height="58" rx="8" fill="#f8e8d9" stroke="#c69a72"/><text x="99" y="142" font-size="14" fill="#71482d" font-weight="bold">長鏈脂質</text><text x="99" y="161" font-size="11" fill="#805d43">Long-chain lipids</text><rect x="211" y="119" width="145" height="58" rx="8" fill="#f8e8d9" stroke="#c69a72"/><text x="283" y="142" font-size="14" fill="#71482d" font-weight="bold">乳糜微粒</text><text x="283" y="161" font-size="11" fill="#805d43">Chylomicrons</text><rect x="390" y="119" width="155" height="58" rx="8" fill="#f8e8d9" stroke="#c69a72"/><text x="467" y="142" font-size="14" fill="#71482d" font-weight="bold">乳糜管／淋巴</text><text x="467" y="161" font-size="11" fill="#805d43">Lacteal / Lymph</text><rect x="579" y="119" width="155" height="58" rx="8" fill="#f3dfcf" stroke="#c69a72"/><text x="656" y="142" font-size="14" fill="#71482d" font-weight="bold">血液循環</text><text x="656" y="161" font-size="11" fill="#805d43">Blood circulation</text><path d="M177 148 H207 M356 148 H386 M545 148 H575" stroke="#b47c4e" stroke-width="3"/></g></svg><figcaption>圖 2｜兩條主要吸收運輸路徑：水溶性養分先進門脈；多數長鏈脂質先進淋巴。</figcaption></figure>
 <figure class="bio-figure"><svg viewBox="0 0 760 190" role="img" aria-label="Digestive enzyme locations"><rect x="8" y="8" width="744" height="174" rx="12" fill="#f8faf6" stroke="#d8e2d4"/><g font-family="Arial,sans-serif" text-anchor="middle"><rect x="24" y="28" width="215" height="130" rx="10" fill="#eaf1e5" stroke="#9bb48f"/><text x="131" y="55" font-size="16" font-weight="bold" fill="#294d35">口腔 Mouth</text><text x="131" y="83" font-size="13" fill="#294d35">唾液澱粉酶</text><text x="131" y="103" font-size="11" fill="#45634d">Salivary amylase</text><text x="131" y="132" font-size="12" fill="#45634d">澱粉開始分解</text><rect x="273" y="28" width="215" height="130" rx="10" fill="#f7e9e4" stroke="#c99a8d"/><text x="380" y="55" font-size="16" font-weight="bold" fill="#714238">胃 Stomach</text><text x="380" y="83" font-size="13" fill="#714238">胃蛋白酶 Pepsin</text><text x="380" y="103" font-size="11" fill="#80564e">酸性環境</text><text x="380" y="132" font-size="12" fill="#80564e">蛋白質 → 多肽</text><rect x="522" y="28" width="215" height="130" rx="10" fill="#e4edf4" stroke="#91adc3"/><text x="629" y="55" font-size="16" font-weight="bold" fill="#31536d">小腸 Small intestine</text><text x="629" y="83" font-size="13" fill="#31536d">胰澱粉酶、胰脂肪酶</text><text x="629" y="103" font-size="11" fill="#45647a">Pancreatic enzymes</text><text x="629" y="132" font-size="12" fill="#45647a">主要消化與吸收處</text></g></svg><figcaption>圖 3｜主要消化部位與酵素作用位置。</figcaption></figure>
 </div>`;
 
-chapters[11].visual += `
+chapters[9].visual += `
 <section class="digestive-atlas">
 <h3>Visual Atlas｜消化與吸收構造圖解</h3>
 <p class="atlas-intro">從器官層級一路放大到細胞膜運輸。圖中以中英雙語標示，方便搭配英文題目複習。</p>
@@ -1395,7 +1462,7 @@ chapters[11].visual += `
 </div>
 </section>`;
 
-chapters[11].visual += `<section class="digestive-hormone-lab" aria-labelledby="digestiveHormoneTitle">
+chapters[9].visual += `<section class="digestive-hormone-lab" aria-labelledby="digestiveHormoneTitle">
   <div class="digestive-hormone-head">
     <span class="figure-label">NEUROENDOCRINE CONTROL · 03</span>
     <h3 id="digestiveHormoneTitle">消化激素調控實驗室｜Digestive Hormone Control</h3>
@@ -1425,14 +1492,14 @@ chapters[11].visual += `<section class="digestive-hormone-lab" aria-labelledby="
 </section>
 `;
 
-chapters[14].visual = `<div class="bio-figures">
+chapters[12].visual = `<div class="bio-figures">
 <figure class="bio-figure"><svg viewBox="0 0 760 215" role="img" aria-label="Negative feedback loop"><rect x="8" y="8" width="744" height="199" rx="12" fill="#f8faf6" stroke="#d8e2d4"/><g font-family="Arial,sans-serif" text-anchor="middle"><rect x="20" y="65" width="140" height="70" rx="9" fill="#f6e5dc" stroke="#c89b82"/><text x="90" y="93" font-size="14" fill="#704832" font-weight="bold">變數偏離</text><text x="90" y="114" font-size="11" fill="#805d43">Stimulus</text><rect x="205" y="65" width="140" height="70" rx="9" fill="#e8f0df" stroke="#9db58c"/><text x="275" y="93" font-size="14" fill="#31543a" font-weight="bold">受器 Receptor</text><text x="275" y="114" font-size="11" fill="#45634d">Detect change</text><rect x="390" y="65" width="150" height="70" rx="9" fill="#e2edf4" stroke="#91adc3"/><text x="465" y="93" font-size="14" fill="#31536d" font-weight="bold">控制中心</text><text x="465" y="114" font-size="11" fill="#45647a">Control center</text><rect x="585" y="65" width="150" height="70" rx="9" fill="#eee6f4" stroke="#b19ac4"/><text x="660" y="93" font-size="14" fill="#59406d" font-weight="bold">效應器 Effector</text><text x="660" y="114" font-size="11" fill="#705a82">Response</text><path d="M160 100 H201 M345 100 H386 M540 100 H581" stroke="#52795a" stroke-width="3"/><path d="M660 140 V174 H90 V140" fill="none" stroke="#bd765b" stroke-width="3"/><text x="375" y="194" font-size="12" fill="#8b5944">抵銷原始偏差（Opposes the initial deviation）</text></g></svg><figcaption>圖 1｜負回饋控制：受器偵測、控制中心整合、效應器執行，最後抵銷原始偏差。</figcaption></figure>
 
 <figure class="bio-figure"><svg viewBox="0 0 760 185" role="img" aria-label="Blood glucose feedback"><rect x="8" y="8" width="744" height="169" rx="12" fill="#f8faf6" stroke="#d8e2d4"/><g font-family="Arial,sans-serif" text-anchor="middle"><rect x="24" y="25" width="340" height="135" rx="10" fill="#e8f1e2" stroke="#9bb48f"/><text x="194" y="50" font-size="15" fill="#294d35" font-weight="bold">血糖升高 High glucose</text><text x="194" y="78" font-size="13" fill="#365b40">β 細胞 → 胰島素 Insulin</text><text x="194" y="103" font-size="12" fill="#45634d">細胞攝取葡萄糖、肝醣合成</text><text x="194" y="132" font-size="12" fill="#45634d">血糖下降 Blood glucose falls</text><rect x="396" y="25" width="340" height="135" rx="10" fill="#f8e9df" stroke="#c69a78"/><text x="566" y="50" font-size="15" fill="#704832" font-weight="bold">血糖降低 Low glucose</text><text x="566" y="78" font-size="13" fill="#80563f">α 細胞 → 升糖素 Glucagon</text><text x="566" y="103" font-size="12" fill="#805d43">肝醣分解、糖質新生</text><text x="566" y="132" font-size="12" fill="#805d43">血糖上升 Blood glucose rises</text></g></svg><figcaption>圖 3｜胰島素與升糖素以相反方向調節血糖，肝臟是升糖素的重要作用器官。</figcaption></figure>
 </div>`;
 ;
-chapters[15].visual = '<div class="bio-figures renal-figure">' + "<figure class=\"bio-figure\"><svg viewBox=\"0 0 760 245\" role=\"img\" aria-label=\"Nephron structure\"><rect x=\"8\" y=\"8\" width=\"744\" height=\"229\" rx=\"12\" fill=\"#f8faf6\" stroke=\"#d8e2d4\"/><g fill=\"none\" stroke-linecap=\"round\"><path d=\"M95 122 C55 55 155 40 176 92 C195 142 115 160 104 112\" stroke=\"#c56f62\" stroke-width=\"9\"/><path d=\"M177 95 C215 75 228 112 215 142 L215 190\" stroke=\"#6b9dbd\" stroke-width=\"8\"/><path d=\"M215 190 C220 225 285 225 292 190 L292 95\" stroke=\"#6b9dbd\" stroke-width=\"8\"/><path d=\"M292 95 C310 55 350 62 350 98 L350 190\" stroke=\"#c69b52\" stroke-width=\"8\"/><path d=\"M350 190 C380 210 410 185 410 155 L410 65\" stroke=\"#8b75a9\" stroke-width=\"8\"/><path d=\"M410 65 L410 210\" stroke=\"#7b9c69\" stroke-width=\"10\"/></g><g font-family=\"Arial,sans-serif\" fill=\"#294236\" font-size=\"13\"><text x=\"35\" y=\"28\" font-weight=\"bold\">腎小體 Renal corpuscle</text><text x=\"210\" y=\"28\" font-weight=\"bold\">近曲小管 Proximal tubule</text><text x=\"300\" y=\"230\" font-weight=\"bold\">亨利氏環 Loop of Henle</text><text x=\"440\" y=\"42\" font-weight=\"bold\">遠曲小管 Distal tubule</text><text x=\"520\" y=\"115\" font-weight=\"bold\">集合管 Collecting duct</text><text x=\"520\" y=\"140\" font-size=\"11\">ADH：增加水通透性</text><text x=\"520\" y=\"160\" font-size=\"11\">Aldosterone：增加 Na⁺再吸收</text></g></svg><figcaption>圖 1｜腎元主要區段與集合管激素調節位置示意，非實際比例。</figcaption></figure>" + '</div>';
-chapters[11].visual += `
+chapters[13].visual = '<div class="bio-figures renal-figure">' + "<figure class=\"bio-figure\"><svg viewBox=\"0 0 760 245\" role=\"img\" aria-label=\"Nephron structure\"><rect x=\"8\" y=\"8\" width=\"744\" height=\"229\" rx=\"12\" fill=\"#f8faf6\" stroke=\"#d8e2d4\"/><g fill=\"none\" stroke-linecap=\"round\"><path d=\"M95 122 C55 55 155 40 176 92 C195 142 115 160 104 112\" stroke=\"#c56f62\" stroke-width=\"9\"/><path d=\"M177 95 C215 75 228 112 215 142 L215 190\" stroke=\"#6b9dbd\" stroke-width=\"8\"/><path d=\"M215 190 C220 225 285 225 292 190 L292 95\" stroke=\"#6b9dbd\" stroke-width=\"8\"/><path d=\"M292 95 C310 55 350 62 350 98 L350 190\" stroke=\"#c69b52\" stroke-width=\"8\"/><path d=\"M350 190 C380 210 410 185 410 155 L410 65\" stroke=\"#8b75a9\" stroke-width=\"8\"/><path d=\"M410 65 L410 210\" stroke=\"#7b9c69\" stroke-width=\"10\"/></g><g font-family=\"Arial,sans-serif\" fill=\"#294236\" font-size=\"13\"><text x=\"35\" y=\"28\" font-weight=\"bold\">腎小體 Renal corpuscle</text><text x=\"210\" y=\"28\" font-weight=\"bold\">近曲小管 Proximal tubule</text><text x=\"300\" y=\"230\" font-weight=\"bold\">亨利氏環 Loop of Henle</text><text x=\"440\" y=\"42\" font-weight=\"bold\">遠曲小管 Distal tubule</text><text x=\"520\" y=\"115\" font-weight=\"bold\">集合管 Collecting duct</text><text x=\"520\" y=\"140\" font-size=\"11\">ADH：增加水通透性</text><text x=\"520\" y=\"160\" font-size=\"11\">Aldosterone：增加 Na⁺再吸收</text></g></svg><figcaption>圖 1｜腎元主要區段與集合管激素調節位置示意，非實際比例。</figcaption></figure>" + '</div>';
+chapters[9].visual += `
 <div class="bio-figures digestive-gallery">
 <figure class="bio-figure">
 <span class="figure-label">06 · SMALL INTESTINE REGIONS</span>
@@ -1470,7 +1537,7 @@ chapters[11].visual += `
 </figure>
 
 </div>`;
-chapters[11].visual += `
+chapters[9].visual += `
 <section class="digestive-atlas">
 <h3>Mechanism Chart｜三大營養素的消化路徑</h3>
 <p class="atlas-intro">比較醣類、蛋白質與脂質從開始消化到可吸收產物的路徑。箭頭代表主要步驟，並非所有反應只由單一酵素完成。</p>
@@ -1526,7 +1593,7 @@ chapters[11].visual += `
 </div>
 </section>`;
 // Replace earlier hand-drawn digestive SVGs with established medical/anatomy teaching figures.
-chapters[11].visual = `
+chapters[9].visual = `
 <section class="digestive-atlas digestive-source-atlas">
   <h3>Medical Anatomy Atlas｜消化系統醫學解剖圖譜</h3>
   <p class="atlas-intro">以下圖片改採美國國家衛生研究院 NIDDK 與 OpenStax 人體解剖教材圖版。請依圖中真實器官位置、組織層次與標示學習；示意圖並非人體實際比例。</p>
@@ -1571,7 +1638,7 @@ chapters[11].visual = `
   </div>
 </section>`;
 function renderList(filter=""){const list=$("#chapterList");list.innerHTML="";let shown=0;const total=$("#bmCourseUnitCount"),badge=$("#bmCurriculumBadge");if(total)total.textContent=chapters.length;if(badge)badge.textContent=chapters.length+" UNITS";chapters.forEach((c,i)=>{if(!filter||JSON.stringify(c).toLowerCase().includes(filter.toLowerCase())){const b=document.createElement("button");b.type="button";b.className="chapter"+(i===current?" active":"");b.setAttribute("aria-current",i===current?"page":"false");b.innerHTML="<span class=\"bm-chapter-number\">"+String(i+1).padStart(2,"0")+"</span><span class=\"bm-chapter-name\">"+c.title+"</span>"+(i===current?"<span class=\"bm-chapter-active-dot\"></span>":"");b.onclick=()=>{current=i;renderList($("#chapterSearch").value);renderChapter()};list.appendChild(b);shown++}});if(!shown)list.innerHTML="<p class=\"bm-no-results\">沒有符合的單元。<br><small>試試其他關鍵字。</small></p>";const p=$("#bmCurriculumProgress");if(p)p.style.width=((current+1)/chapters.length*100)+"%";const n=$("#bmCurriculumCurrent");if(n)n.textContent="UNIT "+String(current+1).padStart(2,"0");const t=$("#bmCurriculumTotal");if(t)t.textContent=chapters.length+" UNITS";}
-function renderChapter(){const c=chapters[current];$("#reader").classList.toggle("digestive-reader",current===11);let h='<div class="reader-top"><div class="bm-reader-heading"><div class="bm-reader-breadcrumb"><span>COURSE LIBRARY</span><span>／</span><span>UNIT '+String(current+1).padStart(2,"0")+'</span></div><div class="tag">BIOLOGY MASTER / COURSE READER</div><h2>'+c.title+'</h2><div class="lead">'+c.en+'</div></div><div class="bm-reader-heading-side"><span class="chip">UNIT '+String(current+1).padStart(2,"0")+' <i>/</i> '+String(chapters.length).padStart(2,"0")+'</span><button class="bm-reader-print" type="button" onclick="window.print()" aria-label="列印目前教材">↗ <span>列印教材</span></button></div></div><div class="bm-reader-progress"><div class="bm-reader-progress-meta"><span>YOUR PLACE IN THE CURRICULUM</span><strong>'+Math.round((current+1)/chapters.length*100)+'%</strong></div><div class="bm-reader-progress-track"><span style="width:'+((current+1)/chapters.length*100)+'%"></span></div></div><p class="lead bm-reader-description">'+c.desc+'</p>';c.sections.forEach((s,i)=>{h+='<section class="lesson-section"><div class="lesson-section-meta"><span>CORE CONCEPT</span><span>'+String(i+1).padStart(2,"0")+'</span></div><h3><span class="lesson-section-index">'+String(i+1).padStart(2,"0")+'</span><span>'+bilingual(s[0])+'</span></h3><div class="lesson-body"><p>'+bilingual(s[1])+'</p></div><aside class="lesson-insight"><span class="lesson-insight-label">KEY INSIGHT · 易錯觀念</span><div>'+bilingual(s[2])+'</div></aside></section>'});if(c.visual)h+=c.visual;if(current===11){h+=`
+function renderChapter(){const c=chapters[current];$("#reader").classList.toggle("digestive-reader",current===9);let h='<div class="reader-top"><div class="bm-reader-heading"><div class="bm-reader-breadcrumb"><span>COURSE LIBRARY</span><span>／</span><span>UNIT '+String(current+1).padStart(2,"0")+'</span></div><div class="tag">BIOLOGY MASTER / COURSE READER</div><h2>'+c.title+'</h2><div class="lead">'+c.en+'</div></div><div class="bm-reader-heading-side"><span class="chip">UNIT '+String(current+1).padStart(2,"0")+' <i>/</i> '+String(chapters.length).padStart(2,"0")+'</span><button class="bm-reader-print" type="button" onclick="window.print()" aria-label="列印目前教材">↗ <span>列印教材</span></button></div></div><div class="bm-reader-progress"><div class="bm-reader-progress-meta"><span>YOUR PLACE IN THE CURRICULUM</span><strong>'+Math.round((current+1)/chapters.length*100)+'%</strong></div><div class="bm-reader-progress-track"><span style="width:'+((current+1)/chapters.length*100)+'%"></span></div></div><p class="lead bm-reader-description">'+c.desc+'</p>';h+='<section class="bm-highschool-guide" aria-label="高中學習導引"><div class="bm-highschool-guide-kicker">HIGH SCHOOL FIRST · 高中核心導向</div><h3>本單元學習目標</h3><p>完成本單元後，應能掌握以下核心概念，並運用於圖表判讀、實驗情境與學科題目。</p><ul>'+c.sections.map((s)=>'<li>'+bilingual(s[0])+'</li>').join("")+'</ul><div class="bm-highschool-guide-note"><strong>學習順序：</strong>先理解中文概念與因果關係，再熟悉英文術語；遇到延伸細節時，先確保不影響高中核心概念的掌握。</div></section>';c.sections.forEach((s,i)=>{h+='<section class="lesson-section"><div class="lesson-section-meta"><span>HIGH SCHOOL CORE · 高中核心</span><span>'+String(i+1).padStart(2,"0")+'</span></div><h3><span class="lesson-section-index">'+String(i+1).padStart(2,"0")+'</span><span>'+bilingual(s[0])+'</span></h3><div class="lesson-body"><p>'+bilingual(s[1])+'</p></div><aside class="lesson-insight"><span class="lesson-insight-label">KEY INSIGHT · 易錯觀念</span><div>'+bilingual(s[2])+'</div></aside></section>'});if(c.visual)h+=c.visual;if(current===9){h+=`
 <section class="digestive-lab" aria-labelledby="digestiveLabTitle">
   <div class="digestive-lab-head"><span class="figure-label">INTERACTIVE PHYSIOLOGY LAB · 01</span><h3 id="digestiveLabTitle">消化酵素實驗室｜Digestive Enzyme Lab</h3><p>選擇酵素，查看它的分泌來源、作用位置、受質、產物與活化方式。膽汁也列入比較，避免把乳化作用誤認為酵素水解。</p></div>
   <div class="digestive-lab-grid">
@@ -1614,7 +1681,7 @@ function renderChapter(){const c=chapters[current];$("#reader").classList.toggle
     <p id="routeExplanation">葡萄糖與半乳糖主要透過 SGLT1、果糖透過 GLUT5 進入腸上皮；三種單醣再經 GLUT2 等運輸蛋白離開基底外側，進入微血管與肝門靜脈。</p>
   </div>
 </section>
-`;}if(current===11){h+=`<section class="interactive-intestine"><h3>Interactive Atlas｜小腸互動圖譜</h3><p>選擇構造或生理機制，查看位置、功能與考試關鍵。</p><div class="atlas-tabs"><button type="button" class="atlas-tab active" data-atlas="0">十二指腸</button><button type="button" class="atlas-tab" data-atlas="1">空腸</button><button type="button" class="atlas-tab" data-atlas="2">迴腸</button><button type="button" class="atlas-tab" data-atlas="3">絨毛與乳糜管</button><button type="button" class="atlas-tab" data-atlas="4">單醣運輸</button><button type="button" class="atlas-tab" data-atlas="5">脂質運輸</button><button type="button" class="atlas-tab" data-atlas="6">腸道免疫</button></div><article class="atlas-panel"><div class="atlas-kicker" id="atlasKicker">REGION 01</div><h4 id="atlasTitle">十二指腸 Duodenum</h4><p id="atlasBody">接收胃排出的酸性食糜，接受胰液與膽汁；分泌素促進碳酸氫根分泌以中和胃酸。</p><div class="atlas-key" id="atlasKey">考點：Brunner's glands、Secretin、HCO₃⁻</div></article></section><section class="reference-panel"><h3>公開參考資源與考題方向</h3><p>下列資源用於核對生理概念、建立考點索引與練習方向；本站的教學文字與練習題為重新編寫。</p><ul><li><a href="https://www.ceec.edu.tw/" target="_blank" rel="noopener">大學入學考試中心（CEEC）</a>：查找學測、分科測驗簡章與公開試題資訊。</li><li><a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/23-introduction" target="_blank" rel="noopener">OpenStax Anatomy &amp; Physiology 2e｜The Digestive System</a>：免費公開教材，可核對消化道解剖與生理。</li><li><a href="https://openstax.org/books/biology-2e/pages/1-introduction" target="_blank" rel="noopener">OpenStax Biology 2e</a>：免費公開普通生物教材，適合延伸細胞、分子與生理概念。</li></ul><p class="reference-note">題庫整理原則：依公開考試範圍歸納概念與常見題型，再製作原創題目；不整批複製受著作權保護的講義或題庫。</p></section>`}h+='<div class="diagram"><h4>機制流程圖｜'+c.diagram[0]+'</h4><div class="flow">'+c.diagram.slice(1).map((n,i)=>'<div class="node"><b>'+n+'</b></div>'+(i<c.diagram.length-2?'<div class="arrow">→</div>':'')).join("")+'</div><div class="caption">概念示意圖：依流程閱讀各步驟，實際生理機制請搭配文字與表格理解。</div></div>';h+='<h3>重點整理表</h3><div class="tablewrap"><table><tbody>'+c.table.map((r,i)=>'<tr>'+r.map(x=>i===0?'<th>'+bilingual(x)+'</th>':'<td>'+bilingual(x)+'</td>').join("")+'</tr>').join("")+'</tbody></table></div><h3>本單元英文關鍵詞</h3><div class="termchips">'+c.terms.map(t=>'<span class="chip">'+(englishToChinese.has(t)?englishToChinese.get(t)+'（'+t+'）':t)+'</span>').join("")+'</div><section class="video-study"><h3>影音補充學習（YouTube Video Study）</h3><p>可搜尋本單元相關教學影片，也可貼上指定影片網址直接嵌入。</p><a class="btn alt" href="https://www.youtube.com/results?search_query='+encodeURIComponent(c.title+' '+c.en+' biology lesson')+'" target="_blank" rel="noopener">搜尋本單元 YouTube 影片 ↗</a><div class="video-controls"><input id="ytInput" type="url" placeholder="貼上 YouTube 影片網址"><button class="btn" id="ytLoad" type="button">嵌入影片</button></div><div id="ytPlayer" class="video-frame" hidden></div><div class="video-note">部分影片可能關閉嵌入功能，屆時可改在 YouTube 開啟；本站不會自動播放。</div></section><div class="chapter-foot"><button class="btn alt" '+(current===0?'disabled':'')+' onclick="go(-1)">← 上一單元</button><button class="btn" '+(current===chapters.length-1?'disabled':'')+' onclick="go(1)">下一單元 →</button></div>';$("#reader").innerHTML=h;if(current===11){
+`;}if(current===9){h+=`<section class="interactive-intestine"><h3>Interactive Atlas｜小腸互動圖譜</h3><p>選擇構造或生理機制，查看位置、功能與考試關鍵。</p><div class="atlas-tabs"><button type="button" class="atlas-tab active" data-atlas="0">十二指腸</button><button type="button" class="atlas-tab" data-atlas="1">空腸</button><button type="button" class="atlas-tab" data-atlas="2">迴腸</button><button type="button" class="atlas-tab" data-atlas="3">絨毛與乳糜管</button><button type="button" class="atlas-tab" data-atlas="4">單醣運輸</button><button type="button" class="atlas-tab" data-atlas="5">脂質運輸</button><button type="button" class="atlas-tab" data-atlas="6">腸道免疫</button></div><article class="atlas-panel"><div class="atlas-kicker" id="atlasKicker">REGION 01</div><h4 id="atlasTitle">十二指腸 Duodenum</h4><p id="atlasBody">接收胃排出的酸性食糜，接受胰液與膽汁；分泌素促進碳酸氫根分泌以中和胃酸。</p><div class="atlas-key" id="atlasKey">考點：Brunner's glands、Secretin、HCO₃⁻</div></article></section><section class="reference-panel"><h3>公開參考資源與考題方向</h3><p>下列資源用於核對生理概念、建立考點索引與練習方向；本站的教學文字與練習題為重新編寫。</p><ul><li><a href="https://www.ceec.edu.tw/" target="_blank" rel="noopener">大學入學考試中心（CEEC）</a>：查找學測、分科測驗簡章與公開試題資訊。</li><li><a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/23-introduction" target="_blank" rel="noopener">OpenStax Anatomy &amp; Physiology 2e｜The Digestive System</a>：免費公開教材，可核對消化道解剖與生理。</li><li><a href="https://openstax.org/books/biology-2e/pages/1-introduction" target="_blank" rel="noopener">OpenStax Biology 2e</a>：免費公開普通生物教材，適合延伸細胞、分子與生理概念。</li></ul><p class="reference-note">題庫整理原則：依公開考試範圍歸納概念與常見題型，再製作原創題目；不整批複製受著作權保護的講義或題庫。</p></section>`}h+='<div class="diagram"><h4>機制流程圖｜'+c.diagram[0]+'</h4><div class="flow">'+c.diagram.slice(1).map((n,i)=>'<div class="node"><b>'+n+'</b></div>'+(i<c.diagram.length-2?'<div class="arrow">→</div>':'')).join("")+'</div><div class="caption">概念示意圖：依流程閱讀各步驟，實際生理機制請搭配文字與表格理解。</div></div>';h+='<h3>重點整理表</h3><div class="tablewrap"><table><tbody>'+c.table.map((r,i)=>'<tr>'+r.map(x=>i===0?'<th>'+bilingual(x)+'</th>':'<td>'+bilingual(x)+'</td>').join("")+'</tr>').join("")+'</tbody></table></div>';if(c.supplementalContent&&c.supplementalContent.length){c.supplementalContent.forEach(extra=>{if(extra.diagram&&extra.diagram.length){h+='<div class="diagram supplemental-diagram"><h4>延伸圖解｜'+bilingual(extra.title)+' · '+bilingual(extra.diagram[0])+'</h4><div class="flow">'+extra.diagram.slice(1).map((n,i)=>'<div class="node"><b>'+bilingual(n)+'</b></div>'+(i<extra.diagram.length-2?'<div class="arrow">→</div>':'')).join("")+'</div></div>'}if(extra.table&&extra.table.length){h+='<h3>延伸整理表｜'+bilingual(extra.title)+'</h3><div class="tablewrap"><table><tbody>'+extra.table.map((r,i)=>'<tr>'+r.map(x=>i===0?'<th>'+bilingual(x)+'</th>':'<td>'+bilingual(x)+'</td>').join("")+'</tr>').join("")+'</tbody></table></div>'}})};h+='<h3>本單元英文關鍵詞</h3><div class="termchips">'+c.terms.map(t=>'<span class="chip">'+(englishToChinese.has(t)?englishToChinese.get(t)+'（'+t+'）':t)+'</span>').join("")+'</div><section class="video-study"><h3>影音補充學習（YouTube Video Study）</h3><p>可搜尋本單元相關教學影片，也可貼上指定影片網址直接嵌入。</p><a class="btn alt" href="https://www.youtube.com/results?search_query='+encodeURIComponent(c.title+' '+c.en+' biology lesson')+'" target="_blank" rel="noopener">搜尋本單元 YouTube 影片 ↗</a><div class="video-controls"><input id="ytInput" type="url" placeholder="貼上 YouTube 影片網址"><button class="btn" id="ytLoad" type="button">嵌入影片</button></div><div id="ytPlayer" class="video-frame" hidden></div><div class="video-note">部分影片可能關閉嵌入功能，屆時可改在 YouTube 開啟；本站不會自動播放。</div></section><div class="chapter-foot"><button class="btn alt" '+(current===0?'disabled':'')+' onclick="go(-1)">← 上一單元</button><button class="btn" '+(current===chapters.length-1?'disabled':'')+' onclick="go(1)">下一單元 →</button></div>';$("#reader").innerHTML=h;if(current===9){
 const enzymeData={
 salivary:["MOUTH · SALIVARY GLANDS","唾液澱粉酶 Salivary amylase","開始澱粉的化學消化，切斷澱粉中的部分 α-1,4 糖苷鍵。","唾液腺分泌；口腔中作用，進入胃後逐漸受酸抑制。","澱粉（amylose、amylopectin 的 α-1,4 鍵）","麥芽糖、麥芽寡糖與含 α-1,6 分支的糊精；不是直接全部變成葡萄糖。","接近中性 pH 時較適合；胃內低 pH 會使其失活。"],
 pepsin:["STOMACH · GASTRIC GLANDS","胃蛋白酶 Pepsin","切割蛋白質內部的胜肽鍵，屬於內切蛋白酶。","胃主細胞分泌胃蛋白酶原；胃酸提供酸性環境並促進活化。","蛋白質與多肽","較短多肽與胜肽片段，不會直接全部變成游離胺基酸。","最適環境強酸性，約 pH 1.5–2；胃酸不足會降低其作用。"],
@@ -2112,7 +2179,7 @@ body.bm-dark .bm-lc-wrong-item strong,body.bm-dark .bm-lc-wrong-item p{color:#d1
   <div class="bm-lc-hero"><div><div class="bm-lc-eyebrow">BIOLOGY MASTER · LEARNING ANALYTICS</div><h2>個人學習中心</h2><p>把閱讀、回想、測驗與修正連成一套學習循環。每一次練習都留下可追蹤的紀錄。</p></div></div>
   <div class="bm-lc-overview" aria-label="學習總覽">
    <div class="bm-lc-kpi"><span>課程掌握度</span><strong id="bmLcMastery">0%</strong></div>
-   <div class="bm-lc-kpi"><span>已達熟練單元</span><strong id="bmLcProficient">0 / 25</strong></div>
+   <div class="bm-lc-kpi"><span>已達熟練單元</span><strong id="bmLcProficient">0 / 23</strong></div>
    <div class="bm-lc-kpi"><span>待複習單字</span><strong id="bmLcDueCount">20</strong></div>
    <div class="bm-lc-kpi"><span>累積挑戰答對</span><strong id="bmLcCorrect">0</strong></div>
   </div>
@@ -2124,8 +2191,9 @@ body.bm-dark .bm-lc-wrong-item strong,body.bm-dark .bm-lc-wrong-item p{color:#d1
     <div class="bm-lc-actions"><button id="bmLcFlip" type="button">翻開答案</button><button id="bmLcAgain" class="alt" type="button">忘記了 · 10 分鐘</button><button id="bmLcHard" class="alt" type="button">有點難 · 1 天</button><button id="bmLcGood" type="button">記得 · 3 天</button><button id="bmLcEasy" type="button">很熟悉 · 7 天</button></div>
     <div class="bm-lc-status" id="bmLcCardStatus" aria-live="polite"></div>
    </article>
-   <article class="bm-lc-card">
-    <h3>單元掌握度｜25 個正式課程單元</h3><p class="bm-lc-muted">依照實際課程目錄同步。掌握度可逐單元調整，測驗表現也會提供修正參考。</p>
+   <article class="bm-lc-card"><h3>知識網絡｜Concept Map</h3><p class="bm-lc-muted">依先備概念理解跨單元關係。選擇概念可開啟主要對應課程；先備知識可協助你判斷應先複習什麼。</p><div id="bmLcPathRecommendations" class="bm-lc-path-list" aria-live="polite"></div>
+    <div id="bmLcConceptMap" class="bm-lc-units" aria-live="polite"></div></article> <article class="bm-lc-card">
+    <h3>單元掌握度｜23 個正式課程單元</h3><p class="bm-lc-muted">依照實際課程目錄同步。掌握度可逐單元調整，測驗表現也會提供修正參考。</p>
     <div class="bm-lc-progress-label"><span id="bmLcCount">尚未開始</span><span id="bmLcPercent">0%</span></div>
     <div class="bm-lc-meter"><span id="bmLcBar"></span></div>
     <div class="bm-lc-units" id="bmLcUnits"></div>
@@ -2144,7 +2212,7 @@ body.bm-dark .bm-lc-wrong-item strong,body.bm-dark .bm-lc-wrong-item p{color:#d1
     <div class="bm-lc-actions"><button id="bmLcWrongRetry" type="button" disabled>重新練習錯題</button><button id="bmLcWrongClear" class="alt" type="button" disabled>清空錯題本</button></div>
    </article>
    <article class="bm-lc-card">
-    <h3>學習資料｜Backup & Restore</h3><p class="bm-lc-muted">匯出單字卡排程、25 單元掌握度、錯題本與測驗紀錄。匯入備份會覆蓋目前學習中心資料。</p>
+    <h3>學習資料｜Backup & Restore</h3><p class="bm-lc-muted">匯出單字卡排程、23 單元掌握度、錯題本與測驗紀錄。匯入備份會覆蓋目前學習中心資料。</p>
     <div class="bm-lc-actions"><button id="bmLcExport" type="button">匯出學習備份</button><button id="bmLcImportBtn" class="alt" type="button">匯入備份</button><input id="bmLcImport" type="file" accept="application/json,.json" hidden></div>
     <div class="bm-lc-status" id="bmLcBackupStatus" aria-live="polite"></div>
     <p class="bm-lc-muted">資料目前保存在這台裝置的瀏覽器。清除網站資料前請先備份；不同裝置之間可透過備份檔轉移。</p>
@@ -2155,9 +2223,9 @@ body.bm-dark .bm-lc-wrong-item strong,body.bm-dark .bm-lc-wrong-item p{color:#d1
 <script id="bm-learning-center-script">
 (function(){
  const $=id=>document.getElementById(id);
- const units=[
- "生命科學與生物化學","細胞學與胞器","細胞膜與物質運輸","酵素、細胞呼吸與發酵","光合作用與植物能量轉換","細胞週期、分裂與生殖","遺傳學與孟德爾定律","分子生物學：DNA、RNA 與蛋白質","植物的生殖、發育與世代交替","基因表現調控與表觀遺傳","生物科技與基因工程","消化與營養吸收","呼吸與氣體交換","循環系統與血液","內分泌與體內恆定","排泄與滲透調節","神經系統與感覺","免疫系統與疾病防禦","生殖、發育與生命史","植物構造與運輸","植物生理與反應","演化與族群遺傳","生物多樣性與分類","生態學與環境","實驗設計與科學探究"
- ];
+ const units=["生命科學與生物化學","細胞學與胞器","細胞膜與物質運輸","酵素、細胞呼吸與發酵","光合作用與植物能量轉換","細胞週期、分裂與生殖","遺傳學與孟德爾定律","分子生物學：DNA、RNA 與蛋白質","生物科技與基因工程","消化與營養吸收","呼吸與氣體交換","循環系統與血液","內分泌與體內恆定","排泄與滲透調節","神經系統與感覺","免疫系統與疾病防禦","生殖、發育與生命史","植物構造與運輸","植物生理與反應","演化與族群遺傳","生物多樣性與分類","生態學與環境","實驗設計與科學探究"];
+ const unitMap=oldIndex=>oldIndex===8?16:oldIndex===9?7:oldIndex>=10?oldIndex-2:oldIndex;
+ const migrateIndexed=source=>{const result={};for(const [key,value] of Object.entries(source||{})){const n=Number(key);if(!Number.isInteger(n)||String(n)!==key){result[key]=value;continue;}const target=String(unitMap(n));if(result[target]===undefined)result[target]=value;else if(typeof value==="number")result[target]=Math.max(Number(result[target])||0,value);else if(value&&typeof value==="object")result[target]={correct:(Number(result[target].correct)||0)+(Number(value.correct)||0),attempts:(Number(result[target].attempts)||0)+(Number(value.attempts)||0),streak:Math.max(Number(result[target].streak)||0,Number(value.streak)||0)};}return result;};
  const cards=[
  ["Cell membrane","細胞膜","A selectively permeable boundary that regulates exchange between a cell and its environment."],
  ["Mitochondrion","粒線體","An organelle where most aerobic cellular respiration takes place."],
@@ -2192,7 +2260,7 @@ body.bm-dark .bm-lc-wrong-item strong,body.bm-dark .bm-lc-wrong-item p{color:#d1
  {unit:9,q:"In the lac operon, what does allolactose do when lactose is available?",opts:["It strengthens repressor binding to the operator","It binds the repressor and reduces its ability to bind the operator","It destroys RNA polymerase","It stops translation of every gene"],a:1,why:"異乳糖與抑制蛋白結合，使抑制蛋白不易結合操縱區，乳糖操縱組的轉錄因此可以增加。"},
  {unit:24,q:"A student changes light intensity while measuring the rate of photosynthesis. What is light intensity in this experiment?",opts:["Dependent variable","Independent variable","Controlled result","Random error"],a:1,why:"研究者主動操縱的因素是自變因；測量到的光合作用速率則是應變因。"}
  ];
- const KEY="bm-learning-center-v3";
+ const KEY="bm-learning-center-v4";
  const remapUnitIndexes=source=>Object.fromEntries(Object.entries(source||{}).map(([key,value])=>{const n=Number(key),numeric=Number.isInteger(n)&&String(n)===key;return [numeric?(n<8?n:n+2):key,value]}));
  let data={mastery:{},review:{},quizHistory:[],unitStats:{},wrongQuestions:[]},index=0,flipped=false,quiz=null;
  const levels=["未開始","學習中","熟悉","熟練","精通"];
@@ -2200,16 +2268,23 @@ body.bm-dark .bm-lc-wrong-item strong,body.bm-dark .bm-lc-wrong-item p{color:#d1
   const raw=localStorage.getItem(KEY);
   if(raw){const p=JSON.parse(raw);if(p&&p.mastery&&p.review&&Array.isArray(p.quizHistory))data=p;}
   else{
+   const oldV3=JSON.parse(localStorage.getItem("bm-learning-center-v3")||"null");
+   if(oldV3&&oldV3.mastery&&oldV3.review&&Array.isArray(oldV3.quizHistory)){
+    data={mastery:migrateIndexed(oldV3.mastery),review:oldV3.review,quizHistory:oldV3.quizHistory.slice(0,30),unitStats:migrateIndexed(oldV3.unitStats||{}),wrongQuestions:Array.isArray(oldV3.wrongQuestions)?oldV3.wrongQuestions:[]};
+    localStorage.setItem(KEY,JSON.stringify(data));
+   }else{
    const oldV2=JSON.parse(localStorage.getItem("bm-learning-center-v2")||"null");
    if(oldV2&&oldV2.mastery&&oldV2.review&&Array.isArray(oldV2.quizHistory)){
-    data={mastery:remapUnitIndexes(oldV2.mastery),review:oldV2.review,quizHistory:oldV2.quizHistory.slice(0,30),unitStats:remapUnitIndexes(oldV2.unitStats||{}),wrongQuestions:[]};
+    data={mastery:migrateIndexed(remapUnitIndexes(oldV2.mastery)),review:oldV2.review,quizHistory:oldV2.quizHistory.slice(0,30),unitStats:migrateIndexed(remapUnitIndexes(oldV2.unitStats||{})),wrongQuestions:[]};
     localStorage.setItem(KEY,JSON.stringify(data));
    }else{
     const oldV1=JSON.parse(localStorage.getItem("bm-learning-center-v1")||"null");
     if(oldV1&&oldV1.review)data.review=oldV1.review;
    }
+   }
   }
  }catch(e){}
+ data.mastery=migrateIndexed(data.mastery);data.unitStats=migrateIndexed(data.unitStats);
  if(!data.unitStats)data.unitStats={};
  if(!Array.isArray(data.wrongQuestions))data.wrongQuestions=[];
  function save(){try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){$("bmLcBackupStatus").textContent="瀏覽器儲存空間不足或不可用，請立即匯出備份。"}}
@@ -2227,6 +2302,67 @@ body.bm-dark .bm-lc-wrong-item strong,body.bm-dark .bm-lc-wrong-item p{color:#d1
   data.review[index]={due:Date.now()+intervals[kind],last:Date.now(),rating:kind};
   save();$("bmLcCardStatus").textContent=labels[kind];index=(index+1)%cards.length;flipped=false;drawCard();drawOverview();
  }
+ const concepts=[
+ {id:"cell-structure",name:"細胞構造與胞器",en:"Cell structure & organelles",units:[1],pre:[]},
+ {id:"membrane-transport",name:"細胞膜與物質運輸",en:"Membrane transport",units:[2],pre:["cell-structure"]},
+ {id:"enzymes-metabolism",name:"酵素與代謝",en:"Enzymes & metabolism",units:[3],pre:["cell-structure"]},
+ {id:"cellular-respiration",name:"細胞呼吸與 ATP",en:"Cellular respiration & ATP",units:[3],pre:["enzymes-metabolism","membrane-transport"]},
+ {id:"photosynthesis",name:"光合作用與碳固定",en:"Photosynthesis & carbon fixation",units:[4,17],pre:["cell-structure","enzymes-metabolism"]},
+ {id:"cell-division",name:"細胞分裂與染色體",en:"Cell division & chromosomes",units:[5],pre:["cell-structure"]},
+ {id:"inheritance",name:"孟德爾遺傳與基因型",en:"Mendelian inheritance & genotype",units:[6],pre:["cell-division"]},
+ {id:"molecular-genetics",name:"DNA、RNA 與基因表現",en:"DNA, RNA & gene expression",units:[7,8],pre:["cell-structure","inheritance"]},
+ {id:"homeostasis",name:"體內恆定與回饋調節",en:"Homeostasis & feedback",units:[12,13,14],pre:["membrane-transport"]},
+ {id:"organism-transport",name:"物質運輸與器官系統",en:"Transport & organ systems",units:[9,10,11,13,17],pre:["cellular-respiration","membrane-transport"]},
+ {id:"evolution",name:"演化與族群遺傳",en:"Evolution & population genetics",units:[19,20],pre:["inheritance","molecular-genetics"]},
+ {id:"ecology",name:"生態系與能量流",en:"Ecosystems & energy flow",units:[21],pre:["photosynthesis","cellular-respiration","evolution"]},
+ {id:"scientific-inquiry",name:"實驗設計與證據推理",en:"Experimental design & evidence",units:[22],pre:[]}
+ ];
+ function drawConceptMap(){const host=$("bmLcConceptMap");if(!host)return;host.innerHTML="";const byId=new Map(concepts.map(c=>[c.id,c]));concepts.forEach(concept=>{const card=document.createElement("div");card.className="bm-lc-unit";card.style.gridTemplateColumns="minmax(0,1fr) auto";const info=document.createElement("div");info.className="name";const title=document.createElement("strong");title.textContent=concept.name;info.append(title);const en=document.createElement("div");en.className="bm-lc-muted";en.textContent=concept.en;info.append(en);const prereq=document.createElement("div");prereq.className="bm-lc-muted";prereq.textContent=concept.pre.length?"先備："+concept.pre.map(id=>byId.get(id)?.name||id).join("、"):"先備：基礎概念";info.append(prereq);const action=document.createElement("button");action.type="button";action.className="alt";action.textContent="開啟課程";action.addEventListener("click",()=>{location.href="?unit="+(concept.units[0]+1)+"#course";});card.append(info,action);host.append(card);});}
+ function conceptReadiness(concept){
+  const stats=concept.units.map(unit=>data.unitStats[unit]||{correct:0,attempts:0});
+  const attempts=stats.reduce((sum,item)=>sum+(Number(item.attempts)||0),0);
+  const correct=stats.reduce((sum,item)=>sum+(Number(item.correct)||0),0);
+  const manual=concept.units.map(unit=>Number(data.mastery[unit]||0)).filter(value=>value>0);
+  if(manual.length)return {level:manual.reduce((sum,value)=>sum+value,0)/manual.length,attempts,correct,source:"mastery"};
+  if(attempts)return {level:correct/attempts>=.85?3:correct/attempts>=.7?2:correct/attempts>=.5?1:0,attempts,correct,source:"quiz"};
+  return {level:0,attempts:0,correct:0,source:"none"};
+ }
+ function renderLearningPath(){
+  const host=$("bmLcPathRecommendations");if(!host)return;host.innerHTML="";
+  const byId=new Map(concepts.map(concept=>[concept.id,concept]));
+  const totalAttempts=Object.values(data.unitStats||{}).reduce((sum,stat)=>sum+(Number(stat.attempts)||0),0);
+  let recommendations=[];
+  if(!totalAttempts&&!Object.values(data.mastery||{}).some(value=>Number(value)>0)){
+   recommendations=concepts.filter(concept=>["cell-structure","membrane-transport","enzymes-metabolism"].includes(concept.id)).map(concept=>({concept,reason:"尚未有足夠的診斷紀錄，先建立核心基礎。",priority:1}));
+  }else{
+   const candidates=concepts.map(concept=>({concept,readiness:conceptReadiness(concept)}));
+   candidates.forEach(item=>{
+    const prerequisiteGaps=item.concept.pre.map(id=>({concept:byId.get(id),readiness:conceptReadiness(byId.get(id))})).filter(entry=>entry.concept&&entry.readiness.level<2);
+    if(prerequisiteGaps.length){
+     const gap=prerequisiteGaps.sort((a,b)=>a.readiness.level-b.readiness.level)[0];
+     recommendations.push({concept:gap.concept,reason:"先補足「"+item.concept.name+"」的先備概念，再進入後續主題。",priority:0.5+gap.readiness.level});
+    }else if(item.readiness.level<2){
+     const reason=item.readiness.attempts?"目前診斷正確率約 "+Math.round(item.readiness.correct/item.readiness.attempts*100)+"%，建議重新整理核心觀念。":"此單元尚未建立掌握度紀錄，可安排一次複習。";
+     recommendations.push({concept:item.concept,reason,priority:1+item.readiness.level});
+    }
+   });
+   const unique=new Map();recommendations.sort((a,b)=>a.priority-b.priority).forEach(item=>{if(!unique.has(item.concept.id))unique.set(item.concept.id,item);});
+   recommendations=[...unique.values()].slice(0,3);
+  }
+  if(!recommendations.length){
+   const complete=document.createElement("p");complete.className="bm-lc-path-empty";complete.textContent="目前沒有明顯的先備缺口。可挑選尚未複習的概念，或進入進階單元深化理解。";host.append(complete);return;
+  }
+  recommendations.slice(0,3).forEach((item,index)=>{
+   const card=document.createElement("div");card.className="bm-lc-path-item";
+   const label=document.createElement("span");label.className="bm-lc-path-step";label.textContent="NEXT "+String(index+1).padStart(2,"0");
+   const title=document.createElement("strong");title.textContent=item.concept.name;
+   const en=document.createElement("span");en.className="bm-lc-path-en";en.textContent=item.concept.en;
+   const reason=document.createElement("p");reason.textContent=item.reason;
+   const action=document.createElement("button");action.type="button";action.className="alt";action.textContent="開始學習";
+   action.addEventListener("click",()=>{location.href="?unit="+(item.concept.units[0]+1)+"#course";});
+   card.append(label,title,en,reason,action);host.append(card);
+  });
+ }
  function drawUnits(){
   const host=$("bmLcUnits");host.innerHTML="";
   units.forEach((name,i)=>{
@@ -2236,7 +2372,7 @@ body.bm-dark .bm-lc-wrong-item strong,body.bm-dark .bm-lc-wrong-item p{color:#d1
    const select=document.createElement("select");select.setAttribute("aria-label",name+"掌握程度");
    levels.forEach((v,n)=>{const op=document.createElement("option");op.value=String(n);op.textContent=v;select.append(op)});
    select.value=String(Math.max(0,Math.min(4,Number(data.mastery[i]||0))));
-   select.addEventListener("change",()=>{data.mastery[i]=Number(select.value);save();drawOverview()});
+   select.addEventListener("change",()=>{data.mastery[i]=Number(select.value);save();drawOverview();renderLearningPath()});
    row.append(num,label,select);host.append(row);
   });
  }
@@ -2257,7 +2393,7 @@ body.bm-dark .bm-lc-wrong-item strong,body.bm-dark .bm-lc-wrong-item p{color:#d1
   entries.forEach(entry=>{
    const q=questions[entry.questionIndex];if(!q)return;
    const card=document.createElement("div");card.className="bm-lc-wrong-item";
-   const title=document.createElement("strong");title.textContent=units[q.unit]+" · "+q.q;card.append(title);
+   const title=document.createElement("strong");title.textContent=units[unitMap(q.unit)]+" · "+q.q;card.append(title);
    const picked=document.createElement("p");picked.textContent="你的答案："+(q.opts[entry.chosen]||"未記錄");card.append(picked);
    const correct=document.createElement("p");correct.textContent="正確答案："+q.opts[q.a];card.append(correct);
    const why=document.createElement("p");why.textContent=q.why;card.append(why);
@@ -2274,7 +2410,7 @@ body.bm-dark .bm-lc-wrong-item strong,body.bm-dark .bm-lc-wrong-item p{color:#d1
   const area=$("bmLcQuizArea");
   if(!quiz||quiz.finished)return;
   const q=questions[quiz.order[quiz.pos]];
-  $("bmLcQuizLabel").textContent="第 "+(quiz.pos+1)+" / "+quiz.order.length+" 題 · "+units[q.unit];
+  $("bmLcQuizLabel").textContent="第 "+(quiz.pos+1)+" / "+quiz.order.length+" 題 · "+units[unitMap(q.unit)];
   $("bmLcQuizScore").textContent="目前答對 "+quiz.correct+" 題";
   $("bmLcQuizBar").style.width=(quiz.pos/quiz.order.length*100)+"%";
   area.innerHTML="";
@@ -2290,16 +2426,16 @@ body.bm-dark .bm-lc-wrong-item strong,body.bm-dark .bm-lc-wrong-item p{color:#d1
   const questionIndex=quiz.order[quiz.pos];
   if(correct){quiz.correct++;data.wrongQuestions=(data.wrongQuestions||[]).filter(x=>x.questionIndex!==questionIndex);}
   else{data.wrongQuestions=(data.wrongQuestions||[]).filter(x=>x.questionIndex!==questionIndex);data.wrongQuestions.unshift({questionIndex,chosen:choice,date:new Date().toISOString()});data.wrongQuestions=data.wrongQuestions.slice(0,100);}
-  const old=Math.max(0,Math.min(4,Number(data.mastery[q.unit]||0)));
-  const stat=data.unitStats[q.unit]||{correct:0,attempts:0,streak:0};stat.attempts++;
-  if(correct){stat.correct++;stat.streak++;const accuracy=stat.correct/stat.attempts;data.mastery[q.unit]=Math.max(old,stat.correct>=5&&accuracy>=.9?4:stat.correct>=3&&accuracy>=.8?3:2);}
-  else{stat.streak=0;data.mastery[q.unit]=Math.max(1,Math.min(old,2));}
-  data.unitStats[q.unit]=stat;
+  const mappedUnit=unitMap(q.unit);const old=Math.max(0,Math.min(4,Number(data.mastery[mappedUnit]||0)));
+  const stat=data.unitStats[mappedUnit]||{correct:0,attempts:0,streak:0};stat.attempts++;
+  if(correct){stat.correct++;stat.streak++;const accuracy=stat.correct/stat.attempts;data.mastery[mappedUnit]=Math.max(old,stat.correct>=5&&accuracy>=.9?4:stat.correct>=3&&accuracy>=.8?3:2);}
+  else{stat.streak=0;data.mastery[mappedUnit]=Math.max(1,Math.min(old,2));}
+  data.unitStats[mappedUnit]=stat;
   const area=$("bmLcQuizArea"),buttons=area.querySelectorAll("button");
   buttons.forEach((b,i)=>{b.disabled=true;if(i===q.a)b.classList.add("correct");if(i===choice&&!correct)b.classList.add("wrong")});
   const feedback=document.createElement("div");feedback.className="bm-lc-quiz-feedback";feedback.textContent=(correct?"答對了。":"再釐清一次。")+" "+q.why;area.append(feedback);
   const next=document.createElement("div");next.className="bm-lc-actions";const btn=document.createElement("button");btn.type="button";btn.textContent=quiz.pos===quiz.order.length-1?"查看本回合結果":"下一題";btn.addEventListener("click",nextQuestion);next.append(btn);area.append(next);
-  save();drawOverview();drawUnits();renderWrongQuestions();
+  save();drawOverview();renderLearningPath();drawUnits();renderWrongQuestions();
  }
  function nextQuestion(){
   quiz.pos++;quiz.answered=false;
@@ -2318,15 +2454,15 @@ body.bm-dark .bm-lc-wrong-item strong,body.bm-dark .bm-lc-wrong-item p{color:#d1
  }
  $("bmLcFlash").addEventListener("click",flip);$("bmLcFlash").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();flip()}});
  $("bmLcFlip").addEventListener("click",flip);$("bmLcAgain").addEventListener("click",()=>grade("again"));$("bmLcHard").addEventListener("click",()=>grade("hard"));$("bmLcGood").addEventListener("click",()=>grade("good"));$("bmLcEasy").addEventListener("click",()=>grade("easy"));$("bmLcQuizStart").addEventListener("click",startQuiz);
- $("bmLcExport").addEventListener("click",()=>{const blob=new Blob([JSON.stringify({product:"Biology Master",version:3,exportedAt:new Date().toISOString(),data},null,2)],{type:"application/json"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="biology-master-learning-backup.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);$("bmLcBackupStatus").textContent="備份檔已建立。"});
+ $("bmLcExport").addEventListener("click",()=>{const blob=new Blob([JSON.stringify({product:"Biology Master",version:4,exportedAt:new Date().toISOString(),data},null,2)],{type:"application/json"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="biology-master-learning-backup.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);$("bmLcBackupStatus").textContent="備份檔已建立。"});
  $("bmLcImportBtn").addEventListener("click",()=>$("bmLcImport").click());
  $("bmLcImport").addEventListener("change",async e=>{
   const file=e.target.files&&e.target.files[0];if(!file)return;
   try{const parsed=JSON.parse(await file.text()),incoming=parsed.data;if(parsed.product!=="Biology Master"||!incoming||!incoming.mastery||!incoming.review||!Array.isArray(incoming.quizHistory))throw new Error("format");
-   const legacy=Number(parsed.version||2)<3;data={mastery:legacy?remapUnitIndexes(incoming.mastery):incoming.mastery,review:incoming.review,quizHistory:incoming.quizHistory.slice(0,30),unitStats:legacy?remapUnitIndexes(incoming.unitStats||{}):(incoming.unitStats||{}),wrongQuestions:Array.isArray(incoming.wrongQuestions)?incoming.wrongQuestions:[]};save();drawUnits();drawCard();drawOverview();renderWrongQuestions();$("bmLcBackupStatus").textContent="備份還原完成。";
+   const version=Number(parsed.version||2),legacy=version<3,needsUnitMigration=version<4;data={mastery:needsUnitMigration?migrateIndexed(legacy?remapUnitIndexes(incoming.mastery):incoming.mastery):incoming.mastery,review:incoming.review,quizHistory:incoming.quizHistory.slice(0,30),unitStats:needsUnitMigration?migrateIndexed(legacy?remapUnitIndexes(incoming.unitStats||{}):(incoming.unitStats||{})):(incoming.unitStats||{}),wrongQuestions:Array.isArray(incoming.wrongQuestions)?incoming.wrongQuestions:[]};save();drawUnits();drawCard();drawOverview();renderLearningPath();renderWrongQuestions();$("bmLcBackupStatus").textContent="備份還原完成。";
   }catch(err){$("bmLcBackupStatus").textContent="匯入失敗：請選擇 Biology Master 匯出的有效 JSON 備份。"}finally{e.target.value=""}
  });
- drawUnits();drawCard();drawOverview();renderWrongQuestions();
+ drawConceptMap();renderLearningPath();drawUnits();drawCard();drawOverview();renderWrongQuestions();
  $("bmLcWrongRetry").addEventListener("click",startWrongQuiz);
  $("bmLcWrongClear").addEventListener("click",()=>{data.wrongQuestions=[];save();renderWrongQuestions();$("bmLcQuizStatus").textContent="錯題本已清空。"});
 })();

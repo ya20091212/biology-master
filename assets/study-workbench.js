@@ -114,10 +114,10 @@
         setStatus('正在匯入筆記：' + file.name, true);
         const text = cleanText(await extractFile(file));
         if (!text) throw new Error(file.name + ' 沒有讀取到文字內容。若是掃描 PDF，請改用圖片 OCR。');
-        chunks.push('【' + file.name + '】\\n' + text);
+        chunks.push('【' + file.name + '】\n' + text);
         extractedFiles.push({ name:file.name, text });
       }
-      source.value = cleanText([source.value, ...chunks].filter(Boolean).join('\\n\\n'));
+      source.value = cleanText([source.value, ...chunks].filter(Boolean).join('\n\n'));
       title.value = chosen.length === 1 ? chosen[0].name.replace(/\\.[^.]+$/, '') : '匯入筆記合集';
       addLibraryItems(chosen.map((file, i) => ({ name:file.name, text:cleanText(chunks[i]) })));
       buildNotes();
@@ -142,7 +142,8 @@
       }
     }));
   });
-\n  $('#bmStudyOCR').addEventListener('click', async () => {
+
+  $('#bmStudyOCR').addEventListener('click', async () => {
     const chosen = [...(images.files || [])];
     if (!chosen.length) { setStatus('請先選擇照片或截圖。'); return; }
     try {

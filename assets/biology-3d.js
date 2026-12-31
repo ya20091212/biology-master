@@ -2,9 +2,18 @@ import * as THREE from 'https://esm.sh/three@0.170.0';
 import { OrbitControls } from 'https://esm.sh/three@0.170.0/examples/jsm/controls/OrbitControls.js';
 
 const root = document.querySelector('#bm5-3d');
-if (root) {
+if (root && root.querySelector('.bm5-view')) {
   const canvasHost = root.querySelector('.bm5-view');
-  const renderer = new THREE.WebGLRenderer({ antialias:true, alpha:true });
+  let renderer;
+  try {
+    renderer = new THREE.WebGLRenderer({ antialias:true, alpha:true });
+  } catch (error) {
+    canvasHost.textContent = '目前的瀏覽器或裝置無法啟用 WebGL 3D 顯示。請更新瀏覽器、檢查圖形加速設定，或改用支援 WebGL 的裝置。';
+    canvasHost.setAttribute('role', 'status');
+    canvasHost.setAttribute('aria-live', 'polite');
+    console.warn('Biology Master 3D renderer initialization failed:', error);
+  }
+  if (renderer) {
   renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -54,7 +63,23 @@ if (root) {
   const group = new THREE.Group(); scene.add(group);
   let active='heart', progress=0, playing=true, last=0, elapsed=0;
   let updateScene=()=>{}, cleanups=[];
-  const clear=()=>{while(group.children.length){const o=group.children.pop();o.traverse?.(x=>{x.geometry?.dispose?.()});}cleanups=[]};
+  const sharedMaterials = new Set(Object.values(mats));
+  const clear=()=>{
+    for (const object of [...group.children]) {
+      object.traverse?.(item => {
+        item.geometry?.dispose?.();
+        const materials = Array.isArray(item.material) ? item.material : [item.material];
+        for (const material of materials) {
+          if (!material || sharedMaterials.has(material)) continue;
+          material.map?.dispose?.();
+          material.dispose?.();
+        }
+      });
+      group.remove(object);
+    }
+    cleanups.forEach(dispose => { try { dispose(); } catch (error) { console.warn('3D cleanup failed:', error); } });
+    cleanups=[];
+  };
   const addLabel=(text,pos,color='#eaf8f4')=>{
     const c=document.createElement('canvas');c.width=512;c.height=128;const x=c.getContext('2d');
     x.font='bold 42px Arial';x.fillStyle=color;x.textAlign='center';x.fillText(text,256,78);
@@ -64,7 +89,8 @@ if (root) {
 
   function buildHeart(){
     clear();
-    const shellMat=new THREE.MeshPhysicalMaterial({color:0xc94b59,roughness:.34,transparent:true,opacity:.24,depthWrite:false,side:THREE.DoubleSide});\n    const shell=sphere(group,[0,0,0],[1.35,1.75,.72],shellMat,48);shell.rotation.z=-.12;
+    const shellMat=new THREE.MeshPhysicalMaterial({color:0xc94b59,roughness:.34,transparent:true,opacity:.24,depthWrite:false,side:THREE.DoubleSide});
+    const shell=sphere(group,[0,0,0],[1.35,1.75,.72],shellMat,48);shell.rotation.z=-.12;
     sphere(group,[-.62,.82,.04],[.61,.52,.58],mats.blue);
     sphere(group,[.62,.82,.04],[.61,.52,.58],mats.red2);
     const lv=sphere(group,[-.58,-.65,.06],[.62,.9,.58],mats.red);
@@ -155,8 +181,9 @@ if (root) {
   playBtn.addEventListener('click',()=>{playing=!playing;playBtn.textContent=playing?'Ⅱ 暫停':'▶ 播放'});
   root.querySelector('#bm5-reset').addEventListener('click',()=>{playing=false;playBtn.textContent='▶ 播放';show(0)});
   root.querySelector('#bm5-rotate').addEventListener('click',e=>{controls.autoRotate=!controls.autoRotate;e.currentTarget.classList.toggle('active',controls.autoRotate)});
-  function resize(){const w=canvasHost.clientWidth,h=canvasHost.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}
+  function resize(){const w=canvasHost.clientWidth,h=canvasHost.clientHeight;if(w<=0||h<=0)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}
   new ResizeObserver(resize).observe(canvasHost);resize();select('heart');
   function animate(now){requestAnimationFrame(animate);const dt=Math.min(.05,(now-last)/1000||0);last=now;elapsed+=dt;if(playing){progress=(progress+dt*.075)%1;show(progress)}else updateScene(progress,elapsed);controls.update();renderer.render(scene,camera)}
   requestAnimationFrame(animate);
+  }
 }

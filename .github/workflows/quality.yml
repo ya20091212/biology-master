@@ -1,0 +1,57 @@
+name: Project quality checks
+
+on:
+  push:
+    branches: [main, 'upgrade/**', 'qa/**']
+  pull_request:
+    branches: [main, 'upgrade/**', 'qa/**']
+
+permissions:
+  contents: read
+
+jobs:
+  syntax-and-integrity:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate inline scripts and project structure
+        run: node scripts/check-project.mjs
+      - name: Validate curriculum map and prerequisite graph
+        run: node scripts/check-curriculum-map.mjs
+      - name: Validate extracted JavaScript modules
+        run: |
+          node --check assets/study-workbench.js
+          node --check assets/notability-export.js
+          node --check --input-type=module < assets/biology-3d.js
+          node --check --input-type=module < assets/biology-real-models.js
+          node --check --input-type=module < worker/ai-solver-cloudflare.js
+
+  browser-smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install Playwright
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+      - name: Start local static server
+        run: |
+          python3 -m http.server 4173 --bind 127.0.0.1 > /tmp/biology-master-http.log 2>&1 &
+          for i in {1..30}; do
+            if curl --fail --silent http://127.0.0.1:4173/ > /dev/null; then exit 0; fi
+            sleep 1
+          done
+          cat /tmp/biology-master-http.log
+          exit 1
+      - name: Run browser regression smoke test
+        run: node scripts/smoke-browser.mjs

@@ -78,7 +78,7 @@ try {
   );
   if (savedQuestionCount !== 1) throw new Error("Study Desk question bank did not persist the new question.");
   await page.reload({ waitUntil: "networkidle" });
-  await page.waitForSelector("#bm-home-menu.bm-home-editorial.bm-panel-active");
+  await page.waitForFunction(() => document.querySelector("#bm-study-desk")?.classList.contains("bm-panel-active"));
   if (!(await page.locator("#bmStudyQuestionList").innerText()).includes("細胞膜具有何種通透特性")) {
     throw new Error("Study Desk did not restore the saved question after reload.");
   }

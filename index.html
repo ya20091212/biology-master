@@ -53,6 +53,50 @@
  body.bm-study-print #bmStudyPrintArea[data-print-kind="questions"] #bmStudyAnswerKey{display:block!important}
  @page{size:auto;margin:12mm}
 }
+
+/* Editorial refinement · quiet academic journal aesthetic */
+:root{--bg:#f4f2eb;--ink:#202a24;--green:#294536;--leaf:#8a9a79;--muted:#73796f;--line:#deded4;--card:#fbfaf6;--soft:#e9ede5;--gold:#e9e1cd}
+body{font-family:"DM Sans","Noto Sans TC",sans-serif;background:var(--bg);color:var(--ink);letter-spacing:.005em}
+.top{background:#f7f5efed;border-bottom-color:#deded4;padding:13px clamp(18px,5vw,76px)}
+.brand{font-size:18px;letter-spacing:-.6px;font-weight:800}.brand span{color:#8b987a}
+.top nav{gap:clamp(10px,1.8vw,24px);font-size:12px;letter-spacing:.02em}
+.hero{padding:clamp(54px,8vw,104px) clamp(22px,8vw,120px) 60px;background:radial-gradient(ellipse at 85% 12%,#e4e8dc 0%,transparent 38%),linear-gradient(110deg,#f4f2eb,#f8f7f2)}
+.hero .eyebrow,.section .eyebrow{letter-spacing:2.4px;color:#78866e}
+.hero h1{font-family:"Noto Serif TC","Noto Sans TC",serif;font-weight:600;letter-spacing:-1.8px;line-height:1.34}
+.hero h1 em{color:#718267}
+.hero p{max-width:700px;color:#69736a;font-size:14px;line-height:2}
+.btn{border-radius:5px;padding:11px 17px;letter-spacing:.015em;transition:background .2s,transform .2s}
+.btn:hover{transform:translateY(-1px);background:#365a43}
+.btn.alt{background:#e6e8df;color:#405341}
+.stats{border-color:#deded4;padding:20px 0}.stats b{font-family:"DM Sans",sans-serif;color:#354d3a;font-size:22px}.stats span{letter-spacing:.04em}
+.section{padding:clamp(36px,5vw,64px) clamp(18px,6vw,88px)}
+.head{margin-bottom:24px}.head h2{font-family:"Noto Serif TC","Noto Sans TC",serif;font-size:clamp(23px,2.6vw,30px);font-weight:600;letter-spacing:-.5px}
+.head p{line-height:1.8}.reader,.sidebar,.panel,.quiz,.term,.bm-study-card{background:#fbfaf6;border-color:#deded4;border-radius:5px;box-shadow:0 8px 28px #29372a08}
+.reader{border-radius:5px}.sidebar{border-radius:5px}.chapter{border-radius:3px}.chapter:hover,.chapter.active{background:#e9ede5;color:#2d4935}
+.callout{background:#edf0e8;border-radius:2px}.diagram,.bio-figure{background:#f8f7f2;border-color:#e2e0d7;border-radius:4px}
+.bm-study-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.bm-study-card{padding:clamp(16px,2vw,23px);border-radius:5px;box-shadow:0 8px 28px #29372a08}
+.bm-study-card h3{font-family:"Noto Serif TC","Noto Sans TC",serif;font-weight:600;letter-spacing:-.2px}
+.bm-study-card input[type=file],.bm-study-card input[type=text],.bm-study-card input[type=url],.bm-study-card textarea,.bm-study-card select{border-radius:4px;background:#f7f6f0;border-color:#deded4;padding:11px 12px}
+.bm-study-card textarea:focus,.bm-study-card input:focus,.bm-study-card select:focus{outline:2px solid #a9b79e;outline-offset:1px}
+.bm-study-status{background:#eeefe9;border-radius:3px}
+.bm-study-qcard{background:#f7f6f0;border-color:#e1dfd5;border-radius:4px}
+.bm-study-unit-label{display:inline-block;color:#7d876f;font-size:10px;letter-spacing:.08em;margin-bottom:7px}
+.bm-ai-section{margin-top:14px}
+.bm-ai-card{background:#f9f8f3;border-top:2px solid #8d9b7d}
+.bm-ai-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:14px}
+.bm-ai-kicker,.bm-ai-answer-label{font-size:9px;letter-spacing:2px;font-weight:800;color:#879078}
+.bm-ai-heading h3{font-size:21px;margin:4px 0}
+.bm-ai-heading p{margin:0 0 12px}
+.bm-ai-mark{font-family:"DM Sans",sans-serif;font-size:11px;letter-spacing:1px;color:#a0a494;border:1px solid #d8d9ce;padding:7px 9px}
+.bm-ai-controls{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.bm-ai-actions{display:flex;gap:8px;margin:9px 0}
+.bm-ai-answer-wrap{margin-top:13px;padding:15px;background:#f0f0e9;border:1px solid #e1dfd5;border-radius:4px}
+.bm-ai-answer{margin:8px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.9 "DM Sans","Noto Sans TC",sans-serif;color:#27332a;min-height:90px}
+.bm-ai-setup{margin-top:13px;padding-top:12px;border-top:1px solid #e2e0d7;font-size:12px;color:#69736a}
+.bm-ai-setup summary{cursor:pointer;font-weight:700;color:#3f5944}
+.bm-ai-setup p{line-height:1.8}
+@media(max-width:760px){.bm-ai-controls{grid-template-columns:1fr}.bm-study-grid{grid-template-columns:1fr}.top nav{overflow:auto;white-space:nowrap;max-width:70vw}.hero{padding-top:48px}}
 </style><link rel="stylesheet" href="assets/biology-3d.css?v=20261230-hra">
 </head><body>
 <header class="top"><a class="brand" href="#">biology<span>master</span></a><nav><a href="#bm-study-desk">Study Desk</a><a href="#course">完整課程</a><a href="#quiz">英文題庫</a><a href="#glossary">術語庫</a><a href="#bm4-lab">互動模擬</a></nav></header>
@@ -91,6 +135,7 @@
     <textarea id="bmStudyQuestion" rows="2" placeholder="輸入題幹"></textarea>
     <label class="bm-study-label" for="bmStudyChoices">選項（每行一個）</label>
     <textarea id="bmStudyChoices" rows="4" placeholder="A. 選項一&#10;B. 選項二&#10;C. 選項三&#10;D. 選項四"></textarea>
+    <label class="bm-study-label" for="bmStudyUnit">所屬單元</label><select id="bmStudyUnit"><option value="生命科學與生物化學">01 · 生命科學與生物化學</option><option value="細胞學與胞器">02 · 細胞學與胞器</option><option value="細胞膜與物質運輸">03 · 細胞膜與物質運輸</option><option value="酵素、細胞呼吸與發酵">04 · 酵素、細胞呼吸與發酵</option><option value="光合作用與植物能量轉換">05 · 光合作用與植物能量轉換</option><option value="細胞週期、分裂與生殖">06 · 細胞週期、分裂與生殖</option><option value="遺傳學與孟德爾定律">07 · 遺傳學與孟德爾定律</option><option value="分子生物學：DNA、RNA 與蛋白質">08 · 分子生物學：DNA、RNA 與蛋白質</option><option value="生物科技與基因工程">09 · 生物科技與基因工程</option><option value="消化與營養吸收">10 · 消化與營養吸收</option><option value="呼吸與氣體交換">11 · 呼吸與氣體交換</option><option value="循環系統與血液">12 · 循環系統與血液</option><option value="內分泌與體內恆定">13 · 內分泌與體內恆定</option><option value="排泄與滲透調節">14 · 排泄與滲透調節</option><option value="神經系統與感覺">15 · 神經系統與感覺</option><option value="免疫系統與疾病防禦">16 · 免疫系統與疾病防禦</option><option value="生殖、發育與生命史">17 · 生殖、發育與生命史</option><option value="植物構造與運輸">18 · 植物構造與運輸</option><option value="植物生理與反應">19 · 植物生理與反應</option><option value="演化與族群遺傳">20 · 演化與族群遺傳</option><option value="生物多樣性與分類">21 · 生物多樣性與分類</option><option value="生態學與環境">22 · 生態學與環境</option><option value="實驗設計與科學探究">23 · 實驗設計與科學探究</option></select>
     <label class="bm-study-label" for="bmStudyAnswer">正確答案</label>
     <select id="bmStudyAnswer"><option value="0">A</option><option value="1">B</option><option value="2">C</option><option value="3">D</option></select>
     <label class="bm-study-label" for="bmStudyExplain">解析</label>
@@ -100,6 +145,21 @@
     <div id="bmStudyQuestionList" class="bm-study-question-list">尚未建立練習題。</div>
   </article>
 </div>
+<div class="bm-ai-section"><article class="bm-study-card bm-ai-card">
+    <div class="bm-ai-heading"><div><span class="bm-ai-kicker">BIOLOGY MASTER · AI TUTOR</span><h3>④ AI 解題研究室</h3><p>貼上題目或上傳照片，取得觀念提示或完整推導。</p></div><span class="bm-ai-mark">BM / 04</span></div>
+    <label class="bm-study-label" for="bmAiQuestion">題目內容</label>
+    <textarea id="bmAiQuestion" rows="5" placeholder="貼上生物、化學、物理或數學題目……"></textarea>
+    <label class="bm-study-label" for="bmAiImage">題目照片／考卷截圖（可選）</label>
+    <input id="bmAiImage" type="file" accept="image/png,image/jpeg,image/webp">
+    <div class="bm-ai-controls">
+      <div><label class="bm-study-label" for="bmAiUnit">學習單元</label><select id="bmAiUnit"><option value="生命科學與生物化學">01 · 生命科學與生物化學</option><option value="細胞學與胞器">02 · 細胞學與胞器</option><option value="細胞膜與物質運輸">03 · 細胞膜與物質運輸</option><option value="酵素、細胞呼吸與發酵">04 · 酵素、細胞呼吸與發酵</option><option value="光合作用與植物能量轉換">05 · 光合作用與植物能量轉換</option><option value="細胞週期、分裂與生殖">06 · 細胞週期、分裂與生殖</option><option value="遺傳學與孟德爾定律">07 · 遺傳學與孟德爾定律</option><option value="分子生物學：DNA、RNA 與蛋白質">08 · 分子生物學：DNA、RNA 與蛋白質</option><option value="生物科技與基因工程">09 · 生物科技與基因工程</option><option value="消化與營養吸收">10 · 消化與營養吸收</option><option value="呼吸與氣體交換">11 · 呼吸與氣體交換</option><option value="循環系統與血液">12 · 循環系統與血液</option><option value="內分泌與體內恆定">13 · 內分泌與體內恆定</option><option value="排泄與滲透調節">14 · 排泄與滲透調節</option><option value="神經系統與感覺">15 · 神經系統與感覺</option><option value="免疫系統與疾病防禦">16 · 免疫系統與疾病防禦</option><option value="生殖、發育與生命史">17 · 生殖、發育與生命史</option><option value="植物構造與運輸">18 · 植物構造與運輸</option><option value="植物生理與反應">19 · 植物生理與反應</option><option value="演化與族群遺傳">20 · 演化與族群遺傳</option><option value="生物多樣性與分類">21 · 生物多樣性與分類</option><option value="生態學與環境">22 · 生態學與環境</option><option value="實驗設計與科學探究">23 · 實驗設計與科學探究</option></select></div>
+      <div><label class="bm-study-label" for="bmAiMode">解題方式</label><select id="bmAiMode"><option value="full">完整詳解</option><option value="hint">提示引導</option></select></div>
+    </div>
+    <div class="bm-ai-actions"><button class="btn" id="bmAiSolve" type="button">開始解題</button><button class="btn alt" id="bmAiClear" type="button">清除</button></div>
+    <div id="bmAiStatus" class="bm-study-status" role="status">AI 服務尚未連線。</div>
+    <div class="bm-ai-answer-wrap"><div class="bm-ai-answer-label">SOLUTION / 解題過程</div><pre id="bmAiAnswer" class="bm-ai-answer">解題結果會顯示在這裡。</pre></div>
+    <details class="bm-ai-setup"><summary>AI 服務連線設定</summary><p>網站使用安全的伺服器端 Worker 轉接 AI。請先部署專案內的 worker/ai-solver-cloudflare.js，並在 Worker 設定 OPENAI_API_KEY Secret；不要把 API Key 貼在這個網站。</p><label class="bm-study-label" for="bmAiEndpoint">Worker HTTPS 網址</label><input id="bmAiEndpoint" type="url" placeholder="https://your-worker.your-subdomain.workers.dev"><button class="btn alt" id="bmAiSaveEndpoint" type="button">儲存連線網址</button></details>
+  </article></div>
 <div id="bmStudyPrintArea" class="bm-study-print-area">
   <div id="bmStudyNotePreview" class="bm-study-note-preview"></div>
   <div id="bmStudyQuestionListPrint" class="bm-study-question-list"></div>
@@ -1052,5 +1112,5 @@ if("IntersectionObserver" in window){const io=new IntersectionObserver(entries=>
 
 <script type="module" src="assets/biology-real-models.js?v=20261231-anatomy18"></script>
 <script src="assets/notability-export.js?v=1"></script>
-<script src="assets/study-workbench.js?v=20261231-studydesk1"></script>
+<script src="assets/study-workbench.js?v=20261231-studydesk2"></script>
 </body></html>

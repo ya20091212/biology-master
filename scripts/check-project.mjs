@@ -1,0 +1,53 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import vm from 'node:vm';
+import assert from 'node:assert/strict';
+
+const root = process.cwd();
+const htmlPath = path.join(root, 'index.html');
+assert.ok(fs.existsSync(htmlPath), 'index.html must exist');
+const html = fs.readFileSync(htmlPath, 'utf8');
+
+assert.match(html, /<!doctype html>/i, 'HTML5 doctype is required');
+assert.match(html, /<html[^>]+lang="zh-Hant"/i, 'Document language must be declared');
+assert.match(html, /name="viewport"/i, 'Responsive viewport metadata is required');
+assert.match(html, /<title>[^<]+<\/title>/i, 'A document title is required');
+
+const requiredIds = [
+  'bm-study-desk', 'course', 'quiz', 'glossary',
+  'bm4-lab', 'bm-learning-center', 'bm5-3d', 'bmAiEndpoint'
+];
+for (const id of requiredIds) {
+  assert.ok(html.includes('id="' + id + '"'), 'Missing core feature entry point: ' + id);
+}
+
+const start = html.indexOf('const chapters = [');
+assert.ok(start >= 0, 'Curriculum data array was not found');
+const end = html.indexOf('\n];', start);
+assert.ok(end > start, 'Curriculum data array terminator was not found');
+const chapterBlock = html.slice(start, end);
+const unitCount = (chapterBlock.match(/\{title:/g) || []).length;
+assert.ok(unitCount >= 20, 'Unexpectedly low curriculum unit count: ' + unitCount);
+console.log('Curriculum units detected:', unitCount);
+
+const scriptPattern = /<script\b([^>]*)>([\s\S]*?)<\/script>/gi;
+let inlineCount = 0;
+for (const match of html.matchAll(scriptPattern)) {
+  const attrs = match[1] || '';
+  const source = match[2] || '';
+  if (/\bsrc\s*=/.test(attrs) || !source.trim()) continue;
+  if (/application\/(ld\+json|json)/i.test(attrs)) continue;
+  new vm.Script(source, { filename: 'index.html:inline-script-' + (++inlineCount) });
+}
+assert.ok(inlineCount > 0, 'No inline JavaScript blocks were validated');
+console.log('Inline JavaScript blocks syntax-checked:', inlineCount);
+
+const localScriptPattern = /<script\b[^>]*\bsrc=["']([^"']+)["'][^>]*>/gi;
+for (const match of html.matchAll(localScriptPattern)) {
+  const src = match[1];
+  if (/^(https?:)?\/\//i.test(src) || src.startsWith('data:')) continue;
+  const clean = src.split('?')[0].split('#')[0];
+  assert.ok(fs.existsSync(path.join(root, clean)), 'Missing local script asset: ' + clean);
+}
+console.log('Local script asset references verified.');
+console.log('Core feature entry points verified.');

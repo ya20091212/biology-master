@@ -117,9 +117,9 @@ try {
   if (!(await page.locator("#bmLcQuestionCount").innerText()).includes("122")) {
     throw new Error("Digestive unit should report its actual 122 questions.");
   }
-  await page.locator("#bmLcUnitFilter").selectOption("1");
+  await page.locator("#bmLcUnitFilter").selectOption("2");
   if (!(await page.locator("#bmLcQuestionCount").innerText()).includes("1 題")) {
-    throw new Error("Unit 1 question count does not reflect the actual bank.");
+    throw new Error("Unit 2 question count does not reflect the actual bank.");
   }
   await page.locator("#bmLcUnitFilter").selectOption("11");
   await page.locator("#bmLcImport").setInputFiles({

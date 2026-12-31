@@ -50,10 +50,10 @@ for (const match of html.matchAll(localScriptPattern)) {
   assert.ok(fs.existsSync(path.join(root, clean)), 'Missing local script asset: ' + clean);
 }
 console.log('Local script asset references verified.');
-const localStylePattern = /<link\\b[^>]*\\bhref=["']([^"']+\\.css(?:\\?[^"']*)?)["'][^>]*>/gi;
+const localStylePattern = /<link\b[^>]*\bhref=["']([^"']+\.css(?:\?[^"']*)?)["'][^>]*>/gi;
 for (const match of html.matchAll(localStylePattern)) {
   const href = match[1];
-  if (/^(https?:)?\\/\\//i.test(href) || href.startsWith('data:')) continue;
+  if (/^(https?:)?\/\//i.test(href) || href.startsWith('data:')) continue;
   const clean = href.split('?')[0].split('#')[0];
   assert.ok(fs.existsSync(path.join(root, clean)), 'Missing local stylesheet asset: ' + clean);
 }

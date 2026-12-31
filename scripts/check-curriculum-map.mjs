@@ -65,10 +65,10 @@ assert.equal(curriculum.units[9].title, '基因表現調控與表觀遺傳', 'Un
 assert.equal(curriculum.units[11].title, '消化與營養吸收', 'Unit 12 must be digestion');
 
 
-assert.match(html, /THE BIOLOGY MASTER CURRICULUM · 01—25/, 'Visible curriculum range must match 23 units');
-assert.match(html, /id="bmCourseUnitCount">25<\/b>/, 'Course overview must show 23 units');
-assert.match(html, /id="bmCurriculumBadge">25 UNITS/, 'Curriculum badge must show 23 units');
-assert.match(html, /id="bmCurriculumTotal">25 UNITS/, 'Curriculum total must show 23 units');
+assert.match(html, /THE BIOLOGY MASTER CURRICULUM · 01—25/, 'Visible curriculum range must match 25 units');
+assert.match(html, /id="bmCourseUnitCount">25<\/b>/, 'Course overview must show 25 units');
+assert.match(html, /id="bmCurriculumBadge">25 UNITS/, 'Curriculum badge must show 25 units');
+assert.match(html, /id="bmCurriculumTotal">25 UNITS/, 'Curriculum total must show 25 units');
 assert.doesNotMatch(html, /23 UNITS|01—23/, 'Outdated hard-coded counts must not remain');
 const studyUnitSelect = html.match(/<select id="bmStudyUnit">([\s\S]*?)<\/select>/);
 assert.ok(studyUnitSelect, 'Study Desk unit selector was not found');

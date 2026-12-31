@@ -4166,8 +4166,8 @@ body.bm-dark .bm-lc-wrong-item strong,body.bm-dark .bm-lc-wrong-item p{color:#d1
     if(id==="course"&&options.unit){
       const unit=Number(options.unit);
       requestAnimationFrame(()=>{
-        const button=document.querySelectorAll("#chapterList .chapter")[unit-1];
-        if(button)button.click();
+        const chapterButton=document.querySelectorAll("#chapterList .chapter")[unit-1];
+        if(chapterButton)chapterButton.click();
       });
     }
     return true;

@@ -68,7 +68,8 @@ try {
   if (unitCount !== 25) throw new Error("Expected 25 course units but found " + unitCount);
 
   // Verify that every learning-center unit is a real course entry, not a decorative tile.
-  const learningPage = await page.context().newPage({ viewport: { width: 1280, height: 900 } });
+  const learningContext = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+  const learningPage = await learningContext.newPage();
   await learningPage.goto("http://127.0.0.1:4173/", { waitUntil: "networkidle" });
   await learningPage.waitForSelector("#bm-learning-center", { state: "attached", timeout: 12000 });
   await learningPage.locator("#bm-learning-center").scrollIntoViewIfNeeded();
@@ -90,7 +91,7 @@ try {
   if (directCourse.unit !== "12" || !/消化與營養吸收/.test(directCourse.reader + directCourse.heading)) {
     throw new Error("Learning-center entry did not open the selected course unit: " + JSON.stringify(directCourse));
   }
-  await learningPage.close();
+  await learningContext.close();
 
   await page.screenshot({ path: screenshotDir + "/homepage-desktop.png", fullPage: true });
 

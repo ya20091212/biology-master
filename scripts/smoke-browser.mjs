@@ -19,10 +19,22 @@ try {
   }
 
   await page.waitForFunction(
-    () => document.querySelectorAll("#chapterList .chapter").length === 23,
+    () => document.querySelectorAll("#chapterList .chapter").length > 0,
     null,
-    { timeout: 20000 }
-  );
+    { timeout: 12000 }
+  ).catch(async error => {
+    const state = await page.evaluate(() => ({
+      chapterButtons: document.querySelectorAll("#chapterList .chapter").length,
+      chapterListText: document.querySelector("#chapterList")?.innerText || "",
+      readerText: document.querySelector("#reader")?.innerText?.slice(0, 300) || "",
+      courseSearchPresent: Boolean(document.querySelector("#chapterSearch"))
+    }));
+    throw new Error("Course navigation did not initialize. State=" + JSON.stringify(state) +
+      "; pageErrors=" + pageErrors.join(" | ") + "; cause=" + error.message);
+  });
+
+  const unitCount = await page.locator("#chapterList .chapter").count();
+  if (unitCount !== 23) throw new Error("Expected 23 course units but found " + unitCount);
   await page.locator("#chapterList .chapter").nth(9).click();
   const unitTitle = await page.locator("#reader h2").first().textContent();
   if (!unitTitle?.includes("消化與營養吸收")) throw new Error("Unit 10 did not open correctly: " + unitTitle);

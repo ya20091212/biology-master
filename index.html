@@ -1235,11 +1235,17 @@ const glossary = {
 glossary["內分泌與恆定"].push(["Receptor","受器","A sensor or molecule that detects a signal or change."],["Control center","控制中心","The component that integrates information and coordinates a response."],["Effector","效應器","A tissue or organ that carries out a regulatory response."],["Regulated variable","受調節變數","A physiological quantity maintained within a functional range."],["Hypothalamus","下視丘","A brain region that coordinates several homeostatic functions."],["Vasodilation","血管擴張","Widening of blood vessels, often increasing skin blood flow."],["Vasoconstriction","血管收縮","Narrowing of blood vessels, often reducing heat loss."],["Shivering","顫抖","Involuntary muscle activity that increases heat production."],["Osmoreceptor","滲透受器","A sensory cell that detects changes in osmolarity."],["Aquaporin","水通道蛋白","A membrane channel that facilitates water movement."],["Renin","腎素","An enzyme that initiates the renin-angiotensin system."],["Angiotensin II","血管張力素 II","A peptide that promotes vasoconstriction and aldosterone release."],["Aldosterone","醛固酮","A hormone that increases renal sodium reabsorption and potassium secretion."],["Parathyroid hormone","副甲狀腺素","A hormone that raises blood calcium concentration."],["Calcitonin","降鈣素","A hormone that can reduce bone resorption."],["Bicarbonate buffer system","碳酸氫根緩衝系統","A major extracellular buffer involving carbon dioxide and bicarbonate."]);
 const zhEn = new Map();
 Object.values(glossary).flat().forEach(([en,zh])=>{if(zh&&!zhEn.has(zh))zhEn.set(zh,en)});
+const zhEnEntries=[...zhEn.entries()].sort((a,b)=>b[0].length-a[0].length);
 const bilingual = value => {
-  let out=String(value);
-  [...zhEn.entries()].sort((a,b)=>b[0].length-a[0].length).forEach(([zh,en])=>{
-    out=out.split(zh).join(zh+"（"+en+"）");
-  });
+  const source=String(value);let out="";
+  for(let i=0;i<source.length;){
+    const match=zhEnEntries.find(([zh])=>source.startsWith(zh,i));
+    if(!match){out+=source[i++];continue;}
+    const [zh,en]=match,tail=source.slice(i+zh.length);
+    if(/^（[^）]+）/.test(tail)||/^\([^)]{1,100}\)/.test(tail))out+=zh;
+    else out+=zh+"（"+en+"）";
+    i+=zh.length;
+  }
   return out;
 };
 const englishToChinese = new Map();
@@ -1727,37 +1733,57 @@ if(noteInput&&noteStatus){
  const saveNoteText=()=>{clearTimeout(noteSaveTimer);noteStatus.textContent="儲存中…";noteSaveTimer=setTimeout(()=>{try{localStorage.setItem(noteKey,noteInput.value);noteStatus.textContent="已自動儲存 · "+new Date().toLocaleTimeString("zh-TW",{hour:"2-digit",minute:"2-digit"});}catch(e){noteStatus.textContent="儲存失敗：請確認瀏覽器儲存空間與設定。";}},250);};
  noteInput.addEventListener("input",saveNoteText);
  const canvas=$("#bmCourseNoteCanvas"),ctx=canvas.getContext("2d"),undo=$("#bmNoteUndo"),color=$("#bmNoteColor"),width=$("#bmNoteWidth"),eraser=$("#bmNoteEraser");
- let strokes=[],activeStroke=null,isErasing=false;
- const redraw=()=>{const rect=canvas.getBoundingClientRect(),dpr=Math.max(1,window.devicePixelRatio||1);canvas.width=Math.round(rect.width*dpr);canvas.height=Math.round(250*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);ctx.fillStyle="#fffefa";ctx.fillRect(0,0,rect.width,250);ctx.strokeStyle="#e9e8df";ctx.lineWidth=1;for(let y=32;y<250;y+=32){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(rect.width,y);ctx.stroke();}for(const stroke of strokes){if(!stroke.points.length)continue;ctx.beginPath();ctx.strokeStyle=stroke.erase?"#fffefa":stroke.color;ctx.lineWidth=stroke.erase?Math.max(18,stroke.width*4):stroke.width;ctx.lineCap="round";ctx.lineJoin="round";ctx.moveTo(stroke.points[0].x,stroke.points[0].y);if(stroke.points.length===1){ctx.lineTo(stroke.points[0].x+.1,stroke.points[0].y+.1);}else for(let i=1;i<stroke.points.length;i++)ctx.lineTo(stroke.points[i].x,stroke.points[i].y);ctx.stroke();}};
- const saveInk=()=>{try{localStorage.setItem(inkKey,JSON.stringify(strokes));noteStatus.textContent="手寫筆記已自動儲存。";}catch(e){noteStatus.textContent="手寫儲存空間不足，請匯出或清理筆記。";}};
+ let strokes=[],activeStroke=null,isErasing=false,canvasWidth=0,canvasHeight=250;
+ const drawPaper=()=>{
+  const rect=canvas.getBoundingClientRect(),cssWidth=Math.round(rect.width);
+  if(cssWidth<=0)return false;
+  const dpr=Math.max(1,window.devicePixelRatio||1),pixelWidth=Math.round(cssWidth*dpr),pixelHeight=Math.round(canvasHeight*dpr);
+  if(canvas.width!==pixelWidth||canvas.height!==pixelHeight){canvas.width=pixelWidth;canvas.height=pixelHeight;}
+  ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,cssWidth,canvasHeight);
+  ctx.fillStyle="#fffefa";ctx.fillRect(0,0,cssWidth,canvasHeight);
+  ctx.strokeStyle="#e9e8df";ctx.lineWidth=1;
+  for(let y=32;y<canvasHeight;y+=32){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(cssWidth,y);ctx.stroke();}
+  canvasWidth=cssWidth;return true;
+ };
+ const redraw=()=>{
+  if(!drawPaper())return;
+  for(const stroke of strokes){
+   if(!stroke.points?.length)continue;
+   ctx.beginPath();ctx.strokeStyle=stroke.erase?"#fffefa":stroke.color;
+   ctx.lineWidth=stroke.erase?Math.max(18,stroke.width*4):stroke.width;
+   ctx.lineCap="round";ctx.lineJoin="round";
+   ctx.moveTo(stroke.points[0].x,stroke.points[0].y);
+   if(stroke.points.length===1)ctx.lineTo(stroke.points[0].x+.1,stroke.points[0].y+.1);
+   else for(let i=1;i<stroke.points.length;i++)ctx.lineTo(stroke.points[i].x,stroke.points[i].y);
+   ctx.stroke();
+  }
+ };
+ const saveInk=()=>{try{localStorage.setItem(inkKey,JSON.stringify(strokes));noteStatus.textContent="手寫筆記已自動儲存。";}catch(e){noteStatus.textContent="手寫儲存空間不足，請先匯出手寫 PNG。";}};
  try{strokes=JSON.parse(localStorage.getItem(inkKey)||"[]");if(!Array.isArray(strokes))strokes=[];}catch(e){strokes=[];}
- const point=e=>{const r=canvas.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top};};
- canvas.addEventListener("pointerdown",e=>{e.preventDefault();canvas.setPointerCapture(e.pointerId);activeStroke={color:color.value,width:Number(width.value),erase:isErasing,points:[point(e)]};strokes.push(activeStroke);redraw();});
- canvas.addEventListener("pointermove",e=>{if(!activeStroke)return;e.preventDefault();activeStroke.points.push(point(e));redraw();});
+ const point=e=>{const r=canvas.getBoundingClientRect();return{x:(e.clientX-r.left)*canvasWidth/r.width,y:(e.clientY-r.top)*canvasHeight/r.height};};
+ canvas.addEventListener("pointerdown",e=>{
+  if(!drawPaper())return;
+  e.preventDefault();canvas.setPointerCapture(e.pointerId);
+  activeStroke={color:color.value,width:Number(width.value),erase:isErasing,points:[point(e)]};
+  strokes.push(activeStroke);redraw();
+ });
+ canvas.addEventListener("pointermove",e=>{
+  if(!activeStroke)return;e.preventDefault();
+  const events=e.getCoalescedEvents?e.getCoalescedEvents():[e];
+  events.forEach(ev=>activeStroke.points.push(point(ev)));redraw();
+ });
  const finishStroke=()=>{if(!activeStroke)return;activeStroke=null;saveInk();};
- canvas.addEventListener("pointerup",finishStroke);canvas.addEventListener("pointercancel",finishStroke);
- undo.addEventListener("click",()=>{strokes.pop();redraw();saveInk();});
+ canvas.addEventListener("pointerup",finishStroke);canvas.addEventListener("pointercancel",finishStroke);canvas.addEventListener("lostpointercapture",finishStroke);
+ undo.addEventListener("click",()=>{if(strokes.length){strokes.pop();redraw();saveInk();}});
  eraser.addEventListener("click",()=>{isErasing=!isErasing;eraser.setAttribute("aria-pressed",String(isErasing));eraser.textContent=isErasing?"橡皮擦：開啟":"橡皮擦";});
  $("#bmNoteClearInk").addEventListener("click",()=>{if(!strokes.length)return;if(!confirm("確定清空本單元手寫內容？"))return;strokes=[];redraw();saveInk();});
  $("#bmNoteExportInk").addEventListener("click",()=>{
-  const link=document.createElement("a");link.href=canvas.toDataURL("image/png");link.download="Biology-Master-Unit-"+String(current+1).padStart(2,"0")+"-Handwriting.png";link.click();
+  redraw();const link=document.createElement("a");link.href=canvas.toDataURL("image/png");link.download="Biology-Master-Unit-"+String(current+1).padStart(2,"0")+"-Handwriting.png";link.click();
  });
- redraw();
- if(typeof ResizeObserver!=="undefined"){const ro=new ResizeObserver(()=>redraw());ro.observe(canvas);}
- window.addEventListener("resize",redraw,{passive:true});
- $("#bmCourseNoteClear").addEventListener("click",()=>{
-  if(!noteInput.value&&!strokes.length)return;
-  if(!confirm("確定清空本單元的打字與手寫筆記？此操作無法復原。"))return;
-  noteInput.value="";strokes=[];redraw();
-  try{localStorage.removeItem(noteKey);localStorage.removeItem(inkKey);noteStatus.textContent="本單元筆記已清空。";}
-  catch(e){noteStatus.textContent="無法清除本機筆記。";}
- });
- $("#bmCourseNoteExport").addEventListener("click",()=>{
-  const blob=new Blob(["Biology Master｜"+chapters[current].title+"\n\n"+noteInput.value+"\n\n手寫筆記已保存在此瀏覽器；如需保存手寫內容，請使用畫布截圖功能。"],{type:"text/plain;charset=utf-8"});
-  const url=URL.createObjectURL(blob),a=document.createElement("a");
-  a.href=url;a.download="Biology-Master-Unit-"+String(current+1).padStart(2,"0")+"-Notes.txt";a.click();
-  setTimeout(()=>URL.revokeObjectURL(url),1000);
- });
+ const refreshCanvas=()=>requestAnimationFrame(()=>{if(canvas.getBoundingClientRect().width>0)redraw();});
+ refreshCanvas();
+ if(typeof ResizeObserver!=="undefined"){const ro=new ResizeObserver(refreshCanvas);ro.observe(canvas);}
+ window.addEventListener("resize",refreshCanvas,{passive:true});
 }
 initQuickTermLookup();if(current===11){
 const enzymeData={
@@ -2740,7 +2766,8 @@ body.bm-dark .bm-lc-wrong-item strong,body.bm-dark .bm-lc-wrong-item p{color:#d1
 .bm-handwriting-tools input[type=range]{width:72px}
 #bmCourseNoteCanvas{display:block;width:100%;height:250px;border:1px solid #e2e0d6;border-radius:2px;background-color:#fffefa;background-image:linear-gradient(#e9e8df 1px,transparent 1px);background-size:100% 32px;touch-action:none;cursor:crosshair}
 #bmNoteEraser[aria-pressed=true]{border-color:#87967b;background:#e9eee5}
-<style id="bm-course-notes-style">
+</style>
+<style id="bm-course-notes-layout-style">
 .bm-course-notes{margin:30px 0 22px;padding:clamp(17px,2.5vw,25px);border:1px solid #deded4;border-radius:5px;background:linear-gradient(145deg,#fbfaf6,#f1f1e9)}
 .bm-course-notes-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
 .bm-course-notes-kicker{font-size:9px;letter-spacing:2px;font-weight:800;color:#879078}

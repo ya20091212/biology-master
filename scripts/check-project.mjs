@@ -122,7 +122,7 @@ console.log('V8 editorial design layer and accessibility safeguards verified.');
 
 
 const chapterTitles = chapterObjects.map((chapter, index) => {
-  const match = chapter.match(/(?:^|[,\\s{])(?:title|\"title\")\\s*:\\s*\"([^\"]+)\"/);
+  const match = chapter.match(/(?:^|[,\s{])(?:title|\"title\")\s*:\s*\"([^\"]+)\"/);
   assert.ok(match, 'Canonical curriculum unit ' + (index + 1) + ' must have a title');
   return match[1];
 });

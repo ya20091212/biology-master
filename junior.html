@@ -111,8 +111,8 @@ footer{padding:25px clamp(18px,7vw,100px);border-top:1px solid var(--line);color
 <footer><strong>BIOLOGY MASTER · JUNIOR ADVANCED</strong><span>以概念理解、互動模型與證據推理銜接高中生物。</span></footer>
 <script>
 (()=>{
- const pairs={A:{mate:"T",name:"胸腺嘧啶 Thymine",bond:2},T:{mate:"A",name:"腺嘌呤 Adenine",bond:2},G:{mate:"C",name:"胞嘧啶 Cytosine",bond:3},C:{mate:"G",name:"鳥糞嘌呤 Guanine",bond:3}};
- const names={A:"腺嘌呤 Adenine",T:"胸腺嘧啶 Thymine",G:"鳥糞嘌呤 Guanine",C:"胞嘧啶 Cytosine"};
+ const pairs={A:{mate:"T",name:"胸腺嘧啶 Thymine",bond:2},T:{mate:"A",name:"腺嘌呤 Adenine",bond:2},G:{mate:"C",name:"胞嘧啶 Cytosine",bond:3},C:{mate:"G",name:"鳥嘌呤 Guanine",bond:3}};
+ const names={A:"腺嘌呤 Adenine",T:"胸腺嘧啶 Thymine",G:"鳥嘌呤 Guanine",C:"胞嘧啶 Cytosine"};
  const dnaFeedback=document.getElementById("dnaFeedback");
  document.querySelectorAll("[data-base]").forEach(button=>button.addEventListener("click",()=>{
   const base=button.dataset.base,p=pairs[base];

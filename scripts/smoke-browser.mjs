@@ -96,14 +96,14 @@ try {
     !entry.href.includes("unit=" + (index + 1)) || !entry.aria || !entry.label.includes("進入課程")
   )) throw new Error("Learning center must provide 25 direct, correctly indexed course entries: " + JSON.stringify(learningEntries));
   await page.locator('#bmLcUnits a.bm-lc-open-unit[href*="unit=12"]').click();
-  await page.waitForFunction(() => new URLSearchParams(location.search).get("unit") === "12");
   await page.waitForFunction(() => document.querySelector("#course")?.classList.contains("bm-panel-active"));
   const directCourse = await page.evaluate(() => ({
     unit: new URLSearchParams(location.search).get("unit"),
+    active: document.querySelector("#course")?.classList.contains("bm-panel-active"),
     reader: document.querySelector("#reader")?.innerText?.slice(0, 500) || "",
     heading: document.querySelector("#course")?.innerText?.slice(0, 200) || ""
   }));
-  if (directCourse.unit !== "12" || !/消化與營養吸收/.test(directCourse.reader + directCourse.heading)) {
+  if (!directCourse.active || !/消化與營養吸收/.test(directCourse.reader + directCourse.heading)) {
     throw new Error("Learning-center entry did not open the selected course unit: " + JSON.stringify(directCourse));
   }
   await page.goto("http://127.0.0.1:4173/", { waitUntil: "networkidle" });

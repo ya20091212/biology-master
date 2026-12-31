@@ -136,13 +136,17 @@
 
   function renderQuestions() {
     questionList.innerHTML = '';
+    const answerKey = $('#bmStudyAnswerKey');
+    answerKey.innerHTML = '';
     if (!questions.length) { questionList.textContent = '尚未建立練習題。'; return; }
     questions.forEach((q, i) => {
       const card = document.createElement('article'); card.className = 'bm-study-qcard';
       const h = document.createElement('h4'); h.textContent = (i+1) + '. ' + q.question;
       const p = document.createElement('p'); p.textContent = q.choices.map((c,j) => String.fromCharCode(65+j)+'. '+c).join('　');
-      const a = document.createElement('p'); a.textContent = '答案：' + String.fromCharCode(65+q.answer) + '｜解析：' + q.explain;
-      card.append(h,p,a); questionList.append(card);
+      card.append(h,p); questionList.append(card);
+      const key = document.createElement('article'); key.className = 'bm-study-qcard';
+      key.textContent = (i+1) + '. 答案：' + String.fromCharCode(65+q.answer) + '｜解析：' + q.explain;
+      answerKey.append(key);
     });
   }
   $('#bmStudyAddQuestion').addEventListener('click', () => {

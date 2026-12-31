@@ -1235,4 +1235,61 @@ if("IntersectionObserver" in window){const io=new IntersectionObserver(entries=>
 })();
 </script>
 <script src="assets/study-workbench.js?v=20261231-importfirst6"></script>
+
+<script id="BM_GEMINI_AI_WIRING">
+(function(){
+  const $=id=>document.getElementById(id);
+  const endpoint=$("bmAiEndpoint"), save=$("bmAiSaveEndpoint"), solve=$("bmAiSolve");
+  const status=$("bmAiStatus"), answer=$("bmAiAnswer"), imageInput=$("bmAiImage");
+  if(!endpoint||!save||!solve||!status||!answer)return;
+  const KEY="biology-master-gemini-worker-url";
+  try{endpoint.value=localStorage.getItem(KEY)||"";}catch(e){}
+  function setStatus(msg){status.textContent=msg;}
+  save.addEventListener("click",()=>{
+    const value=endpoint.value.trim().replace(/\/$/,"");
+    if(!/^https:\/\/[a-z0-9.-]+\.workers\.dev$/i.test(value)){
+      setStatus("請輸入有效的 Cloudflare Worker HTTPS 網址（*.workers.dev）。");return;
+    }
+    try{localStorage.setItem(KEY,value);setStatus("Worker 網址已儲存。");}
+    catch(e){setStatus("此瀏覽器無法儲存設定，請稍後再試。");}
+  });
+  $("bmAiClear")?.addEventListener("click",()=>{
+    $("bmAiQuestion").value="";if(imageInput)imageInput.value="";
+    answer.textContent="解題結果會顯示在這裡。";setStatus("題目已清除。");
+  });
+  $("bmAiCopy")?.addEventListener("click",async()=>{
+    try{await navigator.clipboard.writeText(answer.textContent);setStatus("解答已複製。");}
+    catch(e){setStatus("無法複製，請手動選取解答文字。");}
+  });
+  solve.addEventListener("click",async()=>{
+    const url=(endpoint.value.trim()||(()=>{try{return localStorage.getItem(KEY)||""}catch(e){return ""}})()).replace(/\/$/,"");
+    const question=$("bmAiQuestion")?.value.trim()||"";
+    const file=imageInput?.files?.[0]||null;
+    if(!url){setStatus("尚未設定 Worker 網址。請先展開「AI 服務連線設定」並儲存網址。");return;}
+    if(!question&&!file){setStatus("請輸入題目或上傳題目照片。");return;}
+    if(file&&(!/^image\/(png|jpeg|webp)$/.test(file.type)||file.size>5*1024*1024)){setStatus("圖片需為 PNG、JPG 或 WebP，且小於 5 MB。");return;}
+    solve.disabled=true;const old=solve.textContent;solve.textContent="AI 思考中…";
+    setStatus("正在連線 Gemini，請稍候…");answer.textContent="正在分析題目…";
+    try{
+      let image=null;
+      if(file)image=await new Promise((resolve,reject)=>{
+        const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=()=>reject(new Error("圖片讀取失敗。"));reader.readAsDataURL(file);
+      });
+      const response=await fetch(url,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({
+        question, image, subject:$("bmAiSubject")?.value||"生物",
+        unit:$("bmAiUnit")?.value||"高中自然科學",mode:$("bmAiMode")?.value||"full"
+      })});
+      const data=await response.json().catch(()=>({}));
+      if(!response.ok)throw new Error(data.error||("伺服器錯誤："+response.status));
+      if(!data.answer)throw new Error("AI 沒有回傳解答。");
+      answer.textContent=data.answer;setStatus("解題完成 · Gemini");
+    }catch(error){
+      answer.textContent="目前無法取得解答。";
+      setStatus("連線失敗："+(error?.message||"未知錯誤")+"。請檢查 Worker 部署、API Secret 與網址。");
+    }finally{solve.disabled=false;solve.textContent=old;}
+  });
+  setStatus(endpoint.value?"已載入儲存的 Worker 網址，等待連線。":"尚未設定 Worker 網址。");
+})();
+</script>
+
 </body></html>

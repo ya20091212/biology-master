@@ -90,5 +90,6 @@ assert.match(html, /if\(current===9\)\{h+=`[\s\S]*?digestive-route-lab/, 'Nutrie
 assert.match(html, /chapters\[9\]\.sections\.push/, 'Advanced digestion sections must extend the digestion chapter');
 assert.match(html, /chapters\[9\]\.visual\s*=/, 'Digestive visual atlas must attach to the digestion chapter');
 assert.match(html, /chapters\[9\]\.terms\.push\("Alimentary canal"/, 'Digestive terminology must attach to the digestion chapter');
+assert.match(html, /const advancedFocus = \[\s*\[9,\[/, 'Advanced digestion curriculum must attach to the digestion chapter');
 assert.doesNotMatch(html, /chapters\[11\]\.sections\.push/, 'Digestive sections must not leak into the circulatory chapter');
 console.log('Digestion unit index, learning content, interactive labs, and visual atlas mapping verified.');

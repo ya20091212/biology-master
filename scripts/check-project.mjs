@@ -53,7 +53,13 @@ assert.ok(arrayEnd > arrayStart, 'Curriculum data array terminator was not found
 const chapterBlock = html.slice(start, arrayEnd + 1);
 const unitCount = chapterObjects.length;
 assert.equal(unitCount, 25, 'The runtime curriculum must contain exactly 25 top-level canonical units');
-console.log('Curriculum units detected:', unitCount);
+assert.match(html, /open\.href="\?unit="\+\(i\+1\)\+"#course"/, 'Every learning-center unit must open its corresponding course directly');
+assert.match(html, /高中課程掌握度｜25 個正式單元/, 'Learning center must prioritize the high-school curriculum');
+assert.doesNotMatch(html, /23 個正式課程單元|0 \/ 23/, 'Stale 23-unit learning-center labels must not remain');
+for (const concept of ['內共生學說與胞器起源','膜運輸蛋白與電化學梯度','細胞呼吸的階段與能量轉換','C3、C4 與 CAM 植物的碳固定策略','連鎖、互換與重組率','肺通氣與胸腔壓力變化','心動週期與心音','ADH、醛固酮與水鹽平衡','突觸傳遞與神經整合','適應性免疫與免疫記憶','哈溫平衡與族群遺傳','能量流與物質循環','圖表、統計與證據解讀']) {
+  assert.ok(html.includes(concept), 'Missing newly expanded high-school concept: ' + concept);
+}
+console.log('Curriculum units detected:', unitCount, 'and direct learning-center course links and expanded high-school concepts verified.');
 
 const scriptPattern = /<script\b([^>]*)>([\s\S]*?)<\/script>/gi;
 let inlineCount = 0;

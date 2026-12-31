@@ -46,4 +46,18 @@ function visit(id) {
   visited.add(id);
 }
 for (const concept of concepts) visit(concept.id);
+
+const learningScriptStart = html.indexOf('<script id="bm-learning-center-script">');
+const learningScriptEnd = html.indexOf('</script>', learningScriptStart);
+assert.ok(learningScriptStart >= 0 && learningScriptEnd > learningScriptStart, 'Learning center script was not found');
+const learningScript = html.slice(learningScriptStart, learningScriptEnd);
+const learningUnitsMatch = learningScript.match(/const units=\\[([\\s\\S]*?)\\];/);
+assert.ok(learningUnitsMatch, 'Learning center unit list was not found');
+const learningUnits = [...learningUnitsMatch[1].matchAll(/"([^"]+)"/g)].map(match => match[1]);
+assert.equal(learningUnits.length, curriculum.units.length, 'Learning center and curriculum unit counts differ');
+learningUnits.forEach((name, index) => assert.equal(name, curriculum.units[index].title, 'Learning center unit mismatch at index ' + index));
+assert.ok(learningScript.includes('const concepts=['), 'Learning concept map data was not found');
+assert.ok(learningScript.includes('bm-learning-center-v4'), 'Versioned learning data migration is missing');
+assert.ok(html.includes('id="bmLcConceptMap"'), 'Concept map UI mount point was not found');
+
 console.log('Curriculum map validated:', curriculum.units.length, 'units,', concepts.length, 'concepts; bilingual chapter alignment and prerequisite graph are valid.');

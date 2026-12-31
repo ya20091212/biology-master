@@ -2021,11 +2021,11 @@ if("IntersectionObserver" in window){const io=new IntersectionObserver(entries=>
     <h3>單元診斷挑戰｜Knowledge Check</h3><p class="bm-lc-muted">8 道原創跨單元概念題。作答後會顯示正解與解釋，並把需要加強的主題記錄到學習進度。</p>
     <div class="bm-lc-progress-label"><span id="bmLcQuizLabel">準備好檢查理解程度了嗎？</span><span id="bmLcQuizScore">—</span></div>
     <div class="bm-lc-meter"><span id="bmLcQuizBar"></span></div>
-    <div id="bmLcQuizArea"><div class="bm-lc-empty">開始一回合 8 題挑戰，檢查細胞、遺傳、植物、演化與實驗設計等核心概念。</div><div class="bm-lc-actions"><button id="bmLcQuizStart" type="button">開始 8 題挑戰</button></div></div>
+    <div id="bmLcQuizArea"><div class="bm-lc-empty">開始一回合 10 題挑戰，檢查細胞、遺傳、植物、演化與實驗設計等核心概念。</div><div class="bm-lc-actions"><button id="bmLcQuizStart" type="button">開始 10 題挑戰</button></div></div>
     <div class="bm-lc-status" id="bmLcQuizStatus" aria-live="polite"></div>
    </article>
    <article class="bm-lc-card">
-    <h3>學習資料｜Backup & Restore</h3><p class="bm-lc-muted">匯出單字卡排程、23 單元掌握度與測驗紀錄。匯入備份會覆蓋目前學習中心資料。</p>
+    <h3>學習資料｜Backup & Restore</h3><p class="bm-lc-muted">匯出單字卡排程、25 單元掌握度與測驗紀錄。匯入備份會覆蓋目前學習中心資料。</p>
     <div class="bm-lc-actions"><button id="bmLcExport" type="button">匯出學習備份</button><button id="bmLcImportBtn" class="alt" type="button">匯入備份</button><input id="bmLcImport" type="file" accept="application/json,.json" hidden></div>
     <div class="bm-lc-status" id="bmLcBackupStatus" aria-live="polite"></div>
     <p class="bm-lc-muted">資料目前保存在這台裝置的瀏覽器。清除網站資料前請先備份；不同裝置之間可透過備份檔轉移。</p>
@@ -2037,7 +2037,7 @@ if("IntersectionObserver" in window){const io=new IntersectionObserver(entries=>
 (function(){
  const $=id=>document.getElementById(id);
  const units=[
- "生命科學與生物化學","細胞學與胞器","細胞膜與物質運輸","酵素、細胞呼吸與發酵","光合作用與植物能量轉換","細胞週期、分裂與生殖","遺傳學與孟德爾定律","分子生物學：DNA、RNA 與蛋白質","生物科技與基因工程","消化與營養吸收","呼吸與氣體交換","循環系統與血液","內分泌與體內恆定","排泄與滲透調節","神經系統與感覺","免疫系統與疾病防禦","生殖、發育與生命史","植物構造與運輸","植物生理與反應","演化與族群遺傳","生物多樣性與分類","生態學與環境","實驗設計與科學探究"
+ "生命科學與生物化學","細胞學與胞器","細胞膜與物質運輸","酵素、細胞呼吸與發酵","光合作用與植物能量轉換","細胞週期、分裂與生殖","遺傳學與孟德爾定律","分子生物學：DNA、RNA 與蛋白質","植物的生殖、發育與世代交替","基因表現調控與表觀遺傳","生物科技與基因工程","消化與營養吸收","呼吸與氣體交換","循環系統與血液","內分泌與體內恆定","排泄與滲透調節","神經系統與感覺","免疫系統與疾病防禦","生殖、發育與生命史","植物構造與運輸","植物生理與反應","演化與族群遺傳","生物多樣性與分類","生態學與環境","實驗設計與科學探究"
  ];
  const cards=[
  ["Cell membrane","細胞膜","A selectively permeable boundary that regulates exchange between a cell and its environment."],
@@ -2068,18 +2068,27 @@ if("IntersectionObserver" in window){const io=new IntersectionObserver(entries=>
  {unit:5,q:"Crossing over normally occurs during which stage of meiosis?",opts:["Prophase I","Metaphase II","Anaphase II","Telophase I"],a:0,why:"減數分裂前期 I，同源染色體聯會形成四分體，非姐妹染色分體可發生互換。"},
  {unit:6,q:"In a test cross, an individual showing a dominant phenotype is crossed with which genotype?",opts:["Homozygous dominant","Heterozygous","Homozygous recessive","Any genotype"],a:2,why:"測交使用隱性純合個體；子代表現型比例可協助判斷待測個體的基因型。"},
  {unit:7,q:"Which enzyme synthesizes RNA during transcription?",opts:["DNA ligase","RNA polymerase","DNA helicase","Ribosome"],a:1,why:"RNA 聚合酶讀取 DNA 模板股，依互補配對原則合成 RNA。"},
- {unit:19,q:"Which statement best describes natural selection?",opts:["Individuals evolve because they need to","Acquired traits are always inherited","Heritable variants differ in reproductive success","All members of a population mutate in the same way"],a:2,why:"天擇作用於個體差異，但族群的遺傳組成會隨世代改變；具有可遺傳差異的個體，其繁殖成功率不同。"},
- {unit:22,q:"A student changes light intensity while measuring the rate of photosynthesis. What is light intensity in this experiment?",opts:["Dependent variable","Independent variable","Controlled result","Random error"],a:1,why:"研究者主動操縱的因素是自變因；測量到的光合作用速率則是應變因。"}
+ {unit:21,q:"Which statement best describes natural selection?",opts:["Individuals evolve because they need to","Acquired traits are always inherited","Heritable variants differ in reproductive success","All members of a population mutate in the same way"],a:2,why:"天擇作用於個體差異，但族群的遺傳組成會隨世代改變；具有可遺傳差異的個體，其繁殖成功率不同。"},
+ {unit:8,q:"In flowering plants, which process produces haploid microspores?",opts:["Mitosis in the pollen grain","Meiosis in microspore mother cells","Fertilization in the ovule","Pollination on the stigma"],a:1,why:"小孢子母細胞（2n）經減數分裂形成單套小孢子（n）；小孢子再經有絲分裂形成花粉粒。"},
+ {unit:9,q:"In the lac operon, what does allolactose do when lactose is available?",opts:["It strengthens repressor binding to the operator","It binds the repressor and reduces its ability to bind the operator","It destroys RNA polymerase","It stops translation of every gene"],a:1,why:"異乳糖與抑制蛋白結合，使抑制蛋白不易結合操縱區，乳糖操縱組的轉錄因此可以增加。"},
+ {unit:24,q:"A student changes light intensity while measuring the rate of photosynthesis. What is light intensity in this experiment?",opts:["Dependent variable","Independent variable","Controlled result","Random error"],a:1,why:"研究者主動操縱的因素是自變因；測量到的光合作用速率則是應變因。"}
  ];
- const KEY="bm-learning-center-v2";
+ const KEY="bm-learning-center-v3";
+ const remapUnitIndexes=source=>Object.fromEntries(Object.entries(source||{}).map(([key,value])=>{const n=Number(key),numeric=Number.isInteger(n)&&String(n)===key;return [numeric?(n<8?n:n+2):key,value]}));
  let data={mastery:{},review:{},quizHistory:[],unitStats:{}},index=0,flipped=false,quiz=null;
  const levels=["未開始","學習中","熟悉","熟練","精通"];
  try{
   const raw=localStorage.getItem(KEY);
   if(raw){const p=JSON.parse(raw);if(p&&p.mastery&&p.review&&Array.isArray(p.quizHistory))data=p;}
   else{
-   const old=JSON.parse(localStorage.getItem("bm-learning-center-v1")||"null");
-   if(old&&old.review)data.review=old.review;
+   const oldV2=JSON.parse(localStorage.getItem("bm-learning-center-v2")||"null");
+   if(oldV2&&oldV2.mastery&&oldV2.review&&Array.isArray(oldV2.quizHistory)){
+    data={mastery:remapUnitIndexes(oldV2.mastery),review:oldV2.review,quizHistory:oldV2.quizHistory.slice(0,30),unitStats:remapUnitIndexes(oldV2.unitStats||{})};
+    localStorage.setItem(KEY,JSON.stringify(data));
+   }else{
+    const oldV1=JSON.parse(localStorage.getItem("bm-learning-center-v1")||"null");
+    if(oldV1&&oldV1.review)data.review=oldV1.review;
+   }
   }
  }catch(e){}
  if(!data.unitStats)data.unitStats={};
@@ -2163,12 +2172,12 @@ if("IntersectionObserver" in window){const io=new IntersectionObserver(entries=>
  }
  $("bmLcFlash").addEventListener("click",flip);$("bmLcFlash").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();flip()}});
  $("bmLcFlip").addEventListener("click",flip);$("bmLcAgain").addEventListener("click",()=>grade("again"));$("bmLcHard").addEventListener("click",()=>grade("hard"));$("bmLcGood").addEventListener("click",()=>grade("good"));$("bmLcEasy").addEventListener("click",()=>grade("easy"));$("bmLcQuizStart").addEventListener("click",startQuiz);
- $("bmLcExport").addEventListener("click",()=>{const blob=new Blob([JSON.stringify({product:"Biology Master",version:2,exportedAt:new Date().toISOString(),data},null,2)],{type:"application/json"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="biology-master-learning-backup.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);$("bmLcBackupStatus").textContent="備份檔已建立。"});
+ $("bmLcExport").addEventListener("click",()=>{const blob=new Blob([JSON.stringify({product:"Biology Master",version:3,exportedAt:new Date().toISOString(),data},null,2)],{type:"application/json"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="biology-master-learning-backup.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);$("bmLcBackupStatus").textContent="備份檔已建立。"});
  $("bmLcImportBtn").addEventListener("click",()=>$("bmLcImport").click());
  $("bmLcImport").addEventListener("change",async e=>{
   const file=e.target.files&&e.target.files[0];if(!file)return;
   try{const parsed=JSON.parse(await file.text()),incoming=parsed.data;if(parsed.product!=="Biology Master"||!incoming||!incoming.mastery||!incoming.review||!Array.isArray(incoming.quizHistory))throw new Error("format");
-   data={mastery:incoming.mastery,review:incoming.review,quizHistory:incoming.quizHistory.slice(0,30),unitStats:incoming.unitStats||{}};save();drawUnits();drawCard();drawOverview();$("bmLcBackupStatus").textContent="備份還原完成。";
+   const legacy=Number(parsed.version||2)<3;data={mastery:legacy?remapUnitIndexes(incoming.mastery):incoming.mastery,review:incoming.review,quizHistory:incoming.quizHistory.slice(0,30),unitStats:legacy?remapUnitIndexes(incoming.unitStats||{}):(incoming.unitStats||{})};save();drawUnits();drawCard();drawOverview();$("bmLcBackupStatus").textContent="備份還原完成。";
   }catch(err){$("bmLcBackupStatus").textContent="匯入失敗：請選擇 Biology Master 匯出的有效 JSON 備份。"}finally{e.target.value=""}
  });
  drawUnits();drawCard();drawOverview();

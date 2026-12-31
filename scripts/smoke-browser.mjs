@@ -115,7 +115,7 @@ try {
   }
   await page.locator("#bmLcUnitFilter").selectOption("11");
   const digestiveQuestionCountText = await page.locator("#bmLcQuestionCount").innerText();
-  const digestiveQuestionCount = Number(digestiveQuestionCountText.match(/本單元：(\\d+) 題/)?.[1] || 0);
+  const digestiveQuestionCount = Number(digestiveQuestionCountText.match(/本單元：(\d+) 題/)?.[1] || 0);
   if (digestiveQuestionCount < 100) {
     throw new Error("Digestive unit should expose its actual question count and meet the 100-question target; found: " + digestiveQuestionCountText);
   }
@@ -303,7 +303,7 @@ try {
   await page.waitForFunction(() => document.querySelector("#glossary")?.classList.contains("bm-panel-active"));
   await page.locator("#vocabUnit").selectOption("消化與營養吸收");
   const digestiveGlossarySummary = await page.locator("#glossaryEnhanced .vocab-summary").innerText();
-  const digestiveGlossaryCount = Number(digestiveGlossarySummary.match(/顯示 (\\d+) \/ (\\d+)/)?.[1] || 0);
+  const digestiveGlossaryCount = Number(digestiveGlossarySummary.match(/顯示 (\d+) \/ (\d+)/)?.[1] || 0);
   if (digestiveGlossaryCount < 330) {
     throw new Error("Chapter 12 glossary should contain at least 330 detailed entries; found " + digestiveGlossaryCount + ". " + digestiveGlossarySummary);
   }

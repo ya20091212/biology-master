@@ -214,8 +214,8 @@ try {
     throw new Error("Digestive unit should expose its actual question count and match the verified live count of 123; found: " + digestiveQuestionCountText);
   }
   await page.locator("#bmLcUnitFilter").selectOption("2");
-  if (!(await page.locator("#bmLcQuestionCount").innerText()).includes("1 題")) {
-    throw new Error("Unit 3 question count does not reflect the actual bank.");
+  if (!(await page.locator("#bmLcQuestionCount").innerText()).includes("4 題")) {
+    throw new Error("Unit 3 question count does not reflect the expanded core question bank.");
   }
   await page.locator("#bmLcUnitFilter").selectOption("11");
   await page.locator("#bmLcImport").setInputFiles({

@@ -3932,9 +3932,13 @@ body.bm-dark .bm-lc-wrong-item strong,body.bm-dark .bm-lc-wrong-item p{color:#d1
     const id=a.getAttribute("href").slice(1);
     if([ "bm-home-menu",...ids ].includes(id))a.addEventListener("click",e=>{e.preventDefault();show(id)});
   });
-  const initial=location.hash.slice(1);
-  const requestedUnit=new URLSearchParams(location.search).get("unit");
-  show(ids.includes(initial)?initial:(requestedUnit?"course":"bm-home-menu"));
+  const activateFromRoute=()=>{
+    const initial=location.hash.slice(1);
+    const requestedUnit=new URLSearchParams(location.search).get("unit");
+    show(ids.includes(initial)?initial:(requestedUnit?"course":"bm-home-menu"));
+  };
+  activateFromRoute();
+  window.addEventListener("pageshow",activateFromRoute);
 })();
 </script>
 <script src="assets/study-workbench.js?v=20261231-importfirst6"></script>

@@ -192,3 +192,21 @@ body.bm-dark input:not([type="checkbox"]):not([type="radio"]):not([type="file"])
 body.bm-dark .diagram,body.bm-dark .bio-figure,body.bm-dark .video-study,body.bm-dark .callout{background:#223529;border-color:#405543;color:#dce8d8}
 body.bm-dark th{background:#2b4030;color:#dce8d8}
 body.bm-dark td{border-color:#405543}
+
+/* Mobile utility dock: keep floating controls clear of lesson text. */
+@media(max-width:700px){
+  .bm-tools{
+    left:50%;right:auto;bottom:calc(10px + env(safe-area-inset-bottom,0px));
+    transform:translateX(-50%);flex-direction:row;gap:6px;padding:5px;
+    border:1px solid var(--v7-line);border-radius:999px;
+    background:rgba(255,254,250,.94);backdrop-filter:blur(14px);
+    box-shadow:0 8px 26px rgba(23,40,32,.14)
+  }
+  .bm-tool{
+    width:38px;height:38px;min-width:38px;min-height:38px;
+    border-radius:50%;box-shadow:none;font-size:15px
+  }
+  .bm-tool small{display:none}
+  #course .reader{padding-bottom:88px}
+  body.bm-dark .bm-tools{background:rgba(28,43,33,.95);border-color:#405543}
+}

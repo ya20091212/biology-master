@@ -2,7 +2,7 @@
 
 **Candidate branch:** `redesign/v8-25-unit-platform`  
 **Production branch:** `main`  
-**Release state:** Candidate in progress; not yet merged or deployed.
+**Release state:** Merged into `main`; GitHub Pages deployment completed successfully on 2026-12-31. Follow-up QA is checking externally hosted anatomy-image loading and accessibility.
 
 ## Product direction
 
@@ -29,16 +29,17 @@ Units 1–8 retain their established order. Existing units after Unit 12 are shi
 - Added the V8 editorial interface layer with responsive layouts, dark-mode treatment, visible focus, reduced-motion and forced-colors support.
 - Expanded automated checks to verify the 25-unit sequence, key unit placements, curriculum-map consistency, storage migration, and V8 stylesheet presence.
 - Updated browser smoke coverage to open Units 9, 10 and 12 and check responsive widths.
+- Production-branch syntax, curriculum-integrity and browser smoke checks passed; the Pages deployment workflow also completed successfully.
 
 ## Remaining release gates
 
-1. GitHub Actions syntax, curriculum-integrity and Playwright browser checks must all pass on this exact branch head.
-2. Inspect generated desktop, tablet and mobile screenshots; visual regression must be reviewed, not inferred from CSS.
+1. Run the follow-up Playwright assertion that all four sourced Unit 12 images load with useful alt text.
+2. Inspect generated desktop, tablet and mobile screenshots; automated geometry checks do not replace visual review.
 3. Verify all existing interactive labs, 3D models, quiz feedback, glossary filters, notes, imports, exports and backup round-trips.
-4. Audit scientific diagrams and source/licence attribution, especially the digestive and reproductive systems.
-5. Expand the English question bank substantially. The current diagnostic set is not yet 100 original questions per unit; do not advertise that target as complete.
+4. Continue expanding the English question bank. The current bank contains about 140 questions total, not 100 original questions per unit; do not advertise that target as complete.
+5. Audit scientific diagrams and source/licence attribution, especially the digestive and reproductive systems.
 6. Confirm the Cloudflare AI Worker separately; GitHub Pages cannot safely store API secrets.
-7. Open a pull request and merge only after the release checklist is complete. Keep `main` unchanged until approval.
+7. Recheck GitHub Pages after any future content or asset changes.
 
 ## Data compatibility
 

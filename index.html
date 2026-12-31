@@ -392,6 +392,89 @@ footer{max-width:1500px;margin:auto;letter-spacing:.035em}
 }
 @media(prefers-reduced-motion:reduce){.bm-home-tile,.bm-home-arrow,.bm-home-tile:hover{transition:none;transform:none}html{scroll-behavior:auto}}
 
+
+/* Course reader and navigation — unified editorial learning UI */
+#course{max-width:1600px;margin:0 auto;padding-top:clamp(48px,6vw,82px);padding-bottom:clamp(55px,7vw,90px)}
+#course .head{max-width:1240px;margin:0 auto 28px;align-items:end}
+#course .head h2,#quiz .head h2,#glossary .head h2{font-size:clamp(26px,3.2vw,38px);letter-spacing:-.035em;color:#2b4131}
+#course .head .eyebrow,#quiz .head .eyebrow,#glossary .head .eyebrow{letter-spacing:.18em;font-size:9px}
+#course .layout{max-width:1240px;margin:auto;grid-template-columns:270px minmax(0,1fr);gap:20px}
+#course .sidebar{top:18px;max-height:calc(100vh - 36px);padding:14px 10px;border-radius:8px;border-color:#e2e4dc;box-shadow:0 8px 28px #263c2d08}
+.bm-curriculum-heading{padding:4px 8px 14px;margin-bottom:6px;border-bottom:1px solid #e8e9e2}
+.bm-curriculum-heading .side-title{padding:0;color:#405642;font-size:9px;letter-spacing:.16em}
+.bm-curriculum-sub{display:block;margin-top:5px;color:#9a9d91;font-size:9px;letter-spacing:.04em}
+.bm-curriculum-track,.bm-reader-progress-track{height:3px;background:#e9ece5;overflow:hidden;border-radius:20px}
+.bm-curriculum-track{margin-top:14px}
+.bm-curriculum-track span,.bm-reader-progress-track span{display:block;height:100%;background:#839778;transition:width .25s ease}
+.bm-curriculum-count{display:flex;justify-content:space-between;margin-top:7px;color:#879080;font:700 8px "DM Sans",sans-serif;letter-spacing:.1em}
+#chapterList{padding-top:5px}
+#course .chapter{position:relative;display:flex;align-items:center;gap:10px;min-height:39px;padding:8px 9px;margin:2px 0;border-radius:4px;border-left:2px solid transparent;color:#626e61;font-size:11px;line-height:1.45;transition:background .18s,color .18s,border-color .18s}
+#course .chapter:hover{background:#f5f6f1;color:#344d37}
+#course .chapter.active{background:#edf1e9;border-left-color:#71896b;color:#2d4933;font-weight:700}
+.bm-chapter-number{flex:0 0 23px;color:#9ba493;font:700 9px "DM Sans",sans-serif;letter-spacing:.05em}
+.chapter.active .bm-chapter-number{color:#647e5e}
+.bm-chapter-name{flex:1}
+.bm-chapter-active-dot{width:5px;height:5px;flex:0 0 5px;border-radius:50%;background:#78906e}
+.bm-no-results{padding:18px 10px;color:#687568;font-size:12px;line-height:1.8}.bm-no-results small{color:#9a9e94}
+#course .reader{border:1px solid #e4e5dd;border-radius:8px;padding:clamp(23px,4vw,52px);box-shadow:0 12px 42px #253b2c08;min-height:640px}
+#course .reader-top{padding-bottom:22px;margin-bottom:18px;border-bottom:1px solid #e9eae4}
+#course .reader-top .tag{font:700 9px "DM Sans",sans-serif;letter-spacing:.17em;color:#87957e}
+#course .reader-top h2{font-size:clamp(26px,3.5vw,40px);line-height:1.35;letter-spacing:-.035em;color:#2a4130;margin:9px 0 5px}
+#course .reader-top .lead{font:500 12px "DM Sans",sans-serif;letter-spacing:.025em;color:#899184}
+#course .reader-top .chip{white-space:nowrap;padding:7px 10px;border:1px solid #e2e6dd;border-radius:3px;background:#f8f9f5;color:#71816b;font:700 9px "DM Sans",sans-serif;letter-spacing:.08em}
+.bm-reader-progress{max-width:400px;margin:0 0 19px}
+.bm-reader-progress-meta{display:flex;justify-content:space-between;margin-bottom:6px;color:#98a091;font:700 8px "DM Sans",sans-serif;letter-spacing:.13em}
+.bm-reader-progress-meta strong{color:#72866b;font-size:9px}
+.bm-reader-progress-track{height:2px}
+.bm-reader-description{font-size:14px;line-height:1.9;color:#56665a;margin-bottom:28px!important}
+#course .lesson-section{position:relative;margin:34px 0 0;padding:0 0 27px;border-bottom:1px solid #eff0eb}
+#course .lesson-section:last-of-type{border-bottom:0}
+#course .lesson-section-meta{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;color:#9aa18f;font:700 8px "DM Sans",sans-serif;letter-spacing:.17em}
+#course .lesson-section h3{display:flex;align-items:flex-start;gap:12px;margin:8px 0 13px;color:#2e4b35;font-size:clamp(18px,2vw,22px);line-height:1.5}
+#course .lesson-section-index{flex:0 0 27px;margin-top:3px;color:#9aaa91;font:500 11px "DM Sans",sans-serif}
+#course .lesson-body{padding-left:39px}
+#course .lesson-body p{font-size:14px;line-height:2.05;color:#4f5e52}
+#course .lesson-insight{margin:16px 0 0 39px;padding:13px 16px;background:#f5f6f1;border-left:2px solid #9aaa8d;color:#5c695a;font-size:12px;line-height:1.85}
+#course .lesson-insight-label{display:block;margin-bottom:4px;color:#829178;font:700 8px "DM Sans",sans-serif;letter-spacing:.12em}
+#course .bio-figures{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+#course .bio-figure{border-radius:5px;padding:14px}
+#course .chapter-foot{display:flex;justify-content:space-between;gap:12px;margin-top:35px;padding-top:20px;border-top:1px solid #e9eae4}
+#course .chapter-foot .btn{border-radius:3px;padding:11px 17px;font-size:11px;letter-spacing:.015em}
+#course .chapter-foot .btn:disabled{opacity:.35;cursor:not-allowed}
+#course .search,#glossary .search{border-radius:3px;border-color:#dfe3d9;box-shadow:0 2px 8px #263c2d05}
+#course .search:focus,#glossary .search:focus{outline:2px solid #9aaa8d;outline-offset:2px}
+#quiz .quiz{border-radius:8px;border-color:#e1e5dc;box-shadow:0 10px 36px #253b2c08;padding:clamp(20px,3vw,34px)}
+#quiz .quizmeta{font:700 9px "DM Sans",sans-serif;letter-spacing:.13em;color:#84927e}
+#quiz #question{font-size:clamp(17px,2.2vw,22px);line-height:1.65;color:#2d4131}
+#quiz .choice{padding:14px 16px;border-radius:4px;font-size:13px;line-height:1.65}
+#quiz .explain{border-radius:4px;line-height:1.9}
+#glossary .glossary{grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:11px}
+#glossary .term{border-radius:5px;padding:15px;border-color:#e4e6de;box-shadow:0 4px 16px #263c2d04}
+#glossary .term b{font:700 13px "DM Sans",sans-serif;color:#38543d}
+#glossary .term span{margin-top:5px;color:#82907e}
+#glossary .term p{line-height:1.75}
+@media(max-width:900px){
+ #course .layout{grid-template-columns:1fr;gap:13px}
+ #course .sidebar{position:relative;top:auto;max-height:260px}
+ #course .head{align-items:stretch;flex-direction:column}
+ #course .head .search{width:100%;min-width:0}
+ #course .reader{min-height:0}
+}
+@media(max-width:600px){
+ #course{padding-left:14px;padding-right:14px}
+ #course .section{padding-inline:14px}
+ #course .reader{padding:21px 17px}
+ #course .reader-top{gap:10px}
+ #course .reader-top h2{font-size:25px}
+ #course .reader-top .chip{font-size:8px;padding:6px}
+ #course .lesson-body{padding-left:0}
+ #course .lesson-insight{margin-left:0}
+ #course .bio-figures{grid-template-columns:1fr}
+ #course .chapter-foot{flex-direction:column}
+ #course .chapter-foot .btn{width:100%}
+ #quiz .quiz{padding:18px 15px}
+}
+
 </style><link rel="stylesheet" href="assets/biology-3d.css?v=20261230-hra">
 <link rel="stylesheet" href="assets/atelier-ui.css?v=20261231-digestive-ui6">
 </head><body>
@@ -487,7 +570,7 @@ footer{max-width:1500px;margin:auto;letter-spacing:.035em}
   <div id="bmStudyAnswerKey" class="bm-study-answer-key"></div>
 </div>
 </section>
-<section class="section" id="course"><div class="head"><div><div class="eyebrow">FULL CURRICULUM</div><h2>高中生物完整課程</h2><p>從左側選擇單元；每章包含核心概念、圖表、易錯觀念與英文術語。</p></div><input class="search" id="chapterSearch" placeholder="搜尋單元／概念…"></div><div class="layout"><aside class="sidebar"><div class="side-title">BIOLOGY CURRICULUM</div><div id="chapterList"></div></aside><article class="reader" id="reader"></article></div></section>
+<section class="section" id="course"><div class="head"><div><div class="eyebrow">FULL CURRICULUM</div><h2>高中生物完整課程</h2><p>從左側選擇單元；每章包含核心概念、圖表、易錯觀念與英文術語。</p></div><input class="search" id="chapterSearch" placeholder="搜尋單元／概念…"></div><div class="layout"><aside class="sidebar"><div class="bm-curriculum-heading"><div class="side-title">BIOLOGY CURRICULUM</div><span class="bm-curriculum-sub">課程導覽 · COURSE INDEX</span><div class="bm-curriculum-track"><span id="bmCurriculumProgress"></span></div><div class="bm-curriculum-count"><span id="bmCurriculumCurrent">UNIT 01</span><span id="bmCurriculumTotal">ALL UNITS</span></div></div><div id="chapterList" aria-label="生物課程單元"></div></aside><article class="reader" id="reader"></article></div></section>
 <section class="section quizarea" id="quiz"><div class="head"><div><div class="eyebrow">ENGLISH BIOLOGY PRACTICE</div><h2>英文學測／分科風格題庫</h2><p>原創仿考題，練習英文題幹、圖表判讀與科學推理；非官方歷屆試題。</p></div></div><div class="quiz"><div class="quizmeta"><span id="qtopic">QUESTION</span><span id="qscore">答對 0 題</span></div><h3 id="question"></h3><div id="choices"></div><div class="explain" id="explain" hidden></div><p><button class="btn" id="next" disabled>下一題</button> <button class="btn alt" id="restart">重新作答</button></p></div></section>
 <section class="section" id="glossary"><div class="head"><div><div class="eyebrow">UNIT-BASED TERMINOLOGY</div><h2>分單元英文術語庫</h2><p>可搜尋中文、英文、縮寫或定義；每個詞條包含精簡英文定義與中文解釋。</p></div><input class="search" id="termSearch" placeholder="搜尋術語／中文／縮寫…"></div><div id="termGroups"></div></section>
 <!-- Biology Master 4.0: Interactive Physiology Lab -->
@@ -1260,8 +1343,8 @@ chapters[11].visual = `
     <p class="reference-note">圖片來源：<a href="https://www.niddk.nih.gov/news/media-library/23136" target="_blank" rel="noopener">NIDDK Digestive System</a>、<a href="https://commons.wikimedia.org/wiki/File:Histology_of_Stomach.svg" target="_blank" rel="noopener">Histology of Stomach</a>、<a href="https://commons.wikimedia.org/wiki/File:2418_Histology_Small_IntestinesN_esp.jpg" target="_blank" rel="noopener">OpenStax Small Intestine Histology</a>、<a href="https://commons.wikimedia.org/wiki/File:2402_Layers_of_the_Gastrointestinal_Tract.jpg" target="_blank" rel="noopener">OpenStax GI Tract Layers</a>。</p>
   </div>
 </section>`;
-function renderList(filter=""){const list=$("#chapterList");list.innerHTML="";chapters.forEach((c,i)=>{if((c.title+c.en+c.desc).toLowerCase().includes(filter.toLowerCase())){const b=document.createElement("button");b.className="chapter"+(i===current?" active":"");b.innerHTML="<b>"+String(i+1).padStart(2,"0")+"</b>"+c.title;b.onclick=()=>{current=i;renderList($("#chapterSearch").value);renderChapter()};list.appendChild(b)}})}
-function renderChapter(){const c=chapters[current];$("#reader").classList.toggle("digestive-reader",current===11);let h='<div class="reader-top"><div><div class="tag">UNIT '+String(current+1).padStart(2,"0")+' · COMPLETE LESSON</div><h2>'+c.title+'</h2><div class="lead">'+c.en+'</div></div><span class="chip">'+(current+1)+' / '+chapters.length+'</span></div><p class="lead">'+c.desc+'</p>';c.sections.forEach((s,i)=>{h+='<section class="lesson-section"><div class="lesson-section-meta"><span>CORE CONCEPT</span><span>'+String(i+1).padStart(2,"0")+'</span></div><h3><span class="lesson-section-index">'+String(i+1).padStart(2,"0")+'</span><span>'+bilingual(s[0])+'</span></h3><div class="lesson-body"><p>'+bilingual(s[1])+'</p></div><aside class="lesson-insight"><span class="lesson-insight-label">KEY INSIGHT · 易錯觀念</span><div>'+bilingual(s[2])+'</div></aside></section>'});if(c.visual)h+=c.visual;if(current===11){h+=`
+function renderList(filter=""){const list=$("#chapterList");list.innerHTML="";let shown=0;chapters.forEach((c,i)=>{if((c.title+c.en+c.desc).toLowerCase().includes(filter.toLowerCase())){const b=document.createElement("button");b.type="button";b.className="chapter"+(i===current?" active":"");b.setAttribute("aria-current",i===current?"page":"false");b.innerHTML="<span class=\"bm-chapter-number\">"+String(i+1).padStart(2,"0")+"</span><span class=\"bm-chapter-name\">"+c.title+"</span>"+(i===current?"<span class=\"bm-chapter-active-dot\"></span>":"");b.onclick=()=>{current=i;renderList($("#chapterSearch").value);renderChapter()};list.appendChild(b);shown++}});if(!shown)list.innerHTML="<p class=\"bm-no-results\">沒有符合的單元。<br><small>試試其他關鍵字。</small></p>";const p=$("#bmCurriculumProgress");if(p)p.style.width=((current+1)/chapters.length*100)+"%";const n=$("#bmCurriculumCurrent");if(n)n.textContent="UNIT "+String(current+1).padStart(2,"0");const t=$("#bmCurriculumTotal");if(t)t.textContent=chapters.length+" UNITS";}
+function renderChapter(){const c=chapters[current];$("#reader").classList.toggle("digestive-reader",current===11);let h='<div class="reader-top"><div><div class="tag">BIOLOGY MASTER / COURSE READER</div><h2>'+c.title+'</h2><div class="lead">'+c.en+'</div></div><span class="chip">UNIT '+String(current+1).padStart(2,"0")+' / '+String(chapters.length).padStart(2,"0")+'</span></div><div class="bm-reader-progress"><div class="bm-reader-progress-meta"><span>YOUR PLACE IN THE CURRICULUM</span><strong>'+Math.round((current+1)/chapters.length*100)+'%</strong></div><div class="bm-reader-progress-track"><span style="width:'+((current+1)/chapters.length*100)+'%"></span></div></div><p class="lead bm-reader-description">'+c.desc+'</p>';c.sections.forEach((s,i)=>{h+='<section class="lesson-section"><div class="lesson-section-meta"><span>CORE CONCEPT</span><span>'+String(i+1).padStart(2,"0")+'</span></div><h3><span class="lesson-section-index">'+String(i+1).padStart(2,"0")+'</span><span>'+bilingual(s[0])+'</span></h3><div class="lesson-body"><p>'+bilingual(s[1])+'</p></div><aside class="lesson-insight"><span class="lesson-insight-label">KEY INSIGHT · 易錯觀念</span><div>'+bilingual(s[2])+'</div></aside></section>'});if(c.visual)h+=c.visual;if(current===11){h+=`
 <section class="digestive-lab" aria-labelledby="digestiveLabTitle">
   <div class="digestive-lab-head"><span class="figure-label">INTERACTIVE PHYSIOLOGY LAB · 01</span><h3 id="digestiveLabTitle">消化酵素實驗室｜Digestive Enzyme Lab</h3><p>選擇酵素，查看它的分泌來源、作用位置、受質、產物與活化方式。膽汁也列入比較，避免把乳化作用誤認為酵素水解。</p></div>
   <div class="digestive-lab-grid">

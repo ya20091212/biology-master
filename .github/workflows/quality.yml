@@ -23,6 +23,8 @@ jobs:
         run: node scripts/check-project.mjs
       - name: Validate curriculum map and prerequisite graph
         run: node scripts/check-curriculum-map.mjs
+      - name: Validate junior advanced learning page
+        run: node scripts/check-junior-page.mjs
       - name: Validate extracted JavaScript modules
         run: |
           node --check assets/study-workbench.js

@@ -49,3 +49,8 @@ No content units or quiz questions were intentionally removed or rewritten. The 
 - Versioned local learning storage as `bm-learning-center-v4` and backup exports as version 4 to prevent repeated remapping on later visits. Older backups are migrated on import.
 - Extended the curriculum CI check to verify that the learning-center unit names and count exactly match the canonical curriculum and that the concept-map mount point and versioned migration are present.
 - Validation boundary: automated syntax and data-alignment checks pass; actual browser-level testing of saved-data migration and course navigation remains necessary before production deployment.
+
+
+## V5.1 visual refinement (2026-12-31)
+
+The initial V5 visual layer was judged too generic for the intended international standard. A follow-up editorial pass increases hierarchy and contrast, reduces pill-like/card-heavy styling, and gives the homepage a clearer hero-to-navigation rhythm. This is a source-level design iteration only; visual QA on actual browser/device rendering remains outstanding.

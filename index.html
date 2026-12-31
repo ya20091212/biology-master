@@ -2116,6 +2116,35 @@ chapters[11].visual = `
 </section>`;
 
 
+chapters[11].visual += `
+<section class="digestive-hormone-lab" aria-labelledby="digestiveHormoneTitle">
+  <div class="digestive-hormone-head">
+    <span class="figure-label">NEUROENDOCRINE CONTROL · 03</span>
+    <h3 id="digestiveHormoneTitle">消化激素調控實驗室｜Digestive Hormone Control</h3>
+    <p>依照刺激來源，判斷腸胃激素如何協調胃、胰臟、膽囊與腸道。</p>
+  </div>
+  <div class="digestive-hormone-layout">
+    <div class="digestive-hormone-tabs" role="group" aria-label="選擇消化激素">
+      <button type="button" class="digestive-hormone-tab active" data-hormone="gastrin" aria-pressed="true"><strong>Gastrin</strong><span>胃泌素 · G cell</span></button>
+      <button type="button" class="digestive-hormone-tab" data-hormone="secretin" aria-pressed="false"><strong>Secretin</strong><span>分泌素 · S cell</span></button>
+      <button type="button" class="digestive-hormone-tab" data-hormone="cck" aria-pressed="false"><strong>CCK</strong><span>膽囊收縮素 · I cell</span></button>
+      <button type="button" class="digestive-hormone-tab" data-hormone="gip" aria-pressed="false"><strong>GIP</strong><span>促胰島素多肽 · K cell</span></button>
+      <button type="button" class="digestive-hormone-tab" data-hormone="glp1" aria-pressed="false"><strong>GLP-1</strong><span>類升糖素胜肽-1 · L cell</span></button>
+    </div>
+    <article class="digestive-hormone-detail" aria-live="polite">
+      <div class="digestive-hormone-kicker" id="hormoneOrigin">STOMACH · ANTRUM</div>
+      <h4 id="hormoneName">胃泌素 Gastrin</h4>
+      <p class="digestive-hormone-summary" id="hormoneSummary">胃泌素促進胃酸分泌與胃部活動。</p>
+      <dl class="digestive-hormone-facts">
+        <div><dt>分泌細胞｜Source cell</dt><dd id="hormoneCell">胃竇 G 細胞（G cells）</dd></div>
+        <div><dt>主要刺激｜Stimulus</dt><dd id="hormoneStimulus">胃內胜肽與胺基酸、胃擴張及迷走神經訊號。</dd></div>
+        <div><dt>主要作用｜Major actions</dt><dd id="hormoneAction">促進胃酸分泌並增加胃活動。</dd></div>
+        <div><dt>考試辨識｜Exam clue</dt><dd id="hormoneClue">胃內蛋白質分解產物與胃擴張 → Gastrin。</dd></div>
+      </dl>
+    </article>
+  </div>
+  <div class="digestive-hormone-note"><strong>快速判讀：</strong>酸進入十二指腸 → Secretin → HCO₃⁻；脂肪／胺基酸進入小腸 → CCK → 胰酵素與膽囊收縮；胃竇胜肽與擴張 → Gastrin → 胃酸。</div>
+</section>`;
 function renderList(filter=""){const list=$("#chapterList");list.innerHTML="";let shown=0;const total=$("#bmCourseUnitCount"),badge=$("#bmCurriculumBadge");if(total)total.textContent=chapters.length;if(badge)badge.textContent=chapters.length+" UNITS";chapters.forEach((c,i)=>{if(!filter||JSON.stringify(c).toLowerCase().includes(filter.toLowerCase())){const b=document.createElement("button");b.type="button";b.className="chapter"+(i===current?" active":"");b.setAttribute("aria-current",i===current?"page":"false");b.innerHTML="<span class=\"bm-chapter-number\">"+String(i+1).padStart(2,"0")+"</span><span class=\"bm-chapter-name\">"+c.title+"</span>"+(i===current?"<span class=\"bm-chapter-active-dot\"></span>":"");b.onclick=()=>{current=i;renderList($("#chapterSearch").value);renderChapter()};list.appendChild(b);shown++}});if(!shown)list.innerHTML="<p class=\"bm-no-results\">沒有符合的單元。<br><small>試試其他關鍵字。</small></p>";const p=$("#bmCurriculumProgress");if(p)p.style.width=((current+1)/chapters.length*100)+"%";const n=$("#bmCurriculumCurrent");if(n)n.textContent="UNIT "+String(current+1).padStart(2,"0");const t=$("#bmCurriculumTotal");if(t)t.textContent=chapters.length+" UNITS";}
 /* Comprehensive cross-chapter terminology expansion: each entry is [English term, Chinese term, bilingual definition]. */
 Object.assign(glossary,{

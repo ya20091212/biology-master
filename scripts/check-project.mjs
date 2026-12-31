@@ -8,6 +8,14 @@ const htmlPath = path.join(root, 'index.html');
 assert.ok(fs.existsSync(htmlPath), 'index.html must exist');
 const html = fs.readFileSync(htmlPath, 'utf8');
 
+const interfaceCssPath = path.join(root, 'assets', 'biology-interface-v7.css');
+assert.ok(fs.existsSync(interfaceCssPath), 'V7 interface stylesheet must exist');
+assert.ok(html.includes('biology-interface-v7.css'), 'V7 interface stylesheet must be loaded by the production page');
+const interfaceCss = fs.readFileSync(interfaceCssPath, 'utf8');
+for (const token of ['.bm-home-editorial .bm-home-hero', '.bm-global-nav', '.reader', 'body.bm-dark', '@media(max-width:700px)', '@media(prefers-reduced-motion:reduce)']) {
+  assert.ok(interfaceCss.includes(token), 'V7 interface layer is missing required design coverage: ' + token);
+}
+
 assert.match(html, /<!doctype html>/i, 'HTML5 doctype is required');
 assert.match(html, /<html[^>]+lang="zh-Hant"/i, 'Document language must be declared');
 assert.match(html, /name="viewport"/i, 'Responsive viewport metadata is required');

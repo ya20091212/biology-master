@@ -133,7 +133,7 @@ assert.match(html, /BIOLOGY OLYMPIAD/, 'Olympiad-specific content label must be 
 assert.match(html, /BEYOND HIGH SCHOOL/, 'Super-curriculum content label must be present');
 console.log('Optional super-curriculum and Olympiad extensions detected across', advancedUnitAssignments.length, 'units.');
 assert.match(html, /const coreExtensionQuestions=\[/, 'Balanced high-school diagnostic extension bank must be present');
-assert.match(html, /coreExtensionQuestions\.length!==72/, 'The balanced high-school extension bank must validate its expected 72 questions');
+assert.match(html, /coreExtensionQuestions.length!==75/, 'The balanced high-school extension bank must validate its expected 75 questions');
 assert.match(html, /questions\.push\(\.\.\.coreExtensionQuestions\)/, 'Validated core questions must be included in the learning-center question bank');
 assert.match(html, /unitFilter\.value="all"/, 'The learning-center diagnostic must default to the complete high-school curriculum');
 assert.match(html, /unitFilter\.options\[i\+1\]\.textContent=units\[i\]\+" · "\+count\+"\/100 題"/, 'Each unit selector option must disclose its actual question count against the 100-question target');

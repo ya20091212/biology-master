@@ -2245,9 +2245,9 @@ body.bm-dark .bm-lc-wrong-item strong,body.bm-dark .bm-lc-wrong-item p{color:#d1
   const area=$("bmLcQuizArea");
   if(!quiz||quiz.finished)return;
   const q=questions[quiz.order[quiz.pos]];
-  $("bmLcQuizLabel").textContent="第 "+(quiz.pos+1)+" / "+questions.length+" 題 · "+units[q.unit];
+  $("bmLcQuizLabel").textContent="第 "+(quiz.pos+1)+" / "+quiz.order.length+" 題 · "+units[q.unit];
   $("bmLcQuizScore").textContent="目前答對 "+quiz.correct+" 題";
-  $("bmLcQuizBar").style.width=(quiz.pos/questions.length*100)+"%";
+  $("bmLcQuizBar").style.width=(quiz.pos/quiz.order.length*100)+"%";
   area.innerHTML="";
   const prompt=document.createElement("div");prompt.className="bm-lc-quiz-question";prompt.textContent=q.q;area.append(prompt);
   q.opts.forEach((option,i)=>{
@@ -2269,15 +2269,15 @@ body.bm-dark .bm-lc-wrong-item strong,body.bm-dark .bm-lc-wrong-item p{color:#d1
   const area=$("bmLcQuizArea"),buttons=area.querySelectorAll("button");
   buttons.forEach((b,i)=>{b.disabled=true;if(i===q.a)b.classList.add("correct");if(i===choice&&!correct)b.classList.add("wrong")});
   const feedback=document.createElement("div");feedback.className="bm-lc-quiz-feedback";feedback.textContent=(correct?"答對了。":"再釐清一次。")+" "+q.why;area.append(feedback);
-  const next=document.createElement("div");next.className="bm-lc-actions";const btn=document.createElement("button");btn.type="button";btn.textContent=quiz.pos===questions.length-1?"查看本回合結果":"下一題";btn.addEventListener("click",nextQuestion);next.append(btn);area.append(next);
+  const next=document.createElement("div");next.className="bm-lc-actions";const btn=document.createElement("button");btn.type="button";btn.textContent=quiz.pos===quiz.order.length-1?"查看本回合結果":"下一題";btn.addEventListener("click",nextQuestion);next.append(btn);area.append(next);
   save();drawOverview();drawUnits();renderWrongQuestions();
  }
  function nextQuestion(){
   quiz.pos++;quiz.answered=false;
-  if(quiz.pos>=questions.length){
-   quiz.finished=true;const score=quiz.correct;const pct=Math.round(score/questions.length*100);
-   data.quizHistory.unshift({date:new Date().toISOString(),correct:score,total:questions.length});data.quizHistory=data.quizHistory.slice(0,30);save();drawOverview();
-   $("bmLcQuizLabel").textContent="本回合完成";$("bmLcQuizScore").textContent=score+" / "+questions.length+"（"+pct+"%）";$("bmLcQuizBar").style.width="100%";
+  if(quiz.pos>=quiz.order.length){
+   quiz.finished=true;const score=quiz.correct;const pct=Math.round(score/quiz.order.length*100);
+   data.quizHistory.unshift({date:new Date().toISOString(),correct:score,total:quiz.order.length});data.quizHistory=data.quizHistory.slice(0,30);save();drawOverview();
+   $("bmLcQuizLabel").textContent="本回合完成";$("bmLcQuizScore").textContent=score+" / "+quiz.order.length+"（"+pct+"%）";$("bmLcQuizBar").style.width="100%";
    $("bmLcQuizArea").innerHTML="";
    const result=document.createElement("div");result.className="bm-lc-quiz-feedback";result.textContent="本回合答對 "+score+" 題，正確率 "+pct+"%。答錯的主題已標記為「學習中」；答對的主題已更新熟悉程度。建議回到對應課程閱讀，再做一次挑戰。";$("bmLcQuizArea").append(result);
    const actions=document.createElement("div");actions.className="bm-lc-actions";const again=document.createElement("button");again.textContent="再挑戰一次";again.addEventListener("click",startQuiz);actions.append(again);$("bmLcQuizArea").append(actions);

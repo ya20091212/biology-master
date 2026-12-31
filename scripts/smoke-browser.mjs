@@ -35,9 +35,32 @@ try {
 
   const unitCount = await page.locator("#chapterList .chapter").count();
   if (unitCount !== 23) throw new Error("Expected 23 course units but found " + unitCount);
-  await page.locator("#course").scrollIntoViewIfNeeded();
+  const visibilityBefore = await page.evaluate(() => {
+    const describe = el => {
+      if (!el) return null;
+      const css = getComputedStyle(el), rect = el.getBoundingClientRect();
+      return { display: css.display, visibility: css.visibility, opacity: css.opacity,
+        width: Math.round(rect.width), height: Math.round(rect.height), top: Math.round(rect.top) };
+    };
+    return { bodyClass: document.body.className, course: describe(document.querySelector("#course")),
+      sidebar: describe(document.querySelector("#course .sidebar")),
+      unitTen: describe(document.querySelectorAll("#chapterList .chapter")[9]) };
+  });
+  console.log("Course visibility before scroll:", JSON.stringify(visibilityBefore));
+  await page.evaluate(() => document.querySelector("#course").scrollIntoView({ behavior: "instant", block: "start" }));
+  await page.evaluate(() => document.querySelectorAll("#chapterList .chapter")[9].scrollIntoView({ behavior: "instant", block: "center" }));
+  await page.waitForTimeout(300);
   const unitTenButton = page.locator("#chapterList .chapter").nth(9);
-  await unitTenButton.scrollIntoViewIfNeeded();
+  if (!(await unitTenButton.isVisible())) {
+    const visibilityAfter = await page.evaluate(() => {
+      const el = document.querySelectorAll("#chapterList .chapter")[9];
+      const css = getComputedStyle(el), rect = el.getBoundingClientRect();
+      return { bodyClass: document.body.className, display: css.display, visibility: css.visibility,
+        width: rect.width, height: rect.height, courseDisplay: getComputedStyle(document.querySelector("#course")).display,
+        sidebarDisplay: getComputedStyle(document.querySelector("#course .sidebar")).display };
+    });
+    throw new Error("Unit 10 navigation remains hidden: " + JSON.stringify(visibilityAfter));
+  }
   await unitTenButton.click();
   const unitTitle = await page.locator("#reader h2").first().textContent();
   if (!unitTitle?.includes("消化與營養吸收")) throw new Error("Unit 10 did not open correctly: " + unitTitle);

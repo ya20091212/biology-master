@@ -64,7 +64,7 @@ export default {
         body: JSON.stringify({
           system_instruction: { parts: [{ text: "你是嚴謹、耐心的繁體中文高中自然科學解題助教。題目有歧義時說明歧義，不編造來源或數據。答案需分段清楚，必要時列出公式與單位。" }] },
           contents: [{ role: "user", parts }],
-          generationConfig: { temperature: 0.2, maxOutputTokens: 8192 }
+          generationConfig: { temperature: 0.2, maxOutputTokens: 8192, ...(task === "solve" ? {} : { responseMimeType: "application/json" }) }
         })
       });
       const result = await upstream.json();

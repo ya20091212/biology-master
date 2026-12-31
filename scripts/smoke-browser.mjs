@@ -95,7 +95,9 @@ try {
   if (learningEntries.length !== 25 || learningEntries.some((entry, index) =>
     !entry.href.includes("unit=" + (index + 1)) || !entry.aria || !entry.label.includes("進入課程")
   )) throw new Error("Learning center must provide 25 direct, correctly indexed course entries: " + JSON.stringify(learningEntries));
+  const courseNavigation = page.waitForNavigation({ waitUntil: "domcontentloaded" });
   await page.locator('#bmLcUnits a.bm-lc-open-unit[href*="unit=12"]').click();
+  await courseNavigation;
   await page.waitForFunction(() => document.querySelector("#course")?.classList.contains("bm-panel-active"));
   const directCourse = await page.evaluate(() => ({
     unit: new URLSearchParams(location.search).get("unit"),

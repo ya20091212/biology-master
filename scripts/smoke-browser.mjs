@@ -47,11 +47,28 @@ try {
   if (!(await page.locator("#bm-learning-center .bm-lc-grid").isVisible())) {
     throw new Error("Top navigation did not reveal the original Learning Center layout.");
   }
-  if (await page.locator("#bm-learning-center .bm-app-back").count() !== 0) {
-    throw new Error("The original Learning Center layout must not receive an injected back button.");
+  if (await page.locator("#bm-learning-center .bm-app-back").count() !== 1) {
+    throw new Error("Learning Center must have exactly one consistent return-to-menu control.");
   }
   await page.locator(".bm-nav-brand").click();
   await page.waitForFunction(() => document.querySelector("#bm-home-menu")?.classList.contains("bm-panel-active"));
+
+  // Every menu route must activate only its own panel; no feature may fall through to Learning Pathways.
+  const panelIds=["bm-pathways","bm-study-desk","bm-exam-cram","course","quiz","glossary","bm-learning-center","bm4-lab"];
+  for (const id of panelIds) {
+    await page.locator('.bm-nav-links a[href="#'+id+'"]').click();
+    await page.waitForFunction(id => document.getElementById(id)?.classList.contains("bm-panel-active"),id);
+    const state=await page.evaluate(ids=>ids.map(id=>{
+      const el=document.getElementById(id);
+      return {id,active:el?.classList.contains("bm-panel-active"),display:el?getComputedStyle(el).display:null};
+    }),panelIds);
+    const visible=state.filter(x=>x.display!=="none").map(x=>x.id);
+    if(visible.length!==1||visible[0]!==id) {
+      throw new Error("Panel routing mismatch for #"+id+"; visible panels="+JSON.stringify(visible));
+    }
+    await page.locator(".bm-nav-brand").click();
+    await page.waitForFunction(() => document.querySelector("#bm-home-menu")?.classList.contains("bm-panel-active"));
+  }
 
   for (const selector of [
     "#bm-study-desk", "#bm-exam-cram", "#course", "#quiz", "#glossary",

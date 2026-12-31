@@ -4165,7 +4165,8 @@ body.bm-dark .bm-lc-wrong-item strong,body.bm-dark .bm-lc-wrong-item p{color:#d1
       else link.removeAttribute("aria-current");
     });
     if(options.updateUrl!==false){
-      const query=id==="course"?(options.search!==undefined?options.search:location.search):"";
+      const routeQuery=id==="course"?location.search:"";
+      const query=id==="course"?(options.search!==undefined?options.search:routeQuery):"";
       const next=location.pathname+query+"#"+id;
       if(location.pathname+location.search+location.hash!==next){
         if(options.push)history.pushState({bmPanel:id},"",next);

@@ -4,7 +4,7 @@ on:
   push:
     branches: [main, 'upgrade/**']
   pull_request:
-    branches: [main]
+    branches: [main, 'upgrade/**']
 
 permissions:
   contents: read

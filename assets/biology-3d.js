@@ -4,7 +4,16 @@ import { OrbitControls } from 'https://esm.sh/three@0.170.0/examples/jsm/control
 const root = document.querySelector('#bm5-3d');
 if (root && root.querySelector('.bm5-view')) {
   const canvasHost = root.querySelector('.bm5-view');
-  const renderer = new THREE.WebGLRenderer({ antialias:true, alpha:true });
+  let renderer;
+  try {
+    renderer = new THREE.WebGLRenderer({ antialias:true, alpha:true });
+  } catch (error) {
+    canvasHost.textContent = '目前的瀏覽器或裝置無法啟用 WebGL 3D 顯示。請更新瀏覽器、檢查圖形加速設定，或改用支援 WebGL 的裝置。';
+    canvasHost.setAttribute('role', 'status');
+    canvasHost.setAttribute('aria-live', 'polite');
+    console.warn('Biology Master 3D renderer initialization failed:', error);
+  }
+  if (renderer) {
   renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -160,4 +169,5 @@ if (root && root.querySelector('.bm5-view')) {
   new ResizeObserver(resize).observe(canvasHost);resize();select('heart');
   function animate(now){requestAnimationFrame(animate);const dt=Math.min(.05,(now-last)/1000||0);last=now;elapsed+=dt;if(playing){progress=(progress+dt*.075)%1;show(progress)}else updateScene(progress,elapsed);controls.update();renderer.render(scene,camera)}
   requestAnimationFrame(animate);
+  }
 }

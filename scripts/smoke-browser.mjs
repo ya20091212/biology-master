@@ -95,7 +95,11 @@ try {
   if (learningEntries.length !== 25 || learningEntries.some((entry, index) =>
     !entry.href.includes("unit=" + (index + 1)) || !entry.aria || !entry.label.includes("進入課程")
   )) throw new Error("Learning center must provide 25 direct, correctly indexed course entries: " + JSON.stringify(learningEntries));
-  await page.locator('#bmLcUnits a.bm-lc-open-unit[href*="unit=12"]').click();
+  const unitTwelveLink = page.locator('#bmLcUnits a.bm-lc-open-unit[href*="unit=12"]');
+  const unitTwelveHref = await unitTwelveLink.getAttribute("href");
+  if (unitTwelveHref !== "?unit=12#course") throw new Error("Unit 12 course link target is incorrect: " + unitTwelveHref);
+  await unitTwelveLink.focus();
+  await page.keyboard.press("Enter");
   await page.waitForURL(url => url.searchParams.get("unit") === "12" && url.hash === "#course");
   await page.waitForLoadState("networkidle");
   await page.waitForFunction(() => document.querySelector("#course")?.classList.contains("bm-panel-active"));

@@ -59,4 +59,6 @@ for (const match of html.matchAll(localStylePattern)) {
 }
 assert.ok(html.includes('assets/biology-design-system.css'), 'V5 design system stylesheet must be linked');
 console.log('Local stylesheet asset references verified.');
+assert.ok(html.includes('HIGH SCHOOL FIRST') && html.includes('本單元學習目標') && html.includes('HIGH SCHOOL CORE'), 'High-school-first learning guide must be present');
+console.log('High-school-first learning guide verified.');
 console.log('Core feature entry points verified.');

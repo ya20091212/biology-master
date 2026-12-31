@@ -3395,7 +3395,7 @@ if("IntersectionObserver" in window){const io=new IntersectionObserver(entries=>
 .bm-lc-meter{height:8px;background:#e5e6dd;overflow:hidden;margin:10px 0 15px}
 .bm-lc-meter span{display:block;height:100%;width:0;background:#78936f;transition:width .3s}
 .bm-lc-units{display:grid;grid-template-columns:1fr;gap:7px;margin-top:13px;max-height:450px;overflow:auto;padding-right:3px}
-.bm-lc-unit{display:grid;grid-template-columns:30px minmax(0,1fr) minmax(112px,145px);align-items:center;gap:9px;padding:8px 10px;border:1px solid #e5e3d9;background:#f8f7f2;font-size:12px}
+.bm-lc-unit{display:grid;grid-template-columns:30px minmax(0,1fr) minmax(112px,135px) auto;align-items:center;gap:9px;padding:8px 10px;border:1px solid #e5e3d9;background:#f8f7f2;font-size:12px}.bm-lc-open-unit{display:inline-flex;align-items:center;justify-content:center;min-height:32px;padding:5px 9px;border:1px solid #d5ddcf;background:#eef1e9;color:#354d3a;text-decoration:none;font-size:11px;white-space:nowrap;transition:background .15s,border-color .15s}.bm-lc-open-unit:hover{background:#e0e8da;border-color:#aebca5}.bm-lc-open-unit:focus-visible{outline:3px solid #a9b99c;outline-offset:3px}
 .bm-lc-unit .num{font-size:10px;color:#899084;letter-spacing:.05em}
 .bm-lc-unit .name{line-height:1.5}
 .bm-lc-unit select{width:100%;border:1px solid #deded3;background:#fffefa;color:#425346;padding:7px 5px;font:inherit;font-size:11px;border-radius:2px}
@@ -3415,14 +3415,14 @@ if("IntersectionObserver" in window){const io=new IntersectionObserver(entries=>
 .bm-lc-wrong-item p{margin:4px 0;color:#596459}
 body.bm-dark .bm-lc-wrong-item{background:#202d23;border-color:#334338}
 body.bm-dark .bm-lc-wrong-item strong,body.bm-dark .bm-lc-wrong-item p{color:#d1dfd0}
-@media(max-width:760px){.bm-lc-overview{grid-template-columns:repeat(2,minmax(0,1fr))}.bm-lc-grid{grid-template-columns:1fr}#bm-learning-center .bm-lc-hero{display:block}.bm-lc-unit{grid-template-columns:25px minmax(0,1fr) 116px;gap:6px;padding:7px}.bm-lc-kpi{padding:13px}.bm-lc-kpi strong{font-size:23px}}
+@media(max-width:760px){.bm-lc-overview{grid-template-columns:repeat(2,minmax(0,1fr))}.bm-lc-grid{grid-template-columns:1fr}#bm-learning-center .bm-lc-hero{display:block}.bm-lc-unit{grid-template-columns:25px minmax(0,1fr) 105px auto;gap:6px;padding:7px}.bm-lc-open-unit{font-size:10px;padding:4px 6px}.bm-lc-kpi{padding:13px}.bm-lc-kpi strong{font-size:23px}}
 </style>
 <section class="section" id="bm-learning-center">
  <div class="bm-lc-wrap">
   <div class="bm-lc-hero"><div><div class="bm-lc-eyebrow">BIOLOGY MASTER · LEARNING ANALYTICS</div><h2>個人學習中心</h2><p>把閱讀、回想、測驗與修正連成一套學習循環。每一次練習都留下可追蹤的紀錄。</p></div></div>
   <div class="bm-lc-overview" aria-label="學習總覽">
    <div class="bm-lc-kpi"><span>課程掌握度</span><strong id="bmLcMastery">0%</strong></div>
-   <div class="bm-lc-kpi"><span>已達熟練單元</span><strong id="bmLcProficient">0 / 23</strong></div>
+   <div class="bm-lc-kpi"><span>已達熟練單元</span><strong id="bmLcProficient">0 / 25</strong></div>
    <div class="bm-lc-kpi"><span>待複習單字</span><strong id="bmLcDueCount">20</strong></div>
    <div class="bm-lc-kpi"><span>累積挑戰答對</span><strong id="bmLcCorrect">0</strong></div>
   </div>
@@ -3436,7 +3436,7 @@ body.bm-dark .bm-lc-wrong-item strong,body.bm-dark .bm-lc-wrong-item p{color:#d1
    </article>
    <article class="bm-lc-card"><h3>知識網絡｜Concept Map</h3><p class="bm-lc-muted">依先備概念理解跨單元關係。選擇概念可開啟主要對應課程；先備知識可協助你判斷應先複習什麼。</p><div id="bmLcPathRecommendations" class="bm-lc-path-list" aria-live="polite"></div>
     <div id="bmLcConceptMap" class="bm-lc-units" aria-live="polite"></div></article> <article class="bm-lc-card">
-    <h3>單元掌握度｜23 個正式課程單元</h3><p class="bm-lc-muted">依照實際課程目錄同步。掌握度可逐單元調整，測驗表現也會提供修正參考。</p>
+    <h3>高中課程掌握度｜25 個正式單元</h3><p class="bm-lc-muted">高中課程是主要學習路線。每個單元都可直接進入課程；超修與生物奧林匹亞內容會以獨立延伸標示，不取代高中核心。</p>
     <div class="bm-lc-progress-label"><span id="bmLcCount">尚未開始</span><span id="bmLcPercent">0%</span></div>
     <div class="bm-lc-meter"><span id="bmLcBar"></span></div>
     <div class="bm-lc-units" id="bmLcUnits"></div>
@@ -3446,7 +3446,7 @@ body.bm-dark .bm-lc-wrong-item strong,body.bm-dark .bm-lc-wrong-item p{color:#d1
     <div class="bm-lc-quiz-filter"><label for="bmLcUnitFilter">題庫範圍</label><select id="bmLcUnitFilter"><option value="all">全部單元混合</option></select><span id="bmLcQuestionCount" aria-live="polite">正在統計題數…</span><label for="bmLcQuestionLimit">每回合題數</label><select id="bmLcQuestionLimit"><option value="10">10 題</option><option value="20">20 題</option><option value="50">50 題</option><option value="100" selected>100 題</option><option value="all">全部題目</option></select></div>
     <div class="bm-lc-progress-label"><span id="bmLcQuizLabel">準備好檢查理解程度了嗎？</span><span id="bmLcQuizScore">—</span></div>
     <div class="bm-lc-meter"><span id="bmLcQuizBar"></span></div>
-    <div id="bmLcQuizArea"><div class="bm-lc-empty">從所選單元題庫隨機抽出 10 題；消化單元將提供至少 100 題可輪替練習。</div><div class="bm-lc-actions"><button id="bmLcQuizStart" type="button">開始挑戰</button></div></div>
+    <div id="bmLcQuizArea"><div class="bm-lc-empty">先選擇單元或全部混合，依目前題庫數量開始練習。完成後可從錯題本回到對應課程。</div><div class="bm-lc-actions"><button id="bmLcQuizStart" type="button">開始挑戰</button></div></div>
     <div class="bm-lc-status" id="bmLcQuizStatus" aria-live="polite"></div>
    </article>
    <article class="bm-lc-card">
@@ -3650,7 +3650,8 @@ body.bm-dark .bm-lc-wrong-item strong,body.bm-dark .bm-lc-wrong-item p{color:#d1
    levels.forEach((v,n)=>{const op=document.createElement("option");op.value=String(n);op.textContent=v;select.append(op)});
    select.value=String(Math.max(0,Math.min(4,Number(data.mastery[i]||0))));
    select.addEventListener("change",()=>{data.mastery[i]=Number(select.value);save();drawOverview();renderLearningPath()});
-   row.append(num,label,select);host.append(row);
+   const open=document.createElement("a");open.className="bm-lc-open-unit";open.href="?unit="+(i+1)+"#course";open.textContent="進入課程 ↗";open.setAttribute("aria-label","直接開啟第 "+(i+1)+" 單元："+name);
+   row.append(num,label,select,open);host.append(row);
   });
  }
  function drawOverview(){

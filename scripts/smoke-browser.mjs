@@ -1,15 +1,31 @@
 import { chromium } from "playwright";
+import fs from "node:fs";
 
 const browser = await chromium.launch({ headless: true });
 const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
 const pageErrors = [];
+const screenshotDir = "artifacts/interface-review";
+fs.mkdirSync(screenshotDir, { recursive: true });
 page.on("pageerror", error => pageErrors.push(error.message));
 
 try {
-  const response = await page.goto("http://127.0.0.1:4173/", { waitUntil: "domcontentloaded" });
+  const response = await page.goto("http://127.0.0.1:4173/", { waitUntil: "networkidle" });
   if (!response?.ok()) throw new Error("Homepage did not return HTTP 200.");
 
   await page.waitForSelector("#bm-home-menu.bm-home-editorial.bm-panel-active");
+  const v7Stylesheet = await page.evaluate(() =>
+    [...document.styleSheets].some(sheet => sheet.href?.includes("biology-interface-v7.css"))
+  );
+  if (!v7Stylesheet) throw new Error("V7 stylesheet did not load in the browser.");
+  const visualTokens = await page.evaluate(() => ({
+    background: getComputedStyle(document.body).backgroundColor,
+    font: getComputedStyle(document.body).fontFamily,
+    heroFont: getComputedStyle(document.querySelector(".bm-home-intro h1")).fontFamily
+  }));
+  if (!visualTokens.font.includes("DM Sans") || !visualTokens.heroFont.includes("Noto Serif TC")) {
+    throw new Error("V7 typography tokens are not applied: " + JSON.stringify(visualTokens));
+  }
+
   for (const selector of [
     "#bm-study-desk", "#course", "#quiz", "#glossary",
     "#bm4-lab", "#bm5-3d", "#bm-learning-center",
@@ -35,9 +51,9 @@ try {
 
   const unitCount = await page.locator("#chapterList .chapter").count();
   if (unitCount !== 23) throw new Error("Expected 23 course units but found " + unitCount);
+  await page.screenshot({ path: screenshotDir + "/homepage-desktop.png", fullPage: true });
 
-  // The site uses an app-panel router: course content is intentionally hidden until
-  // the homepage curriculum tile is selected. Exercise the real user navigation.
+  // Exercise the real app-panel navigation and a representative long-form lesson.
   const courseCta = page.locator('#bm-home-menu a.bm-home-tile[href="#course"]');
   await courseCta.click();
   await page.waitForFunction(() => document.querySelector("#course")?.classList.contains("bm-panel-active"));
@@ -52,20 +68,31 @@ try {
     throw new Error("Digestive reader styling did not activate for Unit 10.");
   }
 
-  await page.setViewportSize({ width: 390, height: 844 });
-  await page.waitForTimeout(250);
-  const mobileWidth = await page.evaluate(() => ({
-    viewport: document.documentElement.clientWidth,
-    document: document.documentElement.scrollWidth
-  }));
-  if (mobileWidth.document > mobileWidth.viewport + 2) {
-    throw new Error("Horizontal overflow at 390px: " + JSON.stringify(mobileWidth));
+  // Tablet and phone checks: verify no horizontal clipping on actual rendered panels.
+  for (const width of [1024, 820, 768, 390]) {
+    await page.setViewportSize({ width, height: width <= 390 ? 844 : 1024 });
+    await page.waitForTimeout(120);
+    const dimensions = await page.evaluate(() => ({
+      viewport: document.documentElement.clientWidth,
+      document: document.documentElement.scrollWidth,
+      course: Math.round(document.querySelector("#course").getBoundingClientRect().width),
+      reader: Math.round(document.querySelector("#reader").getBoundingClientRect().width)
+    }));
+    if (dimensions.document > dimensions.viewport + 2) {
+      throw new Error("Horizontal overflow at " + width + "px: " + JSON.stringify(dimensions));
+    }
+    if (dimensions.course > dimensions.viewport + 2 || dimensions.reader > dimensions.course + 2) {
+      throw new Error("Course panel geometry is invalid at " + width + "px: " + JSON.stringify(dimensions));
+    }
+    if (width === 820) {
+      await page.screenshot({ path: screenshotDir + "/unit-10-tablet-820.png", fullPage: true });
+    }
   }
 
   await page.locator("#course .bm-app-back").click();
   await page.waitForFunction(() => document.querySelector("#bm-home-menu")?.classList.contains("bm-panel-active"));
   if (pageErrors.length) throw new Error("Browser runtime errors: " + pageErrors.join(" | "));
-  console.log("Browser smoke test passed: homepage, core sections, 23-unit navigation, Unit 10 digestion, panel navigation, and 390px layout.");
+  console.log("Browser smoke test passed: V7 stylesheet and typography, homepage, 23 units, Unit 10, panel navigation, 1024/820/768/390px layouts. Screenshots saved to artifacts/interface-review.");
 } finally {
   await browser.close();
 }

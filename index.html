@@ -2125,7 +2125,8 @@ body.bm-dark .bm-lc-wrong-item strong,body.bm-dark .bm-lc-wrong-item p{color:#d1
     <div class="bm-lc-actions"><button id="bmLcFlip" type="button">翻開答案</button><button id="bmLcAgain" class="alt" type="button">忘記了 · 10 分鐘</button><button id="bmLcHard" class="alt" type="button">有點難 · 1 天</button><button id="bmLcGood" type="button">記得 · 3 天</button><button id="bmLcEasy" type="button">很熟悉 · 7 天</button></div>
     <div class="bm-lc-status" id="bmLcCardStatus" aria-live="polite"></div>
    </article>
-   <article class="bm-lc-card"><h3>知識網絡｜Concept Map</h3><p class="bm-lc-muted">依先備概念理解跨單元關係。選擇概念可開啟主要對應課程；先備知識可協助你判斷應先複習什麼。</p><div id="bmLcConceptMap" class="bm-lc-units" aria-live="polite"></div></article> <article class="bm-lc-card">
+   <article class="bm-lc-card"><h3>知識網絡｜Concept Map</h3><p class="bm-lc-muted">依先備概念理解跨單元關係。選擇概念可開啟主要對應課程；先備知識可協助你判斷應先複習什麼。</p><div id="bmLcPathRecommendations" class="bm-lc-path-list" aria-live="polite"></div>
+    <div id="bmLcConceptMap" class="bm-lc-units" aria-live="polite"></div></article> <article class="bm-lc-card">
     <h3>單元掌握度｜23 個正式課程單元</h3><p class="bm-lc-muted">依照實際課程目錄同步。掌握度可逐單元調整，測驗表現也會提供修正參考。</p>
     <div class="bm-lc-progress-label"><span id="bmLcCount">尚未開始</span><span id="bmLcPercent">0%</span></div>
     <div class="bm-lc-meter"><span id="bmLcBar"></span></div>
@@ -2251,6 +2252,51 @@ body.bm-dark .bm-lc-wrong-item strong,body.bm-dark .bm-lc-wrong-item p{color:#d1
  {id:"scientific-inquiry",name:"實驗設計與證據推理",en:"Experimental design & evidence",units:[22],pre:[]}
  ];
  function drawConceptMap(){const host=$("bmLcConceptMap");if(!host)return;host.innerHTML="";const byId=new Map(concepts.map(c=>[c.id,c]));concepts.forEach(concept=>{const card=document.createElement("div");card.className="bm-lc-unit";card.style.gridTemplateColumns="minmax(0,1fr) auto";const info=document.createElement("div");info.className="name";const title=document.createElement("strong");title.textContent=concept.name;info.append(title);const en=document.createElement("div");en.className="bm-lc-muted";en.textContent=concept.en;info.append(en);const prereq=document.createElement("div");prereq.className="bm-lc-muted";prereq.textContent=concept.pre.length?"先備："+concept.pre.map(id=>byId.get(id)?.name||id).join("、"):"先備：基礎概念";info.append(prereq);const action=document.createElement("button");action.type="button";action.className="alt";action.textContent="開啟課程";action.addEventListener("click",()=>{location.href="?unit="+(concept.units[0]+1)+"#course";});card.append(info,action);host.append(card);});}
+ function conceptReadiness(concept){
+  const stats=concept.units.map(unit=>data.unitStats[unit]||{correct:0,attempts:0});
+  const attempts=stats.reduce((sum,item)=>sum+(Number(item.attempts)||0),0);
+  const correct=stats.reduce((sum,item)=>sum+(Number(item.correct)||0),0);
+  const manual=concept.units.map(unit=>Number(data.mastery[unit]||0)).filter(value=>value>0);
+  if(manual.length)return {level:manual.reduce((sum,value)=>sum+value,0)/manual.length,attempts,correct,source:"mastery"};
+  if(attempts)return {level:correct/attempts>=.85?3:correct/attempts>=.7?2:correct/attempts>=.5?1:0,attempts,correct,source:"quiz"};
+  return {level:0,attempts:0,correct:0,source:"none"};
+ }
+ function renderLearningPath(){
+  const host=$("bmLcPathRecommendations");if(!host)return;host.innerHTML="";
+  const byId=new Map(concepts.map(concept=>[concept.id,concept]));
+  const totalAttempts=Object.values(data.unitStats||{}).reduce((sum,stat)=>sum+(Number(stat.attempts)||0),0);
+  let recommendations=[];
+  if(!totalAttempts&&!Object.values(data.mastery||{}).some(value=>Number(value)>0)){
+   recommendations=concepts.filter(concept=>["cell-structure","membrane-transport","enzymes-metabolism"].includes(concept.id)).map(concept=>({concept,reason:"尚未有足夠的診斷紀錄，先建立核心基礎。",priority:1}));
+  }else{
+   const candidates=concepts.map(concept=>({concept,readiness:conceptReadiness(concept)}));
+   candidates.forEach(item=>{
+    const prerequisiteGaps=item.concept.pre.map(id=>({concept:byId.get(id),readiness:conceptReadiness(byId.get(id))})).filter(entry=>entry.concept&&entry.readiness.level<2);
+    if(prerequisiteGaps.length){
+     const gap=prerequisiteGaps.sort((a,b)=>a.readiness.level-b.readiness.level)[0];
+     recommendations.push({concept:gap.concept,reason:"先補足「"+item.concept.name+"」的先備概念，再進入後續主題。",priority:0.5+gap.readiness.level});
+    }else if(item.readiness.level<2){
+     const reason=item.readiness.attempts?"目前診斷正確率約 "+Math.round(item.readiness.correct/item.readiness.attempts*100)+"%，建議重新整理核心觀念。":"此單元尚未建立掌握度紀錄，可安排一次複習。";
+     recommendations.push({concept:item.concept,reason,priority:1+item.readiness.level});
+    }
+   });
+   const unique=new Map();recommendations.sort((a,b)=>a.priority-b.priority).forEach(item=>{if(!unique.has(item.concept.id))unique.set(item.concept.id,item);});
+   recommendations=[...unique.values()].slice(0,3);
+  }
+  if(!recommendations.length){
+   const complete=document.createElement("p");complete.className="bm-lc-path-empty";complete.textContent="目前沒有明顯的先備缺口。可挑選尚未複習的概念，或進入進階單元深化理解。";host.append(complete);return;
+  }
+  recommendations.slice(0,3).forEach((item,index)=>{
+   const card=document.createElement("div");card.className="bm-lc-path-item";
+   const label=document.createElement("span");label.className="bm-lc-path-step";label.textContent="NEXT "+String(index+1).padStart(2,"0");
+   const title=document.createElement("strong");title.textContent=item.concept.name;
+   const en=document.createElement("span");en.className="bm-lc-path-en";en.textContent=item.concept.en;
+   const reason=document.createElement("p");reason.textContent=item.reason;
+   const action=document.createElement("button");action.type="button";action.className="alt";action.textContent="開始學習";
+   action.addEventListener("click",()=>{location.href="?unit="+(item.concept.units[0]+1)+"#course";});
+   card.append(label,title,en,reason,action);host.append(card);
+  });
+ }
  function drawUnits(){
   const host=$("bmLcUnits");host.innerHTML="";
   units.forEach((name,i)=>{
@@ -2323,7 +2369,7 @@ body.bm-dark .bm-lc-wrong-item strong,body.bm-dark .bm-lc-wrong-item p{color:#d1
   buttons.forEach((b,i)=>{b.disabled=true;if(i===q.a)b.classList.add("correct");if(i===choice&&!correct)b.classList.add("wrong")});
   const feedback=document.createElement("div");feedback.className="bm-lc-quiz-feedback";feedback.textContent=(correct?"答對了。":"再釐清一次。")+" "+q.why;area.append(feedback);
   const next=document.createElement("div");next.className="bm-lc-actions";const btn=document.createElement("button");btn.type="button";btn.textContent=quiz.pos===quiz.order.length-1?"查看本回合結果":"下一題";btn.addEventListener("click",nextQuestion);next.append(btn);area.append(next);
-  save();drawOverview();drawUnits();renderWrongQuestions();
+  save();drawOverview();renderLearningPath();drawUnits();renderWrongQuestions();
  }
  function nextQuestion(){
   quiz.pos++;quiz.answered=false;
@@ -2347,10 +2393,10 @@ body.bm-dark .bm-lc-wrong-item strong,body.bm-dark .bm-lc-wrong-item p{color:#d1
  $("bmLcImport").addEventListener("change",async e=>{
   const file=e.target.files&&e.target.files[0];if(!file)return;
   try{const parsed=JSON.parse(await file.text()),incoming=parsed.data;if(parsed.product!=="Biology Master"||!incoming||!incoming.mastery||!incoming.review||!Array.isArray(incoming.quizHistory))throw new Error("format");
-   const version=Number(parsed.version||2),legacy=version<3,needsUnitMigration=version<4;data={mastery:needsUnitMigration?migrateIndexed(legacy?remapUnitIndexes(incoming.mastery):incoming.mastery):incoming.mastery,review:incoming.review,quizHistory:incoming.quizHistory.slice(0,30),unitStats:needsUnitMigration?migrateIndexed(legacy?remapUnitIndexes(incoming.unitStats||{}):(incoming.unitStats||{})):(incoming.unitStats||{}),wrongQuestions:Array.isArray(incoming.wrongQuestions)?incoming.wrongQuestions:[]};save();drawUnits();drawCard();drawOverview();renderWrongQuestions();$("bmLcBackupStatus").textContent="備份還原完成。";
+   const version=Number(parsed.version||2),legacy=version<3,needsUnitMigration=version<4;data={mastery:needsUnitMigration?migrateIndexed(legacy?remapUnitIndexes(incoming.mastery):incoming.mastery):incoming.mastery,review:incoming.review,quizHistory:incoming.quizHistory.slice(0,30),unitStats:needsUnitMigration?migrateIndexed(legacy?remapUnitIndexes(incoming.unitStats||{}):(incoming.unitStats||{})):(incoming.unitStats||{}),wrongQuestions:Array.isArray(incoming.wrongQuestions)?incoming.wrongQuestions:[]};save();drawUnits();drawCard();drawOverview();renderLearningPath();renderWrongQuestions();$("bmLcBackupStatus").textContent="備份還原完成。";
   }catch(err){$("bmLcBackupStatus").textContent="匯入失敗：請選擇 Biology Master 匯出的有效 JSON 備份。"}finally{e.target.value=""}
  });
- drawConceptMap();drawUnits();drawCard();drawOverview();renderWrongQuestions();
+ drawConceptMap();renderLearningPath();drawUnits();drawCard();drawOverview();renderWrongQuestions();
  $("bmLcWrongRetry").addEventListener("click",startWrongQuiz);
  $("bmLcWrongClear").addEventListener("click",()=>{data.wrongQuestions=[];save();renderWrongQuestions();$("bmLcQuizStatus").textContent="錯題本已清空。"});
 })();

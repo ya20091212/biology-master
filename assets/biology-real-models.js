@@ -76,9 +76,20 @@ if (root) {
   let current = null, currentContent = null, currentKey = '', meshItems = [], selectedMesh = null, currentHeartAnchor = null;
   let wireframe = false, modelOpacity = 1, last = 0;
 
+  // Source GLB node labels should be readable ASCII anatomy names. Reject
+  // malformed UTF-8/mojibake instead of allowing it into labels, tooltips,
+  // search results, or selected-structure descriptions.
   const cleanMeshName = raw => {
-    const value = String(raw || '').replace(/^VH_M_/i, '').replace(/[_-]+/g, ' ').replace(/[\u0000-\u001f\u007f-\u009f]/g, ' ').replace(/\s+/g, ' ').trim();
-    return value && /[a-z0-9]/i.test(value) && !/[�]/.test(value) && !/[ÃÂæåäçèéï¿½]/.test(value) ? value : '';
+    const value = String(raw || '')
+      .replace(/^VH_M_/i, '')
+      .replace(/[\u0000-\u001f\u007f-\u009f]/g, ' ')
+      .replace(/[_-]+/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+    if (!value || !/[a-z0-9]/i.test(value)) return '';
+    if (/[^\x20-\x7E]/.test(value)) return '';
+    if (/(?:Ã.|Â.|â€|ðŸ|ï¿½|�)/i.test(value)) return '';
+    return value;
   };
   const chineseName = (raw, index = -1) => {
     const s = (raw || '').toLowerCase().replace(/[_-]+/g, ' ');
@@ -269,15 +280,16 @@ if (root) {
     list.innerHTML = '';
     const q = query.trim().toLowerCase();
     const filtered = meshItems.filter(m => {
-      const raw = (m.name || '').toLowerCase();
-      return !q || raw.includes(q) || chineseName(raw).toLowerCase().includes(q);
+      const raw = cleanMeshName(m.name).toLowerCase();
+      const label = chineseName(m.name || '').toLowerCase();
+      return !q || raw.includes(q) || label.includes(q);
     });
     root.querySelector('#bm6-part-total').textContent = '(' + filtered.length + ' / ' + meshItems.length + ')';
     filtered.slice(0, 160).forEach(mesh => {
       const index = meshItems.indexOf(mesh), b = document.createElement('button');
       b.type = 'button'; b.dataset.meshIndex = String(index);
       b.textContent = chineseName(mesh.name || '', index);
-      b.title = mesh.name || 'Unnamed mesh';
+      b.title = cleanMeshName(mesh.name) || ('Anatomical mesh ' + (index + 1));
       b.addEventListener('click', () => showSelected(mesh));
       list.appendChild(b);
     });

@@ -132,6 +132,13 @@ assert.match(html, /OPTIONAL ADVANCED STUDY/, 'Advanced content must remain opti
 assert.match(html, /BIOLOGY OLYMPIAD/, 'Olympiad-specific content label must be present');
 assert.match(html, /BEYOND HIGH SCHOOL/, 'Super-curriculum content label must be present');
 console.log('Optional super-curriculum and Olympiad extensions detected across', advancedUnitAssignments.length, 'units.');
+assert.match(html, /const coreExtensionQuestions=\[/, 'Balanced high-school diagnostic extension bank must be present');
+assert.match(html, /coreExtensionQuestions\.length!==72/, 'The balanced high-school extension bank must validate its expected 72 questions');
+assert.match(html, /questions\.push\(\.\.\.coreExtensionQuestions\)/, 'Validated core questions must be included in the learning-center question bank');
+assert.match(html, /unitFilter\.value="all"/, 'The learning-center diagnostic must default to the complete high-school curriculum');
+assert.match(html, /unitFilter\.options\[i\+1\]\.textContent=units\[i\]\+" · "\+count\+"\/100 題"/, 'Each unit selector option must disclose its actual question count against the 100-question target');
+assert.ok(html.indexOf('window.BMLearningQuestions=questions;') > html.indexOf('questions.push(...digestionBank.map'), 'The public question-bank export must include the digestion bank as well as the balanced core bank');
+console.log('Balanced diagnostic extension verified: 72 additional core questions, per-unit counts, and all-units default.');
 
 const localScriptPattern = /<script\b[^>]*\bsrc=["']([^"']+)["'][^>]*>/gi;
 for (const match of html.matchAll(localScriptPattern)) {

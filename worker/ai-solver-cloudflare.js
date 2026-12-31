@@ -10,11 +10,20 @@ export default {
     const allowed = env.ALLOWED_ORIGIN || "https://ya20091212.github.io";
     const headers = {
       "Access-Control-Allow-Origin": origin === allowed ? origin : "null",
-      "Access-Control-Allow-Methods": "POST, OPTIONS",
+      "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
       "Access-Control-Allow-Headers": "Content-Type",
       "Vary": "Origin",
-      "Content-Type": "application/json; charset=utf-8"
+      "Content-Type": "application/json; charset=utf-8",
+      "Cache-Control": "no-store"
     };
+    const url = new URL(request.url);
+    if (request.method === "GET" && url.pathname === "/health") {
+      return new Response(JSON.stringify({
+        ok: true,
+        configured: Boolean(env.GEMINI_API_KEY),
+        model: env.GEMINI_MODEL || "gemini-2.5-flash"
+      }), { status: 200, headers });
+    }
     if (request.method === "OPTIONS") return new Response(null, { status: 204, headers });
     if (request.method !== "POST") return new Response(JSON.stringify({ error: "Method not allowed" }), { status: 405, headers });
     if (origin !== allowed) return new Response(JSON.stringify({ error: "Origin not allowed" }), { status: 403, headers });

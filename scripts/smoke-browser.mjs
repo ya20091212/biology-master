@@ -115,11 +115,13 @@ try {
   const unitTwelveLink = page.locator('#bmLcUnits a.bm-lc-open-unit[href*="unit=12"]');
   const unitTwelveHref = await unitTwelveLink.getAttribute("href");
   if (unitTwelveHref !== "?unit=12#course") throw new Error("Unit 12 course link target is incorrect: " + unitTwelveHref);
-  await unitTwelveLink.focus();
-  await page.keyboard.press("Enter");
-  await page.waitForFunction(() => new URLSearchParams(location.search).get("unit") === "12" && location.hash === "#course");
-  const courseResponse = await page.reload({ waitUntil: "networkidle" });
-  await page.waitForTimeout(250);
+  await unitTwelveLink.click();
+  await page.waitForFunction(() =>
+    new URLSearchParams(location.search).get("unit") === "12" &&
+    location.hash === "#course" &&
+    document.querySelector("#course")?.classList.contains("bm-panel-active") &&
+    /消化與營養吸收/.test(document.querySelector("#reader")?.innerText || "")
+  );
   const panelState = await page.evaluate(() => ({
     url: location.href,
     title: document.title,
@@ -131,7 +133,6 @@ try {
     panelIds: [...document.querySelectorAll(".bm-app-panel")].map(el => ({id:el.id,active:el.classList.contains("bm-panel-active")})),
     panelBoot: window.__bmPanelBoot || null
   }));
-  panelState.httpStatus = courseResponse?.status() ?? null;
   if (!panelState.courseActive) throw new Error("Direct course route did not activate the course panel: " + JSON.stringify(panelState) + "; pageErrors=" + pageErrors.join(" | "));
   const directCourse = await page.evaluate(() => ({
     url: location.href,

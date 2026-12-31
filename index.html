@@ -475,6 +475,31 @@ footer{max-width:1500px;margin:auto;letter-spacing:.035em}
  #quiz .quiz{padding:18px 15px}
 }
 
+
+/* Persistent site navigation */
+.bm-global-nav{position:sticky;top:0;z-index:80;display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:58px;padding:0 max(5%,calc((100vw - 1240px)/2));background:rgba(249,249,244,.94);border-bottom:1px solid #e1e3da;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.bm-nav-brand{display:flex;align-items:center;gap:9px;white-space:nowrap;color:#405440;font:700 9px "DM Sans",sans-serif;letter-spacing:.13em}
+.bm-nav-brand span{display:grid;place-items:center;width:27px;height:27px;border:1px solid #bdc7b7;color:#536a4e;font-size:9px;letter-spacing:-.04em}
+.bm-nav-links{display:flex;align-items:center;justify-content:center;gap:clamp(12px,2.3vw,28px);min-width:0}
+.bm-nav-links a{position:relative;padding:20px 0;color:#687466;font-size:10px;white-space:nowrap;transition:color .18s}
+.bm-nav-links a:after{content:"";position:absolute;left:0;right:100%;bottom:13px;height:1px;background:#829477;transition:right .2s}
+.bm-nav-links a:hover{color:#304a38}.bm-nav-links a:hover:after{right:0}
+.bm-nav-links a:focus-visible,.bm-nav-brand:focus-visible,.bm-nav-home:focus-visible{outline:2px solid #829477;outline-offset:4px}
+.bm-nav-home{display:grid;place-items:center;width:28px;height:28px;flex:0 0 28px;border:1px solid #dfe3d9;color:#63745d;font-size:14px}
+body.bm-dark .bm-global-nav{background:rgba(23,35,27,.94);border-color:#334338}
+body.bm-dark .bm-nav-brand,body.bm-dark .bm-nav-links a,body.bm-dark .bm-nav-home{color:#d0dfcd}
+body.bm-dark .bm-nav-home{border-color:#46594a}
+@media(max-width:700px){
+ .bm-global-nav{gap:12px;min-height:52px;padding:0 13px}
+ .bm-nav-brand{font-size:8px;letter-spacing:.06em;gap:6px}
+ .bm-nav-brand span{width:25px;height:25px}
+ .bm-nav-links{justify-content:flex-start;overflow-x:auto;scrollbar-width:none;gap:16px}
+ .bm-nav-links::-webkit-scrollbar{display:none}
+ .bm-nav-links a{padding:17px 0;font-size:10px}
+ .bm-nav-links a:after{bottom:10px}
+ .bm-nav-home{display:none}
+}
+
 </style><link rel="stylesheet" href="assets/biology-3d.css?v=20261230-hra">
 <link rel="stylesheet" href="assets/atelier-ui.css?v=20261231-digestive-ui6">
 </head><body>
@@ -501,6 +526,13 @@ footer{max-width:1500px;margin:auto;letter-spacing:.035em}
   </div>
   <div class="bm-home-footer"><span>FIELD NOTES · BIOLOGY MASTER</span><span>SELECT A SPACE TO BEGIN</span></div>
 </section>
+<nav class="bm-global-nav" aria-label="主要導覽">
+  <a class="bm-nav-brand" href="#bm-home-menu"><span>BM</span> BIOLOGY MASTER</a>
+  <div class="bm-nav-links">
+    <a href="#bm-study-desk">工作台</a><a href="#course">課程</a><a href="#quiz">題庫</a><a href="#glossary">術語庫</a><a href="#bm-learning-center">學習中心</a><a href="#bm4-lab">實驗室</a>
+  </div>
+  <a class="bm-nav-home" href="#bm-home-menu" aria-label="回到首頁">↑</a>
+</nav>
 <section class="section" id="bm-study-desk">
 <div class="head"><div><div class="eyebrow">STUDY DESK · IMPORT · REVIEW · EXPORT</div><h2>Study Desk｜教材整理與 Goodnotes 工作台</h2><p>匯入課堂教材、辨識照片文字、整理筆記，再把筆記或練習卷輸出成 PDF。</p></div></div>
 <div class="bm-study-grid">

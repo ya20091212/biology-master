@@ -4,7 +4,11 @@ import { OrbitControls } from 'https://esm.sh/three@0.170.0/examples/jsm/control
 const root = document.querySelector('#bm5-3d');
 if (root) {
   const canvasHost = root.querySelector('.bm5-view');
-  const renderer = new THREE.WebGLRenderer({ antialias:true, alpha:true });
+  if (!canvasHost) { console.warn('Biology Master 3D: .bm5-view container is missing.'); }
+  if (!canvasHost) return;
+  let renderer;
+  try { renderer = new THREE.WebGLRenderer({ antialias:true, alpha:true }); }
+  catch (error) { canvasHost.textContent = '此裝置目前無法啟用 WebGL 3D 顯示。'; console.error('Biology Master 3D initialization failed:', error); return; }
   renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -64,7 +68,8 @@ if (root) {
 
   function buildHeart(){
     clear();
-    const shellMat=new THREE.MeshPhysicalMaterial({color:0xc94b59,roughness:.34,transparent:true,opacity:.24,depthWrite:false,side:THREE.DoubleSide});\n    const shell=sphere(group,[0,0,0],[1.35,1.75,.72],shellMat,48);shell.rotation.z=-.12;
+    const shellMat=new THREE.MeshPhysicalMaterial({color:0xc94b59,roughness:.34,transparent:true,opacity:.24,depthWrite:false,side:THREE.DoubleSide});
+    const shell=sphere(group,[0,0,0],[1.35,1.75,.72],shellMat,48);shell.rotation.z=-.12;
     sphere(group,[-.62,.82,.04],[.61,.52,.58],mats.blue);
     sphere(group,[.62,.82,.04],[.61,.52,.58],mats.red2);
     const lv=sphere(group,[-.58,-.65,.06],[.62,.9,.58],mats.red);
@@ -155,7 +160,7 @@ if (root) {
   playBtn.addEventListener('click',()=>{playing=!playing;playBtn.textContent=playing?'Ⅱ 暫停':'▶ 播放'});
   root.querySelector('#bm5-reset').addEventListener('click',()=>{playing=false;playBtn.textContent='▶ 播放';show(0)});
   root.querySelector('#bm5-rotate').addEventListener('click',e=>{controls.autoRotate=!controls.autoRotate;e.currentTarget.classList.toggle('active',controls.autoRotate)});
-  function resize(){const w=canvasHost.clientWidth,h=canvasHost.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}
+  function resize(){const w=canvasHost.clientWidth,h=canvasHost.clientHeight;if(w<=0||h<=0)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}
   new ResizeObserver(resize).observe(canvasHost);resize();select('heart');
   function animate(now){requestAnimationFrame(animate);const dt=Math.min(.05,(now-last)/1000||0);last=now;elapsed+=dt;if(playing){progress=(progress+dt*.075)%1;show(progress)}else updateScene(progress,elapsed);controls.update();renderer.render(scene,camera)}
   requestAnimationFrame(animate);

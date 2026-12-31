@@ -7,10 +7,10 @@ assert.equal(curriculum.schemaVersion, 1, 'Unsupported curriculum map schema');
 assert.ok(Array.isArray(curriculum.units) && curriculum.units.length > 0, 'Curriculum units are required');
 const chapterStart = html.indexOf('const chapters = [');
 assert.ok(chapterStart >= 0, 'Course chapter array was not found');
-const chapterEnd = html.indexOf('\\n];', chapterStart);
+const chapterEnd = html.indexOf('\n];', chapterStart);
 assert.ok(chapterEnd > chapterStart, 'Course chapter array terminator was not found');
 const chapterSource = html.slice(chapterStart, chapterEnd);
-const chapters = [...chapterSource.matchAll(/\\{title:"([^"]+)",en:"([^"]+)",desc:"([^"]+)"/g)];
+const chapters = [...chapterSource.matchAll(/\{title:"([^"]+)",en:"([^"]+)",desc:"([^"]+)"/g)];
 assert.equal(curriculum.units.length, chapters.length, 'Curriculum map and course chapter counts differ');
 const unitIds = new Set();
 curriculum.units.forEach((unit, index) => {

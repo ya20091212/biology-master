@@ -102,7 +102,7 @@ try {
   }));
   if (diagnosticSummary.selected !== "all" || !diagnosticSummary.total.includes("220") ||
       !diagnosticSummary.intro.includes("4/100") || !diagnosticSummary.cell.includes("4/100") ||
-      !diagnosticSummary.digestion.includes("122/100")) {
+      !diagnosticSummary.digestion.includes("123/100")) {
     throw new Error("Diagnostic bank must default to all units and show accurate per-unit counts: " + JSON.stringify(diagnosticSummary));
   }
   const learningEntries = await page.locator("#bmLcUnits a.bm-lc-open-unit").evaluateAll(links =>

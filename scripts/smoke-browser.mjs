@@ -335,7 +335,8 @@ try {
     ["Hardy-Weinberg equilibrium", "哈溫平衡"],
     ["Saltatory conduction", "跳躍式傳導"],
     ["Vascular cambium", "維管形成層"],
-    ["Net primary productivity", "淨初級生產力"]
+    ["Net primary productivity", "淨初級生產力"],
+    ["Archegonium", "頸卵器"]
   ]) {
     await lookupInput.fill(term);
     if (!(await page.locator("#bm-quick-term-results").innerText()).includes(expected)) {

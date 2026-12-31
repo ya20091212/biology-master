@@ -93,3 +93,52 @@ assert.match(html, /chapters\[9\]\.terms\.push\("Alimentary canal"/, 'Digestive 
 assert.match(html, /const advancedFocus = \[\s*\[9,\[/, 'Advanced digestion curriculum must attach to the digestion chapter');
 assert.doesNotMatch(html, /chapters\[11\]\.sections\.push/, 'Digestive sections must not leak into the circulatory chapter');
 console.log('Digestion unit index, learning content, interactive labs, and visual atlas mapping verified.');
+
+
+// Guard the legacy-to-canonical learning-center unit mapping.
+// Question records keep their historical 25-unit indices; unitMap translates
+// those indices to the current 23-unit curriculum. V2 backups use canonical
+// indices and are round-tripped through the legacy namespace before migration.
+const learningCenterStart = html.indexOf('<script id="bm-learning-center-script">');
+assert.ok(learningCenterStart >= 0, 'Learning-center script was not found');
+const learningCenterEnd = html.indexOf('</script>', learningCenterStart);
+assert.ok(learningCenterEnd > learningCenterStart, 'Learning-center script terminator was not found');
+const learningCenterScript = html.slice(learningCenterStart, learningCenterEnd);
+const unitMapSource = learningCenterScript.match(/const unitMap=[^;]+;/)?.[0];
+const migrateSource = learningCenterScript.match(/const migrateIndexed=source=>\\{[\\s\\S]*?\\};/)?.[0];
+const remapSource = learningCenterScript.match(/const remapUnitIndexes=source=>[^;]+;/)?.[0];
+assert.ok(unitMapSource && migrateSource && remapSource, 'Learning-center unit migration functions must be present');
+const migrationSandbox = {};
+vm.runInNewContext(
+  unitMapSource + migrateSource + remapSource +
+  ';globalThis.api={unitMap,migrateIndexed,remapUnitIndexes};',
+  migrationSandbox
+);
+const { unitMap, migrateIndexed, remapUnitIndexes } = migrationSandbox.api;
+for (const [legacyIndex, canonicalIndex] of [[0,0],[7,7],[8,16],[9,7],[10,8],[11,9],[21,19],[24,22]]) {
+  assert.equal(unitMap(legacyIndex), canonicalIndex,
+    'Legacy question unit ' + legacyIndex + ' must map to canonical unit ' + canonicalIndex);
+}
+const questionStart = learningCenterScript.indexOf('const questions=[');
+assert.ok(questionStart >= 0, 'Learning-center diagnostic questions were not found');
+const questionBlockEnd = learningCenterScript.indexOf('];', questionStart);
+assert.ok(questionBlockEnd > questionStart, 'Learning-center diagnostic question list must terminate');
+const questionBlock = learningCenterScript.slice(questionStart, questionBlockEnd);
+const questionUnitIndexes = [...questionBlock.matchAll(/\\{unit:(\\d+),q:/g)].map(match => Number(match[1]));
+assert.ok(questionUnitIndexes.length > 0, 'Diagnostic questions must include unit mappings');
+for (const legacyIndex of questionUnitIndexes) {
+  const canonicalIndex = unitMap(legacyIndex);
+  assert.ok(canonicalIndex >= 0 && canonicalIndex < 23,
+    'Diagnostic question maps outside the canonical curriculum: ' + legacyIndex + ' -> ' + canonicalIndex);
+}
+const v3Migration = migrateIndexed({8:1,9:1,21:1,24:1});
+for (const [legacyIndex, canonicalIndex] of [[8,16],[9,7],[21,19],[24,22]]) {
+  assert.equal(v3Migration[String(canonicalIndex)], 1,
+    'V3 learning data must migrate legacy unit ' + legacyIndex + ' to ' + canonicalIndex);
+}
+const v2RoundTrip = migrateIndexed(remapUnitIndexes({8:1,9:1,16:1,19:1,22:1}));
+for (const canonicalIndex of [8,9,16,19,22]) {
+  assert.equal(v2RoundTrip[String(canonicalIndex)], 1,
+    'V2 backup migration must preserve canonical unit ' + canonicalIndex);
+}
+console.log('Learning-center diagnostic and V2/V3 backup unit mappings verified.');

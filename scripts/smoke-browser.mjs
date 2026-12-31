@@ -169,7 +169,19 @@ try {
   if (!(await inkPanel.isVisible())) throw new Error("Floating writing panel did not expand.");
   await page.locator("#bmInlineInkToggle").click();
   if (!(await page.locator("body").evaluate(el => el.classList.contains("bm-ink-writing-active")))) {
-    throw new Error("Writing mode did not lock page scrolling.");
+    throw new Error("Writing mode did not activate.");
+  }
+  const inkScrollConfig = await page.locator("#reader .lesson-section .bm-inline-ink-canvas").first().evaluate(el => ({
+    touchAction: getComputedStyle(el).touchAction,
+    bodyOverflowY: getComputedStyle(document.body).overflowY
+  }));
+  if (!inkScrollConfig.touchAction.includes("pan-y") || inkScrollConfig.bodyOverflowY === "hidden") {
+    throw new Error("Finger scrolling must remain available while stylus writing is enabled: " + JSON.stringify(inkScrollConfig));
+  }
+  const inkRootBox = await inkRoot.boundingBox();
+  const lookupBox = await page.locator("#bm-quick-term-lookup").boundingBox();
+  if (!inkRootBox || !lookupBox || inkRootBox.y + inkRootBox.height >= lookupBox.y + 4) {
+    throw new Error("Writing controls must be positioned above the instant lookup.");
   }
   const storageKey = await page.evaluate(() => "biology-master-inline-ink-11-0");
   await page.evaluate(() => localStorage.removeItem("biology-master-inline-ink-11-0"));
@@ -229,10 +241,29 @@ try {
   }
   await page.locator("#bmInlineInkToggle").click();
   if (await page.locator("body").evaluate(el => el.classList.contains("bm-ink-writing-active"))) {
-    throw new Error("Page scrolling remained locked after finishing handwriting.");
+    throw new Error("Writing mode state was not cleared after finishing handwriting.");
   }
   await inkRoot.locator(".bm-ink-close").click();
   if (await inkPanel.isVisible()) throw new Error("Floating writing panel did not collapse.");
+
+  // The former chapter-export shortcut is now a persistent quick memo.
+  const memoButton = page.locator("#bmNotabilityExport");
+  if (!(await memoButton.innerText()).includes("筆記")) throw new Error("Quick memo shortcut label is missing.");
+  await memoButton.click();
+  const memoPanel = page.locator("#bm-instant-memo");
+  await memoPanel.waitFor({state:"visible"});
+  if (!(await memoPanel.evaluate(el => el.classList.contains("open")))) throw new Error("Quick memo did not open.");
+  const memoText = page.locator("#bmInstantMemoText");
+  await memoText.fill("測試即時備忘錄");
+  await page.waitForTimeout(250);
+  if (await page.evaluate(() => localStorage.getItem("biology-master-quick-note")) !== "測試即時備忘錄") {
+    throw new Error("Quick memo did not auto-save its contents.");
+  }
+  const memoHead = memoPanel.locator(".bm-memo-head");
+  await memoHead.dispatchEvent("pointerdown", {pointerId:101,clientY:100});
+  await memoHead.dispatchEvent("pointerup", {pointerId:101,clientY:170});
+  if (await memoPanel.evaluate(el => el.classList.contains("open"))) throw new Error("Swiping down did not dismiss the quick memo.");
+  await page.evaluate(() => localStorage.removeItem("biology-master-quick-note"));
 
   const imageAudit = await page.locator("#reader .digestive-atlas img").evaluateAll(images =>
     images.map(image => ({

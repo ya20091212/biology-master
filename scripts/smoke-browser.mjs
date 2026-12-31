@@ -160,6 +160,13 @@ try {
   if (await inkRoot.count() !== 1 || await page.locator("#reader .bm-inline-ink-toolbar").count() !== 0) {
     throw new Error("Writing controls must be a separate floating widget, not an in-flow lesson toolbar.");
   }
+  if (!(await inkRoot.isVisible())) throw new Error("Writing launcher should be visible while the course panel is active.");
+  const inkButtonStyle = await inkRoot.locator(".bm-ink-launch").evaluate(el => {
+    const cs=getComputedStyle(el);return {background:cs.backgroundColor,radius:cs.borderRadius,blur:cs.backdropFilter};
+  });
+  if (!inkButtonStyle.background.includes("39, 105, 198") || inkButtonStyle.radius !== "999px" || inkButtonStyle.blur === "none") {
+    throw new Error("Writing launcher should match the instant lookup pill style in blue: "+JSON.stringify(inkButtonStyle));
+  }
   if (!(await inkRoot.evaluate(el => getComputedStyle(el).position === "fixed"))) {
     throw new Error("Floating writing controls are not fixed to the viewport.");
   }
@@ -177,6 +184,14 @@ try {
   }));
   if (!inkScrollConfig.touchAction.includes("pan-y") || inkScrollConfig.bodyOverflowY === "hidden") {
     throw new Error("Finger scrolling must remain available while stylus writing is enabled: " + JSON.stringify(inkScrollConfig));
+  }
+  const palmFiltering = await page.evaluate(() => {
+    const canvas=document.querySelector("#reader .lesson-section .bm-inline-ink-canvas");
+    const check=(radius)=>{const ev=new Event("touchstart",{bubbles:true,cancelable:true});Object.defineProperty(ev,"changedTouches",{value:[{radiusX:radius,radiusY:radius}]});canvas.dispatchEvent(ev);return ev.defaultPrevented;};
+    return {palm:check(24),finger:check(7)};
+  });
+  if (!palmFiltering.palm || palmFiltering.finger) {
+    throw new Error("Palm-sized touch contacts should be suppressed while ordinary finger contacts remain available: "+JSON.stringify(palmFiltering));
   }
   const inkRootBox = await inkRoot.boundingBox();
   const lookupBox = await page.locator("#bm-quick-term-lookup").boundingBox();
@@ -473,8 +488,9 @@ try {
 
   await page.locator("#course .bm-app-back").click();
   await page.waitForFunction(() => document.querySelector("#bm-home-menu")?.classList.contains("bm-panel-active"));
+  if (await inkRoot.isVisible()) throw new Error("Writing launcher must be hidden outside the course panel.");
   if (pageErrors.length) throw new Error("Browser runtime errors: " + pageErrors.join(" | "));
-  console.log("Browser smoke test passed: V8/V10 stylesheets, Study Desk import and persistence, Learning Center backup restore, real per-unit question counts, invalid-file protection, 330+ Chapter 12 glossary entries, cross-unit terminology lookup, floating stylus-only writing controls, page-scroll lock, touch rejection, eraser and pen-tip double-tap switching, homepage, 25 units, Unit 9, Unit 10 and Unit 12, digestive image decoding and enzyme/absorption/hormone/intestinal-atlas interactions, panel navigation, 1024/820/768/390/360px layouts. Screenshots saved to artifacts/interface-review.");
+  console.log("Browser smoke test passed: V8/V10 stylesheets, Study Desk import and persistence, Learning Center backup restore, real per-unit question counts, invalid-file protection, 330+ Chapter 12 glossary entries, cross-unit terminology lookup, course-only blue stylus controls, palm-aware touch filtering with finger scrolling, eraser and pen-tip double-tap switching, homepage, 25 units, Unit 9, Unit 10 and Unit 12, digestive image decoding and enzyme/absorption/hormone/intestinal-atlas interactions, panel navigation, 1024/820/768/390/360px layouts. Screenshots saved to artifacts/interface-review.");
 } finally {
   await browser.close();
 }

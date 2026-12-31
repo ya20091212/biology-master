@@ -2341,10 +2341,10 @@ body.bm-dark .bm-lc-wrong-item strong,body.bm-dark .bm-lc-wrong-item p{color:#d1
    </article>
    <article class="bm-lc-card">
     <h3>單元診斷挑戰｜Knowledge Check</h3><p class="bm-lc-muted">10 道原創跨單元概念題。作答後會顯示正解與解釋，並把需要加強的主題記錄到學習進度。</p>
-    <div class="bm-lc-quiz-filter"><label for="bmLcUnitFilter">題庫範圍</label><select id="bmLcUnitFilter"><option value="11" selected>消化與營養吸收（本次擴充）</option><option value="all">全部單元混合</option></select><span id="bmLcQuestionCount">目前單元題數：122 題</span></div>
+    <div class="bm-lc-quiz-filter"><label for="bmLcUnitFilter">題庫範圍</label><select id="bmLcUnitFilter"><option value="11" selected>消化與營養吸收（本次擴充）</option><option value="all">全部單元混合</option></select><span id="bmLcQuestionCount">目前單元題數：122 題</span><label for="bmLcQuestionLimit">每回合題數</label><select id="bmLcQuestionLimit"><option value="10">10 題</option><option value="20">20 題</option><option value="50">50 題</option><option value="100" selected>100 題</option><option value="all">全部題目</option></select></div>
     <div class="bm-lc-progress-label"><span id="bmLcQuizLabel">準備好檢查理解程度了嗎？</span><span id="bmLcQuizScore">—</span></div>
     <div class="bm-lc-meter"><span id="bmLcQuizBar"></span></div>
-    <div id="bmLcQuizArea"><div class="bm-lc-empty">從所選單元題庫隨機抽出 10 題；消化單元將提供至少 100 題可輪替練習。</div><div class="bm-lc-actions"><button id="bmLcQuizStart" type="button">開始 10 題挑戰</button></div></div>
+    <div id="bmLcQuizArea"><div class="bm-lc-empty">從所選單元題庫隨機抽出 10 題；消化單元將提供至少 100 題可輪替練習。</div><div class="bm-lc-actions"><button id="bmLcQuizStart" type="button">開始挑戰</button></div></div>
     <div class="bm-lc-status" id="bmLcQuizStatus" aria-live="polite"></div>
    </article>
    <article class="bm-lc-card">
@@ -2621,7 +2621,7 @@ body.bm-dark .bm-lc-wrong-item strong,body.bm-dark .bm-lc-wrong-item p{color:#d1
   const selected=$("#bmLcUnitFilter").value;
   const pool=questions.map((q,i)=>({q,i})).filter(x=>selected==="all"||x.q.unit===Number(selected)).map(x=>x.i);
   if(!pool.length){$("#bmLcQuizStatus").textContent="這個單元目前沒有題目。";return;}
-  quiz={order:pool.sort(()=>Math.random()-.5).slice(0,Math.min(10,pool.length)),pos:0,correct:0,answered:false,finished:false,streak:{}};
+  const limit=$("#bmLcQuestionLimit").value==="all"?pool.length:Number($("#bmLcQuestionLimit").value);quiz={order:pool.sort(()=>Math.random()-.5).slice(0,Math.min(limit,pool.length)),pos:0,correct:0,answered:false,finished:false,streak:{}};
   $("bmLcQuizStatus").textContent="每題作答後會立即顯示解釋。";renderQuestion();
  }
  $("bmLcFlash").addEventListener("click",flip);$("bmLcFlash").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();flip()}});

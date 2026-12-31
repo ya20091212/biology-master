@@ -296,6 +296,24 @@ try {
     throw new Error("Instant lookup could not import the highlighted term from the lesson.");
   }
 
+  // Verify Chapter 12 has a genuinely expanded, searchable bilingual glossary.
+  await page.locator('a[href="#glossary"]').first().click();
+  await page.waitForFunction(() => document.querySelector("#glossary")?.classList.contains("bm-panel-active"));
+  await page.locator("#vocabUnit").selectOption("消化與營養吸收");
+  const digestiveGlossarySummary = await page.locator("#glossaryEnhanced .vocab-summary").innerText();
+  const digestiveGlossaryCount = Number(digestiveGlossarySummary.match(/顯示 (\\d+) \/ (\\d+)/)?.[1] || 0);
+  if (digestiveGlossaryCount < 330) {
+    throw new Error("Chapter 12 glossary should contain at least 330 detailed entries; found " + digestiveGlossaryCount + ". " + digestiveGlossarySummary);
+  }
+  await page.locator("#termSearch").fill("SGLT1");
+  const sgltEntry = page.locator("#glossaryEnhanced .vocab-card").first();
+  if (!(await sgltEntry.innerText()).includes("鈉－葡萄糖共同運輸蛋白") ||
+      !(await sgltEntry.innerText()).includes("次級主動運輸")) {
+    throw new Error("The expanded glossary is missing the detailed SGLT1 bilingual definition.");
+  }
+  await page.locator("#termSearch").fill("");
+  await page.locator("#vocabUnit").selectOption("消化與營養吸收");
+
   // Tablet and phone checks: verify no horizontal clipping on actual rendered panels.
   for (const width of [1024, 820, 768, 390, 360]) {
     await page.setViewportSize({ width, height: width <= 390 ? 844 : 1024 });
@@ -320,7 +338,7 @@ try {
   await page.locator("#course .bm-app-back").click();
   await page.waitForFunction(() => document.querySelector("#bm-home-menu")?.classList.contains("bm-panel-active"));
   if (pageErrors.length) throw new Error("Browser runtime errors: " + pageErrors.join(" | "));
-  console.log("Browser smoke test passed: V8/V10 stylesheets, Study Desk import and persistence, Learning Center backup restore, real per-unit question counts, and invalid-file protection, collapsible stylus-only inline writing with touch rejection and eraser mode, homepage, 25 units, Unit 9, Unit 10 and Unit 12, digestive image decoding and enzyme/absorption/hormone/intestinal-atlas interactions, panel navigation, 1024/820/768/390/360px layouts. Screenshots saved to artifacts/interface-review.");
+  console.log("Browser smoke test passed: V8/V10 stylesheets, Study Desk import and persistence, Learning Center backup restore, real per-unit question counts, invalid-file protection, 330+ Chapter 12 glossary entries and SGLT1 detailed lookup, collapsible stylus-only inline writing with touch rejection and eraser mode, homepage, 25 units, Unit 9, Unit 10 and Unit 12, digestive image decoding and enzyme/absorption/hormone/intestinal-atlas interactions, panel navigation, 1024/820/768/390/360px layouts. Screenshots saved to artifacts/interface-review.");
 } finally {
   await browser.close();
 }

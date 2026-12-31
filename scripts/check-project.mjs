@@ -8,12 +8,12 @@ const htmlPath = path.join(root, 'index.html');
 assert.ok(fs.existsSync(htmlPath), 'index.html must exist');
 const html = fs.readFileSync(htmlPath, 'utf8');
 
-const interfaceCssPath = path.join(root, 'assets', 'biology-interface-v7.css');
-assert.ok(fs.existsSync(interfaceCssPath), 'V7 interface stylesheet must exist');
-assert.ok(html.includes('biology-interface-v7.css'), 'V7 interface stylesheet must be loaded by the production page');
+const interfaceCssPath = path.join(root, 'assets', 'biology-interface-v8.css');
+assert.ok(fs.existsSync(interfaceCssPath), 'V8 interface stylesheet must exist');
+assert.ok(html.includes('biology-interface-v8.css'), 'V8 interface stylesheet must be loaded by the production page');
 const interfaceCss = fs.readFileSync(interfaceCssPath, 'utf8');
-for (const token of ['.bm-home-editorial .bm-home-hero', '.bm-global-nav', '.reader', 'body.bm-dark', '@media(max-width:700px)', '@media(prefers-reduced-motion:reduce)']) {
-  assert.ok(interfaceCss.includes(token), 'V7 interface layer is missing required design coverage: ' + token);
+for (const token of ['.bm-home-editorial .bm-home-hero', '.bm-global-nav', '.reader', 'body.bm-dark', '@media(max-width:600px)', '@media(prefers-reduced-motion:reduce)']) {
+  assert.ok(interfaceCss.includes(token), 'V8 interface layer is missing required design coverage: ' + token);
 }
 
 assert.match(html, /<!doctype html>/i, 'HTML5 doctype is required');
@@ -35,7 +35,7 @@ const end = html.indexOf('\n];', start);
 assert.ok(end > start, 'Curriculum data array terminator was not found');
 const chapterBlock = html.slice(start, end);
 const unitCount = (chapterBlock.match(/\{(?:title|\"title\"):/g) || []).length;
-assert.equal(unitCount, 23, 'The runtime curriculum must contain exactly 23 canonical units');
+assert.equal(unitCount, 25, 'The runtime curriculum must contain exactly 25 canonical units');
 console.log('Curriculum units detected:', unitCount);
 
 const scriptPattern = /<script\b([^>]*)>([\s\S]*?)<\/script>/gi;
@@ -88,25 +88,42 @@ for (const [pattern, message] of [
 ]) assert.match(design, pattern, message);
 console.log('Design-system tokens, responsive breakpoints, dark mode, and accessibility safeguards verified.');
 
+const v8Path = path.join(root, 'assets/biology-interface-v8.css');
+assert.ok(fs.existsSync(v8Path), 'V8 editorial design stylesheet must exist');
+const v8 = fs.readFileSync(v8Path, 'utf8');
+for (const [pattern, message] of [
+  [/--v8-green\s*:/, 'V8 design tokens must define the primary green'],
+  [/#bm-home-menu\.bm-home-editorial/, 'V8 homepage art direction must be present'],
+  [/\.reader-top/, 'V8 course-reader surface styles must be present'],
+  [/body\.bm-dark/, 'V8 dark-mode styles must be present'],
+  [/@media\s*\(prefers-reduced-motion:\s*reduce\)/, 'V8 reduced-motion support is required'],
+  [/@media\s*\(forced-colors:\s*active\)/, 'V8 forced-colors support is required']
+]) assert.match(v8, pattern, message);
+assert.ok(html.includes('assets/biology-interface-v8.css'), 'V8 design layer must be linked from the homepage');
+console.log('V8 editorial design layer and accessibility safeguards verified.');
 
-const chapterTitles = [...chapterBlock.matchAll(/\{title:"([^"]+)"/g)].map(match => match[1]);
+
+
+const chapterTitles = [...chapterBlock.matchAll(/\{(?:title|\"title\"):"([^"]+)"/g)].map(match => match[1]);
+assert.equal(chapterTitles.length, 25, 'Chapter title parser must detect all 25 units');
+assert.equal(chapterTitles[8], '植物的生殖、發育與世代交替', 'Unit 9 must be plant reproduction');
+assert.equal(chapterTitles[9], '基因表現調控與表觀遺傳', 'Unit 10 must be gene regulation');
 const digestionIndex = chapterTitles.indexOf('消化與營養吸收');
-assert.equal(digestionIndex, 9, 'Digestion & Nutrient Absorption must remain curriculum unit 10 (zero-based index 9)');
-assert.match(html, /classList\.toggle\("digestive-reader",current===9\)/, 'Digestive reader styling must follow the digestion unit');
-assert.match(html, /if\(current===9\)\{h\+=`[\s\S]*?digestive-lab/, 'Digestive enzyme lab must render inside the digestion unit');
-assert.match(html, /if\(current===9\)\{h\+=`[\s\S]*?digestive-route-lab/, 'Nutrient absorption route lab must render inside the digestion unit');
-assert.match(html, /chapters\[9\]\.sections\.push/, 'Advanced digestion sections must extend the digestion chapter');
-assert.match(html, /chapters\[9\]\.visual\s*=/, 'Digestive visual atlas must attach to the digestion chapter');
-assert.match(html, /chapters\[9\]\.terms\.push\("Alimentary canal"/, 'Digestive terminology must attach to the digestion chapter');
-assert.match(html, /const advancedFocus = \[\s*\[9,\[/, 'Advanced digestion curriculum must attach to the digestion chapter');
-assert.doesNotMatch(html, /chapters\[11\]\.sections\.push/, 'Digestive sections must not leak into the circulatory chapter');
+assert.equal(digestionIndex, 11, 'Digestion & Nutrient Absorption must remain curriculum unit 12 (zero-based index 11)');
+assert.match(html, /classList\.toggle\("digestive-reader",current===11\)/, 'Digestive reader styling must follow the digestion unit');
+assert.match(html, /if\(current===11\)\{h\+=`[\s\S]*?digestive-lab/, 'Digestive enzyme lab must render inside the digestion unit');
+assert.match(html, /if\(current===11\)\{h\+=`[\s\S]*?digestive-route-lab/, 'Nutrient absorption route lab must render inside the digestion unit');
+assert.match(html, /chapters\[11\]\.sections\.push/, 'Advanced digestion sections must extend the digestion chapter');
+assert.match(html, /chapters\[11\]\.visual\s*=/, 'Digestive visual atlas must attach to the digestion chapter');
+assert.match(html, /chapters\[11\]\.terms\.push\("Alimentary canal"/, 'Digestive terminology must attach to the digestion chapter');
+assert.match(html, /const advancedFocus = \[\s*\[11,\[/, 'Advanced digestion curriculum must attach to the digestion chapter');
+assert.doesNotMatch(html, /chapters\[13\]\.sections\.push/, 'Digestive sections must not leak into the circulatory chapter');
 console.log('Digestion unit index, learning content, interactive labs, and visual atlas mapping verified.');
 
 
 // Guard the legacy-to-canonical learning-center unit mapping.
-// Question records keep their historical 25-unit indices; unitMap translates
-// those indices to the current 23-unit curriculum. V2 backups use canonical
-// indices and are round-tripped through the legacy namespace before migration.
+// Question records and the learning center use the V8 25-unit canonical indices.
+// V4 backups are shifted by two units from the insertion point before loading.
 const learningCenterStart = html.indexOf('<script id="bm-learning-center-script">');
 assert.ok(learningCenterStart >= 0, 'Learning-center script was not found');
 const learningCenterEnd = html.indexOf('</script>', learningCenterStart);
@@ -134,7 +151,7 @@ vm.runInNewContext(
   migrationSandbox
 );
 const { unitMap, migrateIndexed, remapUnitIndexes } = migrationSandbox.api;
-for (const [legacyIndex, canonicalIndex] of [[0,0],[7,7],[8,16],[9,7],[10,8],[11,9],[21,19],[24,22]]) {
+for (const [legacyIndex, canonicalIndex] of [[0,0],[7,7],[8,8],[9,9],[10,10],[11,11],[21,21],[24,24]]) {
   assert.equal(unitMap(legacyIndex), canonicalIndex,
     'Legacy question unit ' + legacyIndex + ' must map to canonical unit ' + canonicalIndex);
 }
@@ -147,16 +164,16 @@ const questionUnitIndexes = [...questionBlock.matchAll(/\{unit:(\d+),q:/g)].map(
 assert.ok(questionUnitIndexes.length > 0, 'Diagnostic questions must include unit mappings');
 for (const legacyIndex of questionUnitIndexes) {
   const canonicalIndex = unitMap(legacyIndex);
-  assert.ok(canonicalIndex >= 0 && canonicalIndex < 23,
+  assert.ok(canonicalIndex >= 0 && canonicalIndex < 25,
     'Diagnostic question maps outside the canonical curriculum: ' + legacyIndex + ' -> ' + canonicalIndex);
 }
-const v3Migration = migrateIndexed({8:1,9:1,21:1,24:1});
-for (const [legacyIndex, canonicalIndex] of [[8,16],[9,7],[21,19],[24,22]]) {
+const v3Migration = migrateIndexed(remapUnitIndexes({8:1,9:1,21:1,22:1}));
+for (const [legacyIndex, canonicalIndex] of [[8,10],[9,11],[21,23],[22,24]]) {
   assert.equal(v3Migration[String(canonicalIndex)], 1,
     'V3 learning data must migrate legacy unit ' + legacyIndex + ' to ' + canonicalIndex);
 }
 const v2RoundTrip = migrateIndexed(remapUnitIndexes({8:1,9:1,16:1,19:1,22:1}));
-for (const canonicalIndex of [8,9,16,19,22]) {
+for (const canonicalIndex of [10,11,18,21,24]) {
   assert.equal(v2RoundTrip[String(canonicalIndex)], 1,
     'V2 backup migration must preserve canonical unit ' + canonicalIndex);
 }

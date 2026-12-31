@@ -13,17 +13,17 @@ try {
   if (!response?.ok()) throw new Error("Homepage did not return HTTP 200.");
 
   await page.waitForSelector("#bm-home-menu.bm-home-editorial.bm-panel-active");
-  const v7Stylesheet = await page.evaluate(() =>
-    [...document.styleSheets].some(sheet => sheet.href?.includes("biology-interface-v7.css"))
+  const v8Stylesheet = await page.evaluate(() =>
+    [...document.styleSheets].some(sheet => sheet.href?.includes("biology-interface-v8.css"))
   );
-  if (!v7Stylesheet) throw new Error("V7 stylesheet did not load in the browser.");
+  if (!v8Stylesheet) throw new Error("V8 stylesheet did not load in the browser.");
   const visualTokens = await page.evaluate(() => ({
     background: getComputedStyle(document.body).backgroundColor,
     font: getComputedStyle(document.body).fontFamily,
     heroFont: getComputedStyle(document.querySelector(".bm-home-intro h1")).fontFamily
   }));
   if (!visualTokens.font.includes("DM Sans") || !visualTokens.heroFont.includes("Noto Serif TC")) {
-    throw new Error("V7 typography tokens are not applied: " + JSON.stringify(visualTokens));
+    throw new Error("V8 typography tokens are not applied: " + JSON.stringify(visualTokens));
   }
 
   for (const selector of [
@@ -50,7 +50,7 @@ try {
   });
 
   const unitCount = await page.locator("#chapterList .chapter").count();
-  if (unitCount !== 23) throw new Error("Expected 23 course units but found " + unitCount);
+  if (unitCount !== 25) throw new Error("Expected 25 course units but found " + unitCount);
   await page.screenshot({ path: screenshotDir + "/homepage-desktop.png", fullPage: true });
 
   // Exercise the Study Desk import and local question-bank persistence.
@@ -92,7 +92,7 @@ try {
     product: "Biology Master",
     version: 4,
     exportedAt: "2026-12-31T00:00:00.000Z",
-    data: { mastery: { "0": 2 }, review: {}, quizHistory: [], unitStats: {}, wrongQuestions: [] }
+    data: { mastery: { "0": 2, "8": 3 }, review: {}, quizHistory: [], unitStats: { "8": 4 }, wrongQuestions: [] }
   };
   await page.locator("#bmLcImport").setInputFiles({
     name: "biology-master-learning-backup.json",
@@ -100,15 +100,18 @@ try {
     buffer: Buffer.from(JSON.stringify(validBackup), "utf8")
   });
   await page.waitForFunction(() => document.querySelector("#bmLcBackupStatus")?.textContent.includes("備份還原完成"));
-  const restoredMastery = await page.evaluate(() => JSON.parse(localStorage.getItem("bm-learning-center-v4") || "{}").mastery?.["0"]);
+  const restoredMastery = await page.evaluate(() => JSON.parse(localStorage.getItem("bm-learning-center-v5") || "{}").mastery?.["0"]);
   if (restoredMastery !== 2) throw new Error("Learning Center did not restore the valid backup data.");
+  const migratedMastery = await page.evaluate(() => JSON.parse(localStorage.getItem("bm-learning-center-v5") || "{}").mastery?.["10"]);
+  const migratedUnitStats = await page.evaluate(() => JSON.parse(localStorage.getItem("bm-learning-center-v5") || "{}").unitStats?.["10"]);
+  if (migratedMastery !== 3 || migratedUnitStats !== 4) throw new Error("V4 backup progress did not migrate to the new Unit 11 index.");
   await page.locator("#bmLcImport").setInputFiles({
     name: "invalid-backup.json",
     mimeType: "application/json",
     buffer: Buffer.from(JSON.stringify({ product: "Other App", version: 4, data: {} }), "utf8")
   });
   await page.waitForFunction(() => document.querySelector("#bmLcBackupStatus")?.textContent.includes("匯入失敗"));
-  const masteryAfterInvalid = await page.evaluate(() => JSON.parse(localStorage.getItem("bm-learning-center-v4") || "{}").mastery?.["0"]);
+  const masteryAfterInvalid = await page.evaluate(() => JSON.parse(localStorage.getItem("bm-learning-center-v5") || "{}").mastery?.["0"]);
   if (masteryAfterInvalid !== 2) throw new Error("Invalid backup import changed existing Learning Center data.");
   await page.locator("#bm-learning-center .bm-app-back").click();
   await page.waitForFunction(() => document.querySelector("#bm-home-menu")?.classList.contains("bm-panel-active"));
@@ -119,13 +122,21 @@ try {
   await page.waitForFunction(() => document.querySelector("#course")?.classList.contains("bm-panel-active"));
   if (!page.url().endsWith("#course")) throw new Error("Homepage course CTA did not navigate to the course panel.");
 
-  const unitTenButton = page.locator("#chapterList .chapter").nth(9);
-  await unitTenButton.scrollIntoViewIfNeeded();
-  await unitTenButton.click();
+  const unitNineButton = page.locator("#chapterList .chapter").nth(8);
+  await unitNineButton.scrollIntoViewIfNeeded();
+  await unitNineButton.click();
+  const unitNineTitle = await page.locator("#reader h2").first().textContent();
+  if (!unitNineTitle?.includes("植物的生殖、發育與世代交替")) throw new Error("Unit 9 did not open correctly: " + unitNineTitle);
+  await page.locator("#chapterList .chapter").nth(9).click();
+  const unitTenTitle = await page.locator("#reader h2").first().textContent();
+  if (!unitTenTitle?.includes("基因表現調控與表觀遺傳")) throw new Error("Unit 10 did not open correctly: " + unitTenTitle);
+  const unitTwelveButton = page.locator("#chapterList .chapter").nth(11);
+  await unitTwelveButton.scrollIntoViewIfNeeded();
+  await unitTwelveButton.click();
   const unitTitle = await page.locator("#reader h2").first().textContent();
-  if (!unitTitle?.includes("消化與營養吸收")) throw new Error("Unit 10 did not open correctly: " + unitTitle);
+  if (!unitTitle?.includes("消化與營養吸收")) throw new Error("Unit 12 did not open correctly: " + unitTitle);
   if (!(await page.locator("#reader").evaluate(el => el.classList.contains("digestive-reader")))) {
-    throw new Error("Digestive reader styling did not activate for Unit 10.");
+    throw new Error("Digestive reader styling did not activate for Unit 12.");
   }
 
   // Tablet and phone checks: verify no horizontal clipping on actual rendered panels.
@@ -145,14 +156,14 @@ try {
       throw new Error("Course panel geometry is invalid at " + width + "px: " + JSON.stringify(dimensions));
     }
     if (width === 820) {
-      await page.screenshot({ path: screenshotDir + "/unit-10-tablet-820.png", fullPage: true });
+      await page.screenshot({ path: screenshotDir + "/unit-12-tablet-820.png", fullPage: true });
     }
   }
 
   await page.locator("#course .bm-app-back").click();
   await page.waitForFunction(() => document.querySelector("#bm-home-menu")?.classList.contains("bm-panel-active"));
   if (pageErrors.length) throw new Error("Browser runtime errors: " + pageErrors.join(" | "));
-  console.log("Browser smoke test passed: V7 typography, Study Desk import and persistence, Learning Center backup restore and invalid-file protection, homepage, 23 units, Unit 10, panel navigation, 1024/820/768/390px layouts. Screenshots saved to artifacts/interface-review.");
+  console.log("Browser smoke test passed: V8 typography, Study Desk import and persistence, Learning Center backup restore and invalid-file protection, homepage, 25 units, Unit 9, Unit 10 and Unit 12, panel navigation, 1024/820/768/390px layouts. Screenshots saved to artifacts/interface-review.");
 } finally {
   await browser.close();
 }

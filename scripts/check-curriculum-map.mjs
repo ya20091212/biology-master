@@ -11,6 +11,7 @@ const chapterEnd = html.indexOf('\n];', chapterStart);
 assert.ok(chapterEnd > chapterStart, 'Course chapter array terminator was not found');
 const chapterSource = html.slice(chapterStart, chapterEnd);
 const chapters = [...chapterSource.matchAll(/\{(?:title|"title"):"([^"]+)",(?:en|"en"):"([^"]+)",(?:desc|"desc"):"([^"]+)"/g)];
+assert.equal(curriculum.units.length, 25, 'V8 must expose exactly 25 canonical units');
 assert.equal(curriculum.units.length, chapters.length, 'Curriculum map and course chapter counts differ');
 const unitIds = new Set();
 curriculum.units.forEach((unit, index) => {
@@ -57,15 +58,18 @@ const learningUnits = [...learningUnitsMatch[1].matchAll(/"([^"]+)"/g)].map(matc
 assert.equal(learningUnits.length, curriculum.units.length, 'Learning center and curriculum unit counts differ');
 learningUnits.forEach((name, index) => assert.equal(name, curriculum.units[index].title, 'Learning center unit mismatch at index ' + index));
 assert.ok(learningScript.includes('const concepts=['), 'Learning concept map data was not found');
-assert.ok(learningScript.includes('bm-learning-center-v4'), 'Versioned learning data migration is missing');
+assert.ok(learningScript.includes('bm-learning-center-v5'), 'Versioned learning data migration is missing');
 assert.ok(html.includes('id="bmLcConceptMap"'), 'Concept map UI mount point was not found');
+assert.equal(curriculum.units[8].title, '植物的生殖、發育與世代交替', 'Unit 9 must be plant reproduction');
+assert.equal(curriculum.units[9].title, '基因表現調控與表觀遺傳', 'Unit 10 must be gene regulation');
+assert.equal(curriculum.units[11].title, '消化與營養吸收', 'Unit 12 must be digestion');
 
 
-assert.match(html, /THE BIOLOGY MASTER CURRICULUM · 01—23/, 'Visible curriculum range must match 23 units');
-assert.match(html, /id="bmCourseUnitCount">23<\/b>/, 'Course overview must show 23 units');
-assert.match(html, /id="bmCurriculumBadge">23 UNITS/, 'Curriculum badge must show 23 units');
-assert.match(html, /id="bmCurriculumTotal">23 UNITS/, 'Curriculum total must show 23 units');
-assert.doesNotMatch(html, /25 UNITS|01—25|共 137 題/, 'Outdated hard-coded counts must not remain');
+assert.match(html, /THE BIOLOGY MASTER CURRICULUM · 01—25/, 'Visible curriculum range must match 25 units');
+assert.match(html, /id="bmCourseUnitCount"\s*>25<\/b>/, 'Course overview must show 25 units');
+assert.match(html, /id="bmCurriculumBadge">25 UNITS/, 'Curriculum badge must show 25 units');
+assert.match(html, /id="bmCurriculumTotal">25 UNITS/, 'Curriculum total must show 25 units');
+assert.doesNotMatch(html, /23 UNITS|01—23/, 'Outdated hard-coded counts must not remain');
 const studyUnitSelect = html.match(/<select id="bmStudyUnit">([\s\S]*?)<\/select>/);
 assert.ok(studyUnitSelect, 'Study Desk unit selector was not found');
 const studyUnitOptions = [...studyUnitSelect[1].matchAll(/<option value="([^"]+)">/g)].map(match => match[1]);

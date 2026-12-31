@@ -3910,7 +3910,8 @@ body.bm-dark .bm-lc-wrong-item strong,body.bm-dark .bm-lc-wrong-item p{color:#d1
   const ids=["bm-study-desk","bm-exam-cram","course","quiz","glossary","bm4-lab","bm-learning-center"];
   const menu=document.getElementById("bm-home-menu");
   const panels=ids.map(id=>document.getElementById(id)).filter(Boolean);
-  if(!menu||panels.length!==ids.length)return;
+  window.__bmPanelBoot={menuFound:Boolean(menu),expected:ids.slice(),found:panels.map(panel=>panel.id),initialized:false};
+  if(!menu||panels.length!==ids.length){window.__bmPanelBoot.guardFailed=true;return;}
   menu.classList.add("bm-app-panel","bm-panel-active");
   panels.forEach(panel=>{
     panel.classList.add("bm-app-panel");
@@ -3938,6 +3939,7 @@ body.bm-dark .bm-lc-wrong-item strong,body.bm-dark .bm-lc-wrong-item p{color:#d1
     show(ids.includes(initial)?initial:(requestedUnit?"course":"bm-home-menu"));
   };
   activateFromRoute();
+  window.__bmPanelBoot.initialized=true;
   window.addEventListener("pageshow",activateFromRoute);
 })();
 </script>

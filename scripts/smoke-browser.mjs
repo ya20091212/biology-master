@@ -45,7 +45,9 @@ try {
     throw new Error("Digestive reader styling did not activate for Unit 10.");
   }
 
-  await page.locator('a[href="#course"]').first().click();
+  const courseCta = page.locator('a[href="#course"]').first();
+  await courseCta.scrollIntoViewIfNeeded();
+  await courseCta.click();
   if (!page.url().endsWith("#course")) throw new Error("Homepage course CTA did not navigate to the course section.");
 
   await page.setViewportSize({ width: 390, height: 844 });

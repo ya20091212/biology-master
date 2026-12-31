@@ -1,0 +1,50 @@
+# Biology Master — Upgrade Roadmap
+
+## Upgrade principles
+
+1. Preserve the existing 25 curriculum units and all current question-bank content.
+2. Keep the current GitHub Pages deployment working throughout the migration.
+3. Make changes in small, reviewable commits on `upgrade/v5-foundation`; do not overwrite `main` during the audit.
+4. Separate content, interface, and interactive learning logic gradually rather than attempting a risky one-step rewrite.
+5. Treat scientific accuracy, accessibility, mobile usability, and source/licence transparency as release requirements.
+
+## Baseline architecture
+
+- `index.html`: current single-page application, curriculum content, question bank, navigation, and several interactive sections.
+- `assets/atelier-ui.css`: visual-system and interface refinements.
+- `assets/biology-3d.css`, `assets/biology-3d.js`, `assets/biology-real-models.js`: 3D model presentation and interaction.
+- `assets/study-workbench.js`, `assets/notability-export.js`: study desk and export functionality.
+- `worker/ai-solver-cloudflare.js`: server-side AI proxy template.
+
+## Delivery sequence
+
+### Phase 0 — Baseline and safety
+- Record the current production branch and preserve it unchanged.
+- Map script/style dependencies and key DOM IDs.
+- Check that all 25 units, quiz questions, glossary, study desk, AI endpoint settings, physiology lab, and 3D model controls remain reachable.
+- Identify external libraries, model assets, API assumptions, and licensing records.
+
+### Phase 1 — Reliability and accessibility
+- Fix verified broken links, runtime errors, and inconsistent UI states.
+- Improve semantic landmarks, keyboard navigation, focus visibility, labels, and status announcements.
+- Review mobile layouts, reduced-motion behavior, contrast, and loading/error states.
+- Add lightweight automated checks where the current architecture permits.
+
+### Phase 2 — Maintainable front-end structure
+- Extract stable styles and scripts into focused files without changing behavior.
+- Define shared data structures for units, questions, glossary terms, and interactive lab content.
+- Add versioned content validation and regression checks.
+
+### Phase 3 — Learning experience
+- Improve learning progress, review flows, and question explanations.
+- Add bilingual terminology support and clearer learning objectives.
+- Expand interactive physiology and 3D learning only after reliability checks.
+
+### Phase 4 — Research-grade learning tools
+- Add experiment design and data-analysis activities.
+- Add carefully sourced research case studies and bioinformatics learning pathways.
+- Improve AI tutoring with clear source grounding, privacy boundaries, and transparent limitations.
+
+## Release gate
+
+A phase is not ready to merge into `main` until the existing core content and workflows have been checked, the changed files have been reviewed, and the deployment path has been verified. Secrets and API keys must never be committed to the repository.

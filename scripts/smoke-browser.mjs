@@ -67,6 +67,15 @@ try {
   const unitCount = await page.locator("#chapterList .chapter").count();
   if (unitCount !== 25) throw new Error("Expected 25 course units but found " + unitCount);
 
+  // High-school material stays visible first; optional advanced material is collapsed until requested.
+  await page.locator("#course").scrollIntoViewIfNeeded();
+  await page.waitForSelector("#reader .bm-advanced-learning");
+  const advancedPanel = page.locator("#reader .bm-advanced-learning").first();
+  if (await advancedPanel.evaluate(el => el.open)) throw new Error("Advanced content must be collapsed by default so the high-school core remains primary.");
+  await advancedPanel.locator("summary").click();
+  if (!(await advancedPanel.evaluate(el => el.open))) throw new Error("Advanced extension panel did not expand.");
+  if (!(await advancedPanel.innerText()).includes("生物奧林匹亞")) throw new Error("Advanced extension panel is missing its Olympiad content label.");
+
   // Verify that every learning-center unit is a real course entry, not a decorative tile.
   const learningContext = await browser.newContext({ viewport: { width: 1280, height: 900 } });
   const learningPage = await learningContext.newPage();

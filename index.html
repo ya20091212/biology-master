@@ -837,6 +837,91 @@ body.bm-dark .bm-reader-progress,body.bm-dark #course .lesson-insight{background
   <div class="bm-home-footer"><span>FIELD NOTES · BIOLOGY MASTER</span><span>BUILT FOR CURIOUS MINDS · ZH / EN</span></div>
 </section>
 
+
+<style id="bm-pathways-style">
+#bm-pathways{padding:clamp(34px,5vw,64px) clamp(16px,6vw,84px);background:#f7f8f3;border-block:1px solid #e2e8de}
+.bm-path-wrap{max-width:1320px;margin:auto}
+.bm-path-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:24px}
+.bm-path-head h2{font:600 clamp(27px,3.5vw,39px)/1.25 "Noto Serif TC",serif;margin:7px 0;color:#203a2a}
+.bm-path-head p{max-width:720px;margin:0;color:#68766b;font-size:13px}
+.bm-path-label{font:800 9px "DM Sans",sans-serif;letter-spacing:.17em;color:#82927f}
+.bm-path-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.bm-path-card{position:relative;display:flex;flex-direction:column;min-height:250px;padding:21px;border:1px solid #dce5d8;border-radius:13px;background:#fff;box-shadow:0 5px 20px #203a2a08}
+.bm-path-card .num{font:700 10px "DM Sans",sans-serif;letter-spacing:.12em;color:#879784}
+.bm-path-card h3{margin:10px 0 4px;font:600 21px "Noto Serif TC",serif;color:#294a35}
+.bm-path-card .en{font:700 9px "DM Sans",sans-serif;letter-spacing:.12em;color:#82927f}
+.bm-path-card p{font-size:12px;line-height:1.8;color:#637267;margin:13px 0}
+.bm-path-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto}
+.bm-path-tags span{padding:4px 8px;border-radius:20px;background:#eff4ec;color:#47634a;font-size:10px}
+.bm-path-planner{display:grid;grid-template-columns:minmax(230px,.75fr) minmax(0,1.6fr);gap:14px;margin-top:17px}
+.bm-path-controls,.bm-path-result{padding:20px;border:1px solid #dce5d8;border-radius:13px;background:#fff;min-width:0}
+.bm-path-controls h3,.bm-path-result h3{margin:0 0 6px;font:600 18px "Noto Serif TC",serif;color:#294a35}
+.bm-path-controls p,.bm-path-result p{margin:5px 0 13px;font-size:12px;color:#6b796e}
+.bm-path-controls label{display:block;margin:12px 0 5px;font-size:11px;font-weight:700;color:#536457}
+.bm-path-controls select{width:100%;padding:10px 11px;border:1px solid #dce5d8;border-radius:8px;background:#fbfcf9;color:#2b4030;font:inherit;font-size:12px}
+.bm-path-result{background:#f0f4ed}
+.bm-path-result ol{padding-left:22px;margin:12px 0}
+.bm-path-result li{padding:5px 0;color:#425747;font-size:12px;line-height:1.65}
+.bm-path-result .smallprint{font-size:10px;color:#7c887c;line-height:1.7;margin-top:12px}
+.bm-path-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.bm-path-actions a,.bm-path-actions button{display:inline-flex;align-items:center;justify-content:center;padding:9px 13px;border:0;border-radius:7px;background:#28513a;color:#fff;font-size:11px;font-weight:700;cursor:pointer}
+.bm-path-actions .secondary{background:#e5ede1;color:#31533b}
+@media(max-width:850px){.bm-path-grid{grid-template-columns:1fr 1fr}.bm-path-planner{grid-template-columns:1fr}}
+@media(max-width:560px){.bm-path-head{display:block}.bm-path-grid{grid-template-columns:1fr}.bm-path-card{min-height:0}.bm-path-planner{grid-template-columns:1fr}}
+</style>
+<section id="bm-pathways" aria-labelledby="bmPathTitle">
+ <div class="bm-path-wrap">
+  <div class="bm-path-head"><div><div class="bm-path-label">LEARNING PATHWAYS · FROM FOUNDATION TO RESEARCH</div><h2 id="bmPathTitle">選擇適合自己的學習路徑</h2><p>不同階段需要不同的教材深度。國中先建立推理與先備概念，高中完整掌握課綱，進階學習再走向奧林匹亞與研究方法；三條路徑共用同一套知識架構，但不混用難度。</p></div></div>
+  <div class="bm-path-grid">
+   <article class="bm-path-card"><span class="num">01 / FOUNDATION</span><h3>國中先修與科學班準備</h3><span class="en">JUNIOR HIGH · SCIENCE-CLASS BRIDGE</span><p>從生活現象、圖表判讀、實驗變因與細胞概念出發，逐步銜接高中生物。重點是建立推理能力，而不是提前背完大學名詞。</p><div class="bm-path-tags"><span>科學班入學準備</span><span>跨科推理</span><span>高中先修</span></div></article>
+   <article class="bm-path-card"><span class="num">02 / CORE MASTERY</span><h3>高中完整課程</h3><span class="en">HIGH SCHOOL · CURRICULUM MASTERY</span><p>依照 25 個單元學習核心機制、雙語術語、圖表與常見迷思，搭配段考複習、英文題目和錯題回顧。</p><div class="bm-path-tags"><span>課綱核心</span><span>段考與升學</span><span>ZH / EN</span></div></article>
+   <article class="bm-path-card"><span class="num">03 / ADVANCED INQUIRY</span><h3>奧林匹亞與研究進階</h3><span class="en">OLYMPIAD · RESEARCH THINKING</span><p>深入分子生物學、遺傳、植物與動物生理、演化及生態，加入實驗設計、統計概念、原始圖表與研究論證。</p><div class="bm-path-tags"><span>進階機制</span><span>實驗分析</span><span>研究素養</span></div></article>
+  </div>
+  <div class="bm-path-planner">
+   <div class="bm-path-controls"><h3>學習路徑規劃器</h3><p>依目前學習階段與近期目標，產生一條可執行的起步路線。設定只保存在本機瀏覽器。</p>
+    <label for="bmPathStage">目前學習階段</label><select id="bmPathStage"><option value="junior">國中｜準備科學班／高中先修</option><option value="high" selected>高中｜建立完整課程能力</option><option value="advanced">高中進階｜科學班／競賽準備</option></select>
+    <label for="bmPathGoal">近期學習目標</label><select id="bmPathGoal"><option value="entrance">科學班入學與跨科推理</option><option value="exam" selected>段考與高中課程精熟</option><option value="olympiad">生物奧林匹亞／競賽</option><option value="research">專題研究與實驗分析</option></select>
+    <div class="bm-path-actions"><button type="button" id="bmPathBuild">建立我的路徑</button><button type="button" class="secondary" id="bmPathReset">重設</button></div>
+   </div>
+   <div class="bm-path-result" id="bmPathResult" aria-live="polite"><div class="bm-path-label">YOUR STARTING ROUTE</div><h3>先建立穩固的概念地圖</h3><p>選擇目前階段與目標，產生建議的學習順序。</p><ol><li>先確認細胞、能量與遺傳等核心先備概念。</li><li>練習以圖表、實驗資料支持推論。</li><li>用測驗找出缺口，再回到教材補強。</li></ol></div>
+  </div>
+ </div>
+</section>
+<script id="bm-pathways-script">
+(function(){
+ const stage=document.getElementById('bmPathStage'),goal=document.getElementById('bmPathGoal'),result=document.getElementById('bmPathResult');
+ if(!stage||!goal||!result)return;
+ const plans={
+  junior:{
+   entrance:{title:'國中科學班準備路線',intro:'以科學探究與高中生物先備概念為主軸。先練習觀察、比較、讀圖與提出可驗證的解釋。',steps:['科學探究：變因、對照組、樣本數與資料呈現','生命分子與細胞：由結構推測功能','細胞膜與物質運輸：濃度梯度與滲透推理','酵素與能量：用實驗資料解釋反應速率','遺傳入門：機率、家系與簡單遺傳推論','跨單元圖表題：寫出證據、推論與限制'],unit:'實驗設計與科學探究'},
+   exam:{title:'國中銜接高中路線',intro:'先補齊核心概念，再逐步接觸高中教材，避免直接跳進過深的競賽內容。',steps:['生命科學與生物化學：水、生物分子與生命特徵','細胞學與胞器：構造與功能的關係','細胞膜與物質運輸：擴散、滲透與主動運輸','酵素、細胞呼吸與發酵：能量轉換','遺傳學與孟德爾定律：基本機率推理','生態學與環境：族群、能量流與交互作用'],unit:'生命科學與生物化學'},
+   olympiad:{title:'競賽先備培養路線',intro:'先培養可遷移的基礎能力，再向高中分子與遺傳機制延伸。',steps:['細胞結構與膜運輸：建立細胞層級模型','酵素與代謝：解讀反應曲線與控制變因','DNA、RNA 與蛋白質：掌握資訊流','孟德爾遺傳與機率：練習多步驟推理','植物與動物生理：比較調節機制','科學探究：讀懂研究圖表與實驗限制'],unit:'細胞學與胞器'},
+   research:{title:'研究素養起步路線',intro:'以可操作的研究問題為起點，學習把觀察轉成可檢驗的假說。',steps:['從生活現象提出具體、可測量的問題','辨認自變因、應變因、控制變因與混淆因子','設計對照、重複與適當樣本數','練習整理表格、繪製圖表與描述趨勢','區分相關與因果，說明證據限制','撰寫結論並提出下一個可驗證問題'],unit:'實驗設計與科學探究'}
+  },
+  high:{
+   entrance:{title:'高中科學班推理強化路線',intro:'用高中生物概念支撐跨領域推理，並把實驗設計與資料分析列為固定訓練。',steps:['細胞膜與物質運輸：梯度、通道與幫浦','酵素與細胞呼吸：反應速率與能量','遺傳學與孟德爾定律：機率與系譜','分子生物學：DNA 複製、轉錄與轉譯','內分泌、神經與恆定：調節迴路','實驗設計與科學探究：資料推論與誤差'],unit:'實驗設計與科學探究'},
+   exam:{title:'高中課程精熟路線',intro:'沿著課程先備關係建立完整架構，再用段考範圍與錯題記錄決定複習順序。',steps:['生命科學與生物化學：建立生命分子基礎','細胞學與胞器：理解細胞分工','細胞膜與物質運輸：掌握跨膜機制','能量轉換：酵素、呼吸與光合作用','遺傳與分子生物學：連結基因型與表現型','人體生理、植物生理、演化與生態：整合系統概念'],unit:'生命科學與生物化學'},
+   olympiad:{title:'生物奧林匹亞進階路線',intro:'從高中核心概念往深層機制推進，逐步增加英文原文、圖表和跨單元整合。',steps:['細胞訊號、膜運輸與胞器動態','DNA 複製、修復、基因表現與調控','經典遺傳、連鎖、重組與族群遺傳','植物生理、動物生理與內分泌整合','演化、生態與系統發生概念','研究圖表、實驗設計與科學論證'],unit:'分子生物學：DNA、RNA 與蛋白質'},
+   research:{title:'專題研究與實驗分析路線',intro:'以研究問題為中心，串起文獻、變因設計、資料處理與可重現的結論。',steps:['定義研究問題與可量測變項','閱讀背景資料並建立可檢驗假說','設計對照組、重複、樣本與操作流程','整理原始資料、作圖並選擇合適統計摘要','評估偏差、誤差、相關與因果限制','撰寫方法、結果、討論與研究限制'],unit:'實驗設計與科學探究'}
+  },
+  advanced:{
+   entrance:{title:'科學班高階推理路線',intro:'以機制解釋與陌生情境遷移為主，訓練在有限資訊下提出合理且可驗證的模型。',steps:['跨膜運輸與電化學梯度','細胞能量代謝與酵素動力學','遺傳機率、連鎖與基因表現','生理調節：回饋、訊號與恆定','跨單元陌生圖表判讀','研究設計、證據品質與限制'],unit:'實驗設計與科學探究'},
+   exam:{title:'高階課程整合路線',intro:'回到 25 單元的知識網絡，優先處理高依賴概念與個人錯題。',steps:['用概念圖串連細胞、能量與遺傳','比較植物與動物的運輸及調節','整合神經、內分泌與免疫','連結基因、演化與族群變化','練習英文長題幹與多圖表題','依錯題紀錄做間隔複習'],unit:'細胞膜與物質運輸'},
+   olympiad:{title:'奧林匹亞深度訓練路線',intro:'由核心機制進入整合型問題，逐步增加原始資料與研究論文圖表的閱讀。',steps:['分子生物學與基因表現調控','遺傳學：連鎖、重組、族群與演化','細胞訊號、代謝與細胞週期','植物與動物生理的比較整合','生態系統、族群動態與演化機制','原始研究圖表與實驗證據評估'],unit:'分子生物學：DNA、RNA 與蛋白質'},
+   research:{title:'研究者思維路線',intro:'以可重現性與證據品質為核心，讓研究設計、分析與論證彼此一致。',steps:['形成具體研究問題與操作型定義','閱讀文獻並辨認證據強弱','規劃對照、樣本、重複與盲測','處理資料、視覺化並檢查假設','評估不確定性、混淆因子與替代解釋','撰寫可重現的方法與誠實的研究限制'],unit:'實驗設計與科學探究'}
+  }
+ };
+ function render(){
+  const s=stage.value,g=goal.value,p=plans[s][g];
+  try{localStorage.setItem('bm-learning-path-preference',JSON.stringify({stage:s,goal:g}));}catch(e){}
+  result.innerHTML='<div class="bm-path-label">RECOMMENDED STUDY ROUTE</div><h3>'+p.title+'</h3><p>'+p.intro+'</p><ol>'+p.steps.map(x=>'<li>'+x+'</li>').join('')+'</ol><div class="bm-path-actions"><a href="#course" class="bm-path-go-course">前往課程目錄 ↗</a><a href="#bm-exam-cram" class="secondary">開啟考前重整</a></div><p class="smallprint">此路徑是學習順序建議，不代表任何學校的官方招生範圍或競賽考綱。實際準備仍應以目標學校公告、正式考綱與已核實的歷屆題目為準。起始建議單元：'+p.unit+'。</p>';
+ }
+ document.getElementById('bmPathBuild')?.addEventListener('click',render);
+ document.getElementById('bmPathReset')?.addEventListener('click',()=>{stage.value='high';goal.value='exam';render();});
+ try{const saved=JSON.parse(localStorage.getItem('bm-learning-path-preference')||'null');if(saved&&plans[saved.stage]?.[saved.goal]){stage.value=saved.stage;goal.value=saved.goal;render();}}catch(e){}
+})();
+</script>
+
 <section class="section bm-exam-cram" id="bm-exam-cram">
   <div class="bm-exam-wrap">
     <div class="bm-exam-heading">

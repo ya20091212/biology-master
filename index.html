@@ -3039,7 +3039,7 @@ body.bm-dark .atlas-stage svg .hotspot text{fill:#eef5eb}
 <button class="bm-tool" id="bmTheme" title="切換深色模式" aria-label="切換深色模式">☾</button>
 <button class="bm-tool" id="bmFocus" title="專注閱讀模式" aria-label="切換專注閱讀">◫</button>
 <button class="bm-tool" id="bmTop" title="回到頂端" aria-label="回到頂端">↑</button>
-<button class="bm-tool" id="bmNotabilityExport" title="匯出目前章節 PDF，接著可用分享功能開啟 Notability" aria-label="匯出目前章節至 Notability">N<small>筆記</small></button>
+<button class="bm-tool" id="bmNotabilityExport" title="開啟即時備忘錄" aria-label="開啟即時備忘錄">✎<small>筆記</small></button>
 </div>
 <div class="bm-command-backdrop" id="bmCommandBackdrop" role="dialog" aria-modal="true" aria-label="快速搜尋">
 <div class="bm-command"><input id="bmCommandInput" type="search" placeholder="搜尋單元、功能或快速跳轉…" autocomplete="off"><div class="bm-command-list" id="bmCommandList"></div><div class="bm-command-hint">↑ ↓ 選擇 · Enter 開啟 · Esc 關閉 · Ctrl/⌘ K 快速開啟</div></div>
@@ -3048,6 +3048,39 @@ body.bm-dark .atlas-stage svg .hotspot text{fill:#eef5eb}
 (function(){
 const $=s=>document.querySelector(s);
 const body=document.body,progress=$("#bmProgress");
+const memoStyle=document.createElement("style");
+memoStyle.textContent=`
+#bm-instant-memo{position:fixed;right:78px;bottom:20px;z-index:2147483001;width:min(390px,calc(100vw - 104px));height:min(470px,68vh);min-height:250px;border:1px solid rgba(255,255,255,.62);border-radius:18px;background:rgba(250,252,248,.88);backdrop-filter:blur(24px) saturate(155%);-webkit-backdrop-filter:blur(24px) saturate(155%);box-shadow:0 22px 70px rgba(20,38,29,.24);display:flex;flex-direction:column;overflow:hidden;opacity:0;transform:translateY(22px) scale(.98);pointer-events:none;transition:opacity .22s ease,transform .22s ease;color:#26382b}
+#bm-instant-memo.open{opacity:1;transform:translateY(0) scale(1);pointer-events:auto}
+#bm-instant-memo .bm-memo-head{display:flex;align-items:center;justify-content:space-between;padding:13px 15px;border-bottom:1px solid rgba(120,145,120,.2);cursor:grab;touch-action:pan-y;user-select:none}
+#bm-instant-memo .bm-memo-head strong{font-size:13px;letter-spacing:.04em}
+#bm-instant-memo .bm-memo-head small{display:block;margin-top:3px;font-size:10px;color:#89958a}
+#bm-instant-memo .bm-memo-close{width:30px;height:30px;border:0;border-radius:50%;background:rgba(224,232,222,.72);font-size:20px;color:#536454;cursor:pointer}
+#bm-instant-memo textarea{flex:1;min-height:0;resize:none;border:0;outline:none;padding:18px;background:transparent;color:inherit;font:14px/1.9 "Noto Sans TC",sans-serif}
+#bm-instant-memo textarea::placeholder{color:#a2aca1}
+#bm-instant-memo .bm-memo-foot{padding:7px 14px;border-top:1px solid rgba(120,145,120,.18);font-size:10px;color:#879487}
+body.bm-dark #bm-instant-memo{background:rgba(29,43,33,.91);border-color:rgba(120,150,120,.5);color:#e3ece1}
+body.bm-dark #bm-instant-memo .bm-memo-close{background:#344936;color:#e3ece1}
+@media(max-width:560px){#bm-instant-memo{right:60px;bottom:12px;width:calc(100vw - 76px);height:min(64vh,440px);min-height:220px}}
+`;
+document.head.appendChild(memoStyle);
+const memo=document.createElement("aside");memo.id="bm-instant-memo";memo.setAttribute("aria-label","即時備忘錄");memo.setAttribute("aria-hidden","true");
+memo.innerHTML='<div class="bm-memo-head"><div><strong>QUICK NOTE · 即時備忘錄</strong><small>向下滑動標題列即可收合</small></div><button class="bm-memo-close" type="button" aria-label="收合備忘錄">×</button></div><textarea id="bmInstantMemoText" placeholder="在這裡快速記下想法……" spellcheck="true"></textarea><div class="bm-memo-foot" id="bmMemoStatus">自動儲存於此裝置</div>';
+document.body.appendChild(memo);
+const memoText=memo.querySelector("#bmInstantMemoText"),memoStatus=memo.querySelector("#bmMemoStatus"),memoButton=$("#bmNotabilityExport");
+try{memoText.value=localStorage.getItem("biology-master-quick-note")||""}catch(e){}
+const closeMemo=()=>{memo.classList.remove("open");memo.setAttribute("aria-hidden","true");};
+const openMemo=()=>{memo.classList.add("open");memo.setAttribute("aria-hidden","false");memoText.focus({preventScroll:true});};
+memoButton?.addEventListener("click",e=>{e.preventDefault();e.stopImmediatePropagation();memo.classList.contains("open")?closeMemo():openMemo();},true);
+memo.querySelector(".bm-memo-close").addEventListener("click",closeMemo);
+let memoStart=null;
+memo.querySelector(".bm-memo-head").addEventListener("pointerdown",e=>{memoStart={id:e.pointerId,y:e.clientY};});
+memo.querySelector(".bm-memo-head").addEventListener("pointerup",e=>{if(memoStart&&memoStart.id===e.pointerId&&e.clientY-memoStart.y>45)closeMemo();memoStart=null;});
+memo.querySelector(".bm-memo-head").addEventListener("pointercancel",()=>memoStart=null);
+let memoSaveTimer;
+memoText.addEventListener("input",()=>{clearTimeout(memoSaveTimer);memoStatus.textContent="正在儲存…";memoSaveTimer=setTimeout(()=>{try{localStorage.setItem("biology-master-quick-note",memoText.value);memoStatus.textContent="已自動儲存於此裝置"}catch(e){memoStatus.textContent="儲存失敗：瀏覽器空間不足"}},180);});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&memo.classList.contains("open"))closeMemo();});
+
 const savedTheme=(()=>{try{return localStorage.getItem("bm3-theme")}catch(e){return null}})();
 if(savedTheme==="dark")body.classList.add("bm-dark");
 function syncTheme(){const b=$("#bmTheme");if(b)b.textContent=body.classList.contains("bm-dark")?"☀":"☾"}

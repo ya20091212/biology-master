@@ -124,16 +124,32 @@ const chapters = [
 ["推論與研究倫理","假說應能被證據支持或否證；理論是經大量證據支持的解釋架構，不是猜測。研究需誠實報告方法與資料，避免選擇性呈現、偽造或抄襲。涉及人類或動物的研究須遵守倫理規範。","結論應與數據相符，並指出限制、替代解釋及後續可驗證問題。"]
 ],diagram:["實驗研究流程","提出問題與背景研究","形成可檢驗假說","設計實驗：變因、對照、樣本","收集與分析資料","解釋結果、檢查限制","形成結論並重複驗證"],table:[["名詞","定義","例子"],["自變因","研究者操控的因素","光照強度"],["依變因","測量的結果","植物生長速率"],["控制變因","保持一致的因素","水量、土壤、溫度"],["對照組","比較基準","不施加處理的組別"],["重複試驗","增加可靠性","每組多個獨立樣本"]],terms:["Hypothesis","Independent variable","Dependent variable","Controlled variable","Control group","Experimental group","Replication","Randomization","Sample size","Confounding variable","Correlation","Causation","Mean","Median","Standard deviation","Error bar","Confidence interval","Peer review","Reproducibility"]}
 ];
+
+// Restore the two missing canonical chapters so all curriculum maps share one 25-unit index.
+chapters.splice(8,0,{
+  title:"植物的生殖與世代交替",
+  en:"Plant Reproduction & Alternation of Generations",
+  desc:"花的構造、配子體形成、授粉、雙重受精、種子與果實",
+  sections:[],diagram:[],table:[],terms:[]
+});
+chapters.splice(9,0,{
+  title:"基因表現調控與表觀遺傳",
+  en:"Gene Regulation & Epigenetics",
+  desc:"原核操縱組、真核轉錄調控、染色質修飾與細胞分化",
+  sections:[],diagram:[],table:[],terms:[]
+});
 ;
 // Reintegrate legacy advanced topics into their matching canonical units.
 const bmGeneRegulationSupplement = {"title":"基因表現調控與表觀遺傳","en":"Gene Regulation & Epigenetics","desc":"原核操縱組、真核轉錄調控、染色質修飾與細胞分化","sections":[["原核生物的操縱組","操縱組由啟動子、操縱基因及結構基因等調控元件構成，可協調一組相關基因的表現。乳糖操縱組在缺乏乳糖時，抑制蛋白結合操縱區阻礙轉錄；乳糖衍生物異乳糖可與抑制蛋白結合，使其離開操縱區。色胺酸操縱組則屬可抑制型系統，色胺酸充足時促進抑制蛋白作用。","乳糖操縱組是誘導型例子；色胺酸操縱組是抑制型例子。題目須先判斷調控分子是誘導物或輔抑制物。"],["真核生物的轉錄調控","真核基因表現可受啟動子、增強子、沉默子與轉錄因子調節。轉錄因子與 RNA 聚合酶協同作用，決定特定細胞在特定時間是否轉錄某基因。增強子可位於距離啟動子較遠的位置，透過 DNA 迴圈與轉錄複合體互動。","細胞分化主要來自基因表現模式差異，而非每種細胞都具有完全不同的 DNA 序列。"],["表觀遺傳與染色質修飾","DNA 甲基化常與特定基因轉錄降低相關；組蛋白乙醯化通常使染色質較鬆散、較利於轉錄；組蛋白甲基化的效果則依修飾位置而異。這些不改變 DNA 鹼基序列的調控狀態可在細胞分裂後部分維持，也可能受環境與發育訊號影響。","表觀遺傳不是 DNA 序列突變；不同修飾的效果需看作用位置與細胞背景，不能一概而論。"],["轉錄後、轉譯與蛋白質層級調控","基因表現也可在 RNA 剪接、mRNA 輸出與穩定性、miRNA 調控、翻譯效率、蛋白質修飾及蛋白質降解等層級進行。替代性剪接可使一個基因產生不同 mRNA；蛋白質磷酸化等修飾則可快速改變蛋白質活性。","基因表現量不只由轉錄速率決定；若 mRNA 不穩定或蛋白質快速降解，最終產物仍可能很少。"],["基因表現分析與實驗判讀","基因表現可用 RT-PCR 或定量 PCR 分析 RNA 轉錄量；RNA-seq 可較全面比較轉錄體；報導基因可追蹤調控序列活性；免疫轉漬可檢測特定蛋白質。實驗比較須考慮內參照、樣本品質、生物重複與技術重複。","mRNA 量不一定與蛋白質量完全成正比；解讀實驗時要辨認測量的是 DNA、RNA 還是蛋白質。"]],"diagram":["基因表現調控層級","染色質可近性與表觀遺傳","轉錄起始與轉錄因子","RNA 加工與剪接","mRNA 穩定性與輸出","轉譯效率","蛋白質修飾與降解","細胞功能與表現型"],"table":[["調控層級","代表機制","可能影響"],["DNA／染色質","DNA 甲基化、組蛋白修飾","基因可近性與轉錄"],["轉錄","啟動子、增強子、轉錄因子","RNA 合成速率"],["轉錄後","剪接、RNA 編輯、miRNA","mRNA 型態與穩定性"],["轉譯","核糖體結合與翻譯效率","蛋白質合成量"],["蛋白質","磷酸化、泛素化、降解","活性、定位與壽命"]],"terms":["Gene regulation","Operon","Promoter","Operator","Structural gene","Repressor","Inducer","Corepressor","Lac operon","Trp operon","Transcription factor","Enhancer","Silencer","Epigenetics","DNA methylation","Histone acetylation","Histone methylation","Alternative splicing","Transcriptome","RT-PCR","Quantitative PCR (qPCR)","RNA sequencing (RNA-seq)","Reporter gene","Western blot","Ubiquitination"]};
 const bmPlantReproductionSupplement = {"title":"植物的生殖、發育與世代交替","en":"Plant Reproduction, Development & Alternation of Generations","desc":"花的構造、授粉、雙重受精、種子果實形成與植物生活史","sections":[["花的構造與被子植物生殖","典型花由萼片、花瓣、雄蕊與雌蕊構成。雄蕊包含花絲與花藥，花藥內形成小孢子；雌蕊包含柱頭、花柱與子房，子房內有胚珠。花粉粒萌發形成花粉管，將精細胞送至胚珠。","花粉粒是雄配子體，不等同於精細胞；胚珠受精後發育成種子，子房通常發育成果實。"],["小孢子與雌、雄配子體形成","花藥中的小孢子母細胞經減數分裂形成單套小孢子，小孢子再經有絲分裂形成花粉粒（雄配子體）。胚珠中的大孢子母細胞經減數分裂形成大孢子，通常只有一個功能性大孢子再經有絲分裂形成胚囊（雌配子體）。","減數分裂產生孢子；配子體以有絲分裂產生配子。不要把小孢子、大孢子與精細胞、卵細胞混為一談。"],["雙重受精與種子形成","花粉管將兩個精細胞送入胚囊；一個精細胞與卵細胞融合形成二倍體合子，另一個與中央細胞中的兩個極核融合，通常形成三倍體胚乳。合子發育成胚，胚珠發育成種子，子房發育成果實。","被子植物的雙重受精同時形成胚與胚乳；胚乳通常為 3n，但不同植物可能有發育差異。"],["植物世代交替與生活史","植物生活史在單套配子體與二倍體孢子體間交替。孢子體經減數分裂產生孢子；孢子經有絲分裂發育成配子體；配子體產生配子，受精形成合子，再發育成孢子體。苔蘚植物配子體較顯著，蕨類與種子植物孢子體較顯著。","植物的孢子不是配子；孢子可直接發育成配子體，配子則需受精形成合子。"],["植物生殖方式與種子散播","植物可行有性生殖，也可透過匍匐莖、根莖、塊莖、球莖、鱗莖或扦插等方式進行營養繁殖。種子與果實可藉風、水、動物或自身機制散播，降低親代與幼苗競爭並拓展分布。","營養繁殖通常產生遺傳上相近的後代；有性生殖則透過減數分裂與受精產生遺傳組合變異。"]],"diagram":["被子植物生活史","孢子體（2n）","花藥／胚珠中的母細胞減數分裂","小孢子／大孢子（n）","有絲分裂形成雄／雌配子體","精細胞與卵細胞形成","雙重受精 → 合子（2n）＋胚乳（通常3n）","種子萌發形成新孢子體"],"table":[["構造／階段","染色體套數","主要結果"],["小孢子母細胞","2n","減數分裂形成小孢子"],["小孢子","n","有絲分裂形成花粉粒"],["大孢子母細胞","2n","減數分裂形成大孢子"],["胚囊","n（雌配子體）","含卵細胞與中央細胞"],["合子","2n","發育成胚"],["胚乳","通常 3n","提供胚發育所需養分"]],"terms":["Flower","Sepal","Petal","Stamen","Anther","Filament","Pistil","Stigma","Style","Ovary","Ovule","Pollen grain","Pollen tube","Microspore","Megaspore","Microspore mother cell","Megaspore mother cell","Embryo sac","Double fertilization","Zygote","Endosperm","Embryo","Seed","Fruit","Sporophyte","Gametophyte","Alternation of generations","Spore","Vegetative propagation","Rhizome","Stolon","Tuber","Bulb"]};
-chapters[7].sections.push(...bmGeneRegulationSupplement.sections);
-chapters[7].terms.push(...bmGeneRegulationSupplement.terms);
-chapters[7].supplementalContent = [bmGeneRegulationSupplement];
-chapters[16].sections.push(...bmPlantReproductionSupplement.sections);
-chapters[16].terms.push(...bmPlantReproductionSupplement.terms);
-chapters[16].supplementalContent = [bmPlantReproductionSupplement];
+chapters[9].terms.push(...bmGeneRegulationSupplement.terms);
+chapters[9].diagram = bmGeneRegulationSupplement.diagram;
+chapters[9].table = bmGeneRegulationSupplement.table;
+chapters[9].supplementalContent = [bmGeneRegulationSupplement];
+chapters[8].terms.push(...bmPlantReproductionSupplement.terms);
+chapters[8].diagram = bmPlantReproductionSupplement.diagram;
+chapters[8].table = bmPlantReproductionSupplement.table;
+chapters[8].supplementalContent = [bmPlantReproductionSupplement];
 
 const glossary = {
 "生命科學與生物化學":[["Biology","生物學","The scientific study of life."],["Metabolism","代謝","All chemical reactions occurring in an organism."],["Homeostasis","體內恆定","Regulation of internal conditions within functional ranges."],["Stimulus","刺激","A detectable change that can trigger a response."],["Polarity","極性","Unequal distribution of electrical charge in a molecule."],["Hydrogen bond","氫鍵","A weak attraction involving a partially positive hydrogen atom."],["Macromolecule","生物大分子","A large molecule, often built from smaller subunits."],["Monomer","單體","A small molecular unit that can join into a polymer."],["Polymer","聚合物","A molecule composed of repeating or linked subunits."],["Dehydration synthesis","脫水合成","A reaction that joins molecules while releasing water."],["Hydrolysis","水解","Bond cleavage through the addition of water."],["Carbohydrate","醣類","Sugars and their polymers, often used for energy or structure."],["Lipid","脂質","A diverse group of mostly hydrophobic biological molecules."],["Protein","蛋白質","A polymer of amino acids with diverse cellular functions."],["Nucleic acid","核酸","A nucleotide polymer that stores or transmits genetic information."]],

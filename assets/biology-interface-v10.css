@@ -233,3 +233,10 @@ body.bm-dark .bm-quick-term-definition p{color:#d2dfd0}
 
 /* Preserve the minimum readable image width in the 390px course viewport. */
 @media(max-width:640px){#reader .digestive-source-atlas .bio-figure{padding:6px!important}}
+
+/* Video-led curriculum: the teacher's official sequence is the lesson spine. */
+.bm-video-led-banner{display:grid;gap:8px;margin:22px 0 26px;padding:20px 22px;border:1px solid var(--line,#d9e2d8);border-left:4px solid var(--accent,#64856b);border-radius:14px;background:linear-gradient(120deg,rgba(232,241,231,.72),rgba(248,250,247,.88))}
+.bm-video-led-banner>span{font-size:10px;letter-spacing:.16em;font-weight:800;color:var(--muted,#647568)}
+.bm-video-led-banner strong{font-size:16px;line-height:1.65;color:var(--ink,#24372a)}
+.bm-video-led-banner p{margin:0;color:var(--muted,#58685c);font-size:13px;line-height:1.8}
+@media(max-width:640px){.bm-video-led-banner{margin:16px 0 20px;padding:16px;border-radius:12px}.bm-video-led-banner strong{font-size:15px}}

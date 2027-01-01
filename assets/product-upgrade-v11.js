@@ -51,8 +51,8 @@
       escapeHTML(title) + '｜Biology Master 講義</title>' + cssLinks +
       '<style>' + inlineStyles + '\n' +
       'body{margin:0;padding:28px 18px;background:#f4f2eb;color:#202a24}#course{display:block!important;max-width:1120px;margin:0 auto;padding:0!important;background:transparent!important}#reader{display:block!important;max-width:100%;margin:0 auto;padding:clamp(18px,4vw,42px);background:#fbfaf6;border:1px solid #deded4;box-shadow:0 10px 34px rgba(30,48,34,.06)}.bm-handout-toolbar{max-width:1120px;margin:0 auto 14px;display:flex;justify-content:space-between;align-items:center;gap:12px;font:12px/1.6 sans-serif;color:#68766a}.bm-handout-toolbar button{border:0;border-radius:4px;padding:10px 14px;background:#294536;color:white;font:inherit;font-weight:700;cursor:pointer}.bm-handout-toolbar a{color:#315b40;text-decoration:underline}@media print{body{padding:0;background:white}#reader{border:0;box-shadow:none;padding:0}.bm-handout-toolbar{display:none!important}@page{margin:12mm}}</style></head><body>' +
-      '<header class="bm-handout-toolbar"><span>Biology Master · 獨立課程講義（文字與圖表版；互動操作請回網站）</span><span><a href="' + location.href.replace(/&/g, "&amp;").replace(/"/g, "&quot;") + '">返回學習平台</a>　<button type="button" onclick="window.print()">列印／另存 PDF</button></span></header>' +
-      '<main id="course">' + clone.outerHTML + '</main></body></html>';
+      '<header class="bm-handout-toolbar"><span>Biology Master · 完整單元講義（含本單元核心、補充、進階內容與圖表）</span><span><a href="' + location.href.replace(/&/g, "&amp;").replace(/"/g, "&quot;") + '">返回學習平台</a>　<button type="button" onclick="window.print()">列印／另存 PDF</button></span></header>' +
+      '<main id="course"><div class="bm-handout-cover"><div class="bm-handout-brand">BIOLOGY MASTER · UNIT HANDBOOK</div><h1>' + escapeHTML(title) + '</h1><p>完整單元講義｜高中核心・補充教材・進階延伸</p><div>本講義整合本單元所有課程段落、重點圖表、易錯觀念與延伸教材；不再依影片拆成多份。</div></div>' + clone.outerHTML + '</main></body></html>';
     return { title, html };
   }
 
@@ -88,10 +88,10 @@
     const actions = document.createElement("div");
     actions.className = "bm-export-actions";
     const read = document.createElement("button");
-    read.type = "button"; read.className = "bm-reader-export"; read.textContent = "預覽單元教材";
+    read.type = "button"; read.className = "bm-reader-export"; read.textContent = "預覽整個單元講義";
     read.addEventListener("click", () => openHandout(false));
     const download = document.createElement("button");
-    download.type = "button"; download.className = "bm-reader-export"; download.textContent = "匯出單元教材";
+    download.type = "button"; download.className = "bm-reader-export"; download.textContent = "下載整個單元講義";
     download.addEventListener("click", downloadHandout);
     actions.append(read, download);
     side.append(actions);
@@ -145,3 +145,9 @@
     location.assign(target);
   }, true);
 })();
+.bm-handout-cover{max-width:1120px;margin:0 auto 18px;padding:30px 34px;border:1px solid #dfe5d9;background:#fbfaf6;color:#304b37}
+.bm-handout-cover .bm-handout-brand{font:800 9px 'DM Sans',sans-serif;letter-spacing:.16em;color:#84927e}
+.bm-handout-cover h1{margin:12px 0 6px;font:600 clamp(25px,4vw,38px)/1.35 'Noto Serif TC',serif}
+.bm-handout-cover p{margin:0 0 12px;color:#60745f;font-size:12px;font-weight:700}
+.bm-handout-cover div:last-child{color:#748073;font-size:11px;line-height:1.8}
+@media print{.bm-handout-cover{break-after:page;margin:0 auto 18mm;border:0;padding:0 0 18mm;background:white}}

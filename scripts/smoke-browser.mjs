@@ -111,7 +111,7 @@ try {
 
   await page.waitForSelector("#reader .bm-inline-video");
   const unitOneVideoCards = await page.locator("#reader .bm-inline-video").count();
-  if (unitOneVideoCards !== 3) throw new Error("Unit 1 must show three videos inside matching lesson sections; found " + unitOneVideoCards);
+  if (unitOneVideoCards !== 13) throw new Error("Unit 1 must show thirteen videos following the teacher official lesson sequence; found " + unitOneVideoCards);
   if (await page.locator("#reader .bm-curated-video-study").count()) throw new Error("Unit 1 must not render a separate bottom video section.");
   if (await page.locator("#reader .bm-inline-video").evaluateAll(cards => cards.some(card => !card.closest(".lesson-section")))) {
     throw new Error("Every Unit 1 video must be nested in its matching lesson section.");
@@ -122,7 +122,7 @@ try {
   await page.locator("#reader .bm-video-play").first().click();
   await page.waitForSelector("#reader .bm-inline-video-player iframe");
   const curatedFrame = await page.locator("#reader .bm-inline-video-player iframe").first().getAttribute("src");
-  if (!curatedFrame?.includes("TNrDIujgaaQ")) throw new Error("Inline video play button did not load its matching YouTube embed in the same lesson card.");
+  if (!curatedFrame?.includes("B4plGhF_KGs")) throw new Error("Inline video play button did not load the first official life-introduction video in its matching lesson card.");
   await page.locator("#chapterList .chapter").nth(1).click();
   await page.waitForFunction(() => document.querySelector("#reader .lesson-concept-figure")?.textContent.includes("CELL STRUCTURE"));
   const cellDiagramAudit = await page.locator("#reader .lesson-concept-figure").first().evaluate(figure => ({
@@ -321,7 +321,7 @@ try {
       }),
       bottomSection: root.querySelectorAll(".bm-curated-video-study").length
     }));
-    const expectedVideoCount = [11,12,13,14,15,17,18].includes(unit) ? 6 : 3;
+    const expectedVideoCount = ({0:13,1:18,2:2,3:4,4:3,5:8,11:6,12:6,13:6,14:6,15:6,17:6,18:6})[unit] || 3;
     if (inlineAudit.count !== expectedVideoCount || !inlineAudit.nested || !inlineAudit.tracksCorrect || inlineAudit.bottomSection) {
       throw new Error("Unit " + (unit + 1) + " inline video placement failed: " + JSON.stringify(inlineAudit));
     }

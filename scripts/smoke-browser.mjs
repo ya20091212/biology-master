@@ -637,10 +637,13 @@ try {
     await supplementaryReference.locator("summary").click();
   }
   await page.evaluate(() => {
-    const node = document.querySelector("#reader");
+    const node = document.querySelector("#routeFlow");
+    if (!node || !node.innerText.includes("Lacteal")) throw new Error("Visible lipid route does not contain the Lacteal term for selection testing.");
     const range = document.createRange();
-    const textNode = [...node.querySelectorAll("*")].flatMap(el => [...el.childNodes]).find(n => n.nodeType === Node.TEXT_NODE && n.textContent.includes("Lacteal"));
-    if (textNode) { range.selectNodeContents(textNode); const selection = window.getSelection(); selection.removeAllRanges(); selection.addRange(range); }
+    range.selectNodeContents(node);
+    const selection = window.getSelection();
+    selection.removeAllRanges();
+    selection.addRange(range);
   });
   await page.locator(".bm-quick-term-selection").click();
   if (!(await lookupInput.inputValue()).includes("Lacteal")) {

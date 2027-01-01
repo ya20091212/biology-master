@@ -851,3 +851,27 @@ body{
  #reader .bm-depth-panel[hidden]{display:block!important}
  #reader .bm-depth-panel{break-inside:avoid}
 }
+
+
+/* Editorial course reader refinements — quiet hierarchy and readable study pages. */
+#course .reader{border-radius:3px;background:#fffefa;box-shadow:none;border-color:#e3e0d7}
+#course .reader-top{border-bottom-color:#deddd5}
+#course .reader-top h2{font-family:"Noto Serif TC",serif;font-weight:600;letter-spacing:-.035em}
+#course .bm-reader-progress-track{background:#e8e6dd}
+#course .bm-reader-progress-track span{background:#687e62}
+#course .bm-level-control{border-radius:3px;background:#f4f3ed;border-color:#e2dfd5;box-shadow:none}
+#course .bm-level-button{border-radius:2px;background:#fffefa;color:#555f55}
+#course .bm-level-button.active{background:#3e5842;border-color:#3e5842;box-shadow:none}
+#course .bm-highschool-guide{border-radius:3px;background:#f4f3ed;border-color:#e2dfd5;box-shadow:none}
+#course .bm-video-led-banner{border-radius:3px;background:#f4f3ed!important;border-color:#e2dfd5!important;box-shadow:none!important}
+#course .bm-reader-toc{border-radius:3px;background:#f7f6f1;box-shadow:none}
+#course .bm-reader-toc-links a{border-radius:2px}
+#course .lesson-section{border-bottom-color:#e5e2d9}
+#course .lesson-section-index{border-radius:2px;background:#f1f0e9;border-color:#e2dfd5}
+#course .lesson-insight{border-radius:0 2px 2px 0;background:#f5f4ee;border-color:#e5e2d9}
+#course .bm-depth-panel{border-radius:2px;background:#f7f6f1;box-shadow:none}
+#course .bm-depth-panel-2{background:#f4f5ef}
+#course .bm-depth-panel-3{background:#f4f4f1}
+#course .bm-inline-video{border-radius:2px;background:#f8f7f2}
+#course .bm-support-sections,#course .bm-advanced-learning{border-radius:2px;box-shadow:none}
+#course .chapter-foot .btn{border-radius:2px}

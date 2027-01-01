@@ -100,6 +100,27 @@ try {
   await page.locator('.bm-nav-links a[href="#course"]').evaluate(el => el.click());
   await page.waitForFunction(() => document.querySelector("#course")?.classList.contains("bm-panel-active"));
   await page.waitForSelector("#reader .bm-advanced-learning");
+  await page.waitForSelector("#reader .bm-curated-video-card");
+  const unitOneVideoCards = await page.locator("#reader .bm-curated-video-card").count();
+  if (unitOneVideoCards !== 3) throw new Error("Unit 1 must show three curated videos; found " + unitOneVideoCards);
+  if (!(await page.locator("#reader .bm-cross-unit").innerText()).includes("澱粉")) {
+    throw new Error("Unit 1 cross-unit comparison must include the starch/glycogen/cellulose distinction.");
+  }
+  await page.locator("#reader .bm-video-play").first().click();
+  await page.waitForSelector("#reader #ytPlayer iframe");
+  const curatedFrame = await page.locator("#reader #ytPlayer iframe").getAttribute("src");
+  if (!curatedFrame?.includes("L86FMmynek8")) throw new Error("Curated video play button did not load its matching YouTube embed.");
+  await page.locator("#chapterList .chapter").nth(7).click();
+  await page.waitForFunction(() => document.querySelector("#reader .bm-cross-unit")?.textContent.includes("變性與水解"));
+  if (await page.locator("#reader .bm-curated-video-card").count() !== 3) {
+    throw new Error("Unit 8 must show its own curated video recommendations.");
+  }
+  await page.locator("#chapterList .chapter").nth(24).click();
+  await page.waitForFunction(() => document.querySelector("#reader .bm-cross-unit")?.textContent.includes("生物重複與技術重複"));
+  if (!(await page.locator("#reader .bm-cross-unit").innerText()).includes("相關與因果")) {
+    throw new Error("Unit 25 cross-unit comparison must distinguish correlation and causation.");
+  }
+
   const advancedPanel = page.locator("#reader .bm-advanced-learning").first();
   if (await advancedPanel.evaluate(el => el.open)) throw new Error("Advanced content must be collapsed by default so the high-school core remains primary.");
   await advancedPanel.locator("summary").click();

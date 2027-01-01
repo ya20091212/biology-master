@@ -379,7 +379,7 @@ for (const canonicalIndex of [10,11,18,21,24]) {
     'V2 backup migration must preserve canonical unit ' + canonicalIndex);
 }
 const inlineSelectionStart = html.indexOf('const inlineVideoSelectionByUnit = ');
-const inlineSelectionEnd = html.indexOf(';\\nfunction bmLessonTopic', inlineSelectionStart);
+const inlineSelectionEnd = html.indexOf(';\nfunction bmLessonTopic', inlineSelectionStart);
 assert.ok(inlineSelectionStart >= 0 && inlineSelectionEnd > inlineSelectionStart, 'Every lesson must define a curated inline video selection');
 const inlineSelection = JSON.parse(html.slice(inlineSelectionStart + 'const inlineVideoSelectionByUnit = '.length, inlineSelectionEnd));
 assert.equal(Object.keys(inlineSelection).length, 25, 'Inline video selection must cover all 25 units');

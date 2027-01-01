@@ -15,7 +15,7 @@ assert.ok(html.includes('const unitLearningObjectives = {'), 'Learning objective
 const coreMapStart = html.indexOf('const coreSectionTitlesByUnit = {');
 const coreMapEnd = html.indexOf('const unitLearningObjectives = {', coreMapStart);
 assert.ok(coreMapStart >= 0 && coreMapEnd > coreMapStart, 'All-unit core lesson map must be present');
-const coreMapKeys = [...html.slice(coreMapStart, coreMapEnd).matchAll(/^([0-9]+):\[/gm)].map(match => Number(match[1]));
+const coreMapKeys = [...html.slice(coreMapStart, coreMapEnd).matchAll(/^"([0-9]+)":\[/gm)].map(match => Number(match[1]));
 assert.equal(new Set(coreMapKeys).size, 25, 'Every one of the 25 units must have a curated core lesson pathway');
 const objectivesStart = coreMapEnd;
 const objectivesEnd = html.indexOf('function renderChapter(){', objectivesStart);

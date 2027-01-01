@@ -2175,7 +2175,7 @@ reader.classList.remove("bm-level-lv1","bm-level-lv2","bm-level-lv3");reader.cla
 reader.querySelectorAll(".bm-level-button").forEach(button=>{const active=button.dataset.level===level;button.classList.toggle("active",active);button.setAttribute("aria-pressed",String(active));});
 const support=reader.querySelector(".bm-support-sections"),advanced=reader.querySelector(".bm-advanced-learning");
 if(support)support.open=level==="3";if(advanced)advanced.open=level==="3";
-let note=reader.querySelector(".bm-level-description");if(!note){const host=reader.querySelector(".bm-level-control>div:first-child");if(host){note=document.createElement("span");note.className="bm-level-description";note.setAttribute("aria-live","polite");host.appendChild(note);}}if(note)note.textContent=copy[level];
+let note=reader.querySelector(".bm-level-description");if(!note){const host=reader.querySelector(".bm-level-control>div:first-child");if(host){note=document.createElement("span");note.className="bm-level-description";note.setAttribute("aria-live","polite");host.appendChild(note);}}if(note&&note.textContent!==copy[level])note.textContent=copy[level];
 reader.querySelectorAll(".bm-depth-panel").forEach(panel=>{const show=panel.classList.contains("bm-depth-panel-"+level);panel.hidden=!show;});
 if(persist){try{localStorage.setItem(KEY,level);}catch(_){}}
 window.dispatchEvent(new CustomEvent("bm:learning-level-change",{detail:{level:Number(level)}}));

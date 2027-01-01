@@ -4401,6 +4401,15 @@ body.bm-dark .bm-lc-wrong-item strong,body.bm-dark .bm-lc-wrong-item p{color:#d1
   const weak=ranked.filter(x=>x.attempts>=2).slice(0,6);
   if(!weak.length){const p=document.createElement("p");p.textContent="目前每個概念的作答次數仍不足 2 次，繼續完成診斷即可建立可靠分析。";host.append(p);}
   weak.forEach(item=>{const row=document.createElement("div");row.className="bm-v14-concept-row";const head=document.createElement("div");head.className="bm-v14-concept-head";const name=document.createElement("strong");name.textContent=item.concept;const pct=document.createElement("span");pct.textContent=Math.round(item.correct/item.attempts*100)+"%";head.append(name,pct);const track=document.createElement("div");track.className="bm-v14-track";const fill=document.createElement("span");fill.style.width=Math.round(item.correct/item.attempts*100)+"%";track.append(fill);const meta=document.createElement("small");meta.textContent=item.unitName+" · "+item.correct+"/"+item.attempts+" 題正確 · "+(item.due>Date.now()?"下次複習："+new Date(item.due).toLocaleDateString("zh-TW"):"建議現在複習");const link=document.createElement("a");link.href="?unit="+(item.unit+1)+"#course";link.textContent="回到課程補強";row.append(head,track,meta,link);host.append(row);});
+  const dueNow=ranked.filter(x=>!x.due||x.due<=Date.now()).sort((a,b)=>(a.correct/a.attempts)-(b.correct/b.attempts)).slice(0,5);
+  if(dueNow.length){
+   const dueBox=document.createElement("section");dueBox.className="bm-v14-due-list";
+   const dueTitle=document.createElement("h4");dueTitle.textContent="到期複習｜Due for Review";
+   const dueNote=document.createElement("p");dueNote.textContent="以下概念已到建議複習時間，先處理正確率較低的項目。";
+   dueBox.append(dueTitle,dueNote);
+   dueNow.forEach(item=>{const line=document.createElement("div");line.className="bm-v14-due-item";const a=document.createElement("a");a.href="?unit="+(item.unit+1)+"#course";a.textContent=item.concept;const meta=document.createElement("span");meta.textContent=item.unitName+" · "+item.correct+"/"+item.attempts+" 正確";line.append(a,meta);dueBox.append(line);});
+   host.append(dueBox);
+  }
   const next=ranked.filter(x=>x.due>Date.now()).sort((a,b)=>a.due-b.due)[0];
   if(next){const p=document.createElement("p");p.className="bm-v14-next-review";p.textContent="最近一次排定複習："+next.concept+" · "+new Date(next.due).toLocaleString("zh-TW");host.append(p);}
  }

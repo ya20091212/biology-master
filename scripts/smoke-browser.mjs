@@ -119,6 +119,15 @@ try {
   );
   const titleLinks = await page.locator("#bmLcUnits a.bm-lc-unit-title-link").count();
   if (titleLinks !== 25) throw new Error("Every learning-center unit title must itself be clickable.");
+  await page.waitForSelector("#bmLcReportTitle");
+  const learningReport = await page.evaluate(() => ({
+    title: document.querySelector("#bmLcReportTitle")?.textContent.trim(),
+    metrics: ["bmLc7dSessions","bmLc30RoundAccuracy","bmLcStudyStreak","bmLcWeakUnit","bmLcUnitInsights"].every(id => Boolean(document.getElementById(id))),
+    streakLabel: document.querySelector("#bmLcStudyStreak")?.previousElementSibling?.textContent.trim()
+  }));
+  if (learningReport.title !== "學習成效分析" || !learningReport.metrics || learningReport.streakLabel !== "連續測驗天數") {
+    throw new Error("Learning analytics dashboard is incomplete or labels are inaccurate: " + JSON.stringify(learningReport));
+  }
   await page.waitForFunction(() =>
     document.querySelector("#bmLcUnitFilter")?.value === "all" &&
     document.querySelector("#bmLcQuestionCount")?.textContent.includes("220")

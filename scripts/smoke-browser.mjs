@@ -273,7 +273,7 @@ try {
   if (await page.locator("#reader .bm-inline-video").evaluateAll(cards => cards.some(card => !card.closest(".lesson-section")))) {
     throw new Error("Every Unit 12 video must appear inside a lesson section.");
   }
-  const desktopFigureReadability = await page.locator("#reader .digestive-gallery .bio-figure").first().evaluate(figure => {
+  const desktopFigureReadability = await page.locator("#reader .digestive-source-atlas .bio-figure").first().evaluate(figure => {
     const graphic = figure.querySelector("svg, img");
     const caption = figure.querySelector("figcaption");
     return {
@@ -288,7 +288,7 @@ try {
     throw new Error("Unit 12 teaching figures and labels are too small on desktop: " + JSON.stringify(desktopFigureReadability));
   }
   await page.setViewportSize({width:390,height:844});
-  const mobileFigureReadability = await page.locator("#reader .digestive-gallery .bio-figure").first().evaluate(figure => {
+  const mobileFigureReadability = await page.locator("#reader .digestive-source-atlas .bio-figure").first().evaluate(figure => {
     const graphic = figure.querySelector("svg, img");
     const caption = figure.querySelector("figcaption");
     return {

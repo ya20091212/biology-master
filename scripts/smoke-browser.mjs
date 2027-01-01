@@ -139,40 +139,55 @@ try {
     if (unitOneReaderText.includes(incorrectTerm)) throw new Error("Incorrect bilingual terminology rendered in Unit 1: " + incorrectTerm);
   }
 
-  // Verify the progressive depth switch and the supplementary topic filter.
+  // Verify the two-mode high-school / advanced switch and clean collapsible chapter index.
   const levelOne = page.locator("#reader .bm-level-button[data-level='1']");
   const levelTwo = page.locator("#reader .bm-level-button[data-level='2']");
   const levelThree = page.locator("#reader .bm-level-button[data-level='3']");
-  if (await levelOne.count() !== 1 || await levelTwo.count() !== 1 || await levelThree.count() !== 1) {
-    throw new Error("The three-level learning depth selector is missing.");
+  if (await levelOne.count() !== 0 || await levelTwo.count() !== 1 || await levelThree.count() !== 1) {
+    throw new Error("The two-mode high-school / advanced selector must contain only levels 2 and 3.");
   }
-  await levelOne.click();
-  if (!(await page.locator("#reader").evaluate(el => el.classList.contains("bm-level-lv1"))) ||
-      await page.locator("#reader .bm-depth-panel-1:visible").count() === 0 ||
-      await page.locator("#reader .lesson-body:visible").count() !== 0 ||
-      await page.locator("#reader .lesson-insight:visible").count() !== 0) {
-    throw new Error("Lv.1 must show its concise core-learning panels while hiding the full lesson body and advanced exam insights.");
+  if (!(await page.locator("#reader").evaluate(el => el.classList.contains("bm-level-lv2")))) {
+    throw new Error("The high-school core must be the default learning mode.");
   }
+  if (await page.locator("#reader .lesson-body:visible").count() === 0) {
+    throw new Error("Full high-school lesson explanations must remain visible in the default mode.");
+  }
+  if (await page.locator("#reader .bm-depth-panel").count() !== 0 ||
+      unitOneReaderText.includes("建議整理架構") ||
+      unitOneReaderText.includes("奧林匹亞思考")) {
+    throw new Error("Generic learning-level template cards must not appear in the course reader.");
+  }
+  const toc = page.locator("#reader details.bm-reader-toc");
+  if (await toc.count() !== 1 || await toc.evaluate(el => el.open)) {
+    throw new Error("The unit contents index must be a collapsed details disclosure by default.");
+  }
+  const tocPosition = await toc.evaluate(el => getComputedStyle(el).position);
+  if (tocPosition === "sticky" || tocPosition === "fixed") {
+    throw new Error("The unit contents index must not stick over the reading viewport.");
+  }
+  await toc.locator("summary").click();
+  if (!(await toc.evaluate(el => el.open))) throw new Error("The unit contents index did not expand.");
+  await toc.locator("summary").click();
+  if (await toc.evaluate(el => el.open)) throw new Error("The unit contents index did not collapse.");
+
   await levelThree.click();
   const levelThreeState = await page.evaluate(() => {
     const reader = document.querySelector("#reader");
     const support = reader?.querySelector(".bm-support-sections");
     const advanced = reader?.querySelector(".bm-advanced-learning");
-    const inspect = el => el ? {open:el.open, hidden:el.hidden, display:getComputedStyle(el).display, visibility:getComputedStyle(el).visibility, rect:el.getBoundingClientRect().toJSON()} : null;
-    return {readerClass:reader?.className, level:reader?.dataset.learningLevel,
-      buttons:[...reader.querySelectorAll(".bm-level-button")].map(x=>({level:x.dataset.level,pressed:x.getAttribute("aria-pressed")})),
-      support:inspect(support),advanced:inspect(advanced)};
+    return {level:reader?.dataset.learningLevel,supportOpen:support?.open,advancedOpen:advanced?.open,
+      buttons:[...reader.querySelectorAll(".bm-level-button")].map(x=>({level:x.dataset.level,pressed:x.getAttribute("aria-pressed")}))};
   });
   console.log("Learning depth Lv.3 browser state:", JSON.stringify(levelThreeState));
   if (!(await page.locator("#reader .bm-support-sections").evaluate(el => el.open))) {
-    throw new Error("Lv.3 must reveal the supplementary learning layer.");
+    throw new Error("Advanced mode must reveal the supplementary learning layer.");
   }
   if (!(await page.locator("#reader .bm-advanced-learning").evaluate(el => el.open))) {
-    throw new Error("Lv.3 must reveal the advanced learning layer.");
+    throw new Error("Advanced mode must reveal the advanced learning layer.");
   }
   await levelTwo.click();
   if (!(await page.locator("#reader").evaluate(el => el.classList.contains("bm-level-lv2")))) {
-    throw new Error("Lv.2 must restore the full high-school core view.");
+    throw new Error("High-school mode must restore the full high-school core view.");
   }
   const supportFilter = page.locator("#bmSupportFilter");
   if (await supportFilter.count()) {

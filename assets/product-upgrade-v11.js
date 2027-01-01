@@ -109,8 +109,13 @@
     const unit = unitKey();
     if (unit !== lastUnit) {
       lastUnit = unit;
-      // Every newly opened unit starts on the exam-focused high-school track.
-      setDepth(2);
+      // Keep the learner's chosen depth when navigating between units.
+      let preferred = 2;
+      try {
+        const saved = Number(localStorage.getItem("bm-learning-depth-v11"));
+        if ([1, 2, 3].includes(saved)) preferred = saved;
+      } catch (_) {}
+      setDepth(preferred);
     }
     attachExportActions();
   }

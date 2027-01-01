@@ -273,6 +273,9 @@ try {
   if (await page.locator("#reader .bm-inline-video").evaluateAll(cards => cards.some(card => !card.closest(".lesson-section")))) {
     throw new Error("Every Unit 12 video must appear inside a lesson section.");
   }
+  for (const id of ["_AWWSZfmyNA","07fy6b3C3YY","6UyNM9G6cKc"]) {
+    if (!(await page.locator("#reader .bm-inline-video").evaluateAll(cards => cards.some(card => card.querySelector("[data-bm-video-id]")?.getAttribute("data-bm-video-id") === id)))) throw new Error("Verified digestive video is missing from the reader: " + id);
+  }
   const desktopFigureReadability = await page.locator("#reader .digestive-source-atlas .bio-figure").first().evaluate(figure => {
     const graphic = figure.querySelector("svg, img");
     const caption = figure.querySelector("figcaption");
@@ -318,7 +321,7 @@ try {
       }),
       bottomSection: root.querySelectorAll(".bm-curated-video-study").length
     }));
-    const expectedVideoCount = unit === 11 ? 6 : 3;
+    const expectedVideoCount = [11,12,13].includes(unit) ? 6 : 3;
     if (inlineAudit.count !== expectedVideoCount || !inlineAudit.nested || !inlineAudit.tracksCorrect || inlineAudit.bottomSection) {
       throw new Error("Unit " + (unit + 1) + " inline video placement failed: " + JSON.stringify(inlineAudit));
     }

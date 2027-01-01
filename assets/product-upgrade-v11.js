@@ -148,7 +148,7 @@
     const button = event.target.closest("#reader .bm-level-button");
     if (!button) return;
     const level = Number(button.dataset.level);
-    if (![1, 2, 3].includes(level)) return;
+    if (![2, 3].includes(level)) return;
     setDepth(level);
   });
 

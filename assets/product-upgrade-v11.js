@@ -44,7 +44,7 @@
     const title = clone.querySelector(".reader-top h2")?.textContent?.trim() || "Biology Master 課程講義";
     const videoRows = [];
     const seenVideos = new Set();
-    clone.querySelectorAll(".bm-inline-video").forEach(card => {
+    reader.querySelectorAll(".bm-inline-video").forEach(card => {
       const play = card.querySelector("[data-bm-video-id]");
       const videoId = play?.getAttribute("data-bm-video-id") || "";
       if (videoId && seenVideos.has(videoId)) return;

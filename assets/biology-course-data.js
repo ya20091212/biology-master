@@ -1499,8 +1499,6 @@ for (const [unit, title, core, extension] of bmCourseSupplements2027) {
   const chapter = chapters[unit];
   if (!chapter || chapter.sections.some(section => section[0] === title)) continue;
   chapter.sections.push([title, core, extension]);
-  chapter.terms = chapter.terms || [];
-  chapter.terms.push("Integrated mechanism", "整合機制");
 }
 
 function renderList(filter=""){const list=$("#chapterList");list.innerHTML="";let shown=0;const total=$("#bmCourseUnitCount"),badge=$("#bmCurriculumBadge");if(total)total.textContent=chapters.length;if(badge)badge.textContent=chapters.length+" UNITS";chapters.forEach((c,i)=>{if(!filter||JSON.stringify(c).toLowerCase().includes(filter.toLowerCase())){const b=document.createElement("button");b.type="button";b.className="chapter"+(i===current?" active":"");b.setAttribute("aria-current",i===current?"page":"false");b.innerHTML="<span class=\"bm-chapter-number\">"+String(i+1).padStart(2,"0")+"</span><span class=\"bm-chapter-name\">"+c.title+"</span>"+(i===current?"<span class=\"bm-chapter-active-dot\"></span>":"");b.onclick=()=>{current=i;renderList($("#chapterSearch").value);renderChapter()};list.appendChild(b);shown++}});if(!shown)list.innerHTML="<p class=\"bm-no-results\">沒有符合的單元。<br><small>試試其他關鍵字。</small></p>";const p=$("#bmCurriculumProgress");if(p)p.style.width=((current+1)/chapters.length*100)+"%";const n=$("#bmCurriculumCurrent");if(n)n.textContent="UNIT "+String(current+1).padStart(2,"0");const t=$("#bmCurriculumTotal");if(t)t.textContent=chapters.length+" UNITS";}

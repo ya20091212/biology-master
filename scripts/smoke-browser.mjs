@@ -109,20 +109,24 @@ try {
     if (unitOneReaderText.includes(incorrectTerm)) throw new Error("Incorrect bilingual terminology rendered in Unit 1: " + incorrectTerm);
   }
 
-  await page.waitForSelector("#reader .bm-curated-video-card");
-  const unitOneVideoCards = await page.locator("#reader .bm-curated-video-card").count();
-  if (unitOneVideoCards !== 3) throw new Error("Unit 1 must show three curated videos; found " + unitOneVideoCards);
+  await page.waitForSelector("#reader .bm-inline-video");
+  const unitOneVideoCards = await page.locator("#reader .bm-inline-video").count();
+  if (unitOneVideoCards !== 3) throw new Error("Unit 1 must show three videos inside matching lesson sections; found " + unitOneVideoCards);
+  if (await page.locator("#reader .bm-curated-video-study").count()) throw new Error("Unit 1 must not render a separate bottom video section.");
+  if (await page.locator("#reader .bm-inline-video").evaluateAll(cards => cards.some(card => !card.closest(".lesson-section")))) {
+    throw new Error("Every Unit 1 video must be nested in its matching lesson section.");
+  }
   if (!(await page.locator("#reader .bm-cross-unit").innerText()).includes("澱粉")) {
     throw new Error("Unit 1 cross-unit comparison must include the starch/glycogen/cellulose distinction.");
   }
   await page.locator("#reader .bm-video-play").first().click();
-  await page.waitForSelector("#reader #ytPlayer iframe");
-  const curatedFrame = await page.locator("#reader #ytPlayer iframe").getAttribute("src");
-  if (!curatedFrame?.includes("L86FMmynek8")) throw new Error("Curated video play button did not load its matching YouTube embed.");
+  await page.waitForSelector("#reader .bm-inline-video-player iframe");
+  const curatedFrame = await page.locator("#reader .bm-inline-video-player iframe").first().getAttribute("src");
+  if (!curatedFrame?.includes("L86FMmynek8")) throw new Error("Inline video play button did not load its matching YouTube embed in the same lesson card.");
   await page.locator("#chapterList .chapter").nth(7).click();
   await page.waitForFunction(() => document.querySelector("#reader .bm-cross-unit")?.textContent.includes("變性與水解"));
-  if (await page.locator("#reader .bm-curated-video-card").count() !== 3) {
-    throw new Error("Unit 8 must show its own curated video recommendations.");
+  if (await page.locator("#reader .bm-inline-video").count() !== 3) {
+    throw new Error("Unit 8 must show its own three inline concept videos.");
   }
   await page.locator("#chapterList .chapter").nth(24).click();
   await page.waitForFunction(() => document.querySelector("#reader .bm-cross-unit")?.textContent.includes("生物重複與技術重複"));
@@ -238,6 +242,29 @@ try {
   const unitTwelveReaderText = await page.locator("#reader").innerText();
   for (const incorrectTerm of ["非血基質（Stroma）鐵","相關（Correlation）路徑","胺基可接受質（Substrate）子"]) {
     if (unitTwelveReaderText.includes(incorrectTerm)) throw new Error("Incorrect bilingual terminology rendered in Unit 12: " + incorrectTerm);
+  }
+  if (await page.locator("#reader .bm-inline-video").count() !== 3) {
+    throw new Error("Unit 12 must show three videos embedded in the matching digestion and absorption lessons.");
+  }
+  if (await page.locator("#reader .bm-curated-video-study").count()) {
+    throw new Error("Unit 12 must not place its videos in a separate bottom section.");
+  }
+  if (await page.locator("#reader .bm-inline-video").evaluateAll(cards => cards.some(card => !card.closest(".lesson-section")))) {
+    throw new Error("Every Unit 12 video must appear inside a lesson section.");
+  }
+
+  // Every one of the 25 units must place all three curated videos inside lesson sections.
+  for (let unit = 0; unit < 25; unit++) {
+    await page.locator("#chapterList .chapter").nth(unit).click();
+    await page.waitForFunction(() => document.querySelectorAll("#reader .lesson-section").length > 0);
+    const inlineAudit = await page.locator("#reader").evaluate(root => ({
+      count: root.querySelectorAll(".bm-inline-video").length,
+      nested: [...root.querySelectorAll(".bm-inline-video")].every(card => !!card.closest(".lesson-section")),
+      bottomSection: root.querySelectorAll(".bm-curated-video-study").length
+    }));
+    if (inlineAudit.count !== 3 || !inlineAudit.nested || inlineAudit.bottomSection) {
+      throw new Error("Unit " + (unit + 1) + " inline video placement failed: " + JSON.stringify(inlineAudit));
+    }
   }
 
   await page.goto("http://127.0.0.1:4173/", { waitUntil: "networkidle" });

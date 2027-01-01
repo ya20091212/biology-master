@@ -18,3 +18,7 @@
 @media(max-width:700px){#course .reader-top .bm-reader-heading-side{max-width:none;align-items:flex-start}.bm-export-actions{justify-content:flex-start}#bm-home-menu .bm-home-tools-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:420px){#bm-home-menu .bm-home-tools-grid{grid-template-columns:1fr}}
 @media print{.bm-export-actions{display:none!important}}
+.bm-home-editorial .bm-home-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.bm-home-editorial .bm-home-grid>.bm-home-tile:first-child{grid-column:auto}
+@media(max-width:900px){.bm-home-editorial .bm-home-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.bm-home-editorial .bm-home-grid{grid-template-columns:1fr}}

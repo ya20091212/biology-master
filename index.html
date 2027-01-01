@@ -3040,12 +3040,9 @@ function getInlineVideoSectionIndex(unit,videoIndex,sections){
  const bodyMatches=indices=>indices.filter(index=>hints.some(hint=>sections[index][1].includes(hint)));
  const video=(curatedVideoRecommendations[unit]||[])[videoIndex];
  const preferred=video?.[3]==="延伸"?supportingIndices:coreIndices;
- const secondary=video?.[3]==="延伸"?coreIndices:supportingIndices;
  let found=matches(preferred)[0]??bodyMatches(preferred)[0]??-1;
- if(found<0)found=matches(secondary)[0]??bodyMatches(secondary)[0]??-1;
- if(found<0){
-  const fallback=preferred.length?preferred:coreIndices;
-  found=fallback[Math.min(videoIndex,Math.max(0,fallback.length-1))]??0;
+ if(found<0&&preferred.length){
+  found=preferred[Math.min(videoIndex,preferred.length-1)]??-1;
  }
  return found;
 }

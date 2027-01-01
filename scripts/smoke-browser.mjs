@@ -140,9 +140,9 @@ try {
     digestion: document.querySelector("#bmLcUnitFilter")?.options[12]?.textContent
   }));
   if (diagnosticSummary.selected !== "all" || !diagnosticSummary.total.includes("220") ||
-      !diagnosticSummary.intro.includes("4/100") || !diagnosticSummary.cell.includes("4/100") ||
-      !diagnosticSummary.digestion.includes("123/100")) {
-    throw new Error("Diagnostic bank must default to all units and show accurate per-unit counts: " + JSON.stringify(diagnosticSummary));
+      !diagnosticSummary.intro.includes("4 題") || !diagnosticSummary.cell.includes("4 題") ||
+      !diagnosticSummary.digestion.includes("123 題")) {
+    throw new Error("Diagnostic bank must default to all units and show actual per-unit counts without an invented target: " + JSON.stringify(diagnosticSummary));
   }
   await page.locator("#bmLcQuestionLimit").selectOption("10");
   await page.locator("#bmLcQuizStart").click();

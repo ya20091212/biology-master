@@ -204,8 +204,12 @@ try {
     throw new Error("Unit 25 cross-unit comparison must distinguish correlation and causation.");
   }
 
+  // The test intentionally persisted Lv.3 earlier; reset to the high-school default
+  // before checking that optional Olympiad content is collapsed in the Lv.2 view.
+  await page.locator("#reader .bm-level-button[data-level='2']").click();
+  await page.waitForFunction(() => document.querySelector("#reader .bm-advanced-learning")?.open === false);
   const advancedPanel = page.locator("#reader .bm-advanced-learning").first();
-  if (await advancedPanel.evaluate(el => el.open)) throw new Error("Advanced content must be collapsed by default so the high-school core remains primary.");
+  if (await advancedPanel.evaluate(el => el.open)) throw new Error("Advanced content must be collapsed in the default high-school view.");
   await advancedPanel.locator("summary").click();
   if (!(await advancedPanel.evaluate(el => el.open))) throw new Error("Advanced extension panel did not expand.");
   if (!(await advancedPanel.innerText()).includes("生物奧林匹亞")) throw new Error("Advanced extension panel is missing its Olympiad content label.");

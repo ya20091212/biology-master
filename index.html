@@ -2955,7 +2955,44 @@ const unitLearningObjectives = {
 0:["辨識生命共同特徵，並區分細胞、個體與生態層級。","說明假說、變因、對照與重複試驗，避免把相關性當成因果。","解釋水分子極性、氫鍵及其對生物系統的影響。","比較醣類、脂質、蛋白質與核酸的基本單位、鍵結及功能。","說明脫水合成與水解如何形成或分解生物分子。","連結蛋白質結構、變性與核酸骨架的化學鍵結。"],
 11:["畫出消化道與附屬器官，說明各區段的主要分工。","比較機械性消化、化學性消化、蠕動與分節運動。","解釋胃腺細胞、胃酸、胃蛋白酶及胃黏膜保護。","比較醣類、蛋白質與脂質的消化位置、酵素及產物。","說明胰液、膽汁、腸液及主要消化激素的協調作用。","辨識環狀皺襞、絨毛、微絨毛與腸上皮細胞的功能。","追蹤單醣、胺基酸、小胜肽及脂質的跨上皮運輸路徑。","說明肝臟代謝、膽鹽回收與腸肝循環。","由器官或運輸機制受損，推論可能的吸收障礙。","設計並判讀消化酵素與腸道吸收實驗。"]
 };
-function renderChapter(){const c=chapters[current];$("#reader").classList.toggle("digestive-reader",current===11);const coreTitles=coreSectionTitlesByUnit[current];const selectedIndices=coreTitles?coreTitles.map(title=>c.sections.findIndex(section=>section[0]===title)).filter(index=>index>=0):c.sections.map((_,index)=>index);if(coreTitles&&selectedIndices.length!==coreTitles.length)throw new Error("Core lesson section mapping incomplete for unit "+(current+1));const selectedSet=new Set(selectedIndices);const coreSections=selectedIndices.map(index=>c.sections[index]);const supportingSections=c.sections.filter((_,index)=>!selectedSet.has(index));const objectives=unitLearningObjectives[current]||c.sections.map(section=>section[0]);const renderLessonSection=(section,index,label,sourceIndex)=>{const videos=(curatedVideoRecommendations[current]||[]).filter((video,videoIndex)=>getInlineVideoSectionIndex(current,videoIndex,c.sections)===sourceIndex);return '<section class="lesson-section"><div class="lesson-section-meta"><span>'+label+'</span><span>'+String(index+1).padStart(2,"0")+'</span></div><h3><span class="lesson-section-index">'+String(index+1).padStart(2,"0")+'</span><span>'+bilingual(section[0])+'</span></h3><div class="lesson-body"><p>'+bilingual(section[1])+'</p></div><aside class="lesson-insight"><span class="lesson-insight-label">KEY INSIGHT · 易錯觀念</span><div>'+bilingual(section[2])+'</div></aside>'+(videos.length?'<div class="bm-inline-video-group" aria-label="本段對應教學影片">'+videos.map(video=>renderInlineVideo(video,(curatedVideoRecommendations[current]||[]).indexOf(video))).join("")+'</div>':'')+'</section>'};let h='<div class="reader-top"><div class="bm-reader-heading"><div class="bm-reader-breadcrumb"><span>COURSE LIBRARY</span><span>／</span><span>UNIT '+String(current+1).padStart(2,"0")+'</span></div><div class="tag">BIOLOGY MASTER / COURSE READER</div><h2>'+c.title+'</h2><div class="lead">'+c.en+'</div></div><div class="bm-reader-heading-side"><span class="chip">UNIT '+String(current+1).padStart(2,"0")+' <i>/</i> '+String(chapters.length).padStart(2,"0")+'</span><button class="bm-reader-print" type="button" onclick="window.print()" aria-label="列印目前教材">↗ <span>列印教材</span></button></div></div><div class="bm-reader-progress"><div class="bm-reader-progress-meta"><span>YOUR PLACE IN THE CURRICULUM</span><strong>'+Math.round((current+1)/chapters.length*100)+'%</strong></div><div class="bm-reader-progress-track"><span style="width:'+((current+1)/chapters.length*100)+'%"></span></div></div><p class="lead bm-reader-description">'+c.desc+'</p>';h+='<section class="bm-highschool-guide" aria-label="高中學習導引"><div class="bm-highschool-guide-kicker">HIGH SCHOOL FIRST · 高中核心導向</div><h3>本單元學習目標</h3><p>完成本單元後，應能掌握以下核心概念，並運用於圖表判讀、實驗情境與學科題目。</p><ul>'+objectives.map(item=>'<li>'+bilingual(item)+'</li>').join("")+'</ul><div class="bm-highschool-guide-note"><strong>學習順序：</strong>先理解中文概念與因果關係，再熟悉英文術語；延伸資料保留供需要時查閱，不與高中主線混在一起。</div></section>';h+=coreSections.map((section,index)=>renderLessonSection(section,index,"HIGH SCHOOL CORE · 高中主線",selectedIndices[index])).join("");if(supportingSections.length){h+='<details class="bm-support-sections"><summary><span><strong>深入參考與補充教材</strong><small>REFERENCE LIBRARY · '+supportingSections.length+' 個補充段落，保留完整內容但不干擾主線閱讀</small></span><span class="bm-support-toggle">展開補充內容 ＋</span></summary><div class="bm-support-content">'+supportingSections.map((section,index)=>renderLessonSection(section,index,"SUPPLEMENTARY REFERENCE · 補充參考",c.sections.indexOf(section))).join("")+'</div></details>';}
+function renderChapter(){const c=chapters[current];$("#reader").classList.toggle("digestive-reader",current===11);const coreTitles=coreSectionTitlesByUnit[current];const selectedIndices=coreTitles?coreTitles.map(title=>c.sections.findIndex(section=>section[0]===title)).filter(index=>index>=0):c.sections.map((_,index)=>index);if(coreTitles&&selectedIndices.length!==coreTitles.length)throw new Error("Core lesson section mapping incomplete for unit "+(current+1));const selectedSet=new Set(selectedIndices);const coreSections=selectedIndices.map(index=>c.sections[index]);const supportingSections=c.sections.filter((_,index)=>!selectedSet.has(index));const objectives=unitLearningObjectives[current]||c.sections.map(section=>section[0]);const inlineVideoSectionHints = {
+0:[["水與生命"],["蛋白質結構","生物大分子"],["醣類","生物大分子"]],
+1:[["主要胞器"],["主要胞器"],["內膜系統"]],
+2:[["被動運輸"],["滲透"],["主動運輸"]],
+3:[["酵素與反應速率"],["酵素動力學","酵素"],["細胞呼吸"]],
+4:[["光反應"],["卡爾文循環"],["光合色素","限制因子"]],
+5:[["細胞週期"],["減數分裂"],["有絲分裂"]],
+6:[["孟德爾定律"],["單因子","孟德爾"],["ABO","非孟德爾","性聯"]],
+7:[["DNA 複製"],["中心法則","轉譯"],["轉錄"]],
+8:[["DNA 分析"],["重組 DNA"],["基因編輯"]],
+9:[["基因表現"],["中心法則","轉譯"],["轉錄"]],
+10:[["基因工程"],["限制酶"],["轉形"]],
+11:[["消化系統總覽","消化作用"],["小腸","消化作用"],["吸收"]],
+12:[["呼吸系統"],["氧的運輸","氣體交換"],["氧合血紅素","呼吸調節"]],
+13:[["心臟","循環"],["心動週期","心臟"],["血管"]],
+14:[["內分泌"],["負回饋"],["血糖"]],
+15:[["腎元"],["尿液形成"],["尿液濃縮","逆流倍增"]],
+16:[["靜止膜電位","神經系統"],["動作電位"],["突觸"]],
+17:[["先天免疫"],["發炎","後天免疫"],["疫苗"]],
+18:[["男性生殖","有性與無性生殖"],["女性生殖","人類生殖系統"],["胚胎"]],
+19:[["根","植物組織"],["根的橫切面","木質部"],["蒸散"]],
+20:[["植物激素"],["生長素","向性"],["氣孔","光週期"]],
+21:[["天擇"],["演化機制"],["哈溫"]],
+22:[["演化關係","系統分類"],["分類","三域"],["物種多樣性","系統發生樹"]],
+23:[["生態學","生態層級"],["族群成長"],["能量流"]],
+24:[["細胞研究方法","科學方法"],["顯微","數據"],["滲透","實驗設計"]]
+};
+function getInlineVideoSectionIndex(unit,videoIndex,sections){
+ const hints=inlineVideoSectionHints[unit]?.[videoIndex]||[];
+ let found=sections.findIndex(section=>hints.some(hint=>section[0].includes(hint)));
+ if(found<0)found=sections.findIndex(section=>hints.some(hint=>section[1].includes(hint)));
+ if(found<0)found=Math.min(videoIndex,Math.max(0,sections.length-1));
+ return found;
+}
+function renderInlineVideo(v,index){
+ return '<article class="bm-inline-video"><div class="bm-inline-video-meta"><span>'+(v[3]==="核心"?"核心觀念影片":"延伸觀念影片")+'</span><span>VIDEO '+String(index+1).padStart(2,"0")+'</span></div><h4>'+bilingual(v[0])+'</h4><p>'+bilingual(v[2])+'</p><div class="bm-inline-video-actions"><button type="button" class="bm-video-play" data-bm-video-id="'+v[1]+'">在本段播放</button><a href="https://youtu.be/'+v[1]+'" target="_blank" rel="noopener">YouTube 備用連結 ↗</a></div><div class="bm-inline-video-player" hidden></div></article>';
+}
+const renderLessonSection=(section,index,label,sourceIndex)=>{const videos=(curatedVideoRecommendations[current]||[]).filter((video,videoIndex)=>getInlineVideoSectionIndex(current,videoIndex,c.sections)===sourceIndex);return '<section class="lesson-section"><div class="lesson-section-meta"><span>'+label+'</span><span>'+String(index+1).padStart(2,"0")+'</span></div><h3><span class="lesson-section-index">'+String(index+1).padStart(2,"0")+'</span><span>'+bilingual(section[0])+'</span></h3><div class="lesson-body"><p>'+bilingual(section[1])+'</p></div><aside class="lesson-insight"><span class="lesson-insight-label">KEY INSIGHT · 易錯觀念</span><div>'+bilingual(section[2])+'</div></aside>'+(videos.length?'<div class="bm-inline-video-group" aria-label="本段對應教學影片">'+videos.map(video=>renderInlineVideo(video,(curatedVideoRecommendations[current]||[]).indexOf(video))).join("")+'</div>':'')+'</section>'};let h='<div class="reader-top"><div class="bm-reader-heading"><div class="bm-reader-breadcrumb"><span>COURSE LIBRARY</span><span>／</span><span>UNIT '+String(current+1).padStart(2,"0")+'</span></div><div class="tag">BIOLOGY MASTER / COURSE READER</div><h2>'+c.title+'</h2><div class="lead">'+c.en+'</div></div><div class="bm-reader-heading-side"><span class="chip">UNIT '+String(current+1).padStart(2,"0")+' <i>/</i> '+String(chapters.length).padStart(2,"0")+'</span><button class="bm-reader-print" type="button" onclick="window.print()" aria-label="列印目前教材">↗ <span>列印教材</span></button></div></div><div class="bm-reader-progress"><div class="bm-reader-progress-meta"><span>YOUR PLACE IN THE CURRICULUM</span><strong>'+Math.round((current+1)/chapters.length*100)+'%</strong></div><div class="bm-reader-progress-track"><span style="width:'+((current+1)/chapters.length*100)+'%"></span></div></div><p class="lead bm-reader-description">'+c.desc+'</p>';h+='<section class="bm-highschool-guide" aria-label="高中學習導引"><div class="bm-highschool-guide-kicker">HIGH SCHOOL FIRST · 高中核心導向</div><h3>本單元學習目標</h3><p>完成本單元後，應能掌握以下核心概念，並運用於圖表判讀、實驗情境與學科題目。</p><ul>'+objectives.map(item=>'<li>'+bilingual(item)+'</li>').join("")+'</ul><div class="bm-highschool-guide-note"><strong>學習順序：</strong>先理解中文概念與因果關係，再熟悉英文術語；延伸資料保留供需要時查閱，不與高中主線混在一起。</div></section>';h+=coreSections.map((section,index)=>renderLessonSection(section,index,"HIGH SCHOOL CORE · 高中主線",selectedIndices[index])).join("");if(supportingSections.length){h+='<details class="bm-support-sections"><summary><span><strong>深入參考與補充教材</strong><small>REFERENCE LIBRARY · '+supportingSections.length+' 個補充段落，保留完整內容但不干擾主線閱讀</small></span><span class="bm-support-toggle">展開補充內容 ＋</span></summary><div class="bm-support-content">'+supportingSections.map((section,index)=>renderLessonSection(section,index,"SUPPLEMENTARY REFERENCE · 補充參考",c.sections.indexOf(section))).join("")+'</div></details>';}
 
 if(c.advancedSections?.length){
  h+='<details class="bm-advanced-learning"><summary><span><strong>超修與生物奧林匹亞延伸</strong><small>OPTIONAL ADVANCED STUDY · 選讀，不影響高中主線</small></span><span class="bm-advanced-toggle">展開內容 ＋</span></summary><div class="bm-advanced-content">';
@@ -3009,43 +3046,6 @@ if(c.visual)h+=c.visual;if(current===11){h+=`
   </div>
 </section>
 `;}if(current===11){h+=`<section class="interactive-intestine"><h3>Interactive Atlas｜小腸互動圖譜</h3><p>選擇構造或生理機制，查看位置、功能與考試關鍵。</p><div class="atlas-tabs"><button type="button" class="atlas-tab active" data-atlas="0">十二指腸</button><button type="button" class="atlas-tab" data-atlas="1">空腸</button><button type="button" class="atlas-tab" data-atlas="2">迴腸</button><button type="button" class="atlas-tab" data-atlas="3">絨毛與乳糜管</button><button type="button" class="atlas-tab" data-atlas="4">單醣運輸</button><button type="button" class="atlas-tab" data-atlas="5">脂質運輸</button><button type="button" class="atlas-tab" data-atlas="6">腸道免疫</button></div><article class="atlas-panel"><div class="atlas-kicker" id="atlasKicker">REGION 01</div><h4 id="atlasTitle">十二指腸 Duodenum</h4><p id="atlasBody">接收胃排出的酸性食糜，接受胰液與膽汁；分泌素促進碳酸氫根分泌以中和胃酸。</p><div class="atlas-key" id="atlasKey">考點：Brunner's glands、Secretin、HCO₃⁻</div></article></section><section class="reference-panel"><h3>公開參考資源與考題方向</h3><p>下列資源用於核對生理概念、建立考點索引與練習方向；本站的教學文字與練習題為重新編寫。</p><ul><li><a href="https://www.ceec.edu.tw/" target="_blank" rel="noopener">大學入學考試中心（CEEC）</a>：查找學測、分科測驗簡章與公開試題資訊。</li><li><a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/23-introduction" target="_blank" rel="noopener">OpenStax Anatomy &amp; Physiology 2e｜The Digestive System</a>：免費公開教材，可核對消化道解剖與生理。</li><li><a href="https://openstax.org/books/biology-2e/pages/1-introduction" target="_blank" rel="noopener">OpenStax Biology 2e</a>：免費公開普通生物教材，適合延伸細胞、分子與生理概念。</li></ul><p class="reference-note">題庫整理原則：依公開考試範圍歸納概念與常見題型，再製作原創題目；不整批複製受著作權保護的講義或題庫。</p></section>`}h+='<div class="diagram"><h4>機制流程圖｜'+c.diagram[0]+'</h4><div class="flow">'+c.diagram.slice(1).map((n,i)=>'<div class="node"><b>'+n+'</b></div>'+(i<c.diagram.length-2?'<div class="arrow">→</div>':'')).join("")+'</div><div class="caption">概念示意圖：依流程閱讀各步驟，實際生理機制請搭配文字與表格理解。</div></div>';h+='<h3>重點整理表</h3><div class="tablewrap"><table><tbody>'+c.table.map((r,i)=>'<tr>'+r.map(x=>i===0?'<th>'+bilingual(x)+'</th>':'<td>'+bilingual(x)+'</td>').join("")+'</tr>').join("")+'</tbody></table></div>';if(c.supplementalContent&&c.supplementalContent.length){c.supplementalContent.forEach(extra=>{if(extra.diagram&&extra.diagram.length){h+='<div class="diagram supplemental-diagram"><h4>延伸圖解｜'+bilingual(extra.title)+' · '+bilingual(extra.diagram[0])+'</h4><div class="flow">'+extra.diagram.slice(1).map((n,i)=>'<div class="node"><b>'+bilingual(n)+'</b></div>'+(i<extra.diagram.length-2?'<div class="arrow">→</div>':'')).join("")+'</div></div>'}if(extra.table&&extra.table.length){h+='<h3>延伸整理表｜'+bilingual(extra.title)+'</h3><div class="tablewrap"><table><tbody>'+extra.table.map((r,i)=>'<tr>'+r.map(x=>i===0?'<th>'+bilingual(x)+'</th>':'<td>'+bilingual(x)+'</td>').join("")+'</tr>').join("")+'</tbody></table></div>'}})};h+='<h3>本單元英文關鍵詞</h3><div class="termchips">'+c.terms.map(t=>'<span class="chip">'+(englishToChinese.has(t)?englishToChinese.get(t)+'（'+t+'）':t)+'</span>').join("")+'</div>';
-const inlineVideoSectionHints = {
-0:[["水與生命"],["蛋白質結構","生物大分子"],["醣類","生物大分子"]],
-1:[["主要胞器"],["主要胞器"],["內膜系統"]],
-2:[["被動運輸"],["滲透"],["主動運輸"]],
-3:[["酵素與反應速率"],["酵素動力學","酵素"],["細胞呼吸"]],
-4:[["光反應"],["卡爾文循環"],["光合色素","限制因子"]],
-5:[["細胞週期"],["減數分裂"],["有絲分裂"]],
-6:[["孟德爾定律"],["單因子","孟德爾"],["ABO","非孟德爾","性聯"]],
-7:[["DNA 複製"],["中心法則","轉譯"],["轉錄"]],
-8:[["DNA 分析"],["重組 DNA"],["基因編輯"]],
-9:[["基因表現"],["中心法則","轉譯"],["轉錄"]],
-10:[["基因工程"],["限制酶"],["轉形"]],
-11:[["消化系統總覽","消化作用"],["小腸","消化作用"],["吸收"]],
-12:[["呼吸系統"],["氧的運輸","氣體交換"],["氧合血紅素","呼吸調節"]],
-13:[["心臟","循環"],["心動週期","心臟"],["血管"]],
-14:[["內分泌"],["負回饋"],["血糖"]],
-15:[["腎元"],["尿液形成"],["尿液濃縮","逆流倍增"]],
-16:[["靜止膜電位","神經系統"],["動作電位"],["突觸"]],
-17:[["先天免疫"],["發炎","後天免疫"],["疫苗"]],
-18:[["男性生殖","有性與無性生殖"],["女性生殖","人類生殖系統"],["胚胎"]],
-19:[["根","植物組織"],["根的橫切面","木質部"],["蒸散"]],
-20:[["植物激素"],["生長素","向性"],["氣孔","光週期"]],
-21:[["天擇"],["演化機制"],["哈溫"]],
-22:[["演化關係","系統分類"],["分類","三域"],["物種多樣性","系統發生樹"]],
-23:[["生態學","生態層級"],["族群成長"],["能量流"]],
-24:[["細胞研究方法","科學方法"],["顯微","數據"],["滲透","實驗設計"]]
-};
-function getInlineVideoSectionIndex(unit,videoIndex,sections){
- const hints=inlineVideoSectionHints[unit]?.[videoIndex]||[];
- let found=sections.findIndex(section=>hints.some(hint=>section[0].includes(hint)));
- if(found<0)found=sections.findIndex(section=>hints.some(hint=>section[1].includes(hint)));
- if(found<0)found=Math.min(videoIndex,Math.max(0,sections.length-1));
- return found;
-}
-function renderInlineVideo(v,index){
- return '<article class="bm-inline-video"><div class="bm-inline-video-meta"><span>'+(v[3]==="核心"?"核心觀念影片":"延伸觀念影片")+'</span><span>VIDEO '+String(index+1).padStart(2,"0")+'</span></div><h4>'+bilingual(v[0])+'</h4><p>'+bilingual(v[2])+'</p><div class="bm-inline-video-actions"><button type="button" class="bm-video-play" data-bm-video-id="'+v[1]+'">在本段播放</button><a href="https://youtu.be/'+v[1]+'" target="_blank" rel="noopener">YouTube 備用連結 ↗</a></div><div class="bm-inline-video-player" hidden></div></article>';
-}
 const bridge=coreConceptBridges[current];
 if(bridge){h+='<aside class="bm-core-bridge"><span>CORE CONCEPT BRIDGE · 核心概念銜接</span><p><strong>'+bridge[0]+'</strong>｜'+bridge[2]+'</p><a href="?unit='+bridge[1]+'#course">回到核心主軸：單元 '+String(bridge[1]).padStart(2,"0")+' ↗</a></aside>';}
 const comparison=crossUnitComparisonData[current];

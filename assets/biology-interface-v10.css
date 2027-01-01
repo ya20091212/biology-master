@@ -244,3 +244,12 @@ body.bm-dark .bm-quick-term-definition p{color:#d2dfd0}
 /* Video-first teaching flow: the lesson explanation follows the teacher's clip. */
 .bm-lesson-explanation-label{margin:16px 0 7px;color:#668064;font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
 .bm-inline-video-group{margin:16px 0 8px}
+
+/* Glossary concept navigation and level-control clarity */
+.vocab-related{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:12px 0 2px;padding-top:10px;border-top:1px solid var(--line,#e1e7de)}
+.vocab-related-label{width:100%;font-size:10px;font-weight:800;letter-spacing:.08em;color:var(--muted,#7b887d)}
+.vocab-related-link{border:1px solid #dce5d8;background:#f6f9f3;color:#416247;border-radius:999px;padding:5px 9px;font-size:10px;font-weight:700;cursor:pointer}
+.vocab-related-link:hover,.vocab-related-link:focus-visible{background:#e8f1e4;border-color:#a9c09f;outline:2px solid #a9c09f;outline-offset:1px}
+.vocab-card.is-linked-target{outline:2px solid #8eae80;outline-offset:2px}
+body.bm-dark .vocab-related-link{background:#26382a;color:#dce9d8;border-color:#465a48}
+body.bm-dark .vocab-related{border-color:var(--line)}

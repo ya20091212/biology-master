@@ -2167,7 +2167,7 @@ document.addEventListener('click',event=>{const button=event.target.closest('.bm
 document.addEventListener('change',event=>{if(event.target.id!=='bmSupportFilter')return;const value=event.target.value,root=event.target.closest('.bm-support-content');if(!root)return;if(value==='__expand'){const sections=[...root.querySelectorAll('.lesson-section')],hide=sections.some(section=>!section.hidden);sections.forEach(section=>section.hidden=hide);event.target.value='all';return;}root.querySelectorAll('.lesson-section').forEach(section=>{section.hidden=value!=='all'&&section.dataset.topic!==value;});});
 window.addEventListener('beforeprint',()=>{document.querySelectorAll('#reader .bm-support-sections,#reader .bm-advanced-learning').forEach(item=>{item.dataset.wasOpen=String(item.open);item.open=true;});});window.addEventListener('afterprint',()=>{document.querySelectorAll('#reader .bm-support-sections,#reader .bm-advanced-learning').forEach(item=>{if(item.dataset.wasOpen!==undefined)item.open=item.dataset.wasOpen==='true';delete item.dataset.wasOpen;});});
 </script>
-<script src="assets/product-upgrade-v11.js?v=20270101-handbook-v22"></script>
+<script src="assets/product-upgrade-v11.js?v=20270101-handbook-v23"></script>
 <script id="bm-v12-learning-refinement">
 (function(){
  "use strict";

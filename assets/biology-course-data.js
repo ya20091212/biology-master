@@ -1323,6 +1323,186 @@ chapters[11].visual += `
   </div>
   <div class="digestive-hormone-note"><strong>快速判讀：</strong>酸進入十二指腸 → Secretin → HCO₃⁻；脂肪／胺基酸進入小腸 → CCK → 胰酵素與膽囊收縮；胃竇胜肽與擴張 → Gastrin → 胃酸。</div>
 </section>`;
+
+/* Biology Master content expansion 2027-01: bilingual terminology and high-school mechanism notes. */
+const bmGlossaryExpansion2027 = {
+"生命科學與生物化學":[
+["Emergent property","湧現性質","A system-level property produced by interactions among components; it cannot be fully predicted from isolated parts."],
+["Reductionism","化約論","An approach that explains complex systems by studying their simpler components."],
+["Systems biology","系統生物學","The study of biological systems through interactions among genes, proteins, cells, and environments."],
+["Feedback inhibition","回饋抑制","Regulation in which the end product of a pathway inhibits an earlier step."],
+["Thermodynamics","熱力學","The study of energy transfer and transformation, including the laws governing biological processes."]
+],
+"細胞學與胞器":[
+["Nuclear envelope","核膜","The double membrane surrounding the nucleus, containing pores that regulate exchange."],
+["Nuclear pore complex","核孔複合體","A protein assembly that controls transport between the nucleus and cytoplasm."],
+["Peroxisome","過氧化體","An organelle involved in fatty-acid oxidation and the breakdown of hydrogen peroxide."],
+["Autophagy","自噬作用","A regulated process in which cellular components are delivered to lysosomes for degradation and recycling."]
+],
+"細胞膜與物質運輸":[
+["Membrane potential","膜電位","The voltage difference across a biological membrane caused by unequal ion distributions."],
+["Uniport","單向運輸","Transport of one type of solute across a membrane in one direction."],
+["Symport","同向運輸","Coupled transport of two or more solutes in the same direction across a membrane."],
+["Antiport","反向運輸","Coupled transport in which two solutes move in opposite directions across a membrane."]
+],
+"酵素與細胞呼吸":[
+["Vmax","最大反應速率","The maximum rate approached by an enzyme-catalyzed reaction when substrate concentration is saturating."],
+["Km","米氏常數","The substrate concentration at which the reaction rate is half of Vmax in the Michaelis–Menten model."],
+["Allosteric site","變構位","A site distinct from the active site where a regulator binds and changes enzyme activity."],
+["Redox reaction","氧化還原反應","A reaction involving electron transfer, with oxidation and reduction occurring together."]
+],
+"光合作用":[
+["Carbon fixation","碳固定","The incorporation of inorganic carbon dioxide into organic molecules."],
+["RuBisCO","核酮糖－1,5－二磷酸羧化酶／加氧酶","The enzyme that catalyzes carbon fixation in the Calvin cycle and can also catalyze oxygenation of RuBP."],
+["Cyclic electron flow","循環電子流","An electron pathway around photosystem I that increases proton-gradient formation without producing NADPH."],
+["C4 pathway","C4 碳固定途徑","A carbon-concentrating pathway that initially fixes CO2 into a four-carbon compound."]
+],
+"細胞分裂與生殖":[
+["Synapsis","聯會","The pairing of homologous chromosomes during prophase I of meiosis."],
+["Chiasma","交叉","A visible site associated with crossing over between homologous chromosomes."],
+["Independent assortment","獨立分配","The random orientation of homologous chromosome pairs that creates combinations of maternal and paternal chromosomes."],
+["Nondisjunction","不分離","Failure of homologous chromosomes or sister chromatids to separate properly during cell division."]
+],
+"遺傳學":[
+["Penetrance","外顯率","The proportion of individuals with a particular genotype who express the associated phenotype."],
+["Expressivity","表現度","The degree or intensity with which a genotype is expressed in a phenotype."],
+["Epistasis","上位作用","An interaction in which an allele at one gene locus affects the expression of another locus."],
+["Recombination frequency","重組率","The proportion of recombinant offspring, often used to estimate genetic distance."]
+],
+"分子生物學":[
+["DNA polymerase","DNA 聚合酶","An enzyme that synthesizes DNA using a template strand and suitable nucleotide substrates."],
+["Okazaki fragment","岡崎片段","A short DNA segment synthesized discontinuously on the lagging strand."],
+["RNA polymerase","RNA 聚合酶","An enzyme that synthesizes RNA from a DNA template during transcription."],
+["Post-transcriptional modification","轉錄後修飾","Processing of an RNA transcript, including capping, splicing, and polyadenylation in eukaryotes."]
+],
+"基因表現調控與表觀遺傳":[
+["Chromatin remodeling","染色質重塑","Changes in nucleosome positioning or composition that alter DNA accessibility."],
+["Histone deacetylase","組蛋白去乙醯酶","An enzyme that removes acetyl groups from histones and can reduce chromatin accessibility."],
+["CpG island","CpG 島","A DNA region enriched in CG dinucleotides, often located near gene promoters."],
+["RNA interference (RNAi)","RNA 干擾","Sequence-specific gene silencing mediated by small RNAs and protein complexes."]
+],
+"生物科技":[
+["Polymerase chain reaction (PCR)","聚合酶連鎖反應","A method that amplifies a selected DNA region through repeated cycles of denaturation, annealing, and extension."],
+["Primer","引子","A short nucleic-acid sequence that provides a starting point for DNA synthesis."],
+["DNA ligase","DNA 連接酶","An enzyme that joins DNA fragments by forming phosphodiester bonds."],
+["Sanger sequencing","桑格定序法","A DNA sequencing method based on chain termination by modified nucleotides."]
+],
+"消化與吸收":[
+["Brush-border enzyme","刷狀緣酵素","An enzyme located on the apical membrane of intestinal epithelial cells that completes digestion near the absorptive surface."],
+["Lipid emulsion","脂質乳化液","A dispersion of small lipid droplets in an aqueous medium, increasing the surface available to lipase."],
+["Amino acid transporter","胺基酸運輸蛋白","A membrane protein that mediates amino-acid uptake or release across intestinal epithelial membranes."],
+["Lymphatic transport","淋巴運輸","Movement of absorbed dietary lipids from intestinal lacteals through lymphatic vessels toward the bloodstream."]
+],
+"呼吸與氣體交換":[
+["Partial pressure","分壓","The pressure contributed by an individual gas in a mixture; it helps determine diffusion direction."],
+["Oxygen–hemoglobin dissociation curve","氧合血紅素解離曲線","A curve relating oxygen partial pressure to hemoglobin oxygen saturation."],
+["Bohr effect","波耳效應","The reduction in hemoglobin oxygen affinity at higher carbon dioxide concentration or lower pH."],
+["Ventilation-perfusion ratio","通氣灌流比","The relationship between alveolar ventilation and pulmonary blood flow."]
+],
+"循環系統與血液":[
+["Stroke volume","搏出量","The volume of blood ejected by one ventricle during a single heartbeat."],
+["Preload","前負荷","The ventricular filling and myocardial stretch before contraction."],
+["Afterload","後負荷","The resistance or pressure the ventricle must overcome to eject blood."],
+["Arteriolar resistance","小動脈阻力","Resistance to blood flow largely regulated by changes in arteriolar diameter."]
+],
+"內分泌與恆定":[
+["Second messenger","第二訊息分子","An intracellular molecule that relays and amplifies a signal initiated by an extracellular ligand."],
+["Peptide hormone","胜肽激素","A hormone composed of amino acids that commonly binds cell-surface receptors."],
+["Steroid hormone","類固醇激素","A lipid-soluble hormone derived from cholesterol that often binds intracellular receptors."],
+["Aldosterone","醛固酮","A steroid hormone that increases renal sodium reabsorption and promotes potassium secretion."]
+],
+"排泄與滲透調節":[
+["Countercurrent multiplication","逆流倍增作用","The loop-of-Henle process that establishes an osmotic gradient in the renal medulla."],
+["Filtration fraction","過濾分率","The fraction of renal plasma flow filtered into Bowman's space."],
+["Afferent arteriole","入球小動脈","The vessel that delivers blood to a glomerulus."],
+["Efferent arteriole","出球小動脈","The vessel that carries blood away from a glomerulus."]
+],
+"神經系統與感覺":[
+["Resting membrane potential","靜止膜電位","The voltage across a neuron membrane when it is not generating an action potential."],
+["Saltatory conduction","跳躍式傳導","Rapid action-potential propagation between nodes of Ranvier along a myelinated axon."],
+["Temporal summation","時間加成","The integration of postsynaptic potentials arriving close together in time."],
+["Spatial summation","空間加成","The integration of postsynaptic potentials arriving from different synaptic locations."]
+],
+"免疫系統":[
+["Major histocompatibility complex (MHC)","主要組織相容性複合體","Cell-surface proteins that present peptide antigens to T lymphocytes."],
+["Antigen-presenting cell","抗原呈現細胞","A cell that processes antigen and displays peptide fragments bound to MHC molecules."],
+["Opsonization","調理作用","Coating a pathogen with molecules that enhance its recognition and uptake by phagocytes."],
+["Cytokine","細胞激素","A signaling protein that coordinates immune and inflammatory responses."]
+],
+"生殖與發育":[
+["Gastrulation","原腸胚形成","An embryonic process that establishes the primary germ layers."],
+["Neurulation","神經胚形成","The developmental process that forms the neural tube from ectoderm."],
+["Induction","誘導作用","A developmental interaction in which one tissue influences the fate of another."],
+["Morphogen","形態素","A signaling molecule that forms a concentration gradient and influences cell fate."]
+],
+"植物學":[
+["Casparian strip","凱氏帶","A waterproof band in the root endodermis that forces water and solutes to cross cell membranes."],
+["Apoplast","質外體","The continuum of cell walls and extracellular spaces through which water can move."],
+["Symplast","共質體","The interconnected cytoplasm of plant cells linked by plasmodesmata."],
+["Pressure-flow hypothesis","壓力流假說","A model explaining phloem translocation through pressure differences between sources and sinks."]
+],
+"植物構造與維管組織":[
+["Pericycle","周鞘","A root tissue layer inside the endodermis that can give rise to lateral roots."],
+["Vascular cambium","維管束形成層","A lateral meristem that produces secondary xylem and secondary phloem."],
+["Companion cell","伴細胞","A phloem cell that supports sieve-tube elements metabolically and functionally."],
+["Root pressure","根壓","Positive pressure generated in roots that can contribute to upward xylem movement under some conditions."]
+],
+"植物生理與激素":[
+["Phototropism","向光性","Directional plant growth in response to the direction of light."],
+["Gravitropism","向地性","Directional plant growth in response to gravity."],
+["Abscisic acid (ABA)","離層酸","A plant hormone involved in stomatal closure, seed dormancy, and stress responses."],
+["Gibberellin","吉貝素","A plant hormone that promotes processes including stem elongation and seed germination."]
+],
+"植物營養與土壤":[
+["Mycorrhiza","菌根","A mutualistic association between a fungus and plant roots that often improves mineral uptake."],
+["Nitrification","硝化作用","Microbial oxidation of ammonium to nitrite and then nitrate."],
+["Nitrogen fixation","固氮作用","The conversion of atmospheric nitrogen gas into biologically usable reduced nitrogen compounds."],
+["Translocation","同化物運輸","The movement of sugars and other organic solutes through the phloem."]
+],
+"演化與分類":[
+["Phylogenetic tree","親緣關係樹","A branching diagram representing hypothesized evolutionary relationships."],
+["Clade","演化支","A group consisting of a common ancestor and all of its descendants."],
+["Molecular clock","分子時鐘","An approach that uses molecular differences to estimate divergence times under explicit assumptions."],
+["Gene flow","基因流","The movement of alleles between populations through migration and reproduction."]
+],
+"生態學":[
+["Primary productivity","初級生產力","The rate at which producers convert energy into organic matter."],
+["Net primary productivity","淨初級生產力","Primary production remaining after producers' own cellular respiration."],
+["Ecological niche","生態棲位","The ecological role and range of conditions and resources used by a species."],
+["Trophic cascade","營養階層連鎖效應","Indirect effects across trophic levels caused by changes in organisms at another level."]
+],
+"實驗與科學探究":[
+["Operational definition","操作型定義","A precise description of how a variable is measured or manipulated in a study."],
+["Confounding variable","混淆變因","An uncontrolled factor associated with both the explanatory variable and the measured outcome."],
+["Confidence interval","信賴區間","An interval estimate expressing uncertainty about a population parameter under a statistical model."],
+["Effect size","效應量","A quantitative measure of the magnitude of an observed difference or relationship."]
+]
+};
+for (const [category, entries] of Object.entries(bmGlossaryExpansion2027)) {
+  const target = glossary[category] ||= [];
+  const known = new Set(target.map(entry => String(entry[0] || "").trim().toLowerCase()));
+  for (const entry of entries) {
+    const key = String(entry[0]).trim().toLowerCase();
+    if (!known.has(key)) { target.push(entry); known.add(key); }
+  }
+}
+/* Six focused high-school supplements; kept in the reference/extension layer so the core syllabus and saved progress remain intact. */
+const bmCourseSupplements2027 = [
+[9,"小腸吸收與營養運輸的整合", "小腸絨毛的上皮細胞具有刷狀緣（brush border），微絨毛增加接觸面積，膜上的雙醣酶與胜肽酶可完成部分末端消化。單醣與胺基酸主要進入絨毛內的血液微血管，再經肝門靜脈送往肝臟；脂肪消化產物則在腸上皮細胞內重新組裝成三酸甘油酯，與載脂蛋白形成乳糜微粒（chylomicron），經乳糜管進入淋巴系統，最後匯入血液。","鈉－葡萄糖共同運輸蛋白 SGLT1 利用鈉離子電化學梯度吸收葡萄糖與半乳糖，屬次級主動運輸；基底側 GLUT2 促進單醣離開上皮細胞。膽鹽形成的微膠粒（micelle）負責把脂質消化產物送至刷狀緣，乳糜微粒則負責把重新組裝後的脂質運出細胞，兩者不可混淆。"],
+[11,"心輸出量與血壓調節", "心輸出量（cardiac output, CO）是單位時間內一側心室射出的血量，可由心跳率（heart rate, HR）乘以搏出量（stroke volume, SV）計算：CO = HR × SV。搏出量受前負荷、心肌收縮力與後負荷影響；靜脈回流增加通常提高心室舒張末期容積，依 Frank–Starling 機制使心肌收縮更有力。","平均動脈壓可概略理解為心輸出量與總周邊阻力的乘積。小動脈半徑改變會顯著影響阻力，因此交感神經、局部代謝物與內皮訊號可藉由調整血管口徑改變組織灌流。血壓調節不是單一器官控制，而是心臟、血管、腎臟與神經內分泌系統共同作用。"],
+[12,"負回饋、受器與內分泌訊號", "體內恆定（homeostasis）通常以負回饋（negative feedback）維持受調節變數在可運作範圍。典型控制系統包含受器（receptor）、控制中心（control center）與效應器（effector）：受器偵測變化，控制中心比較訊息並整合反應，效應器執行調節。負回饋的重點是反應會減弱原先偏離，而不是讓變數完全固定不動。","胜肽激素通常不易穿過脂雙層，會與細胞膜受器結合並啟動第二訊息系統；類固醇激素較易穿膜，常與細胞內受器結合並影響基因轉錄。胰島素促進葡萄糖利用與儲存，升糖素則促進肝臟釋放葡萄糖；兩者以相反方向協調血糖，但其作用仍受營養狀態、神經訊號與其他激素影響。"],
+[14,"突觸整合與神經訊號傳遞", "神經元接收的突觸後電位可分為興奮性與抑制性。興奮性突觸後電位使膜電位較接近閾值；抑制性突觸後電位則使膜電位遠離閾值或降低觸發動作電位的機率。神經元會在軸丘附近整合不同突觸輸入，時間加成（temporal summation）來自短時間內連續輸入，空間加成（spatial summation）則來自不同位置的輸入。","有髓鞘軸突的動作電位主要在郎飛結再生，形成跳躍式傳導（saltatory conduction），可提高傳導速度並降低離子交換所需的膜面積。化學突觸的訊號方向通常由突觸前末梢釋放神經傳遞物質，經突觸間隙作用於突觸後受器；訊號終止可透過再吸收、酵素分解或擴散。"],
+[17,"根部水分與礦物質運輸路徑", "根毛增加根部與土壤溶液的接觸面積。水與溶質可沿質外體（apoplast）通道在細胞壁與細胞間隙移動，也可沿共質體（symplast）通道經細胞質與胞間連絲移動。當物質抵達內皮層時，凱氏帶（Casparian strip）阻斷質外體連續通路，使水與離子必須跨越細胞膜接受選擇性調節，再進入中柱。","木質部運輸主要受到蒸散拉力、凝聚力與附著力共同支持；氣孔開度會影響蒸散速率，也會改變二氧化碳進入葉片的程度。植物必須在碳同化與水分散失之間取得平衡，因此乾旱訊號可促使離層酸（ABA）增加並促進保衛細胞調節氣孔。"],
+[18,"植物激素與環境反應整合", "植物激素不是單純的一種激素對應一種反應；同一激素在不同組織、發育階段與濃度下可能產生不同效應。生長素（auxin）參與細胞伸長、頂芽優勢與向性反應；吉貝素（gibberellin）可促進莖伸長及種子萌發；細胞分裂素（cytokinin）促進細胞分裂並可延緩部分葉片老化；離層酸（ABA）參與乾旱反應與種子休眠；乙烯（ethylene）參與果實成熟與部分逆境反應。","向光性可由生長素在莖部兩側分布不均解釋：受光較少的一側通常累積較多生長素，促進該側細胞伸長，使莖朝光源彎曲。向地性則涉及重力感受、訊號重新分布與生長差異。分析激素題時應同時辨認器官、濃度、環境刺激及反應方向，避免把單一實驗結果過度概括。"]
+];
+for (const [unit, title, core, extension] of bmCourseSupplements2027) {
+  const chapter = chapters[unit];
+  if (!chapter || chapter.sections.some(section => section[0] === title)) continue;
+  chapter.sections.push([title, core, extension]);
+  chapter.terms = chapter.terms || [];
+  chapter.terms.push("Integrated mechanism", "整合機制");
+}
+
 function renderList(filter=""){const list=$("#chapterList");list.innerHTML="";let shown=0;const total=$("#bmCourseUnitCount"),badge=$("#bmCurriculumBadge");if(total)total.textContent=chapters.length;if(badge)badge.textContent=chapters.length+" UNITS";chapters.forEach((c,i)=>{if(!filter||JSON.stringify(c).toLowerCase().includes(filter.toLowerCase())){const b=document.createElement("button");b.type="button";b.className="chapter"+(i===current?" active":"");b.setAttribute("aria-current",i===current?"page":"false");b.innerHTML="<span class=\"bm-chapter-number\">"+String(i+1).padStart(2,"0")+"</span><span class=\"bm-chapter-name\">"+c.title+"</span>"+(i===current?"<span class=\"bm-chapter-active-dot\"></span>":"");b.onclick=()=>{current=i;renderList($("#chapterSearch").value);renderChapter()};list.appendChild(b);shown++}});if(!shown)list.innerHTML="<p class=\"bm-no-results\">沒有符合的單元。<br><small>試試其他關鍵字。</small></p>";const p=$("#bmCurriculumProgress");if(p)p.style.width=((current+1)/chapters.length*100)+"%";const n=$("#bmCurriculumCurrent");if(n)n.textContent="UNIT "+String(current+1).padStart(2,"0");const t=$("#bmCurriculumTotal");if(t)t.textContent=chapters.length+" UNITS";}
 /* Comprehensive cross-chapter terminology expansion: each entry is [English term, Chinese term, bilingual definition]. */
 Object.assign(glossary,{

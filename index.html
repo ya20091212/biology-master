@@ -4181,11 +4181,28 @@ body.bm-dark .bm-lc-wrong-item strong,body.bm-dark .bm-lc-wrong-item p{color:#d1
    const actions=document.createElement("div");actions.className="bm-lc-actions";const again=document.createElement("button");again.textContent="再挑戰一次";again.addEventListener("click",startQuiz);actions.append(again);$("bmLcQuizArea").append(actions);
   }else renderQuestion();
  }
+ function balancedQuestionSample(indices,limit){
+  const groups=new Map();
+  indices.forEach(index=>{const unit=questions[index].unit;if(!groups.has(unit))groups.set(unit,[]);groups.get(unit).push(index);});
+  const shuffle=items=>{for(let i=items.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[items[i],items[j]]=[items[j],items[i]];}return items;};
+  for(const group of groups.values())shuffle(group);
+  const unitsInRound=shuffle([...groups.keys()]),selected=[];
+  while(selected.length<limit){
+   let added=false;
+   for(const unit of unitsInRound){
+    const group=groups.get(unit);
+    if(group.length){selected.push(group.pop());added=true;}
+    if(selected.length>=limit)break;
+   }
+   if(!added)break;
+  }
+  return selected;
+ }
  function startQuiz(){
   const selected=$("#bmLcUnitFilter").value;
   const pool=questions.map((q,i)=>({q,i})).filter(x=>selected==="all"||x.q.unit===Number(selected)).map(x=>x.i);
   if(!pool.length){$("#bmLcQuizStatus").textContent="這個單元目前沒有題目。";return;}
-  const limit=$("#bmLcQuestionLimit").value==="all"?pool.length:Number($("#bmLcQuestionLimit").value);quiz={order:pool.sort(()=>Math.random()-.5).slice(0,Math.min(limit,pool.length)),pos:0,correct:0,answered:false,finished:false,streak:{}};
+  const limit=$("#bmLcQuestionLimit").value==="all"?pool.length:Number($("#bmLcQuestionLimit").value);const selectedPool=selected==="all"?balancedQuestionSample(pool,Math.min(limit,pool.length)):pool.sort(()=>Math.random()-.5).slice(0,Math.min(limit,pool.length));quiz={order:selectedPool,pos:0,correct:0,answered:false,finished:false,streak:{}};
   $("bmLcQuizStatus").textContent="每題作答後會立即顯示解釋。";renderQuestion();
  }
  $("bmLcFlash").addEventListener("click",flip);$("bmLcFlash").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();flip()}});

@@ -85,7 +85,7 @@ for (const [unit, items] of Object.entries(videoRecommendations)) {
   }
 }
 assert.ok(html.includes('https://www.youtube.com/@Captain670321'), 'The official Captain670321 channel must be linked from the course');
-assert.ok(html.includes('https://sites.google.com/msa.hinet.net/captain0321/index'), 'The teacher video index must be linked from the course');
+assert.ok(html.includes('https://sites.google.com/msa.hinet.net/captain0321/%E9%AB%98%E4%B8%AD'), 'The teacher video index must be linked from the course');
 assert.ok(html.includes('data-bm-video-id'), 'Curated videos must expose an in-page embed control');
 assert.ok(html.includes('const inlineVideoSectionHints = {'), 'Every video must have a concept-to-section placement map');
 assert.ok(html.includes('function getInlineVideoSectionIndex('), 'Video placement must resolve against the matching lesson section');

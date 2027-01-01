@@ -101,7 +101,7 @@ try {
   // High-school material stays visible first; optional advanced material is collapsed until requested.
   await page.locator('.bm-nav-links a[href="#course"]').evaluate(el => el.click());
   await page.waitForFunction(() => document.querySelector("#course")?.classList.contains("bm-panel-active"));
-  await page.waitForSelector("#reader .bm-advanced-learning");
+  await page.waitForSelector("#reader .bm-advanced-learning", { state: "attached" });
   const unitOneCoreCards = await page.locator("#reader > .lesson-section").count();
   if (unitOneCoreCards !== 10) throw new Error("Unit 1 must follow the expanded video-led sequence in ten core cards; found " + unitOneCoreCards);
   if (await page.locator("#reader .bm-support-sections").count() !== 1) throw new Error("Unit 1 must preserve supplementary material in a separate reference panel.");

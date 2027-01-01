@@ -148,7 +148,8 @@ try {
   }
   const supportFilter = page.locator("#bmSupportFilter");
   if (await supportFilter.count()) {
-    await page.locator("#reader .bm-support-sections summary").click();
+    await levelThree.click();
+    await page.waitForFunction(() => document.querySelector("#reader .bm-support-sections")?.open === true);
     await supportFilter.selectOption("disease");
     const visibleSupportTopics = await page.locator("#reader .bm-support-content .lesson-section:visible").evaluateAll(nodes => nodes.map(node => node.dataset.topic));
     if (visibleSupportTopics.some(topic => topic !== "disease")) throw new Error("Supplementary topic filter displayed a mismatched category.");

@@ -4088,7 +4088,7 @@ body.bm-dark .bm-lc-wrong-item strong,body.bm-dark .bm-lc-wrong-item p{color:#d1
   const targetAccuracy=weakest?Math.round(weakest.accuracy*100):null;
   const tasks=[
    {step:"01 / RECALL",title:"間隔複習",description:due.length?"有 "+due.length+" 張單字卡已到複習時間。先主動回想，再翻面核對。":"目前沒有到期卡片。可用 5 張卡片快速檢查長期記憶。",meta:Math.min(Math.max(due.length,5),8)+" 張 · 約 5 分鐘",button:"開始複習",run:()=>{$("bmLcFlash").scrollIntoView({behavior:"smooth",block:"center"});$("bmLcFlip").focus({preventScroll:true});}},
-   {step:"02 / REPAIR",title:wrong.length?"修復錯題":"單元快篩",description:wrong.length?"目前有 "+wrong.length+" 題待重新確認。重新答對後會從錯題本移除。":"目前沒有待複習錯題。先用短測驗檢查一個單元，找出需要補強的概念。",meta:(wrong.length?Math.min(wrong.length,10):10)+" 題 · 約 8 分鐘",button:wrong.length?"重新練習錯題":"開始 10 題快篩",run:()=>{if(wrong.length){startWrongQuiz();}else{$("\bmLcUnitFilter").value=String(target.unit);$("\bmLcQuestionLimit").value="10";startQuiz();}$("bmLcQuizArea").scrollIntoView({behavior:"smooth",block:"center"});}},
+   {step:"02 / REPAIR",title:wrong.length?"修復錯題":"單元快篩",description:wrong.length?"目前有 "+wrong.length+" 題待重新確認。重新答對後會從錯題本移除。":"目前沒有待複習錯題。先用短測驗檢查一個單元，找出需要補強的概念。",meta:(wrong.length?Math.min(wrong.length,10):10)+" 題 · 約 8 分鐘",button:wrong.length?"重新練習錯題":"開始 10 題快篩",run:()=>{if(wrong.length){startWrongQuiz();}else{$("bmLcUnitFilter").value=String(target.unit);$("bmLcQuestionLimit").value="10";startQuiz();}$("bmLcQuizArea").scrollIntoView({behavior:"smooth",block:"center"});}},
    {step:"03 / BUILD",title:weakest?"補強目前弱點":"建立第一筆診斷",description:weakest?"「"+target.name+"」目前累積 "+target.attempts+" 次作答，正確率約 "+targetAccuracy+"%。建議先回教材釐清概念，再重新測驗。":"尚未有足夠作答紀錄判斷弱點。先從「"+target.name+"」開始，建立第一筆可追蹤的學習紀錄。",meta:"教材閱讀 · 約 7 分鐘",button:"開啟推薦單元",run:()=>{location.href="?unit="+(target.unit+1)+"#course";}}
   ];
   tasks.forEach(task=>{
@@ -4218,10 +4218,10 @@ body.bm-dark .bm-lc-wrong-item strong,body.bm-dark .bm-lc-wrong-item p{color:#d1
   return selected;
  }
  function startQuiz(){
-  const selected=$("\bmLcUnitFilter").value;
+  const selected=$("bmLcUnitFilter").value;
   const pool=questions.map((q,i)=>({q,i})).filter(x=>selected==="all"||x.q.unit===Number(selected)).map(x=>x.i);
-  if(!pool.length){$("\bmLcQuizStatus").textContent="這個單元目前沒有題目。";return;}
-  const limit=$("\bmLcQuestionLimit").value==="all"?pool.length:Number($("\bmLcQuestionLimit").value);const selectedPool=selected==="all"?balancedQuestionSample(pool,Math.min(limit,pool.length)):pool.sort(()=>Math.random()-.5).slice(0,Math.min(limit,pool.length));quiz={order:selectedPool,pos:0,correct:0,answered:false,finished:false,streak:{}};
+  if(!pool.length){$("bmLcQuizStatus").textContent="這個單元目前沒有題目。";return;}
+  const limit=$("bmLcQuestionLimit").value==="all"?pool.length:Number($("bmLcQuestionLimit").value);const selectedPool=selected==="all"?balancedQuestionSample(pool,Math.min(limit,pool.length)):pool.sort(()=>Math.random()-.5).slice(0,Math.min(limit,pool.length));quiz={order:selectedPool,pos:0,correct:0,answered:false,finished:false,streak:{}};
   $("bmLcQuizStatus").textContent="每題作答後會立即顯示解釋。";renderQuestion();
  }
  $("bmLcFlash").addEventListener("click",flip);$("bmLcFlash").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();flip()}});

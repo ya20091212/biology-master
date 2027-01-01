@@ -153,7 +153,7 @@ try {
   await page.locator("#reader .bm-video-play").first().click();
   await page.waitForSelector("#reader .bm-inline-video-player iframe");
   const curatedFrame = await page.locator("#reader .bm-inline-video-player iframe").first().getAttribute("src");
-  if (!curatedFrame?.includes("B4plGhF_KGs")) throw new Error("Inline video play button did not load the first official life-introduction video in its matching lesson card.");
+  if (!curatedFrame?.includes("G_WxkoM8uBQ")) throw new Error("Inline video play button did not load the first official life-introduction video in its matching lesson card.");
   await page.locator("#chapterList .chapter").nth(1).click();
   await page.waitForFunction(() => document.querySelector("#reader .lesson-concept-figure")?.textContent.includes("CELL STRUCTURE"));
   const cellDiagramAudit = await page.locator("#reader .lesson-concept-figure").first().evaluate(figure => ({
@@ -177,8 +177,8 @@ try {
   }
   await page.locator("#chapterList .chapter").nth(7).click();
   await page.waitForFunction(() => document.querySelector("#reader .bm-cross-unit")?.textContent.includes("變性與水解"));
-  if (await page.locator("#reader .bm-inline-video").count() !== 6) {
-    throw new Error("Unit 8 must show its six verified videos in the matching lesson sections.");
+  if (await page.locator("#reader .bm-inline-video").count() !== 3) {
+    throw new Error("Unit 8 must show three selected videos in the matching lesson sections.");
   }
   await page.locator("#chapterList .chapter").nth(24).click();
   await page.waitForFunction(() => document.querySelector("#reader .bm-cross-unit")?.textContent.includes("生物重複與技術重複"));
@@ -295,8 +295,8 @@ try {
   for (const incorrectTerm of ["非血基質（Stroma）鐵","相關（Correlation）路徑","胺基可接受質（Substrate）子"]) {
     if (unitTwelveReaderText.includes(incorrectTerm)) throw new Error("Incorrect bilingual terminology rendered in Unit 12: " + incorrectTerm);
   }
-  if (await page.locator("#reader .bm-inline-video").count() !== 6) {
-    throw new Error("Unit 12 must show six verified videos embedded in matching digestion and absorption lessons.");
+  if (await page.locator("#reader .bm-inline-video").count() !== 3) {
+    throw new Error("Unit 12 must show three selected videos embedded in matching digestion and absorption lessons.");
   }
   if (await page.locator("#reader .bm-curated-video-study").count()) {
     throw new Error("Unit 12 must not place its videos in a separate bottom section.");
@@ -337,7 +337,7 @@ try {
   }
   await page.setViewportSize({width:1440,height:1000});
 
-  // Every unit must place its full curated video set inside matching lesson sections.
+  // Every unit must place exactly three selected videos inside matching lesson sections.
   for (let unit = 0; unit < 25; unit++) {
     await page.locator("#chapterList .chapter").nth(unit).click();
     await page.waitForFunction(() => document.querySelectorAll("#reader .lesson-section").length > 0);
@@ -353,7 +353,7 @@ try {
       videoBeforeNotes: [...root.querySelectorAll(".bm-inline-video-group")].every(group => group.nextElementSibling?.classList.contains("bm-lesson-explanation-label")),
       bottomSection: root.querySelectorAll(".bm-curated-video-study").length
     }));
-    const expectedVideoCount = ({0:17,1:14,2:4,3:6,4:7,5:8,6:7,7:6,8:6,9:3,10:7,11:6,12:6,13:6,14:8,15:8,16:8,17:8,18:8,19:8,20:8,21:8,22:7,23:7,24:6})[unit];
+    const expectedVideoCount = 3;
     const curriculumShell = await page.locator("#reader").evaluate(root => ({banner:!!root.querySelector(".bm-video-led-banner"),catalog:!!root.querySelector(".bm-official-video-index"),unassigned:root.querySelectorAll(".bm-unmapped-video").length,ids:[...root.querySelectorAll(".bm-inline-video [data-bm-video-id]")].map(button=>button.getAttribute("data-bm-video-id"))}));
     if (inlineAudit.count !== expectedVideoCount || !inlineAudit.nested || !inlineAudit.tracksCorrect || !inlineAudit.videoBeforeNotes || inlineAudit.bottomSection || !curriculumShell.banner || !curriculumShell.catalog || curriculumShell.unassigned || new Set(curriculumShell.ids).size !== expectedVideoCount) {
       throw new Error("Unit " + (unit + 1) + " video-led curriculum placement failed: " + JSON.stringify({inlineAudit,curriculumShell,expectedVideoCount}));

@@ -1791,10 +1791,7 @@ function getInlineVideoSectionIndex(unit,videoIndex,sections){
 }
 function bmHandoutEscape(value){return String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));}
 function renderInlineVideo(v,index,sourceIndex,section){
- const title=bmHandoutEscape(v[0]),summary=bmHandoutEscape(v[2]),sectionTitle=bmHandoutEscape(section?.[0]||v[0]),body=bmHandoutEscape(section?.[1]||v[2]),insight=bmHandoutEscape(section?.[2]||"請以影片內容及課程教材核對此處重點。");
- const handout={title:v[0],summary:v[2],sectionTitle:section?.[0]||v[0],body:section?.[1]||v[2],insight:section?.[2]||"",unit:chapters[current]?.title||"",unitNumber:current+1,videoId:v[1]};
- const payload=encodeURIComponent(JSON.stringify(handout));
- return '<article class="bm-inline-video"><div class="bm-inline-video-meta"><span>'+(v[3]==="核心"?"核心觀念影片":"延伸觀念影片")+'</span><span>VIDEO '+String(index+1).padStart(2,"0")+'</span></div><h4>'+bilingual(v[0])+'</h4><p>'+bilingual(v[2])+'</p><div class="bm-inline-video-actions"><button type="button" class="bm-video-play" data-bm-video-id="'+v[1]+'">在本段播放</button><button type="button" class="bm-video-handout" data-bm-handout="'+payload+'">開啟專屬講義</button><a href="https://youtu.be/'+v[1]+'" target="_blank" rel="noopener">YouTube 備用連結 ↗</a></div><div class="bm-inline-video-player" hidden></div></article>';
+ return '<article class="bm-inline-video"><div class="bm-inline-video-meta"><span>'+(v[3]==="核心"?"核心觀念影片":"延伸觀念影片")+'</span><span>VIDEO '+String(index+1).padStart(2,"0")+'</span></div><h4>'+bilingual(v[0])+'</h4><p>'+bilingual(v[2])+'</p><div class="bm-inline-video-actions"><button type="button" class="bm-video-play" data-bm-video-id="'+v[1]+'">在本段播放</button></div><div class="bm-inline-video-player" hidden></div></article>';
 }
 const lessonVisualsByUnit = {
 1:{
@@ -1962,7 +1959,6 @@ if(inkToggle&&inkStatus){
 
 
 
-initVideoHandouts();
 initQuickTermLookup();if(current===11){
 const enzymeData={
 salivary:["MOUTH · SALIVARY GLANDS","唾液澱粉酶 Salivary amylase","開始澱粉的化學消化，切斷澱粉中的部分 α-1,4 糖苷鍵。","唾液腺分泌；口腔中作用，進入胃後逐漸受酸抑制。","澱粉（amylose、amylopectin 的 α-1,4 鍵）","麥芽糖、麥芽寡糖與含 α-1,6 分支的糊精；不是直接全部變成葡萄糖。","接近中性 pH 時較適合；胃內低 pH 會使其失活。"],
@@ -2007,15 +2003,7 @@ document.querySelectorAll(".digestive-hormone-tab").forEach(x=>{const active=x==
 ["#hormoneOrigin","#hormoneName","#hormoneSummary","#hormoneCell","#hormoneStimulus","#hormoneAction","#hormoneClue"].forEach((sel,i)=>$(sel).textContent=d[i]);
 }));
 const atlas=[["REGION 01","十二指腸 Duodenum","接收胃排出的酸性食糜，接受胰液與膽汁；分泌素促進碳酸氫根分泌以中和胃酸。","Brunner's glands · Secretin · HCO₃⁻"],["REGION 02","空腸 Jejunum","環狀皺襞與絨毛相當發達，是多種單醣、胺基酸、脂質及其他營養素大量吸收的重要區域。","Plicae circulares · Villi · Nutrient absorption"],["REGION 03","迴腸 Ileum","末端迴腸回收膽鹽，並吸收維生素 B₁₂－內在因子複合體；派氏斑參與腸道免疫。","Bile salt recycling · Intrinsic factor · Peyer's patches"],["VILLUS","絨毛與乳糜管 Villus and lacteal","絨毛上皮下方有微血管網與中央乳糜管。單醣和胺基酸主要進微血管；多數長鏈脂質包裝成乳糜微粒後進乳糜管。","Capillary · Lacteal · Chylomicron"],["MEMBRANE TRANSPORT","單醣運輸 Monosaccharide transport","SGLT1 以 Na⁺梯度共同運輸葡萄糖與半乳糖；GLUT5 運送果糖；GLUT2 協助單醣由基底外側離開細胞。Na⁺/K⁺-ATPase 維持 Na⁺梯度。","SGLT1 · GLUT5 · GLUT2 · Na⁺/K⁺-ATPase"],["LIPID TRANSPORT","脂質運輸 Lipid transport","膽鹽協助形成混合微膠粒；脂質進入腸上皮後重新酯化並組裝成乳糜微粒，再經乳糜管、淋巴回到血液。","Bile salts · Mixed micelle · Chylomicron"],["GUT IMMUNITY","腸道免疫 Gut-associated lymphoid tissue","派氏斑是腸道相關淋巴組織；M 細胞協助取樣腸腔抗原，黏膜免疫需兼顧防禦病原與維持對食物、共生菌的耐受。","GALT · M cell · Peyer's patches · IgA"]];document.querySelectorAll(".atlas-tab").forEach(b=>b.addEventListener("click",()=>{const d=atlas[Number(b.dataset.atlas)];document.querySelectorAll(".atlas-tab").forEach(x=>x.classList.toggle("active",x===b));$("#atlasKicker").textContent=d[0];$("#atlasTitle").textContent=d[1];$("#atlasBody").textContent=d[2];$("#atlasKey").textContent="考點："+d[3]}))}document.querySelectorAll("[data-bm-video-id]").forEach(button=>button.addEventListener("click",()=>{const id=button.getAttribute("data-bm-video-id");if(!/^[A-Za-z0-9_-]{11}$/.test(id))return;const player=button.closest(".bm-inline-video")?.querySelector(".bm-inline-video-player");if(!player)return;player.hidden=false;player.innerHTML="<iframe src=\"https://www.youtube-nocookie.com/embed/"+id+"\" title=\"Biology lesson: "+(button.closest(".bm-inline-video")?.querySelector("h4")?.textContent||"Course video").replace(/[\"<>]/g,"")+"\" loading=\"lazy\" referrerpolicy=\"strict-origin-when-cross-origin\" allow=\"accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\" allowfullscreen></iframe>";player.scrollIntoView({behavior:"smooth",block:"center"});})); }
-function initVideoHandouts(){
- document.addEventListener("click",event=>{
-  const button=event.target.closest(".bm-video-handout");if(!button)return;
-  let data;try{data=JSON.parse(decodeURIComponent(button.dataset.bmHandout||""));}catch(_){alert("講義資料讀取失敗，請重新整理頁面。");return;}
-  const esc=bmHandoutEscape;
-  const html='<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(data.title)+'｜影片專屬講義</title><style>body{margin:0;background:#f3f2eb;color:#26352b;font:16px/1.9 "Noto Sans TC",sans-serif}.page{max-width:850px;margin:36px auto;padding:42px;background:#fffefa;border:1px solid #deded4}h1,h2{font-family:"Noto Serif TC",serif;color:#294536}h1{font-size:30px;line-height:1.4}.meta,.note{font-size:12px;color:#718077}.box{padding:16px 18px;margin:18px 0;background:#f0f3ec;border-left:3px solid #839778}.toolbar{max-width:850px;margin:18px auto;display:flex;gap:10px;justify-content:flex-end}.toolbar button{border:0;border-radius:4px;padding:10px 15px;background:#294536;color:white;font:inherit;cursor:pointer}@media(max-width:700px){.page{margin:0;padding:22px}.toolbar{padding:0 12px}}@media print{body{background:white}.page{margin:0 auto;border:0;padding:0}.toolbar{display:none}@page{margin:16mm}}</style></head><body><div class="toolbar"><button onclick="window.print()">列印／另存 PDF</button></div><main class="page"><div class="meta">BIOLOGY MASTER · VIDEO-ALIGNED HANDOUT · UNIT '+String(data.unitNumber).padStart(2,"0")+'</div><h1>'+esc(data.title)+'</h1><p class="meta">'+esc(data.unit)+' · 專屬影片講義</p><div class="box"><strong>影片主旨</strong><p>'+esc(data.summary)+'</p></div><h2>一、對應課程概念</h2><h3>'+esc(data.sectionTitle)+'</h3><p>'+esc(data.body)+'</p><h2>二、核心觀念與易錯處</h2><p>'+esc(data.insight)+'</p><h2>三、觀看時的主動檢核</h2><ol><li>不看筆記，先用自己的話說明本片的核心概念。</li><li>把影片提到的構造、步驟或因果關係畫成流程圖。</li><li>指出一個容易混淆的名詞，並寫出它與相近概念的差異。</li><li>回到課程教材，確認影片例子是否能支持上述原理。</li></ol><h2>四、學習紀錄</h2><p>我仍不確定的地方：________________________________________________</p><p>我能獨立解釋的重點：______________________________________________</p><div class="box"><strong>資料依據與使用提醒</strong><p>本講義由網站已登錄的影片標題、影片簡介及對應課程小節編排；目前未取得該影片完整字幕或逐字稿，因此不是逐字內容摘要。請以影片實際講解及教師補充為準。</p></div></main></body></html>';
-  const popup=window.open("","_blank");if(!popup){alert("請允許此網站開啟新視窗，再開啟講義。");return;}popup.document.open();popup.document.write(html);popup.document.close();
- });
-}
+
 function initQuickTermLookup(){
   let root=document.getElementById("bm-quick-term-lookup");
   if(!root){

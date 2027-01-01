@@ -3030,9 +3030,16 @@ function renderChapter(){const c=chapters[current];$("#reader").classList.toggle
 };
 function getInlineVideoSectionIndex(unit,videoIndex,sections){
  const hints=inlineVideoSectionHints[unit]?.[videoIndex]||[];
- let found=sections.findIndex(section=>hints.some(hint=>section[0].includes(hint)));
- if(found<0)found=sections.findIndex(section=>hints.some(hint=>section[1].includes(hint)));
- if(found<0)found=Math.min(videoIndex,Math.max(0,sections.length-1));
+ const coreIndices=(coreSectionTitlesByUnit[unit]||[])
+  .map(title=>sections.findIndex(section=>section[0]===title))
+  .filter(index=>index>=0);
+ const matches=coreIndices.filter(index=>hints.some(hint=>sections[index][0].includes(hint)));
+ let found=matches[0]??-1;
+ if(found<0){
+  const bodyMatches=coreIndices.filter(index=>hints.some(hint=>sections[index][1].includes(hint)));
+  found=bodyMatches[0]??-1;
+ }
+ if(found<0)found=coreIndices[Math.min(videoIndex,Math.max(0,coreIndices.length-1))]??0;
  return found;
 }
 function renderInlineVideo(v,index){

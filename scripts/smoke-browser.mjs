@@ -777,7 +777,20 @@ try {
   // Tablet and phone checks: verify no horizontal clipping on actual rendered panels.
   for (const width of [1024, 820, 768, 390, 360]) {
     await page.setViewportSize({ width, height: width <= 390 ? 844 : 1024 });
-    await page.locator("#course").evaluate(el => el.scrollIntoView({ block: "start" }));
+      // Plant hormone visual must render inside its matching instructional section.
+  await page.locator('.bm-nav-links a[href="#course"]').click().catch(()=>{});
+  await page.locator("#course").waitFor({state:"attached"});
+  await page.evaluate(() => { const b=[...document.querySelectorAll(".chapter")].find(x=>x.textContent.includes("植物生理")); b?.click(); });
+  await page.waitForFunction(() => document.querySelector('#reader .lesson-section h3')?.textContent.includes("植物激素"));
+  if (await page.locator('#reader .lesson-section:has(h3:text("植物激素")) .lesson-concept-figure').count() !== 1) throw new Error("Plant hormone diagram is not embedded in its matching lesson section.");
+  // Digestive hormone lab must expose all seven hormone profiles.
+  await page.evaluate(() => { const b=[...document.querySelectorAll(".chapter")].find(x=>x.textContent.includes("消化與吸收")); b?.click(); });
+  await page.waitForFunction(() => document.querySelectorAll(".digestive-hormone-tab").length === 7);
+  await page.locator('.digestive-hormone-tab[data-hormone="motilin"]').click();
+  if (!(await page.locator("#hormoneName").textContent()).includes("胃動素")) throw new Error("Motilin profile did not update.");
+  await page.locator('.digestive-hormone-tab[data-hormone="somatostatin"]').click();
+  if (!(await page.locator("#hormoneName").textContent()).includes("體抑素")) throw new Error("Somatostatin profile did not update.");
+await page.locator("#course").evaluate(el => el.scrollIntoView({ block: "start" }));
     await page.waitForFunction(() => {
       const pen = document.querySelector("#bm-inline-ink-controls");
       const lookup = document.querySelector("#bm-quick-term-lookup");

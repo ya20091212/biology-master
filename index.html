@@ -3430,6 +3430,21 @@ if("IntersectionObserver" in window){const io=new IntersectionObserver(entries=>
 .bm-lc-kpi{background:#fbfaf6;border:1px solid #e0dfd5;padding:16px 18px;min-width:0}
 .bm-lc-kpi span{display:block;font-size:11px;color:#778074;letter-spacing:.04em}
 .bm-lc-kpi strong{display:block;font-size:27px;color:#354e3b;margin-top:5px;font-weight:700}
+.bm-lc-daily{margin:20px 0 16px;padding:clamp(17px,2.5vw,25px);background:#e8ebe2;border:1px solid #d5ddcf}
+.bm-lc-daily-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:14px}
+.bm-lc-daily-head h3{font:600 22px "Noto Serif TC",serif;color:#304a38;margin:5px 0}
+.bm-lc-daily-head p{font-size:12px;line-height:1.7;color:#657365;margin:0;max-width:620px}
+.bm-lc-daily-time{display:grid;gap:4px;text-align:right;flex:0 0 auto}
+.bm-lc-daily-time strong{font-size:16px;color:#354d3a}
+.bm-lc-daily-time span{font-size:10px;color:#778274}
+.bm-lc-daily-tasks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.bm-lc-task{display:flex;flex-direction:column;align-items:flex-start;min-width:0;padding:15px;background:#fbfaf6;border:1px solid #dce1d7}
+.bm-lc-task .step{font:700 9px "DM Sans",sans-serif;letter-spacing:.13em;color:#89947f}
+.bm-lc-task strong{font:600 16px "Noto Serif TC",serif;color:#304a38;margin:8px 0 5px}
+.bm-lc-task p{font-size:12px;line-height:1.7;color:#687368;margin:0 0 12px;flex:1}
+.bm-lc-task small{font-size:10px;color:#82907f;margin-bottom:10px}
+.bm-lc-task button{margin-top:auto}
+@media(max-width:760px){.bm-lc-daily-head{display:block}.bm-lc-daily-time{text-align:left;margin-top:10px}.bm-lc-daily-tasks{grid-template-columns:1fr}}
 .bm-lc-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
 .bm-lc-card{background:#fbfaf6;border:1px solid #e0dfd5;padding:clamp(17px,2.5vw,25px);min-width:0}
 .bm-lc-card h3{font-family:"Noto Serif TC","Noto Sans TC",serif;color:#304a38;margin:0 0 7px;font-size:19px}
@@ -3480,6 +3495,10 @@ body.bm-dark .bm-lc-wrong-item strong,body.bm-dark .bm-lc-wrong-item p{color:#d1
    <div class="bm-lc-kpi"><span>待複習單字</span><strong id="bmLcDueCount">20</strong></div>
    <div class="bm-lc-kpi"><span>累積挑戰答對</span><strong id="bmLcCorrect">0</strong></div>
   </div>
+  <section class="bm-lc-daily" aria-labelledby="bmLcTodayTitle">
+   <div class="bm-lc-daily-head"><div><div class="bm-lc-eyebrow">YOUR NEXT BEST ACTION</div><h3 id="bmLcTodayTitle">今日學習任務</h3><p>依照複習到期、錯題紀錄與單元作答表現，整理今天最值得完成的三件事。</p></div><div class="bm-lc-daily-time"><strong>約 20 分鐘</strong><span id="bmLcTodayStatus">正在整理學習任務…</span></div></div>
+   <div class="bm-lc-daily-tasks" id="bmLcTodayTasks" aria-live="polite"></div>
+  </section>
   <div class="bm-lc-grid">
    <article class="bm-lc-card">
     <h3>間隔複習｜Bilingual Flashcards</h3><p class="bm-lc-muted">先回想，再翻面核對。依照記憶狀況安排下一次出現時間；新卡會優先進入複習佇列。</p>
@@ -3811,11 +3830,41 @@ body.bm-dark .bm-lc-wrong-item strong,body.bm-dark .bm-lc-wrong-item p{color:#d1
    row.append(num,label,select,open);host.append(row);
   });
  }
+ function renderTodayPlan(){
+  const host=$("bmLcTodayTasks");if(!host)return;host.innerHTML="";
+  const due=dueIndices();
+  const wrong=(data.wrongQuestions||[]).filter(entry=>Number.isInteger(Number(entry.questionIndex))&&questions[Number(entry.questionIndex)]);
+  let weakest=null;
+  units.forEach((name,unit)=>{
+   const stat=data.unitStats[unit]||{correct:0,attempts:0};
+   const attempts=Number(stat.attempts)||0,correct=Number(stat.correct)||0;
+   if(attempts>=3&&(!weakest||correct/attempts<weakest.accuracy))weakest={unit,name,attempts,correct,accuracy:correct/attempts};
+  });
+  const firstAvailable=units.findIndex((name,unit)=>questions.some(q=>unitMap(q.unit)===unit));
+  const target=weakest||{unit:firstAvailable>=0?firstAvailable:0,name:units[firstAvailable>=0?firstAvailable:0],attempts:0,correct:0,accuracy:0};
+  const targetAccuracy=weakest?Math.round(weakest.accuracy*100):null;
+  const tasks=[
+   {step:"01 / RECALL",title:"間隔複習",description:due.length?"有 "+due.length+" 張單字卡已到複習時間。先主動回想，再翻面核對。":"目前沒有到期卡片。可用 5 張卡片快速檢查長期記憶。",meta:Math.min(Math.max(due.length,5),8)+" 張 · 約 5 分鐘",button:"開始複習",run:()=>{$("bmLcFlash").scrollIntoView({behavior:"smooth",block:"center"});$("bmLcFlip").focus({preventScroll:true});}},
+   {step:"02 / REPAIR",title:wrong.length?"修復錯題":"單元快篩",description:wrong.length?"目前有 "+wrong.length+" 題待重新確認。重新答對後會從錯題本移除。":"目前沒有待複習錯題。先用短測驗檢查一個單元，找出需要補強的概念。",meta:(wrong.length?Math.min(wrong.length,10):10)+" 題 · 約 8 分鐘",button:wrong.length?"重新練習錯題":"開始 10 題快篩",run:()=>{if(wrong.length){startWrongQuiz();}else{$("#bmLcUnitFilter").value=String(target.unit);$("#bmLcQuestionLimit").value="10";startQuiz();}$("bmLcQuizArea").scrollIntoView({behavior:"smooth",block:"center"});}},
+   {step:"03 / BUILD",title:weakest?"補強目前弱點":"建立第一筆診斷",description:weakest?"「"+target.name+"」目前累積 "+target.attempts+" 次作答，正確率約 "+targetAccuracy+"%。建議先回教材釐清概念，再重新測驗。":"尚未有足夠作答紀錄判斷弱點。先從「"+target.name+"」開始，建立第一筆可追蹤的學習紀錄。",meta:"教材閱讀 · 約 7 分鐘",button:"開啟推薦單元",run:()=>{location.href="?unit="+(target.unit+1)+"#course";}}
+  ];
+  tasks.forEach(task=>{
+   const card=document.createElement("article");card.className="bm-lc-task";
+   const step=document.createElement("span");step.className="step";step.textContent=task.step;
+   const title=document.createElement("strong");title.textContent=task.title;
+   const desc=document.createElement("p");desc.textContent=task.description;
+   const meta=document.createElement("small");meta.textContent=task.meta;
+   const action=document.createElement("button");action.type="button";action.textContent=task.button;action.addEventListener("click",task.run);
+   card.append(step,title,desc,meta,action);host.append(card);
+  });
+  $("bmLcTodayStatus").textContent=due.length+" 張待複習 · "+wrong.length+" 題待修復";
+ }
  function drawOverview(){
   const vals=units.map((u,i)=>Math.max(0,Math.min(4,Number(data.mastery[i]||0))));
   const sum=vals.reduce((a,b)=>a+b,0),pct=Math.round(sum/(units.length*4)*100),pro=vals.filter(v=>v>=3).length,done=vals.filter(v=>v>0).length;
   $("bmLcMastery").textContent=pct+"%";$("bmLcProficient").textContent=pro+" / "+units.length;$("bmLcCount").textContent=done+" / "+units.length+" 個單元已開始";$("bmLcPercent").textContent=pct+"%";$("bmLcBar").style.width=pct+"%";
   $("bmLcCorrect").textContent=data.quizHistory.reduce((n,x)=>n+(Number(x.correct)||0),0);
+  renderTodayPlan();
  }
  function renderWrongQuestions(){
   const host=$("bmLcWrongList");if(!host)return;

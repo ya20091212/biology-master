@@ -240,3 +240,7 @@ body.bm-dark .bm-quick-term-definition p{color:#d2dfd0}
 .bm-video-led-banner strong{font-size:16px;line-height:1.65;color:var(--ink,#24372a)}
 .bm-video-led-banner p{margin:0;color:var(--muted,#58685c);font-size:13px;line-height:1.8}
 @media(max-width:640px){.bm-video-led-banner{margin:16px 0 20px;padding:16px;border-radius:12px}.bm-video-led-banner strong{font-size:15px}}
+
+/* Video-first teaching flow: the lesson explanation follows the teacher's clip. */
+.bm-lesson-explanation-label{margin:16px 0 7px;color:#668064;font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.bm-inline-video-group{margin:16px 0 8px}

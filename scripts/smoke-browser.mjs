@@ -280,7 +280,7 @@ try {
   }
   await page.locator("#bmLcUnitFilter").selectOption("11");
   const digestiveQuestionCountText = await page.locator("#bmLcQuestionCount").innerText();
-  const digestiveQuestionCount = Number(digestiveQuestionCountText.match(/本單元：(\d+) 題/)?.[1] || 0);
+  const digestiveQuestionCount = Number(digestiveQuestionCountText.match(/本單元目前已建置：(\d+) 題/)?.[1] || 0);
   if (digestiveQuestionCount !== 123) {
     throw new Error("Digestive unit should expose its actual question count and match the verified live count of 123; found: " + digestiveQuestionCountText);
   }

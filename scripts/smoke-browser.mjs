@@ -321,11 +321,12 @@ try {
         const inLesson=!!card.closest(".lesson-section");
         return inLesson && (label.includes("延伸") ? inSupport : !inSupport);
       }),
+      videoBeforeNotes: [...root.querySelectorAll(".bm-inline-video-group")].every(group => group.nextElementSibling?.classList.contains("bm-lesson-explanation-label")),
       bottomSection: root.querySelectorAll(".bm-curated-video-study").length
     }));
     const expectedVideoCount = ({0:13,1:18,2:4,3:6,4:7,5:8,6:7,7:6,8:6,9:3,10:7,11:6,12:6,13:6,14:8,15:8,16:8,17:8,18:6,19:8,20:8,21:8,22:7,23:7,24:6})[unit];
     const curriculumShell = await page.locator("#reader").evaluate(root => ({banner:!!root.querySelector(".bm-video-led-banner"),catalog:!!root.querySelector(".bm-official-video-index"),unassigned:root.querySelectorAll(".bm-unmapped-video").length,ids:[...root.querySelectorAll(".bm-inline-video [data-bm-video-id]")].map(button=>button.getAttribute("data-bm-video-id"))}));
-    if (inlineAudit.count !== expectedVideoCount || !inlineAudit.nested || !inlineAudit.tracksCorrect || inlineAudit.bottomSection || !curriculumShell.banner || !curriculumShell.catalog || curriculumShell.unassigned || new Set(curriculumShell.ids).size !== expectedVideoCount) {
+    if (inlineAudit.count !== expectedVideoCount || !inlineAudit.nested || !inlineAudit.tracksCorrect || !inlineAudit.videoBeforeNotes || inlineAudit.bottomSection || !curriculumShell.banner || !curriculumShell.catalog || curriculumShell.unassigned || new Set(curriculumShell.ids).size !== expectedVideoCount) {
       throw new Error("Unit " + (unit + 1) + " video-led curriculum placement failed: " + JSON.stringify({inlineAudit,curriculumShell,expectedVideoCount}));
     }
   }

@@ -310,11 +310,15 @@ try {
     const inlineAudit = await page.locator("#reader").evaluate(root => ({
       count: root.querySelectorAll(".bm-inline-video").length,
       nested: [...root.querySelectorAll(".bm-inline-video")].every(card => !!card.closest(".lesson-section")),
-      inCore: [...root.querySelectorAll(".bm-inline-video")].every(card =>
-        !!card.closest(".lesson-section") && !card.closest(".bm-support-sections") && !card.closest(".bm-advanced-learning")),
+      tracksCorrect: [...root.querySelectorAll(".bm-inline-video")].every(card => {
+        const label=card.querySelector(".bm-inline-video-meta span")?.textContent||"";
+        const inSupport=!!card.closest(".bm-support-content");
+        const inLesson=!!card.closest(".lesson-section");
+        return inLesson && (label.includes("延伸") ? inSupport : !inSupport);
+      }),
       bottomSection: root.querySelectorAll(".bm-curated-video-study").length
     }));
-    if (inlineAudit.count !== 3 || !inlineAudit.nested || !inlineAudit.inCore || inlineAudit.bottomSection) {
+    if (inlineAudit.count !== 3 || !inlineAudit.nested || !inlineAudit.tracksCorrect || inlineAudit.bottomSection) {
       throw new Error("Unit " + (unit + 1) + " inline video placement failed: " + JSON.stringify(inlineAudit));
     }
   }

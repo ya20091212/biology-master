@@ -39,7 +39,10 @@ const recommendationLiteral = html.slice(recommendationStart + 'const curatedVid
 const videoRecommendations = JSON.parse(recommendationLiteral);
 assert.equal(Object.keys(videoRecommendations).length, 25, 'Every curriculum unit must have curated video recommendations');
 const recommendedVideoCount = Object.values(videoRecommendations).reduce((total, items) => total + items.length, 0);
-assert.equal(recommendedVideoCount, 75, 'Each of the 25 units must have three curated video recommendations');
+assert.equal(recommendedVideoCount, 78, 'The curated video library must include 78 verified recommendations');
+assert.equal(videoRecommendations['11'].length, 6, 'The digestion unit must include six concept-matched videos');
+for (const [unit, items] of Object.entries(videoRecommendations)) if (unit !== '11') assert.equal(items.length, 3, 'Unit ' + (Number(unit)+1) + ' must retain three curated videos until its audit is complete');
+for (const id of ['_AWWSZfmyNA','07fy6b3C3YY','6UyNM9G6cKc']) assert.ok(html.includes(id), 'Verified digestive video is missing: ' + id);
 assert.ok(html.includes('const officialVideoIndexByUnit = {'), 'Every unit must link to the corresponding complete official video index');
 assert.ok(html.includes('class="bm-official-video-index"'), 'The complete video catalog must be visible in each unit reader');
 assert.ok(html.includes('TNrDIujgaaQ') && html.includes('TF50qJpKOQ8') && html.includes('lyidod43fuU'), 'Unit 1 chemistry videos must match the teacher official index');

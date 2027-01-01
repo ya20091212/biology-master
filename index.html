@@ -722,7 +722,7 @@ body.bm-dark .bm-reader-progress,body.bm-dark #course .lesson-insight{background
 <link rel="stylesheet" href="assets/biology-interface-v8.css?v=20261231-v8-foundation">
 <link rel="stylesheet" href="assets/homepage-premium-v9.css?v=20261231-premium-v9">
 <link rel="stylesheet" href="assets/biology-interface-v10.css?v=20270101-video-led-all25-v2">
-<style id="bm-depth-upgrade">.bm-level-control{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:18px 0 26px;padding:16px 18px;border:1px solid #dfe4d9;background:#fbfaf6;border-radius:9px}.bm-level-control>div:first-child{display:grid;gap:2px}.bm-level-kicker{font-size:9px;letter-spacing:.16em;color:#829078;font-weight:800}.bm-level-control strong{font-size:14px;color:#304b37}.bm-level-control small{font-size:11px;color:#788276}.bm-level-buttons{display:flex;gap:6px;flex-wrap:wrap}.bm-level-button{border:1px solid #d9dfd4;background:#fff;color:#536451;border-radius:6px;padding:8px 12px;font-size:11px;font-weight:750;cursor:pointer}.bm-level-button.active{background:#31533d;border-color:#31533d;color:#fff}#reader.bm-level-lv1 .lesson-body{display:none}.bm-support-tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:13px 0 5px}.bm-support-tools label{font-size:11px;font-weight:750;color:#496347}.bm-support-tools select{padding:8px 10px;border:1px solid #d9e2d4;border-radius:6px;background:#fff;color:#415343;font:inherit;font-size:11px}.bm-support-tools span{font-size:10px;color:#899286}.bm-support-content .lesson-section[hidden]{display:none!important}@media(max-width:620px){.bm-level-control{align-items:flex-start;flex-direction:column}.bm-level-buttons{width:100%}.bm-level-button{flex:1;padding:8px 6px}}@media print{.bm-level-control,.bm-support-tools,.bm-inline-video-actions,.bm-reader-print,.bm-global-nav,.bm-floating-tools{display:none!important}.bm-support-sections:not([open])>.bm-support-content{display:block!important}.bm-advanced-learning:not([open])>.bm-advanced-content{display:block!important}.lesson-section,.bm-advanced-content{break-inside:avoid}}</style></head><body>
+<style id="bm-depth-upgrade">.bm-level-control{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:18px 0 26px;padding:16px 18px;border:1px solid #dfe4d9;background:#fbfaf6;border-radius:9px}.bm-level-control>div:first-child{display:grid;gap:2px}.bm-level-kicker{font-size:9px;letter-spacing:.16em;color:#829078;font-weight:800}.bm-level-control strong{font-size:14px;color:#304b37}.bm-level-control small{font-size:11px;color:#788276}.bm-level-buttons{display:flex;gap:6px;flex-wrap:wrap}.bm-level-button{border:1px solid #d9dfd4;background:#fff;color:#536451;border-radius:6px;padding:8px 12px;font-size:11px;font-weight:750;cursor:pointer}.bm-level-button.active{background:#31533d;border-color:#31533d;color:#fff}#reader.bm-level-lv1 .lesson-insight{display:none}#reader.bm-level-lv1 .bm-advanced-learning,#reader.bm-level-lv1 .bm-support-sections{display:none}#reader.bm-level-lv3 .bm-support-sections,#reader.bm-level-lv3 .bm-advanced-learning{border-color:#cbd8c5}.bm-support-tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:13px 0 5px}.bm-support-tools label{font-size:11px;font-weight:750;color:#496347}.bm-support-tools select{padding:8px 10px;border:1px solid #d9e2d4;border-radius:6px;background:#fff;color:#415343;font:inherit;font-size:11px}.bm-support-tools span{font-size:10px;color:#899286}.bm-support-content .lesson-section[hidden]{display:none!important}@media(max-width:620px){.bm-level-control{align-items:flex-start;flex-direction:column}.bm-level-buttons{width:100%}.bm-level-button{flex:1;padding:8px 6px}}@media print{.bm-level-control,.bm-support-tools,.bm-inline-video-actions,.bm-reader-print,.bm-global-nav,.bm-floating-tools{display:none!important}.bm-support-sections:not([open])>.bm-support-content{display:block!important}.bm-advanced-learning:not([open])>.bm-advanced-content{display:block!important}.lesson-section,.bm-advanced-content{break-inside:avoid}}</style></head><body>
 <nav class="bm-global-nav" aria-label="主要導覽">
   <a class="bm-nav-brand" href="#bm-home-menu"><span>BM</span> BIOLOGY MASTER</a>
   <div class="bm-nav-links">
@@ -3513,6 +3513,21 @@ $("#qfilterCount").textContent="共 "+qs.length+" 題";renderMainWrong();showQ()
     const unitSelect=$("#vocabUnit",host),statusSelect=$("#vocabStatus",host);
     const units=["生命科學與生物化學","細胞學與胞器","細胞膜與物質運輸","酵素、細胞呼吸與發酵","光合作用與植物能量轉換","細胞週期、分裂與生殖","遺傳學與孟德爾定律","分子生物學：DNA、RNA 與蛋白質","植物的生殖、發育與世代交替","基因表現調控與表觀遺傳","生物科技與基因工程","消化與營養吸收","呼吸與氣體交換","循環系統與血液","內分泌與體內恆定","排泄與滲透調節","神經系統與感覺","免疫系統與疾病防禦","生殖、發育與生命史","植物構造與運輸","植物生理與反應","演化與族群遺傳","生物多樣性與分類","生態學與環境","實驗設計與科學探究"];
     units.forEach(u=>{const o=document.createElement("option");o.value=u;o.textContent=u;unitSelect.appendChild(o)});
+    const relatedTermMap={
+      "Protein":["Enzyme","Translation","Nucleic acid","Gene"],
+      "Enzyme":["Protein","Activation energy","Active site","Substrate","Cellular respiration"],
+      "Translation":["DNA","RNA","Codon","Anticodon","Ribosome"],
+      "DNA":["Nucleotide","Semiconservative replication","Transcription","Mutation","Gene"],
+      "Photosynthesis":["Chlorophyll","Photosystem II","Calvin cycle","Carbon fixation"],
+      "Cellular respiration":["Glycolysis","Citric acid cycle","Electron transport chain","ATP synthase","Fermentation"],
+      "Electrochemical gradient":["Sodium-potassium pump","Active transport","Oxidative phosphorylation"],
+      "Osmosis":["Aquaporin","Hypertonic","Hypotonic","Isotonic"],
+      "Insulin":["Hormone","Homeostasis","Negative feedback"],
+      "Population":["Natural selection","Genetic drift","Hardy-Weinberg equilibrium","Gene flow"],
+      "Antigen":["Antibody","B cell","Adaptive immunity"],
+      "Chlorophyll":["Photosystem I","Photosystem II","Photosynthesis"]
+    };
+    const termByEnglish=new Map(termsFlat.map(term=>[term.en,term]));
     const readStore=(key)=>{try{return JSON.parse(localStorage.getItem(key)||"[]")}catch(e){return []}};
     let known=new Set(readStore("bm2-known")),saved=new Set(readStore("bm2-saved"));
     const persist=()=>{try{localStorage.setItem("bm2-known",JSON.stringify([...known]));localStorage.setItem("bm2-saved",JSON.stringify([...saved]))}catch(e){}};
@@ -3531,12 +3546,29 @@ $("#qfilterCount").textContent="共 "+qs.length+" 題";renderMainWrong();showQ()
         const zh=document.createElement("div");zh.className="vocab-zh";zh.textContent=t.zh;
         const unitLabel=document.createElement("div");unitLabel.className="caption";unitLabel.textContent=t.unit;
         const def=document.createElement("p");def.className="vocab-def";def.textContent=t.def;
+        const relatedNames=(relatedTermMap[t.en]||[]).filter(name=>termByEnglish.has(name));
+        let relatedWrap=null;
+        if(relatedNames.length){
+          relatedWrap=document.createElement("div");relatedWrap.className="vocab-related";
+          const relatedLabel=document.createElement("span");relatedLabel.className="vocab-related-label";relatedLabel.textContent="相關概念";
+          relatedWrap.appendChild(relatedLabel);
+          relatedNames.forEach(name=>{
+            const link=document.createElement("button");link.type="button";link.className="vocab-related-link";link.textContent=name;
+            link.addEventListener("click",()=>{
+              const target=termByEnglish.get(name);unitSelect.value=target.unit;statusSelect.value="ALL";
+              $("#termSearch").value=name;drawVocab();
+              const match=[...grid.querySelectorAll(".vocab-card")].find(card=>card.querySelector("h4")?.textContent===name);
+              if(match){match.classList.add("is-linked-target");match.scrollIntoView({behavior:"smooth",block:"center"});}
+            });
+            relatedWrap.appendChild(link);
+          });
+        }
         const actions=document.createElement("div");actions.className="vocab-actions";
         const knownBtn=document.createElement("button");knownBtn.type="button";knownBtn.textContent=known.has(k)?"✓ 已熟悉":"標記已熟悉";knownBtn.className=known.has(k)?"active":"";
         knownBtn.onclick=()=>{known.has(k)?known.delete(k):known.add(k);persist();drawVocab()};
         const saveBtn=document.createElement("button");saveBtn.type="button";saveBtn.textContent=saved.has(k)?"★ 已收藏":"☆ 收藏";saveBtn.className=saved.has(k)?"active":"";
         saveBtn.onclick=()=>{saved.has(k)?saved.delete(k):saved.add(k);persist();drawVocab()};
-        actions.append(knownBtn,saveBtn);card.append(h,zh,unitLabel,def,actions);grid.appendChild(card);
+        actions.append(knownBtn,saveBtn);card.append(h,zh,unitLabel,def);if(relatedWrap)card.appendChild(relatedWrap);card.append(actions);grid.appendChild(card);
       });
       summary.textContent="顯示 "+items.length+" / "+termsFlat.length+" 個詞彙 · 已熟悉 "+known.size+" · 收藏 "+saved.size;
       if(!items.length){const empty=document.createElement("p");empty.textContent="沒有符合條件的詞彙，請調整搜尋或篩選條件。";grid.appendChild(empty)}

@@ -97,9 +97,9 @@ for (const match of html.slice(arrayEnd + 1, chapterDataEnd).matchAll(sectionPus
   if (isSpreadList) sectionCounts[Number(match[1])] += countSectionItems(argument.slice(firstArray, listEnd + 1));
   else sectionCounts[Number(match[1])]++;
 }
-sectionCounts.forEach((count, index) => assert.ok(count >= 6,
-  'Unit ' + (index + 1) + ' must have at least six high-school core lesson sections; found ' + count));
-console.log('High-school core depth verified:', sectionCounts.length, 'units; minimum sections per unit:', Math.min(...sectionCounts));
+sectionCounts.forEach((count, index) => assert.ok(count >= 10,
+  'Unit ' + (index + 1) + ' must have at least ten detailed high-school core lesson sections; found ' + count));
+console.log('Detailed high-school core depth verified:', sectionCounts.length, 'units; minimum sections per unit:', Math.min(...sectionCounts));
 
 assert.match(html, /open\.href="\?unit="\+\(i\+1\)\+"#course"/, 'Every learning-center unit must open its corresponding course directly');
 assert.match(html, /label\.className="name bm-lc-unit-title-link";label\.href="\?unit="\+\(i\+1\)\+"#course"/, 'Learning-center unit titles must be direct course links');

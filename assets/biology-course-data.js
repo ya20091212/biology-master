@@ -1808,14 +1808,15 @@ const lessonVisualsByUnit = {
 const inlineVideoSelectionByUnit = {"0":[6,10,16],"1":[0,4,10],"2":[0,1,3],"3":[0,1,2],"4":[0,1,3],"5":[0,2,5],"6":[1,2,5],"7":[0,2,3],"8":[0,2,3],"9":[0,1,2],"10":[0,1,5],"11":[3,4,5],"12":[0,2,5],"13":[0,1,3],"14":[0,2,7],"15":[0,4,6],"16":[0,2,6],"17":[0,2,7],"18":[0,3,6],"19":[0,4,5],"20":[0,1,6],"21":[0,4,7],"22":[0,4,6],"23":[0,2,4],"24":[0,2,4]};
 function bmLessonTopic(title,body){const text=(String(title||'')+' '+String(body||'')).toLowerCase();if(/激素|hormone|gastrin|secretin|\bcck\b|胰島素|神經調節/.test(text))return 'hormone';if(/運輸|吸收|transport|absorption|sglt|glut|膜通道|擴散|滲透|乳糜/.test(text))return 'transport';if(/疾病|病症|disorder|disease|gerd|潰瘍|不耐症/.test(text))return 'disease';if(/實驗|探究|研究|曲線|圖表|experiment|research|evidence|sampling|迴歸/.test(text))return 'experiment';if(/構造|組織|結構|structure|anatomy|絨毛|微絨毛/.test(text))return 'structure';return 'other';}
 
+
 function bmDepthProfile(title,body){
  const t=String(title)+" "+String(body);
- if(/DNA|RNA|基因|遺傳|染色體|轉錄|轉譯|突變|表觀遺傳|減數分裂|孟德爾|Gene|Genetic|Chromosome|Mutation|Replication|Transcription|Translation/i.test(t))return {name:"分子與遺傳",chain:"資訊儲存 → 資訊傳遞／調控 → 表現結果",prompt:"若 DNA 序列、調控蛋白或環境訊號改變，請分別預測 RNA、蛋白質或性狀可能受到的影響；區分直接效應與間接效應。",evidence:"用序列比對、表現量、蛋白質功能或遺傳分離資料，判斷推論是否有證據支持。"};
- if(/細胞|胞器|膜|運輸|酵素|ATP|呼吸|光合|代謝|Cell|Organelle|Membrane|Transport|Enzyme|Respiration|Photosynthesis|Metabolism/i.test(t))return {name:"細胞與代謝",chain:"構造／分子 → 作用機制 → 細胞反應 → 生理結果",prompt:"改變溫度、pH、濃度梯度、膜通透性或酵素活性其中一項，預測反應速率或物質流動會如何改變，並說明原因。",evidence:"區分相關變化與因果關係，指出應測量的變因、對照條件及可觀察結果。"};
  if(/植物|根|莖|葉|花|種子|激素|氣孔|木質部|韌皮部|Plant|Root|Stem|Leaf|Flower|Seed|Hormone|Stomata|Xylem|Phloem/i.test(t))return {name:"植物構造與生理",chain:"器官／組織 → 細胞或運輸構造 → 生理作用 → 生長與環境反應",prompt:"改變光照、水分、重力或激素訊號時，預測植物的運輸、生長或氣孔反應；說明反應發生在哪個器官或組織。",evidence:"以組織位置、物質運輸方向、處理組與對照組結果支持你的解釋。"};
  if(/心臟|血液|循環|呼吸|肺|消化|吸收|腎|排泄|神經|突觸|內分泌|免疫|動物|Heart|Blood|Circulation|Respiration|Lung|Digestion|Absorption|Kidney|Nervous|Synapse|Endocrine|Immunity/i.test(t))return {name:"動物生理與調控",chain:"刺激／需求 → 感受或調控 → 器官反應 → 恆定性結果",prompt:"改變生理需求或調控訊號，推演感受器、控制中樞、效應器與回饋結果；特別辨認負回饋與正回饋。",evidence:"把器官功能、物質流向與調控訊號串起來，並用生理數據或實驗觀察驗證。"};
  if(/演化|族群|生態|物種|分類|親緣|Evolution|Ecology|Population|Species|Phylogeny/i.test(t))return {name:"演化與生態",chain:"個體差異 → 族群層級變化 → 世代累積 → 生態或演化結果",prompt:"改變族群大小、環境壓力、資源或交互作用，預測等位基因頻率、族群成長或群集結構如何變化。",evidence:"辨認時間尺度與分析層級，避免把個體適應誤當成族群演化；提出長期資料或比較證據。"};
  if(/實驗|探究|變因|假說|圖表|統計|研究|Experiment|Inquiry|Variable|Hypothesis|Data|Statistics/i.test(t))return {name:"科學探究與證據",chain:"研究問題 → 可檢驗假說 → 研究設計 → 數據 → 結論與限制",prompt:"檢查自變因、依變因、控制變因、對照組、樣本數與重複；思考是否有混淆變因或其他解釋。",evidence:"用數據趨勢、變異程度與研究限制支持結論，不把相關性直接當成因果。"};
+ if(/DNA|RNA|基因|遺傳|染色體|轉錄|轉譯|突變|表觀遺傳|減數分裂|孟德爾|Gene|Genetic|Chromosome|Mutation|Replication|Transcription|Translation/i.test(t))return {name:"分子與遺傳",chain:"資訊儲存 → 資訊傳遞／調控 → 表現結果",prompt:"若 DNA 序列、調控蛋白或環境訊號改變，請分別預測 RNA、蛋白質或性狀可能受到的影響；區分直接效應與間接效應。",evidence:"用序列比對、表現量、蛋白質功能或遺傳分離資料，判斷推論是否有證據支持。"};
+ if(/細胞|胞器|膜|運輸|酵素|ATP|呼吸|光合|代謝|Cell|Organelle|Membrane|Transport|Enzyme|Respiration|Photosynthesis|Metabolism/i.test(t))return {name:"細胞與代謝",chain:"構造／分子 → 作用機制 → 細胞反應 → 生理結果",prompt:"改變溫度、pH、濃度梯度、膜通透性或酵素活性其中一項，預測反應速率或物質流動會如何改變，並說明原因。",evidence:"區分相關變化與因果關係，指出應測量的變因、對照條件及可觀察結果。"};
  return {name:"整合概念",chain:"核心定義 → 作用條件 → 過程變化 → 可觀察結果",prompt:"從本段找出一個關鍵條件，假設它增加、減少或失去作用，推演整個過程會如何改變。",evidence:"指出至少一項可觀察或可測量的結果，並說明它如何支持你的推論。"};
 }
 function bmBuildDepthPanels(section){

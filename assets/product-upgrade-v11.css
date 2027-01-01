@@ -824,3 +824,30 @@ body{
 .bm-handout-cover p{margin:0 0 12px;color:#60745f;font-size:12px;font-weight:700}
 .bm-handout-cover div:last-child{color:#748073;font-size:11px;line-height:1.8}
 @media print{.bm-handout-cover{break-after:page;margin:0 auto 18mm;border:0;padding:0 0 18mm;background:white}}
+
+/* V22 · substantive learning depth panels */
+#reader .bm-depth-panels{margin:18px 0 5px 41px;display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+#reader .bm-depth-panel{padding:16px 18px;border:1px solid #e0e7dc;border-left:3px solid #9caf91;border-radius:8px;background:#fafbf8}
+#reader .bm-depth-panel[hidden]{display:none!important}
+#reader .bm-depth-panel-kicker{margin-bottom:7px;color:#81917a;font:800 9px "DM Sans",sans-serif;letter-spacing:.14em}
+#reader .bm-depth-panel h4{margin:0 0 9px;color:#344c38;font-size:14px;line-height:1.6}
+#reader .bm-depth-panel p,#reader .bm-depth-panel span{color:#58685a;font-size:12px;line-height:1.9}
+#reader .bm-depth-panel .bm-depth-summary{margin:0 0 10px;color:#425644;font-size:13px;line-height:2}
+#reader .bm-depth-check,#reader .bm-depth-vocabulary,#reader .bm-depth-chain,#reader .bm-depth-research{display:grid;grid-template-columns:105px minmax(0,1fr);gap:10px;padding:9px 0;border-top:1px solid #e9ede6}
+#reader .bm-depth-check strong,#reader .bm-depth-vocabulary strong,#reader .bm-depth-chain strong,#reader .bm-depth-research strong{color:#73836d;font-size:10px;line-height:1.8}
+#reader .bm-depth-panel-2{border-left-color:#6e9273;background:#f8faf7}
+#reader .bm-depth-panel-3{border-left-color:#74889d;background:#f7f9fb}
+#reader .bm-depth-panel-3 .bm-depth-panel-kicker{color:#71869b}
+#reader.bm-level-lv1 .lesson-body{display:none}
+#reader.bm-level-lv1 .bm-lesson-explanation-label{display:none}
+#reader.bm-level-lv1 .lesson-insight{display:none}
+#reader.bm-level-lv1 .bm-depth-panels{margin-top:12px}
+@media(max-width:620px){
+ #reader .bm-depth-panels{margin-left:0}
+ #reader .bm-depth-check,#reader .bm-depth-vocabulary,#reader .bm-depth-chain,#reader .bm-depth-research{grid-template-columns:1fr;gap:3px}
+ #reader .bm-depth-panel{padding:13px}
+}
+@media print{
+ #reader .bm-depth-panel[hidden]{display:block!important}
+ #reader .bm-depth-panel{break-inside:avoid}
+}

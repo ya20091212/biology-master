@@ -632,6 +632,10 @@ try {
   if (!(await lookupDefinition.innerText()).includes("lymphatic capillary")) {
     throw new Error("Instant terminology lookup did not display the selected term definition.");
   }
+  const supplementaryReference = page.locator("#reader .bm-support-sections");
+  if (await supplementaryReference.count() && !(await supplementaryReference.evaluate(el => el.open))) {
+    await supplementaryReference.locator("summary").click();
+  }
   await page.evaluate(() => {
     const node = document.querySelector("#reader");
     const range = document.createRange();

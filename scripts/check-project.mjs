@@ -45,9 +45,9 @@ for (const [unit, items] of Object.entries(videoRecommendations)) {
   assert.equal(items.length, expectedVideoCounts[unit], 'Unit ' + (Number(unit)+1) + ' has an unexpected video-led curriculum count');
   assert.equal(new Set(items.map(item => item[1])).size, items.length, 'Unit ' + (Number(unit)+1) + ' contains duplicate video IDs');
 }
-const coreMapStart = html.indexOf('const coreSectionTitlesByUnit = {');
-const coreMapEnd = html.indexOf('const unitLearningObjectives = {', coreMapStart);
-const coreMap = vm.runInNewContext('(' + html.slice(coreMapStart + 'const coreSectionTitlesByUnit = '.length, coreMapEnd).trim().replace(/;$/, '') + ')');
+const videoCoreMapStart = html.indexOf('const coreSectionTitlesByUnit = {');
+const videoCoreMapEnd = html.indexOf('const unitLearningObjectives = {', videoCoreMapStart);
+const coreMap = vm.runInNewContext('(' + html.slice(videoCoreMapStart + 'const coreSectionTitlesByUnit = '.length, videoCoreMapEnd).trim().replace(/;$/, '') + ')');
 const hintsStart = html.indexOf('const inlineVideoSectionHints = ') + 'const inlineVideoSectionHints = '.length;
 const hintsEnd = html.indexOf('function getInlineVideoSectionIndex', hintsStart);
 const videoHints = JSON.parse(html.slice(hintsStart, hintsEnd).trim().replace(/;$/, ''));

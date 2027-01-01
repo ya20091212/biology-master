@@ -41,8 +41,9 @@ try {
     throw new Error("V8 typography tokens are not applied: " + JSON.stringify(visualTokens));
   }
 
-  // The top navigation must open the original Learning Center section, not a redesigned or blank substitute.
-  await page.locator('.bm-nav-links a[href="#bm-learning-center"]').click();
+  // The secondary Learning Center is intentionally grouped under the homepage tools disclosure.
+  await page.locator("#bm-home-menu .bm-home-tools").evaluate(el => { el.open = true; });
+  await page.locator('#bm-home-menu .bm-home-tools-grid a[href="#bm-learning-center"]').click();
   await page.waitForFunction(() => document.querySelector("#bm-learning-center")?.classList.contains("bm-panel-active"));
   if (!(await page.locator("#bm-learning-center .bm-lc-grid").isVisible())) {
     throw new Error("Top navigation did not reveal the original Learning Center layout.");
@@ -55,8 +56,9 @@ try {
 
   // Every menu route must activate only its own panel; no feature may fall through to Learning Pathways.
   const panelIds=["bm-pathways","bm-study-desk","bm-exam-cram","course","quiz","glossary","bm-learning-center","bm4-lab"];
+  await page.locator("#bm-home-menu .bm-home-tools").evaluate(el => { el.open = true; });
   for (const id of panelIds) {
-    await page.locator('.bm-nav-links a[href="#'+id+'"]').click();
+    await page.locator('#bm-home-menu a[href="#'+id+'"]').first().click();
     await page.waitForFunction(id => document.getElementById(id)?.classList.contains("bm-panel-active"),id);
     const state=await page.evaluate(ids=>ids.map(id=>{
       const el=document.getElementById(id);

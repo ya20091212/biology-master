@@ -1229,6 +1229,16 @@ score();
 })();
 </script>
 <section class="end bm-home-footer-panel" id="bm-home-footer"><div class="eyebrow">BIOLOGY IS THE STUDY OF LIFE</div><h2>把知識連成完整的生命科學。</h2><p>理解機制、看懂圖表、熟悉英文，才能真正掌握生物。</p><a class="btn alt" href="#course">回到課程 ↗</a></section><footer><span>© 2027 BIOLOGY MASTER</span><span>高中完整課程 · 科學班延伸 · Bilingual Terminology</span></footer>
+<style id="bm-course-loading-style">
+.bm-course-loading{min-height:240px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:10px;padding:28px;border:1px solid #e5e8df;background:#fbfaf6;color:#344b39}
+.bm-course-loading strong{font-size:15px;letter-spacing:.02em}
+.bm-course-loading p{margin:0;color:#758074;font-size:12px;line-height:1.8}
+.bm-course-loading-mark{width:25px;height:25px;border:2px solid #dce5d8;border-top-color:#6d896e;border-radius:50%;animation:bm-course-spin .8s linear infinite}
+.bm-course-load-error{border-color:#eadbd4;background:#fffaf8}
+.bm-course-load-error button{border:1px solid #b9c7b5;background:#fff;padding:9px 15px;color:#35543c;cursor:pointer}
+@keyframes bm-course-spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.bm-course-loading-mark{animation:none}}
+</style>
 <script id="bm-course-lazy-loader">
 (function(){
 "use strict";

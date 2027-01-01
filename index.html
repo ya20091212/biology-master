@@ -1229,7 +1229,28 @@ score();
 })();
 </script>
 <section class="end bm-home-footer-panel" id="bm-home-footer"><div class="eyebrow">BIOLOGY IS THE STUDY OF LIFE</div><h2>把知識連成完整的生命科學。</h2><p>理解機制、看懂圖表、熟悉英文，才能真正掌握生物。</p><a class="btn alt" href="#course">回到課程 ↗</a></section><footer><span>© 2027 BIOLOGY MASTER</span><span>高中完整課程 · 科學班延伸 · Bilingual Terminology</span></footer>
-<script src="assets/biology-course-data.js?v=20270101-depth-v23"></script>
+<script id="bm-course-lazy-loader">
+(function(){
+"use strict";
+const src="assets/biology-course-data.js?v=20270101-depth-v24";
+const root=document.getElementById("course"),reader=document.getElementById("reader");
+let state="idle",script=null;
+window.BiologyMasterCourseReady=false;
+function load(){
+ if(state==="loading"||state==="ready")return;
+ state="loading";
+ if(reader){reader.setAttribute("aria-busy","true");reader.innerHTML='<div class="bm-course-loading" role="status"><span class="bm-course-loading-mark"></span><strong>正在準備完整課程教材</strong><p>首次進入課程時載入單元內容與題庫，之後會由瀏覽器快取。</p></div>';}
+ script=document.createElement("script");script.src=src;script.async=true;
+ script.onload=function(){state="ready";window.BiologyMasterCourseReady=true;if(reader)reader.removeAttribute("aria-busy");window.dispatchEvent(new CustomEvent("bm:course-ready"));};
+ script.onerror=function(){state="failed";script.remove();script=null;if(reader){reader.removeAttribute("aria-busy");reader.innerHTML='<div class="bm-course-loading bm-course-load-error" role="alert"><strong>課程教材載入失敗</strong><p>請確認網路連線後重新載入教材。</p><button type="button" id="bmCourseRetry">重新載入</button></div>';}};
+ document.body.appendChild(script);
+}
+window.addEventListener("bm:panel-open",event=>{const id=event.detail&&event.detail.id;if(["course","quiz","glossary","bm-exam-cram"].includes(id))load();});
+document.addEventListener("click",event=>{if(event.target.closest("#bmCourseRetry")){state="idle";load();}});
+if(location.hash==="#course"||location.hash==="#quiz"||location.hash==="#glossary"||location.hash==="#bm-exam-cram"||new URLSearchParams(location.search).has("unit"))load();
+window.BiologyMasterLoadCourse=load;
+})();
+</script>
 <style>
 /* BIOLOGY MASTER 2.0 — study workflow */
 .study-toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:14px 0;padding:13px;background:#f2f6ef;border:1px solid #dce7d7;border-radius:10px}
@@ -1253,7 +1274,9 @@ score();
 @media(max-width:800px){.vocab-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.vocab-grid{grid-template-columns:1fr}.study-toolbar{align-items:stretch}.study-toolbar select{width:100%}}
 </style>
-<script>
+<script>(function(){
+function initWhenCourseReady(){
+
 (function(){
   const $ = (s,root=document)=>root.querySelector(s);
   const quiz=$(".quiz"), choices=$("#choices"), question=$("#question");
@@ -1389,7 +1412,11 @@ score();
     drawVocab();
   }
 })();
-</script>
+
+}
+if(window.BiologyMasterCourseReady)initWhenCourseReady();
+else window.addEventListener("bm:course-ready",initWhenCourseReady,{once:true});
+})();</script>
 
 
 <style id="bm3-interface">
@@ -1865,7 +1892,9 @@ body.bm-dark .bm-lc-wrong-item strong,body.bm-dark .bm-lc-wrong-item p{color:#d1
 @media(max-width:560px){.bm-course-notes-head{gap:8px}.bm-course-notes-head h3{font-size:19px!important}.bm-course-notes-foot{align-items:flex-start;flex-direction:column}}
 @media print{.bm-course-notes{break-inside:avoid}#bmCourseNoteInput{background:#fff;min-height:150px}}
 </style>
-<script id="bm-exam-cram-script">
+<script id="bm-exam-cram-script">(function(){
+function initWhenCourseReady(){
+
 (function(){
   const $=id=>document.getElementById(id);
   const unitSelect=$('bmExamUnit'),conceptHost=$('bmExamConcepts'),status=$('bmExamStatus'),questionHost=$('bmExamQuestions'),scoreLabel=$('bmExamScore');
@@ -1927,7 +1956,11 @@ body.bm-dark .bm-lc-wrong-item strong,body.bm-dark .bm-lc-wrong-item p{color:#d1
   let initial=0;try{initial=Number(localStorage.getItem('biology-master-exam-last-unit'))||0;}catch(e){}
   unitSelect.value=String(Math.min(chapters.length-1,initial));renderUnit(initial);
 })();
-</script>
+
+}
+if(window.BiologyMasterCourseReady)initWhenCourseReady();
+else window.addEventListener("bm:course-ready",initWhenCourseReady,{once:true});
+})();</script>
 
 <style id="bm-whole-page-ink-v2">
 /* Whole-reader ink layer: same right rail geometry as instant lookup. */
@@ -2027,6 +2060,7 @@ body.bm-dark .bm-lc-wrong-item strong,body.bm-dark .bm-lc-wrong-item p{color:#d1
       }
     }
     window.__bmPanelBoot.active=id;
+    window.dispatchEvent(new CustomEvent("bm:panel-open",{detail:{id}}));
     if(options.scroll!==false)window.scrollTo({top:0,behavior:"auto"});
     if(id==="course"&&options.unit){
       const unit=Number(options.unit);

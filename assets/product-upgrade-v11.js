@@ -145,9 +145,3 @@
     location.assign(target);
   }, true);
 })();
-.bm-handout-cover{max-width:1120px;margin:0 auto 18px;padding:30px 34px;border:1px solid #dfe5d9;background:#fbfaf6;color:#304b37}
-.bm-handout-cover .bm-handout-brand{font:800 9px 'DM Sans',sans-serif;letter-spacing:.16em;color:#84927e}
-.bm-handout-cover h1{margin:12px 0 6px;font:600 clamp(25px,4vw,38px)/1.35 'Noto Serif TC',serif}
-.bm-handout-cover p{margin:0 0 12px;color:#60745f;font-size:12px;font-weight:700}
-.bm-handout-cover div:last-child{color:#748073;font-size:11px;line-height:1.8}
-@media print{.bm-handout-cover{break-after:page;margin:0 auto 18mm;border:0;padding:0 0 18mm;background:white}}

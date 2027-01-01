@@ -252,6 +252,35 @@ try {
   if (await page.locator("#reader .bm-inline-video").evaluateAll(cards => cards.some(card => !card.closest(".lesson-section")))) {
     throw new Error("Every Unit 12 video must appear inside a lesson section.");
   }
+  const desktopFigureReadability = await page.locator("#reader .digestive-gallery .bio-figure").first().evaluate(figure => {
+    const graphic = figure.querySelector("svg, img");
+    const caption = figure.querySelector("figcaption");
+    return {
+      figureWidth: figure.getBoundingClientRect().width,
+      graphicWidth: graphic?.getBoundingClientRect().width || 0,
+      graphicHeight: graphic?.getBoundingClientRect().height || 0,
+      captionFont: caption ? parseFloat(getComputedStyle(caption).fontSize) : 0,
+      columns: getComputedStyle(figure.parentElement).gridTemplateColumns
+    };
+  });
+  if (desktopFigureReadability.figureWidth < 650 || desktopFigureReadability.graphicWidth < 620 || desktopFigureReadability.captionFont < 14) {
+    throw new Error("Unit 12 teaching figures and labels are too small on desktop: " + JSON.stringify(desktopFigureReadability));
+  }
+  await page.setViewportSize({width:390,height:844});
+  const mobileFigureReadability = await page.locator("#reader .digestive-gallery .bio-figure").first().evaluate(figure => {
+    const graphic = figure.querySelector("svg, img");
+    const caption = figure.querySelector("figcaption");
+    return {
+      figureWidth: figure.getBoundingClientRect().width,
+      graphicWidth: graphic?.getBoundingClientRect().width || 0,
+      captionFont: caption ? parseFloat(getComputedStyle(caption).fontSize) : 0,
+      overflow: document.documentElement.scrollWidth > document.documentElement.clientWidth
+    };
+  });
+  if (mobileFigureReadability.figureWidth < 300 || mobileFigureReadability.graphicWidth < 280 || mobileFigureReadability.captionFont < 14 || mobileFigureReadability.overflow) {
+    throw new Error("Unit 12 teaching figures are not readable or overflow on mobile: " + JSON.stringify(mobileFigureReadability));
+  }
+  await page.setViewportSize({width:1440,height:1000});
 
   // Every one of the 25 units must place all three curated videos inside lesson sections.
   for (let unit = 0; unit < 25; unit++) {

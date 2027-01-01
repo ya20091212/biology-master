@@ -24,6 +24,9 @@ assert.equal(new Set(objectiveKeys).size, 25, 'Every one of the 25 units must ha
 
 assert.ok(html.includes('class="bm-support-sections"'), 'Supplementary lesson sections must remain available in a collapsed reference library');
 assert.ok(html.includes('非血基質鐵（non-heme iron）'), 'Non-heme iron terminology must be explicitly labeled');
+assert.ok(html.includes('"植物激素":`<figure class="bio-figure lesson-concept-figure">'), 'Plant hormone concept figure must be embedded in the matching lesson section');
+assert.ok(html.includes('data-hormone="motilin"') && html.includes('data-hormone="somatostatin"'), 'Digestive hormone lab must include motilin and somatostatin');
+assert.ok(html.includes('const hormoneData={') && html.includes('somatostatin:['), 'Expanded hormone data must be defined for interactive selection');
 assert.ok(!html.includes('磷酸二酯鍵（Ester bond）'), 'Phosphodiester bonds must not be mislabeled as ester bonds');
 assert.ok(!html.includes('胺基可接受質（Substrate）子'), 'The word substrate must not be inserted into the phrase accepting a proton');
 assert.ok(!html.includes('非血基質（Stroma）鐵'), 'Chloroplast stroma must not be inserted into the term non-heme iron');

@@ -144,6 +144,23 @@ try {
       !diagnosticSummary.digestion.includes("123/100")) {
     throw new Error("Diagnostic bank must default to all units and show accurate per-unit counts: " + JSON.stringify(diagnosticSummary));
   }
+  await page.locator("#bmLcQuestionLimit").selectOption("10");
+  await page.locator("#bmLcQuizStart").click();
+  const mixedQuizUnits = [];
+  for (let index = 0; index < 10; index++) {
+    const currentQuestion = await page.evaluate(() => {
+      const prompt = document.querySelector("#bmLcQuizArea .bm-lc-quiz-question")?.textContent;
+      const question = window.BMLearningQuestions?.find(item => item.q === prompt);
+      return question ? { unit: question.unit, answer: question.a } : null;
+    });
+    if (!currentQuestion) throw new Error("Mixed diagnostic question could not be matched to the source bank.");
+    mixedQuizUnits.push(currentQuestion.unit);
+    await page.locator("#bmLcQuizArea .bm-lc-choice").nth(currentQuestion.answer).click();
+    await page.locator("#bmLcQuizArea .bm-lc-actions button").last().click();
+  }
+  if (new Set(mixedQuizUnits).size !== 10) {
+    throw new Error("A 10-question mixed diagnostic should sample ten distinct units before repeating a unit: " + JSON.stringify(mixedQuizUnits));
+  }
   const learningEntries = await page.locator("#bmLcUnits a.bm-lc-open-unit").evaluateAll(links =>
     links.map(link => ({ href: link.getAttribute("href"), label: link.textContent.trim(), aria: link.getAttribute("aria-label") }))
   );

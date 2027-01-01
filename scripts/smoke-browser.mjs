@@ -461,6 +461,22 @@ try {
   await page.locator('#bm-home-menu a.bm-home-tile[href="#bm-exam-cram"]').click();
   await page.waitForFunction(() => document.querySelector("#bm-exam-cram")?.classList.contains("bm-panel-active"));
   if (await page.locator("#bmExamUnit option").count() !== 25) throw new Error("Exam cram center should provide all 25 units.");
+  const examUnitTitles = await page.locator("#bmExamUnit option").allTextContents();
+  if (!examUnitTitles[8]?.includes("植物的生殖與世代交替") ||
+      !examUnitTitles[9]?.includes("基因表現調控與表觀遺傳") ||
+      !examUnitTitles[10]?.includes("生物科技與基因工程") ||
+      !examUnitTitles[11]?.includes("消化與營養吸收")) {
+    throw new Error("The restored 25-unit curriculum sequence is misaligned: " + JSON.stringify(examUnitTitles.slice(7,13)));
+  }
+  await page.locator("#bmExamUnit").selectOption("8");
+  if (!(await page.locator("#bmExamConcepts").innerText()).includes("雙重受精")) {
+    throw new Error("Plant reproduction unit is missing its core concepts.");
+  }
+  await page.locator("#bmExamUnit").selectOption("9");
+  if (!(await page.locator("#bmExamConcepts").innerText()).includes("操縱組")) {
+    throw new Error("Gene regulation unit is missing its core concepts.");
+  }
+  await page.locator("#bmExamUnit").selectOption("11");
   if (await page.locator("#bmExamConcepts .bm-exam-concept").count() < 1) throw new Error("Exam cram center did not render unit concepts.");
   for (let unit = 0; unit < 25; unit++) {
     await page.locator("#bmExamUnit").selectOption(String(unit));

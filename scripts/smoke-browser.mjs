@@ -120,9 +120,10 @@ try {
   }
   await levelOne.click();
   if (!(await page.locator("#reader").evaluate(el => el.classList.contains("bm-level-lv1"))) ||
-      await page.locator("#reader .lesson-body:visible").count() === 0 ||
+      await page.locator("#reader .bm-depth-panel-1:visible").count() === 0 ||
+      await page.locator("#reader .lesson-body:visible").count() !== 0 ||
       await page.locator("#reader .lesson-insight:visible").count() !== 0) {
-    throw new Error("Lv.1 must preserve core explanations while hiding advanced exam insights.");
+    throw new Error("Lv.1 must show its concise core-learning panels while hiding the full lesson body and advanced exam insights.");
   }
   await levelThree.click();
   const levelThreeState = await page.evaluate(() => {

@@ -40,6 +40,10 @@ const videoRecommendations = JSON.parse(recommendationLiteral);
 assert.equal(Object.keys(videoRecommendations).length, 25, 'Every curriculum unit must have curated video recommendations');
 const recommendedVideoCount = Object.values(videoRecommendations).reduce((total, items) => total + items.length, 0);
 assert.equal(recommendedVideoCount, 75, 'Each of the 25 units must have three curated video recommendations');
+assert.ok(html.includes('const officialVideoIndexByUnit = {'), 'Every unit must link to the corresponding complete official video index');
+assert.ok(html.includes('class="bm-official-video-index"'), 'The complete video catalog must be visible in each unit reader');
+assert.ok(html.includes('TNrDIujgaaQ') && html.includes('TF50qJpKOQ8') && html.includes('lyidod43fuU'), 'Unit 1 chemistry videos must match the teacher official index');
+assert.ok(html.includes('YEPTAldmiAA') && html.includes('e5oL766FqCE') && html.includes('pUBTjJbnIxc'), 'Unit 2 cell structure videos must match the teacher official index');
 for (const [unit, items] of Object.entries(videoRecommendations)) {
   assert.ok(Number(unit) >= 0 && Number(unit) < 25, 'Video recommendation maps outside the 25-unit curriculum: ' + unit);
   for (const [title, videoId, rationale, level] of items) {

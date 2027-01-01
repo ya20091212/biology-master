@@ -784,3 +784,20 @@ body{
   #course .lesson-section{scroll-margin-top:145px}
   #course .lesson-section h3{font-size:18px}
 }
+
+
+/* V16 · functional learning-depth states */
+#reader.bm-level-lv1 .bm-inline-video-group,
+#reader.bm-level-lv1 .lesson-insight,
+#reader.bm-level-lv1 .bm-support-sections,
+#reader.bm-level-lv1 .bm-advanced-learning{display:none!important}
+#reader.bm-level-lv2 .bm-support-sections,
+#reader.bm-level-lv2 .bm-advanced-learning{display:none!important}
+#reader.bm-level-lv3 .bm-support-sections,
+#reader.bm-level-lv3 .bm-advanced-learning{display:block}
+#reader .bm-level-button{min-height:38px;transition:background .18s,border-color .18s,color .18s,box-shadow .18s}
+#reader .bm-level-button:focus-visible{outline:2px solid #829477;outline-offset:3px}
+#reader .bm-level-button.active{box-shadow:0 3px 10px rgba(49,83,61,.14)}
+#reader .bm-level-description{display:block;margin-top:7px;color:#778477;font-size:11px;line-height:1.65}
+#reader.bm-level-lv3 .bm-advanced-learning{border-color:#b9c9b4;background:#f4f7f1}
+@media(max-width:620px){#reader .bm-level-buttons{display:grid;grid-template-columns:1fr;gap:7px}#reader .bm-level-button{text-align:left;padding:10px 12px}}

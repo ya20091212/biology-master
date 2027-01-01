@@ -4420,7 +4420,7 @@ body.bm-dark .bm-lc-wrong-item strong,body.bm-dark .bm-lc-wrong-item p{color:#d1
   buttons.forEach((b,i)=>{b.disabled=true;if(i===q.a)b.classList.add("correct");if(i===choice&&!correct)b.classList.add("wrong")});
   const feedback=document.createElement("div");feedback.className="bm-lc-quiz-feedback";feedback.textContent=(correct?"答對了。":"再釐清一次。")+" "+q.why;area.append(feedback);
   const next=document.createElement("div");next.className="bm-lc-actions";const btn=document.createElement("button");btn.type="button";btn.textContent=quiz.pos===quiz.order.length-1?"查看本回合結果":"下一題";btn.addEventListener("click",nextQuestion);next.append(btn);area.append(next);
-  save();drawOverview();renderLearningPath();drawUnits();renderWrongQuestions();renderDiagnosticInsights();
+  save();drawOverview();renderLearningPath();drawUnits();renderWrongQuestions();renderDiagnosticInsights();window.dispatchEvent(new Event("bm:diagnostic-update"));
  }
  function nextQuestion(){
   quiz.pos++;quiz.answered=false;
@@ -4856,6 +4856,7 @@ window.addEventListener('beforeprint',()=>{document.querySelectorAll('#reader .b
  new MutationObserver(()=>{if(!result.querySelector(".bm-v13-priority")&&result.querySelector(".bm-path-go-course"))build();}).observe(result,{childList:true,subtree:true});
  if(result.querySelector(".bm-path-go-course"))build();
  window.addEventListener("storage",e=>{if(e.key===KEY)refresh();});
+ window.addEventListener("bm:diagnostic-update",refresh);
 })();
 </script>
 <script id="bm-v14-diagnostic-engine">

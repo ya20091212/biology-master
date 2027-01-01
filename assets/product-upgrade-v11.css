@@ -80,3 +80,16 @@
 .bm-v14-due-item a:hover{text-decoration:underline;text-underline-offset:3px}
 .bm-v14-due-item span{color:#7b877a;font-size:10px;white-space:nowrap}
 @media(max-width:560px){.bm-v14-due-item{align-items:flex-start;flex-direction:column;gap:3px}}
+
+
+/* V16 · clean controls: remove arrow decorations from every button-like control */
+:where(button,[role="button"],a.bm-home-tile,a.bm-path-personal-link,.bm-v13-actions a,.bm-reader-export,.bm-app-back)::before,
+:where(button,[role="button"],a.bm-home-tile,a.bm-path-personal-link,.bm-v13-actions a,.bm-reader-export,.bm-app-back)::after{
+  content:none!important;
+  display:none!important;
+}
+.bm-app-back{display:inline-flex;align-items:center;gap:8px;padding:9px 13px;border:1px solid #dce4d8;border-radius:6px;background:#fbfcf8;color:#45634a;font-size:12px;font-weight:700;cursor:pointer}
+.bm-app-back:hover{background:#eef3eb;border-color:#bdcdb9}
+:where(button,[role="button"],.bm-home-tile,.bm-path-personal-link,.bm-v13-actions a,.bm-reader-export):focus-visible{outline:2px solid #789675;outline-offset:3px}
+:where(button,.bm-home-tile,.bm-path-personal-link,.bm-v13-actions a,.bm-reader-export){transition:background-color .18s ease,border-color .18s ease,box-shadow .18s ease}
+@media(prefers-reduced-motion:reduce){:where(button,.bm-home-tile,.bm-path-personal-link,.bm-v13-actions a,.bm-reader-export){transition:none}}

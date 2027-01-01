@@ -774,6 +774,15 @@ try {
   await page.locator('a[href="#course"]').first().click();
   await page.waitForFunction(() => document.querySelector("#course")?.classList.contains("bm-panel-active"));
 
+  // Complete official video catalog is distinct from the three curated inline clips.
+  await page.locator(".chapter").nth(0).click();
+  await page.waitForSelector(".bm-official-video-index");
+  if (!(await page.locator(".bm-official-video-index").textContent()).includes("高一必修生物")) throw new Error("Unit 1 complete video catalog label is missing.");
+  const unitOneCatalogHref = await page.locator(".bm-official-video-index a").getAttribute("href");
+  if (!unitOneCatalogHref?.endsWith("/00")) throw new Error("Unit 1 official catalog link is incorrect.");
+  await page.locator(".chapter").nth(11).click();
+  await page.waitForSelector(".bm-official-video-index");
+  if (!(await page.locator(".bm-official-video-index").textContent()).includes("選修生物（三）")) throw new Error("Unit 12 complete video catalog label is incorrect.");
   // Unit 21 plant-hormone visual is embedded in the matching lesson section.
   await page.locator(".chapter").nth(20).click();
   await page.waitForFunction(() => document.querySelector('#reader .lesson-section h3')?.textContent.includes("植物激素"));

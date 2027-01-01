@@ -230,3 +230,6 @@ body.bm-dark .bm-quick-term-definition p{color:#d2dfd0}
  #reader .bio-figure figcaption,#reader .digestive-gallery figcaption{font-size:14px;line-height:1.8}
  #reader .bio-figure svg{min-width:0}
 }
+
+/* Preserve the minimum readable image width in the 390px course viewport. */
+@media(max-width:640px){#reader .digestive-source-atlas .bio-figure{padding:10px}}

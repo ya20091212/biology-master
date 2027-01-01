@@ -36,7 +36,7 @@
     const clone = reader.cloneNode(true);
     clone.classList.remove("bm-level-lv1", "bm-level-lv2", "bm-level-lv3");
     clone.removeAttribute("data-learning-level");
-    clone.querySelectorAll(".bm-level-control,.bm-export-actions,.bm-reader-print,.bm-app-back").forEach(node => node.remove());
+    clone.querySelectorAll(".bm-level-control,.bm-export-actions,.bm-reader-print,.bm-app-back,.bm-support-tools,.bm-video-play,.bm-inline-video-player").forEach(node => node.remove());
     clone.querySelectorAll("details").forEach(node => { node.open = true; });
     clone.querySelectorAll("[hidden]").forEach(node => node.hidden = false);
     clone.querySelectorAll(".bm-inline-video-player").forEach(node => { node.hidden = false; });

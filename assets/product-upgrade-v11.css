@@ -801,3 +801,18 @@ body{
 #reader .bm-level-description{display:block;margin-top:7px;color:#778477;font-size:11px;line-height:1.65}
 #reader.bm-level-lv3 .bm-advanced-learning{border-color:#b9c9b4;background:#f4f7f1}
 @media(max-width:620px){#reader .bm-level-buttons{display:grid;grid-template-columns:1fr;gap:7px}#reader .bm-level-button{text-align:left;padding:10px 12px}}
+
+
+/* V17 · visible, differentiated learning tasks inside every core lesson */
+#reader .bm-depth-tasks{display:grid;grid-template-columns:1fr;gap:9px;margin:16px 0 4px}
+#reader .bm-depth-task{padding:13px 15px;border:1px solid #e1e5dc;border-left:3px solid #a6b49c;border-radius:8px;background:#f8f9f5}
+#reader .bm-depth-task>span{display:block;margin-bottom:5px;color:#74836f;font-size:9px;font-weight:800;letter-spacing:.13em}
+#reader .bm-depth-task>strong{display:block;color:#344a38;font-size:13px}
+#reader .bm-depth-task>p{margin:5px 0 0;color:#657164;font-size:12px;line-height:1.75}
+#reader .bm-depth-task-1{border-left-color:#a7b89a}
+#reader .bm-depth-task-2{border-left-color:#6f9272}
+#reader .bm-depth-task-3{border-left-color:#71869b;background:#f5f7f8}
+#reader.bm-level-lv1 .bm-depth-task-2,#reader.bm-level-lv1 .bm-depth-task-3{display:none!important}
+#reader.bm-level-lv2 .bm-depth-task-1,#reader.bm-level-lv2 .bm-depth-task-3{display:none!important}
+#reader.bm-level-lv3 .bm-depth-task-1,#reader.bm-level-lv3 .bm-depth-task-2{display:none!important}
+@media(min-width:900px){#reader .bm-depth-tasks{grid-template-columns:1fr}}

@@ -4772,4 +4772,43 @@ window.addEventListener('beforeprint',()=>{document.querySelectorAll('#reader .b
  const path=document.getElementById("bmPathResult");
  if(path&&!path.dataset.v12Enhanced){path.dataset.v12Enhanced="true";const enhance=()=>{path.querySelectorAll(".bm-path-actions .bm-path-go-course").forEach(a=>a.textContent="開始課程");path.querySelectorAll(".bm-path-actions a.secondary").forEach(a=>a.textContent="考前重整");if(!path.querySelector(".bm-path-personal-link")){const a=document.createElement("a");a.className="bm-path-personal-link";a.href="#bm-learning-center";a.textContent="查看個人學習中心";path.append(a);}};new MutationObserver(enhance).observe(path,{childList:true,subtree:true});enhance();}
 })();
-</script></body></html>
+</script><script id="bm-v13-adaptive-path">
+(function(){
+ "use strict";
+ const result=document.getElementById("bmPathResult");
+ if(!result)return;
+ const KEY="bm-learning-center-v5";
+ const names=["生命科學與生物化學","細胞學與胞器","細胞膜與物質運輸","酵素、細胞呼吸與發酵","光合作用與植物能量轉換","細胞週期、分裂與生殖","遺傳學與孟德爾定律","分子生物學：DNA、RNA 與蛋白質","植物的生殖、發育與世代交替","基因表現調控與表觀遺傳","生物科技與基因工程","消化與營養吸收","呼吸與氣體交換","循環系統與血液","內分泌與體內恆定","排泄與滲透調節","神經系統與感覺","免疫系統與疾病防禦","生殖、發育與生命史","植物構造與運輸","植物生理與反應","演化與族群遺傳","生物多樣性與分類","生態學與環境","實驗設計與科學探究"];
+ const read=()=>{try{const d=JSON.parse(localStorage.getItem(KEY)||"null");return d&&typeof d==="object"?d:null}catch(e){return null}};
+ const unitUrl=i=>"?unit="+(i+1)+"#course";
+ function build(){
+  const old=result.querySelector(".bm-v13-priority");if(old)old.remove();
+  const data=read(),box=document.createElement("section");box.className="bm-v13-priority";
+  const heading=document.createElement("div");heading.className="bm-v13-priority-head";
+  const title=document.createElement("h4");title.textContent="依據我的學習紀錄｜個人補強順序";
+  const note=document.createElement("p");
+  if(!data){note.textContent="尚未找到個人學習紀錄。先在個人學習中心設定掌握度或完成單元診斷，這裡就能依實際資料排序。";box.append(heading,note);heading.append(title);result.append(box);return;}
+  const mastery=data.mastery||{},stats=data.unitStats||{},wrong=Array.isArray(data.wrongQuestions)?data.wrongQuestions:[];
+  const wrongCounts=new Map();wrong.forEach(w=>{const ix=Number(w.unit);if(Number.isInteger(ix))wrongCounts.set(ix,(wrongCounts.get(ix)||0)+1);else if(Number.isInteger(Number(w.questionIndex))){}});
+  const rows=names.map((name,i)=>{const m=Math.max(0,Math.min(4,Number(mastery[i]||0))),st=stats[i]||{},attempts=Math.max(0,Number(st.attempts)||0),correct=Math.max(0,Number(st.correct)||0),accuracy=attempts?correct/attempts:null,w=wrongCounts.get(i)||0;let score=(4-m)*1.5+w*1.2;if(accuracy!==null&&attempts>=2)score+=(1-accuracy)*3;return {i,name,m,attempts,accuracy,w,score};});
+  const hasEvidence=rows.some(x=>x.m>0||x.attempts>0)||wrong.length>0;
+  if(!hasEvidence){note.textContent="目前還沒有足夠的學習紀錄可供個人化排序。請先設定單元掌握度，或完成診斷挑戰；系統不會替你虛構弱項。";box.append(heading,note);heading.append(title);result.append(box);return;}
+  const sorted=rows.filter(x=>x.score>0).sort((a,b)=>b.score-a.score||a.i-b.i).slice(0,5);
+  note.textContent="依單元掌握度、實際作答正確率與錯題數排序。這是複習優先建議，不是能力評分；資料不足的單元不會被判定為弱項。";
+  heading.append(title);box.append(heading,note);
+  if(!sorted.length){const p=document.createElement("p");p.textContent="目前紀錄顯示各單元掌握度良好，建議以混合題維持提取練習。";box.append(p);}
+  const list=document.createElement("ol");
+  sorted.forEach(x=>{const li=document.createElement("li"),a=document.createElement("a"),meta=document.createElement("span");a.href=unitUrl(x.i);a.textContent=x.name;const details=[];details.push("掌握度："+["未開始","學習中","熟悉","熟練","精通"][x.m]);if(x.accuracy!==null&&x.attempts)details.push("作答正確率："+Math.round(x.accuracy*100)+"%");if(x.w)details.push("錯題："+x.w+" 題");meta.textContent=details.join(" · ");li.append(a,meta);list.append(li);});
+  box.append(list);
+  const actions=document.createElement("div");actions.className="bm-v13-actions";
+  const center=document.createElement("a");center.href="#bm-learning-center";center.textContent="更新掌握度與錯題紀錄";
+  const quiz=document.createElement("a");quiz.href="#bm-learning-center";quiz.textContent="前往單元診斷挑戰";
+  actions.append(center,quiz);box.append(actions);result.append(box);
+ }
+ const refresh=()=>{if(result.querySelector(".bm-path-go-course")||result.querySelector(".bm-path-label"))build();};
+ new MutationObserver(()=>{if(result.querySelector(".bm-path-go-course"))build();}).observe(result,{childList:true,subtree:true});
+ if(result.querySelector(".bm-path-go-course"))build();
+ window.addEventListener("storage",e=>{if(e.key===KEY)refresh();});
+})();
+</script>
+</body></html>

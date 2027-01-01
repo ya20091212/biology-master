@@ -60,6 +60,13 @@ assert.ok(!html.includes('磷酸二酯鍵（Ester bond）'), 'Phosphodiester lin
 assert.ok(!html.includes('胺基可接受質（Substrate）子'), 'The amino-group proton wording must not contain the substrate mistranslation');
 
 
+const interfaceCssV10Path = path.join(root, 'assets', 'biology-interface-v10.css');
+assert.ok(fs.existsSync(interfaceCssV10Path), 'V10 interface stylesheet must exist');
+const interfaceCssV10 = fs.readFileSync(interfaceCssV10Path, 'utf8');
+for (const token of ['V10.4 · Teaching figures must be readable at lesson scale', '#reader .bio-figure svg', '#reader .bio-figure figcaption', 'grid-template-columns:minmax(0,1fr)']) {
+  assert.ok(interfaceCssV10.includes(token), 'Teaching figure readability rules are missing: ' + token);
+}
+
 const interfaceCssPath = path.join(root, 'assets', 'biology-interface-v8.css');
 assert.ok(fs.existsSync(interfaceCssPath), 'V8 interface stylesheet must exist');
 assert.ok(html.includes('biology-interface-v8.css'), 'V8 interface stylesheet must be loaded by the production page');

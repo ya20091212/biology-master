@@ -65,7 +65,7 @@
     popup.document.open();
     popup.document.write(handout.html);
     popup.document.close();
-    if (printAfterOpen) popup.addEventListener("load", () => popup.print(), { once: true });
+    if (printAfterOpen) window.setTimeout(() => { try { popup.focus(); popup.print(); } catch (_) {} }, 900);
   }
 
   function downloadHandout() {

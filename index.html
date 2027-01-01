@@ -722,7 +722,7 @@ body.bm-dark .bm-reader-progress,body.bm-dark #course .lesson-insight{background
 <link rel="stylesheet" href="assets/biology-interface-v8.css?v=20261231-v8-foundation">
 <link rel="stylesheet" href="assets/homepage-premium-v9.css?v=20261231-premium-v9">
 <link rel="stylesheet" href="assets/biology-interface-v10.css?v=20270101-depth-graph-v3">
-<link rel="stylesheet" href="assets/product-upgrade-v11.css?v=20270101-learning-depth-v23">
+<link rel="stylesheet" href="assets/product-upgrade-v11.css?v=20270101-editorial-v24">
 <style id="bm-depth-upgrade">.bm-level-control{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:18px 0 26px;padding:16px 18px;border:1px solid #dfe4d9;background:#fbfaf6;border-radius:9px}.bm-level-control>div:first-child{display:grid;gap:2px}.bm-level-kicker{font-size:9px;letter-spacing:.16em;color:#829078;font-weight:800}.bm-level-control strong{font-size:14px;color:#304b37}.bm-level-control small{font-size:11px;color:#788276}.bm-level-buttons{display:flex;gap:6px;flex-wrap:wrap}.bm-level-button{border:1px solid #d9dfd4;background:#fff;color:#536451;border-radius:6px;padding:8px 12px;font-size:11px;font-weight:750;cursor:pointer}.bm-level-button.active{background:#31533d;border-color:#31533d;color:#fff}#reader.bm-level-lv1 .lesson-insight{display:none}#reader.bm-level-lv1 .bm-advanced-learning,#reader.bm-level-lv1 .bm-support-sections{display:none}#reader.bm-level-lv3 .bm-support-sections,#reader.bm-level-lv3 .bm-advanced-learning{border-color:#cbd8c5}.bm-support-tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:13px 0 5px}.bm-support-tools label{font-size:11px;font-weight:750;color:#496347}.bm-support-tools select{padding:8px 10px;border:1px solid #d9e2d4;border-radius:6px;background:#fff;color:#415343;font:inherit;font-size:11px}.bm-support-tools span{font-size:10px;color:#899286}.bm-support-content .lesson-section[hidden]{display:none!important}@media(max-width:620px){.bm-level-control{align-items:flex-start;flex-direction:column}.bm-level-buttons{width:100%}.bm-level-button{flex:1;padding:8px 6px}}@media print{.bm-level-control,.bm-support-tools,.bm-inline-video-actions,.bm-reader-print,.bm-global-nav,.bm-floating-tools{display:none!important}.bm-support-sections:not([open])>.bm-support-content{display:block!important}.bm-advanced-learning:not([open])>.bm-advanced-content{display:block!important}.lesson-section,.bm-advanced-content{break-inside:avoid}}#reader.bm-level-lv1 .bm-depth-task-2,#reader.bm-level-lv1 .bm-depth-task-3{display:none!important}#reader.bm-level-lv2 .bm-depth-task-1,#reader.bm-level-lv2 .bm-depth-task-3{display:none!important}#reader.bm-level-lv3 .bm-depth-task-1,#reader.bm-level-lv3 .bm-depth-task-2{display:none!important}.bm-level-description{display:block;margin-top:6px;color:#6d7b6c;font-size:10px;line-height:1.7}#reader .bm-level-control{position:relative;z-index:1}#reader .bm-level-button{min-height:38px;touch-action:manipulation}</style></head><body>
 <nav class="bm-global-nav" aria-label="主要導覽">
   <a class="bm-nav-brand" href="#bm-home-menu"><span>BM</span> BIOLOGY MASTER</a>
@@ -1499,6 +1499,36 @@ body.bm-dark .atlas-stage svg .hotspot text{fill:#eef5eb}
   body.bm-print-notes .bm-appear{animation:none!important;opacity:1!important;transform:none!important}
   @page{size:auto;margin:12mm}
 }
+
+/* 2027 editorial art direction: restrained, typographic, no synthetic glow. */
+:root{--bg:#f5f4ef;--ink:#252d27;--green:#344b3a;--leaf:#77866f;--muted:#72776f;--line:#e2e0d8;--card:#fffefa;--soft:#eeeee7;--gold:#eee9dc}
+body{background:#f5f4ef!important;color:#252d27}
+body:before,body:after{display:none!important}
+.top,.bm-global-nav{background:rgba(248,247,242,.97)!important;box-shadow:none!important;backdrop-filter:none!important;border-bottom:1px solid #deddd5!important}
+.hero{background:#f0efe8!important;padding-top:clamp(54px,8vw,112px);padding-bottom:clamp(44px,6vw,76px)}
+.hero:before,.hero:after{display:none!important;animation:none!important}
+.hero h1{max-width:900px;font-family:"Noto Serif TC",serif;font-weight:600;letter-spacing:-.045em;line-height:1.28}
+.hero h1 em{color:#657b61}
+.eyebrow,.bm-nav-brand,.bm-home-eyebrow{letter-spacing:.12em!important;color:#788174!important}
+.btn,.bm-nav-home,.bm-home-tile,.bm-tool{border-radius:3px!important;box-shadow:none!important;transition:background .16s ease,border-color .16s ease,color .16s ease!important}
+.btn:hover,.bm-tool:hover,.bm-home-tile:hover{transform:none!important;box-shadow:none!important}
+.stats{border-color:#deddd5}
+.stats b{font-family:"Noto Serif TC",serif;font-weight:600;color:#344b3a}
+.section{padding-top:clamp(34px,5vw,64px);padding-bottom:clamp(34px,5vw,64px)}
+.head h2,.bm-path-head h2,.bm-exam-heading h2{font-family:"Noto Serif TC",serif;font-weight:600;letter-spacing:-.025em}
+.sidebar,.reader,.panel,.quiz,.term,.bio-figure,.diagram,.bm-command,.bm-curated-video-card,.bm-inline-video,.bm-official-video-index,.bm-cross-unit,.bm-path-card,.bm-home-tile{border-radius:3px!important;box-shadow:none!important}
+.sidebar,.reader,.panel,.quiz,.term,.bio-figure{border-color:#e1dfd7}
+.chapter{border-radius:2px!important}
+.chapter.active{background:#eeeee7!important;color:#344b3a!important}
+.callout,.diagram,.video-study,.bm-inline-video,.bm-official-video-index,.bm-cross-unit{background:#f7f6f1!important;border-radius:3px!important;box-shadow:none!important}
+.node{border-radius:2px!important;background:#eeeee7;border-color:#deddd5}
+.bm-progress{background:#667c61!important;box-shadow:none!important;height:2px!important}
+.bm-tool{width:42px!important;height:42px!important;border-radius:3px!important;background:#f8f7f2!important}
+.bm-command-backdrop{backdrop-filter:none!important;background:#20251f88!important}
+.bm-command{border-radius:3px!important;box-shadow:0 12px 36px #20251f22!important}
+.bm-command-item{border-radius:2px!important}
+.bm-appear{animation:none!important}
+
 </style>
 <div class="bm-progress" id="bmProgress"></div>
 <div class="bm-tools" aria-label="快速工具">

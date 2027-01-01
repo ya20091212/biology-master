@@ -122,7 +122,7 @@ try {
   await page.locator("#reader .bm-video-play").first().click();
   await page.waitForSelector("#reader .bm-inline-video-player iframe");
   const curatedFrame = await page.locator("#reader .bm-inline-video-player iframe").first().getAttribute("src");
-  if (!curatedFrame?.includes("L86FMmynek8")) throw new Error("Inline video play button did not load its matching YouTube embed in the same lesson card.");
+  if (!curatedFrame?.includes("TNrDIujgaaQ")) throw new Error("Inline video play button did not load its matching YouTube embed in the same lesson card.");
   await page.locator("#chapterList .chapter").nth(1).click();
   await page.waitForFunction(() => document.querySelector("#reader .lesson-concept-figure")?.textContent.includes("CELL STRUCTURE"));
   const cellDiagramAudit = await page.locator("#reader .lesson-concept-figure").first().evaluate(figure => ({

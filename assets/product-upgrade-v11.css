@@ -70,3 +70,13 @@
 .bm-v14-concept-row a:hover{text-decoration:underline;text-underline-offset:3px}
 .bm-v14-next-review{margin-top:12px;padding:10px 12px;border-left:3px solid #829b7e;background:#f0f4ed;color:#536b55;font-size:11px;line-height:1.7}
 @media(max-width:560px){.bm-v14-diagnostic{padding:15px}.bm-v14-concept-head{font-size:11px}}
+
+/* V15 · scheduled concept review queue */
+.bm-v14-due-list{margin-top:14px;padding:12px 13px;border:1px solid #dfe7dc;border-radius:8px;background:#f7f9f5}
+.bm-v14-due-list h4{margin:0 0 4px;color:#344c38;font-size:12px}
+.bm-v14-due-list>p{margin:0 0 8px;color:#778274;font-size:10px;line-height:1.6}
+.bm-v14-due-item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid #e5ebe2}
+.bm-v14-due-item a{color:#416747;font-size:11px;font-weight:700;text-decoration:none}
+.bm-v14-due-item a:hover{text-decoration:underline;text-underline-offset:3px}
+.bm-v14-due-item span{color:#7b877a;font-size:10px;white-space:nowrap}
+@media(max-width:560px){.bm-v14-due-item{align-items:flex-start;flex-direction:column;gap:3px}}

@@ -40,6 +40,15 @@ for (const [unit,title,body,insight] of lessons) {
  if (!core.includes(title)) core.push(title);
  changed++;
 }
+for (const chapter of chapters) {
+ const seen = new Set();
+ chapter.sections = chapter.sections.filter(section => {
+  if (seen.has(section[0])) return false;
+  seen.add(section[0]);
+  return true;
+ });
+}
+for (const key of Object.keys(coreSectionTitlesByUnit)) coreSectionTitlesByUnit[key] = [...new Set(coreSectionTitlesByUnit[key])];
 if (changed) renderChapter();
 window.BiologyMasterContentAudit={units:lessons.length,added:changed};
 })();

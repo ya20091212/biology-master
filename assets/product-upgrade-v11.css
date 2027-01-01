@@ -1,0 +1,20 @@
+/* Biology Master V11 — quieter home architecture and handout actions. */
+.bm-export-actions{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.bm-reader-export{min-height:34px;padding:7px 10px;border:1px solid #dce3d8;border-radius:4px;background:#f7f9f5;color:#36543b;font:650 10px "DM Sans","Noto Sans TC",sans-serif;cursor:pointer}
+.bm-reader-export:hover{background:#e9efe6;border-color:#aebda8}
+#course .reader-top .bm-reader-heading-side{max-width:260px}
+#reader.bm-level-lv1 .bm-support-sections,#reader.bm-level-lv1 .bm-advanced-learning{display:none!important}
+#reader.bm-level-lv2 .bm-support-sections,#reader.bm-level-lv2 .bm-advanced-learning{display:block}
+#reader.bm-level-lv3 .bm-support-sections,#reader.bm-level-lv3 .bm-advanced-learning{display:block}
+#bm-home-menu .bm-home-tools{margin-top:13px;border-top:1px solid rgba(50,75,55,.16);border-bottom:1px solid rgba(50,75,55,.16);background:rgba(251,251,246,.42)}
+#bm-home-menu .bm-home-tools>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 3px;color:#425a45;font-size:12px;font-weight:750;cursor:pointer;list-style:none}
+#bm-home-menu .bm-home-tools>summary::-webkit-details-marker{display:none}
+#bm-home-menu .bm-home-tools>summary:after{content:"＋";font-size:18px;color:#829477}
+#bm-home-menu .bm-home-tools[open]>summary:after{content:"－"}
+#bm-home-menu .bm-home-tools-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:0 0 15px}
+#bm-home-menu .bm-home-tools-grid .bm-home-tile{min-height:125px;padding:15px 17px;background:#f8f8f2}
+#bm-home-menu .bm-home-tools-grid .bm-home-title{margin-top:10px;font-size:16px}
+#bm-home-menu .bm-home-tools-grid .bm-home-desc{font-size:10px}
+@media(max-width:700px){#course .reader-top .bm-reader-heading-side{max-width:none;align-items:flex-start}.bm-export-actions{justify-content:flex-start}#bm-home-menu .bm-home-tools-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:420px){#bm-home-menu .bm-home-tools-grid{grid-template-columns:1fr}}
+@media print{.bm-export-actions{display:none!important}}

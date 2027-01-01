@@ -1,6 +1,5 @@
 /* Biology Master · Atelier interface system
    Visual-only layer: preserves all existing content, IDs and interactions. */
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Noto+Serif+TC:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700;800&display=swap');
 :root{
  --bg:#f2f1eb;--ink:#202c24;--green:#233f30;--leaf:#87977b;--muted:#72796f;
  --line:#dedfd5;--card:#fbfaf6;--soft:#e9ede5;--gold:#c5ad78;

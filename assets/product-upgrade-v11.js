@@ -88,10 +88,10 @@
     const actions = document.createElement("div");
     actions.className = "bm-export-actions";
     const read = document.createElement("button");
-    read.type = "button"; read.className = "bm-reader-export"; read.textContent = "獨立閱讀";
+    read.type = "button"; read.className = "bm-reader-export"; read.textContent = "預覽單元教材";
     read.addEventListener("click", () => openHandout(false));
     const download = document.createElement("button");
-    download.type = "button"; download.className = "bm-reader-export"; download.textContent = "下載講義";
+    download.type = "button"; download.className = "bm-reader-export"; download.textContent = "匯出單元教材";
     download.addEventListener("click", downloadHandout);
     actions.append(read, download);
     side.append(actions);

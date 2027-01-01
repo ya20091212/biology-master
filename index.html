@@ -4885,4 +4885,61 @@ window.addEventListener('beforeprint',()=>{document.querySelectorAll('#reader .b
  window.addEventListener("storage",e=>{if(e.key===key)window.dispatchEvent(new Event("bm:diagnostic-update"));});
 })();
 </script>
+
+<script id="bm-v16-learning-depth">
+(function(){
+ "use strict";
+ const reader=document.getElementById("reader");
+ if(!reader)return;
+ const KEY="bm-learning-depth-v11";
+ const descriptions={
+  "1":"基礎補強｜保留高中核心內容，先專注中文主線；暫時收起影片與易錯延伸提示。",
+  "2":"學測／分科主線｜完整閱讀高中核心、影片與易錯觀念；不顯示額外補充與奧林匹亞內容。",
+  "3":"超修／奧林匹亞｜開啟補充教材與進階專題，適合已掌握高中主線後深入研讀。"
+ };
+ function apply(level,save){
+  level=String(level);
+  if(!["1","2","3"].includes(level))level="2";
+  reader.classList.remove("bm-level-lv1","bm-level-lv2","bm-level-lv3");
+  reader.classList.add("bm-level-lv"+level);
+  reader.dataset.learningLevel=level;
+  reader.querySelectorAll(".bm-level-button").forEach(button=>{
+   const active=button.dataset.level===level;
+   button.classList.toggle("active",active);
+   button.setAttribute("aria-pressed",String(active));
+  });
+  const support=reader.querySelector(".bm-support-sections");
+  const advanced=reader.querySelector(".bm-advanced-learning");
+  if(support)support.open=level==="3";
+  if(advanced)advanced.open=level==="3";
+  let description=reader.querySelector(".bm-level-description");
+  if(!description){
+   const host=reader.querySelector(".bm-level-control>div:first-child");
+   if(host){description=document.createElement("span");description.className="bm-level-description";description.setAttribute("aria-live","polite");host.append(description);}
+  }
+  if(description)description.textContent=descriptions[level];
+  if(save){try{localStorage.setItem(KEY,level);}catch(_){}}
+ }
+ document.addEventListener("click",event=>{
+  const button=event.target.closest("#reader .bm-level-button");
+  if(!button)return;
+  apply(button.dataset.level,true);
+ });
+ const sync=()=>{
+  if(!reader.querySelector(".bm-level-button"))return;
+  let level="2";
+  try{const saved=localStorage.getItem(KEY);if(["1","2","3"].includes(saved))level=saved;}catch(_){}
+  apply(level,false);
+ };
+ let queued=false;
+ const observer=new MutationObserver(()=>{
+  if(queued)return;
+  queued=true;
+  queueMicrotask(()=>{queued=false;sync();});
+ });
+ observer.observe(reader,{childList:true,subtree:true});
+ sync();
+ window.addEventListener("pageshow",sync);
+})();
+</script>
 </body></html>

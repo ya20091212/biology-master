@@ -199,6 +199,26 @@ try {
     await supportFilter.selectOption("all");
   }
 
+  // The printable handout is a separately edited learning artifact, not a clone of the course UI.
+  const [handoutPage] = await Promise.all([
+    page.waitForEvent("popup"),
+    page.locator("#reader .bm-reader-export").filter({hasText:"預覽整個單元講義"}).click()
+  ]);
+  await handoutPage.waitForLoadState("domcontentloaded");
+  const handoutText = await handoutPage.locator("body").innerText();
+  if (!handoutText.includes("本單元學習地圖") ||
+      !handoutText.includes("核心概念") ||
+      !handoutText.includes("高中考點")) {
+    throw new Error("The unit handout is missing its independently structured study-guide sections.");
+  }
+  for (const forbidden of ["LV.2 · HIGH SCHOOL CORE","LV.3 · ADVANCED / OLYMPIAD","建議整理架構","奧林匹亞思考"]) {
+    if (handoutText.includes(forbidden)) throw new Error("The unit handout contains an unwanted generic learning card: " + forbidden);
+  }
+  if (await handoutPage.locator(".bm-global-nav,.bm-app-back,.bm-level-control").count()) {
+    throw new Error("The printable handout must not contain the website navigation or learning controls.");
+  }
+  await handoutPage.close();
+
   await page.waitForSelector("#reader .bm-video-led-banner");
   if (!(await page.locator("#reader .bm-video-led-banner").innerText()).includes("教師官方影片")) throw new Error("Unit 1 video-led curriculum introduction is missing.");
   await page.waitForSelector("#reader .bm-inline-video");

@@ -100,6 +100,15 @@ try {
   await page.locator('.bm-nav-links a[href="#course"]').evaluate(el => el.click());
   await page.waitForFunction(() => document.querySelector("#course")?.classList.contains("bm-panel-active"));
   await page.waitForSelector("#reader .bm-advanced-learning");
+  const unitOneCoreCards = await page.locator("#reader > .lesson-section").count();
+  if (unitOneCoreCards !== 6) throw new Error("Unit 1 must show six consolidated core cards; found " + unitOneCoreCards);
+  if (await page.locator("#reader .bm-support-sections").count() !== 1) throw new Error("Unit 1 must preserve supplementary material in a separate reference panel.");
+  if (await page.locator("#reader .bm-support-sections").evaluate(el => el.open)) throw new Error("Unit 1 supplementary material must be collapsed by default.");
+  const unitOneReaderText = await page.locator("#reader").innerText();
+  for (const incorrectTerm of ["磷酸二酯鍵（Ester bond）","胺基可接受質（Substrate）子","化（Differentiation）學消化"]) {
+    if (unitOneReaderText.includes(incorrectTerm)) throw new Error("Incorrect bilingual terminology rendered in Unit 1: " + incorrectTerm);
+  }
+
   await page.waitForSelector("#reader .bm-curated-video-card");
   const unitOneVideoCards = await page.locator("#reader .bm-curated-video-card").count();
   if (unitOneVideoCards !== 3) throw new Error("Unit 1 must show three curated videos; found " + unitOneVideoCards);
@@ -221,6 +230,16 @@ try {
   if (!directCourse.active || directCourse.unit !== "12" || directCourse.hash !== "#course" || !/消化與營養吸收/.test(directCourse.reader + directCourse.heading)) {
     throw new Error("Learning-center entry did not open the selected course unit: " + JSON.stringify(directCourse));
   }
+
+  const unitTwelveCoreCards = await page.locator("#reader > .lesson-section").count();
+  if (unitTwelveCoreCards !== 10) throw new Error("Unit 12 must show ten consolidated core cards; found " + unitTwelveCoreCards);
+  if (await page.locator("#reader .bm-support-sections").count() !== 1) throw new Error("Unit 12 must retain its detailed supplementary content.");
+  if (await page.locator("#reader .bm-support-sections").evaluate(el => el.open)) throw new Error("Unit 12 supplementary material must be collapsed by default.");
+  const unitTwelveReaderText = await page.locator("#reader").innerText();
+  for (const incorrectTerm of ["非血基質（Stroma）鐵","相關（Correlation）路徑","胺基可接受質（Substrate）子"]) {
+    if (unitTwelveReaderText.includes(incorrectTerm)) throw new Error("Incorrect bilingual terminology rendered in Unit 12: " + incorrectTerm);
+  }
+
   await page.goto("http://127.0.0.1:4173/", { waitUntil: "networkidle" });
   await page.waitForSelector("#bm-home-menu.bm-home-editorial.bm-panel-active");
   await page.screenshot({ path: screenshotDir + "/homepage-desktop.png", fullPage: true });

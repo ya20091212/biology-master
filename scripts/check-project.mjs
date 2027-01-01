@@ -57,7 +57,7 @@ for (const [unit, items] of Object.entries(videoRecommendations)) {
   }
 }
 assert.ok(!html.includes('preferred[Math.min(videoIndex'), 'Unmatched videos must not be assigned to arbitrary lesson sections');
-assert.ok(html.includes('const exactMatches=indices.filter(index=>hints.includes(sections[index][0]));'), 'Video placement must prefer exact lesson-title matches over broad keyword matches');
+assert.ok(html.includes('const exactMatches=indices=>indices.filter(index=>hints.includes(sections[index][0]));'), 'Video placement must prefer exact lesson-title matches over broad keyword matches');
 assert.ok(html.includes('class="bm-lesson-explanation-label"'), 'Each lesson must explicitly introduce the explanation after its matched teacher video');
 const lessonRenderStart = html.indexOf('const renderLessonSection=');
 const lessonRenderEnd = html.indexOf("};let h=", lessonRenderStart);

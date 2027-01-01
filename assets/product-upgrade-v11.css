@@ -842,3 +842,43 @@ body{
 #course .bm-reader-toc-links a b{font-size:12px;font-weight:550;white-space:normal}
 #course .bm-reader-toc-links a:hover{background:transparent;color:#24452e}
 @media(max-width:650px){#course .bm-reader-toc-links{grid-template-columns:1fr}#course details.bm-reader-toc>summary{padding:11px 13px}}
+
+/* BIOLOGY MASTER · quality pass 2027 — restrained academic interface */
+:root{--bm-paper:#f7f6f1;--bm-paper-deep:#f0f0e9;--bm-ink:#29362d;--bm-muted:#6f7b70;--bm-line:#e1e4dc;--bm-forest:#35543d}
+html{scroll-behavior:smooth;scroll-padding-top:22px}
+body{color:var(--bm-ink);text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit}
+:where(a,button,input,select,textarea,summary,[tabindex]):focus-visible{outline:2px solid #789274;outline-offset:3px}
+.bm-global-nav{backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.bm-global-nav a{transition:color .15s ease,background-color .15s ease}
+.bm-global-nav a[aria-current="page"]{color:#294a34}
+.bm-app-back{min-height:38px;padding:8px 13px;border:1px solid #dfe4da;border-radius:4px;background:#fbfaf6;color:#425c47;font-size:11px;font-weight:650;cursor:pointer}
+.bm-app-back:hover{background:#eef2e9;border-color:#bdcbb8}
+#course .reader,#reader{min-width:0}
+#reader{overflow-wrap:anywhere}
+#reader .reader-top{gap:22px}
+#reader .reader-top h2{letter-spacing:-.025em}
+#reader .lesson-section{scroll-margin-top:18px}
+#reader .lesson-section h3{font-family:"Noto Serif TC","Noto Sans TC",serif;letter-spacing:-.01em}
+#reader .lesson-body{max-width:82ch;color:#39463c;font-size:15px;line-height:2.05}
+#reader .lesson-body p{margin:0 0 1em}
+#reader .lesson-insight{margin-top:17px;padding:13px 16px;border-left:2px solid #8a9b80;background:#f5f6f0;color:#4c5c4d;font-size:13px;line-height:1.85}
+#reader .lesson-insight-label{display:block;margin-bottom:5px;color:#7e8c77;font-size:9px;font-weight:800;letter-spacing:.13em}
+#reader .bm-reader-toc{position:relative;top:auto;z-index:1;backdrop-filter:none}
+#reader .bm-reader-toc-links a{min-width:0;overflow-wrap:anywhere}
+#reader .bm-reader-toc-links a b{font-weight:600}
+#reader .bm-level-control{box-shadow:none}
+#reader .bm-support-sections,#reader .bm-advanced-learning{border-radius:5px;box-shadow:none}
+#reader table{width:100%;border-collapse:collapse}
+#reader th,#reader td{padding:10px 12px;border-bottom:1px solid #e4e7df;text-align:left;vertical-align:top}
+#reader th{background:#f2f4ed;color:#435744;font-size:12px;font-weight:750}
+#reader td{font-size:12px;line-height:1.75}
+#reader img,#reader svg,#reader canvas{max-width:100%}
+#reader .bio-figure,#reader .diagram{break-inside:avoid}
+#bm-quick-term-lookup{z-index:60}
+#bm-quick-term-panel{max-height:min(78vh,680px);overflow:auto}
+:where(.bm-exam-cram,.bm-study-desk,.bm-learning-center,.bm-pathways) button{touch-action:manipulation}
+:where(.bm-exam-cram,.bm-study-desk,.bm-learning-center,.bm-pathways) input,:where(.bm-exam-cram,.bm-study-desk,.bm-learning-center,.bm-pathways) select,:where(.bm-exam-cram,.bm-study-desk,.bm-learning-center,.bm-pathways) textarea{max-width:100%;min-width:0}
+@media(max-width:760px){#reader .reader-top{display:block}#reader .reader-top .bm-reader-heading-side{max-width:none;margin-top:15px}#reader .bm-level-control{align-items:flex-start}#reader .bm-reader-toc-links{grid-template-columns:1fr}#reader .lesson-body{font-size:14px;line-height:1.95}#reader .tablewrap{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+@media print{body{background:#fff!important;color:#111!important}#reader .bm-reader-toc{position:static;box-shadow:none;backdrop-filter:none}#reader .bm-reader-toc:not([open])>.bm-reader-toc-links{display:none}#reader .lesson-section{break-inside:auto}#reader .lesson-body{max-width:none;color:#111}#reader .lesson-insight{background:#fff;border-color:#777}.bm-app-back,.bm-global-nav,.bm-tools,.bm-quick-term{display:none!important}}

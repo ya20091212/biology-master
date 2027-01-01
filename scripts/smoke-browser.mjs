@@ -109,11 +109,39 @@ try {
     if (unitOneReaderText.includes(incorrectTerm)) throw new Error("Incorrect bilingual terminology rendered in Unit 1: " + incorrectTerm);
   }
 
+  // Verify the progressive depth switch and the supplementary topic filter.
+  const levelOne = page.locator("#reader .bm-level-button[data-level='1']");
+  const levelTwo = page.locator("#reader .bm-level-button[data-level='2']");
+  const levelThree = page.locator("#reader .bm-level-button[data-level='3']");
+  if (await levelOne.count() !== 1 || await levelTwo.count() !== 1 || await levelThree.count() !== 1) {
+    throw new Error("The three-level learning depth selector is missing.");
+  }
+  await levelOne.click();
+  if (!(await page.locator("#reader").evaluate(el => el.classList.contains("bm-level-lv1"))) ||
+      await page.locator("#reader .lesson-body:visible").count() !== 0) {
+    throw new Error("Lv.1 must switch to the concise core view.");
+  }
+  await levelThree.click();
+  if (!(await page.locator("#reader .bm-support-sections").evaluate(el => el.open))) {
+    throw new Error("Lv.3 must reveal the supplementary learning layer.");
+  }
+  await levelTwo.click();
+  if (!(await page.locator("#reader").evaluate(el => el.classList.contains("bm-level-lv2")))) {
+    throw new Error("Lv.2 must restore the full high-school core view.");
+  }
+  const supportFilter = page.locator("#bmSupportFilter");
+  if (await supportFilter.count()) {
+    await supportFilter.selectOption("disease");
+    const visibleSupportTopics = await page.locator("#reader .bm-support-content .lesson-section:visible").evaluateAll(nodes => nodes.map(node => node.dataset.topic));
+    if (visibleSupportTopics.some(topic => topic !== "disease")) throw new Error("Supplementary topic filter displayed a mismatched category.");
+    await supportFilter.selectOption("all");
+  }
+
   await page.waitForSelector("#reader .bm-video-led-banner");
   if (!(await page.locator("#reader .bm-video-led-banner").innerText()).includes("教師官方影片")) throw new Error("Unit 1 video-led curriculum introduction is missing.");
   await page.waitForSelector("#reader .bm-inline-video");
   const unitOneVideoCards = await page.locator("#reader .bm-inline-video").count();
-  if (unitOneVideoCards !== 17) throw new Error("Unit 1 must show seventeen videos following the teacher official lesson sequence; found " + unitOneVideoCards);
+  if (unitOneVideoCards !== 3) throw new Error("Unit 1 must show three selected videos following the teacher official lesson sequence; found " + unitOneVideoCards);
   if (await page.locator("#reader .bm-curated-video-study").count()) throw new Error("Unit 1 must not render a separate bottom video section.");
   if (await page.locator("#reader .bm-inline-video").evaluateAll(cards => cards.some(card => !card.closest(".lesson-section")))) {
     throw new Error("Every Unit 1 video must be nested in its matching lesson section.");
@@ -804,10 +832,10 @@ try {
   if (!(await page.locator("#hormoneName").textContent()).includes("體抑素")) throw new Error("Somatostatin profile did not update.");
   // Verify expanded endocrine, excretion, immune and reproductive video sequences against the official catalog.
   const auditedVideoSets = [
-    { chapter: 14, ids: ["iTqS2721NxI","HsW4eHRKywU","3T4LsNx6jxs","IDLezkXWoXA","wP-AfcWNwvI","VkdyzjrgYHs","em1-lHyivZo","jtk7fVhH5x0"] },
-    { chapter: 15, ids: ["75oSZJ1n9so","Zn2jOMDjmgI","w4CCT-roQ2Q","LXUd1eiKjso","ODwODCTVtjY","LYcKqfxgqIE","kowInt8sP5I","k9W1IU3jfMg"] },
-    { chapter: 17, ids: ["XvvuNnNHItA","hy9spQWT2oI","IQejrx786Cg","-xxXXLecDX0","LQOzuGv0vYQ","cH0IhW3NHHY","yxRseq4CAPM","KblG1wGVbAI"] },
-    { chapter: 18, ids: ["_YgUl1zFBkI","YwjCyjZToL4","mHPECn1xjNk","AthnEQ9n5PY","NnCw6n97DrA","GLbg7ba_58k","oP1mZHc4b4g","FABYK8VboSI"] }
+    { chapter: 14, ids: ["iTqS2721NxI","3T4LsNx6jxs","jtk7fVhH5x0"] },
+    { chapter: 15, ids: ["75oSZJ1n9so","ODwODCTVtjY","kowInt8sP5I"] },
+    { chapter: 17, ids: ["XvvuNnNHItA","IQejrx786Cg","KblG1wGVbAI"] },
+    { chapter: 18, ids: ["_YgUl1zFBkI","AthnEQ9n5PY","oP1mZHc4b4g"] }
   ];
   for (const set of auditedVideoSets) {
     await page.locator(".chapter").nth(set.chapter).click();
@@ -815,7 +843,7 @@ try {
     const renderedVideoIds = await page.locator("#reader .bm-inline-video .bm-video-play").evaluateAll(buttons =>
       buttons.map(button => button.getAttribute("data-bm-video-id"))
     );
-    if (renderedVideoIds.length !== set.ids.length || set.ids.some(id => !renderedVideoIds.includes(id))) {
+    if (renderedVideoIds.length !== set.ids.length || renderedVideoIds.length > 3 || set.ids.some(id => !renderedVideoIds.includes(id))) {
       throw new Error("Unit " + (set.chapter + 1) + " does not render its complete audited official-catalog video set: " + JSON.stringify(renderedVideoIds));
     }
     if (await page.locator("#reader .bm-inline-video").evaluateAll(cards => cards.some(card => !card.closest(".lesson-section")))) {

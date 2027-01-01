@@ -30,6 +30,10 @@ for (const concept of concepts) {
   assert.ok(concept.label && concept.labelEn, 'Bilingual labels required for ' + concept.id);
   for (const id of concept.unitIds || []) assert.ok(unitIds.has(id), 'Unknown unit ' + id + ' in ' + concept.id);
 }
+const coveredUnitIds = new Set(concepts.flatMap(concept => concept.unitIds || []));
+for (const unit of curriculum.units) {
+  assert.ok(coveredUnitIds.has(unit.id), 'Every course unit must appear in the prerequisite concept map: ' + unit.id);
+}
 for (const concept of concepts) {
   for (const prerequisite of concept.prerequisites || []) {
     assert.ok(conceptIds.has(prerequisite), 'Unknown prerequisite ' + prerequisite + ' in ' + concept.id);

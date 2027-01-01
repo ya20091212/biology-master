@@ -875,3 +875,19 @@ body{
 #course .bm-inline-video{border-radius:2px;background:#f8f7f2}
 #course .bm-support-sections,#course .bm-advanced-learning{border-radius:2px;box-shadow:none}
 #course .chapter-foot .btn{border-radius:2px}
+
+/* Collapsible chapter index: compact by default, readable when expanded. */
+#reader .bm-reader-toc{display:block;margin:18px 0 24px;border:1px solid #deded4;background:#fbfaf6}
+#reader .bm-reader-toc>summary{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:14px 17px;cursor:pointer;list-style:none}
+#reader .bm-reader-toc>summary::-webkit-details-marker{display:none}
+#reader .bm-reader-toc-heading{display:flex;align-items:baseline;gap:13px}
+#reader .bm-reader-toc-heading>span{font:700 9px "DM Sans",sans-serif;letter-spacing:.15em;color:#8a967e}
+#reader .bm-reader-toc-heading strong{font:600 16px "Noto Serif TC",serif;color:#2d4433}
+#reader .bm-reader-toc-state{font-size:11px;color:#68766a;white-space:nowrap}
+#reader .bm-reader-toc[open] .bm-reader-toc-state{font-size:0}
+#reader .bm-reader-toc[open] .bm-reader-toc-state:after{content:"收合章節索引 −";font-size:11px}
+#reader .bm-reader-toc-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px;padding:4px 17px 16px;border-top:1px solid #e8e5dc}
+#reader .bm-reader-toc-links a{display:flex;gap:11px;align-items:baseline;padding:9px 0;border-bottom:1px solid #eeece5;color:#49574a;font-size:12px}
+#reader .bm-reader-toc-links a span{font:700 10px "DM Sans",sans-serif;color:#89947e}
+#reader .bm-reader-toc-links a:hover{color:#263f2d}
+@media(max-width:620px){#reader .bm-reader-toc-links{grid-template-columns:1fr}#reader .bm-reader-toc>summary{padding:12px}}

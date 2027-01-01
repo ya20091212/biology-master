@@ -798,6 +798,28 @@ try {
   if (!(await page.locator("#hormoneName").textContent()).includes("胃動素")) throw new Error("Motilin profile did not update.");
   await page.locator('.digestive-hormone-tab[data-hormone="somatostatin"]').click();
   if (!(await page.locator("#hormoneName").textContent()).includes("體抑素")) throw new Error("Somatostatin profile did not update.");
+  // The expanded Units 15, 16, 18 and 19 video sets must render all six
+  // verified teacher-catalog clips inside lesson sections, not in a footer.
+  const auditedVideoSets = [
+    { chapter: 14, ids: ["3T4LsNx6jxs","jtk7fVhH5x0","em1-lHyivZo","wP-AfcWNwvI","VkdyzjrgYHs","hH0Z7QjTVNw"] },
+    { chapter: 15, ids: ["ODwODCTVtjY","LYcKqfxgqIE","kowInt8sP5I","k9W1IU3jfMg","c_vYEyu6dI4","EXOmIYiXpi4"] },
+    { chapter: 17, ids: ["IQejrx786Cg","LQOzuGv0vYQ","KblG1wGVbAI","-xxXXLecDX0","j-ho3CkeaCw","2O4FwV9DJYI"] },
+    { chapter: 18, ids: ["_YgUl1zFBkI","YwjCyjZToL4","oP1mZHc4b4g","AthnEQ9n5PY","NnCw6n97DrA","GLbg7ba_58k"] }
+  ];
+  for (const set of auditedVideoSets) {
+    await page.locator(".chapter").nth(set.chapter).click();
+    await page.waitForFunction(() => document.querySelectorAll("#reader .bm-inline-video").length > 0);
+    const renderedVideoIds = await page.locator("#reader .bm-inline-video .bm-video-play").evaluateAll(buttons =>
+      buttons.map(button => button.getAttribute("data-bm-video-id"))
+    );
+    if (renderedVideoIds.length !== 6 || set.ids.some(id => !renderedVideoIds.includes(id))) {
+      throw new Error("Unit " + (set.chapter + 1) + " does not render its six verified official-catalog videos: " + JSON.stringify(renderedVideoIds));
+    }
+    if (await page.locator("#reader .bm-inline-video").evaluateAll(cards => cards.some(card => !card.closest(".lesson-section")))) {
+      throw new Error("Unit " + (set.chapter + 1) + " contains a video outside its matching lesson sections.");
+    }
+  }
+
 
   // Tablet and phone checks: verify no horizontal clipping on actual rendered panels.
   for (const width of [1024, 820, 768, 390, 360]) {

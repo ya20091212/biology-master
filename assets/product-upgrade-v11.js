@@ -75,9 +75,7 @@
       ? '<section class="bm-handout-reference"><div class="bm-handout-kicker">REFERENCE LIBRARY</div><h2>補充閱讀｜Reference notes</h2><p>以下內容用於補足高中主線的背景、跨章節連結與應用情境。</p>' +
         supportSections.map((section,index) => sectionHTML(section,index,true)).join("") + '</section>'
       : "";
-    const advancedItems = [...reader.querySelectorAll(".bm-advanced-item")].map(item =>
-      '<article class="bm-handout-advanced"><div class="bm-handout-kicker">' + clean(textOf(item,".bm-advanced-meta")) + '</div><h3>' + clean(textOf(item,"h4")) + '</h3><p>' + clean(textOf(item,"p")) + '</p><p><strong>推理提示：</strong>' + clean(textOf(item,"aside")) + '</p></article>'
-    ).join("");
+    // Formal handouts exclude generic level prompts and website coaching cards.
     const videoRows = [];
     const seenVideos = new Set();
     reader.querySelectorAll(".bm-inline-video").forEach(card => {
@@ -103,7 +101,7 @@
       '<header class="bm-handout-toolbar"><span>Biology Master · 重編單元講義</span><span><a href="' + location.href.replace(/&/g, "&amp;").replace(/"/g, "&quot;") + '">返回課程</a>　<button type="button" onclick="window.print()">列印／另存 PDF</button></span></header>' +
       '<main id="course"><header class="bm-handout-cover"><div class="bm-handout-brand">BIOLOGY MASTER · EDITORIAL UNIT HANDBOOK</div><h1>' + escapeHTML(title) + '</h1><p>高中主線整理｜核心概念・機制架構・考點核對</p><div class="bm-handout-meta">依照單元概念重新編排 · 可列印、可另存 PDF</div></header>' +
       objectivesHTML + '<section class="bm-handout-outline"><div class="bm-handout-kicker">UNIT OUTLINE</div><h2>本單元學習地圖</h2><ol>' + toc + '</ol></section>' +
-      coreHTML + supportHTML + (advancedItems ? '<section class="bm-handout-reference"><div class="bm-handout-kicker">ADVANCED READING</div><h2>超修與奧林匹亞延伸</h2>' + advancedItems + '</section>' : '') +
+      coreHTML + supportHTML +
       videoIndexHTML + '</main></body></html>';
     return { title, html };
   }

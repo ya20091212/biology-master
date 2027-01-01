@@ -164,7 +164,7 @@
       let preferred = 2;
       try {
         const saved = Number(localStorage.getItem("bm-learning-depth-v11"));
-        if ([1, 2, 3].includes(saved)) preferred = saved;
+        if ([2, 3].includes(saved)) preferred = saved;
       } catch (_) {}
       setDepth(preferred);
     }

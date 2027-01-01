@@ -15,8 +15,8 @@ assert.ok(html.includes('const unitLearningObjectives = {'), 'Learning objective
 const coreMapStart = html.indexOf('const coreSectionTitlesByUnit = {');
 const coreMapEnd = html.indexOf('const unitLearningObjectives = {', coreMapStart);
 assert.ok(coreMapStart >= 0 && coreMapEnd > coreMapStart, 'All-unit core lesson map must be present');
-const coreMapKeys = [...html.slice(coreMapStart, coreMapEnd).matchAll(/^"([0-9]+)":\[/gm)].map(match => Number(match[1]));
-assert.equal(new Set(coreMapKeys).size, 25, 'Every one of the 25 units must have a curated core lesson pathway');
+const coreMapData = vm.runInNewContext('(' + html.slice(coreMapStart + 'const coreSectionTitlesByUnit = '.length, coreMapEnd).trim().replace(/;$/, '') + ')');
+assert.equal(Object.keys(coreMapData).length, 25, 'Every one of the 25 units must have a curated core lesson pathway');
 const objectivesStart = coreMapEnd;
 const objectivesEnd = html.indexOf('function renderChapter(){', objectivesStart);
 const objectiveKeys = [...html.slice(objectivesStart, objectivesEnd).matchAll(/^([0-9]+):\[/gm)].map(match => Number(match[1]));
@@ -45,9 +45,7 @@ for (const [unit, items] of Object.entries(videoRecommendations)) {
   assert.equal(items.length, expectedVideoCounts[unit], 'Unit ' + (Number(unit)+1) + ' has an unexpected video-led curriculum count');
   assert.equal(new Set(items.map(item => item[1])).size, items.length, 'Unit ' + (Number(unit)+1) + ' contains duplicate video IDs');
 }
-const videoCoreMapStart = html.indexOf('const coreSectionTitlesByUnit = {');
-const videoCoreMapEnd = html.indexOf('const unitLearningObjectives = {', videoCoreMapStart);
-const coreMap = vm.runInNewContext('(' + html.slice(videoCoreMapStart + 'const coreSectionTitlesByUnit = '.length, videoCoreMapEnd).trim().replace(/;$/, '') + ')');
+const coreMap = coreMapData;
 const hintsStart = html.indexOf('const inlineVideoSectionHints = ') + 'const inlineVideoSectionHints = '.length;
 const hintsEnd = html.indexOf('function getInlineVideoSectionIndex', hintsStart);
 const videoHints = JSON.parse(html.slice(hintsStart, hintsEnd).trim().replace(/;$/, ''));

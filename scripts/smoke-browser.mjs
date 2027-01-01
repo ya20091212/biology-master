@@ -807,6 +807,7 @@ try {
   if (!(await page.locator("#glossaryEnhanced .vocab-card").first().innerText()).includes("肝門靜脈")) {
     throw new Error("The glossary is missing the canonical Hepatic portal vein entry.");
   }
+  await page.locator("#vocabUnit").selectOption("ALL");
   await page.locator("#termSearch").fill("Protein");
   const proteinCard = page.locator("#glossaryEnhanced .vocab-card").first();
   if (!(await proteinCard.locator(".vocab-related-link").count())) {

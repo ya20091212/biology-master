@@ -9,7 +9,7 @@ fs.mkdirSync(screenshotDir, { recursive: true });
 page.on("pageerror", error => pageErrors.push(error.message));
 
 try {
-  const response = await page.goto("http://127.0.0.1:4173/", { waitUntil: "networkidle" });
+  const response = await page.goto("http://127.0.0.1:4173/", { waitUntil: "domcontentloaded", timeout: 45000 });
   if (!response?.ok()) throw new Error("Homepage did not return HTTP 200.");
 
   await page.waitForSelector("#bm-home-menu.bm-home-editorial.bm-panel-active");

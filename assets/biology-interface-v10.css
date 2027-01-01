@@ -221,6 +221,7 @@ body.bm-dark .bm-quick-term-definition p{color:#d2dfd0}
 #reader .digestive-gallery{grid-template-columns:minmax(0,1fr)!important;max-width:1120px}
 #reader .digestive-gallery .bio-figure svg{max-height:none}
 #reader .digestive-gallery figcaption{font-size:15px;line-height:1.85}
+#reader .digestive-source-atlas .bio-figure figcaption{font-size:15px!important;line-height:1.85}
 #reader .interactive-intestine .atlas-panel{font-size:16px;line-height:1.85}
 #reader .interactive-intestine .atlas-panel p{font-size:15px;line-height:1.9}
 @media(max-width:640px){

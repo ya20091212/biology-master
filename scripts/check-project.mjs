@@ -12,6 +12,16 @@ assert.ok(html.includes('const ambiguousChineseTerms = new Set(["相關","基質
 assert.ok(html.includes('const coreSectionTitlesByUnit = {'), 'Core lesson structure must be defined separately from the supplementary reference library');
 assert.ok(html.includes('0:["生命的共同特徵"') && html.includes('11:["消化系統總覽"'), 'Units 1 and 12 must have curated core lesson selections');
 assert.ok(html.includes('const unitLearningObjectives = {'), 'Learning objectives must be concise and independent of the number of content sections');
+const coreMapStart = html.indexOf('const coreSectionTitlesByUnit = {');
+const coreMapEnd = html.indexOf('const unitLearningObjectives = {', coreMapStart);
+assert.ok(coreMapStart >= 0 && coreMapEnd > coreMapStart, 'All-unit core lesson map must be present');
+const coreMapKeys = [...html.slice(coreMapStart, coreMapEnd).matchAll(/^([0-9]+):\\[/gm)].map(match => Number(match[1]));
+assert.equal(new Set(coreMapKeys).size, 25, 'Every one of the 25 units must have a curated core lesson pathway');
+const objectivesStart = coreMapEnd;
+const objectivesEnd = html.indexOf('function renderChapter(){', objectivesStart);
+const objectiveKeys = [...html.slice(objectivesStart, objectivesEnd).matchAll(/^([0-9]+):\\[/gm)].map(match => Number(match[1]));
+assert.equal(new Set(objectiveKeys).size, 25, 'Every one of the 25 units must have concise learning objectives');
+
 assert.ok(html.includes('class="bm-support-sections"'), 'Supplementary lesson sections must remain available in a collapsed reference library');
 assert.ok(html.includes('非血基質鐵（non-heme iron）'), 'Non-heme iron terminology must be explicitly labeled');
 assert.ok(!html.includes('磷酸二酯鍵（Ester bond）'), 'Phosphodiester bonds must not be mislabeled as ester bonds');

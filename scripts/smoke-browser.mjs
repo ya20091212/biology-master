@@ -454,7 +454,7 @@ try {
     }
   }
 
-  await page.goto("http://127.0.0.1:4173/", { waitUntil: "networkidle" });
+  await page.goto("http://127.0.0.1:4173/", { waitUntil: "domcontentloaded" });
   await page.waitForSelector("#bm-home-menu.bm-home-editorial.bm-panel-active");
   await page.screenshot({ path: screenshotDir + "/homepage-desktop.png", fullPage: true });
 

@@ -355,6 +355,50 @@
       "prerequisites": [
         "molecular-genetics"
       ]
+    },
+    {
+      "id": "life-biomolecules",
+      "label": "生命化學與生物分子",
+      "labelEn": "Life chemistry and biological macromolecules",
+      "unitIds": [
+        "unit-01"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "immune-defense",
+      "label": "免疫系統與疾病防禦",
+      "labelEn": "Immune system and host defense",
+      "unitIds": [
+        "unit-18"
+      ],
+      "prerequisites": [
+        "cell-structure",
+        "molecular-genetics"
+      ]
+    },
+    {
+      "id": "reproduction-development",
+      "label": "生殖與個體發育",
+      "labelEn": "Reproduction and organismal development",
+      "unitIds": [
+        "unit-19"
+      ],
+      "prerequisites": [
+        "cell-division"
+      ]
+    },
+    {
+      "id": "plant-physiology",
+      "label": "植物生理與環境反應",
+      "labelEn": "Plant physiology and environmental responses",
+      "unitIds": [
+        "unit-21"
+      ],
+      "prerequisites": [
+        "photosynthesis",
+        "plant-reproduction-life-cycle"
+      ]
     }
   ]
 }

@@ -37,6 +37,12 @@ for (const [unit, items] of Object.entries(videoRecommendations)) {
 assert.ok(html.includes('https://www.youtube.com/@Captain670321'), 'The official Captain670321 channel must be linked from the course');
 assert.ok(html.includes('https://sites.google.com/msa.hinet.net/captain0321/index'), 'The teacher video index must be linked from the course');
 assert.ok(html.includes('data-bm-video-id'), 'Curated videos must expose an in-page embed control');
+assert.ok(html.includes('const inlineVideoSectionHints = {'), 'Every video must have a concept-to-section placement map');
+assert.ok(html.includes('function getInlineVideoSectionIndex('), 'Video placement must resolve against the matching lesson section');
+assert.ok(html.includes('class="bm-inline-video-group"'), 'Videos must render inside their corresponding lesson sections');
+assert.ok(html.includes('class="bm-inline-video-player"'), 'Each inline video must have its own local player container');
+assert.ok(!html.includes('bm-curated-video-study'), 'A separate bottom-of-chapter video recommendation section must not remain');
+assert.ok(!html.includes('已擴充為超過 300 個專有名詞'), 'Promotional terminology-count annotations must not appear in the learning interface');
 assert.ok(html.includes('youtube-nocookie.com/embed'), 'Curated videos must use privacy-enhanced YouTube embeds');
 assert.ok(html.includes('CROSS-UNIT COMPARISON'), 'Cross-unit comparison cards must be rendered');
 assert.ok(html.includes('Phosphodiester bond'), 'The glossary must define phosphodiester bond distinctly from ester bond');

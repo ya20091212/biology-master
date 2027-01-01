@@ -54,7 +54,7 @@ const videoHints = JSON.parse(html.slice(hintsStart, hintsEnd).trim().replace(/;
 for (const [unit, items] of Object.entries(videoRecommendations)) {
   assert.equal((videoHints[unit] || []).length, items.length, 'Unit ' + (Number(unit)+1) + ' must provide one lesson-placement hint per video');
   for (let i = 0; i < items.length; i++) {
-    const mapped = (coreMap[unit] || []).filter(sectionTitle => (videoHints[unit][i] || []).some(hint => sectionTitle.includes(hint)));
+    const mapped = (coreMap[unit] || []).filter(sectionTitle => (videoHints[unit][i] || []).includes(sectionTitle));
     assert.equal(mapped.length, 1, 'Unit ' + (Number(unit)+1) + ' video "' + items[i][0] + '" must map to exactly one core lesson section');
   }
 }

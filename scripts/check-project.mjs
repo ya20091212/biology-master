@@ -141,6 +141,13 @@ console.log('Optional super-curriculum and Olympiad extensions detected across',
 assert.match(html, /const coreExtensionQuestions=\[/, 'Balanced high-school diagnostic extension bank must be present');
 assert.match(html, /coreExtensionQuestions.length!==75/, 'The balanced high-school extension bank must validate its expected 75 questions');
 assert.match(html, /questions\.push\(\.\.\.coreExtensionQuestions\)/, 'Validated core questions must be included in the learning-center question bank');
+assert.match(html, /function balancedQuestionSample\(indices,limit\)/, 'Mixed diagnostic sampling must balance question selection across units');
+assert.match(html, /selected==="all"\?balancedQuestionSample\(/, 'All-units diagnostic must use stratified question sampling');
+const learningScriptStartForSelectors = html.indexOf('<script id="bm-learning-center-script">');
+const learningScriptEndForSelectors = html.indexOf('</script>', learningScriptStartForSelectors);
+const learningScriptForSelectors = html.slice(learningScriptStartForSelectors, learningScriptEndForSelectors);
+assert.doesNotMatch(learningScriptForSelectors, /\$\("#bmLc/, 'Learning-center ID helper must receive raw IDs rather than CSS selector strings');
+
 assert.match(html, /unitFilter\.value="all"/, 'The learning-center diagnostic must default to the complete high-school curriculum');
 assert.match(html, /unitFilter\.options\[i\+1\]\.textContent=units\[i\]\+" · "\+count\+" 題"/, 'Each unit selector option must disclose its actual built question count without an invented target');
 assert.ok(html.indexOf('window.BMLearningQuestions=questions;') > html.indexOf('questions.push(...digestionBank.map'), 'The public question-bank export must include the digestion bank as well as the balanced core bank');

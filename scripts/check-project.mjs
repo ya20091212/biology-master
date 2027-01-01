@@ -6,7 +6,16 @@ import assert from 'node:assert/strict';
 const root = process.cwd();
 const htmlPath = path.join(root, 'index.html');
 assert.ok(fs.existsSync(htmlPath), 'index.html must exist');
-const html = fs.readFileSync(htmlPath, 'utf8');
+const documentHtml = fs.readFileSync(htmlPath, 'utf8');
+const courseDataPath = path.join(root, 'assets', 'biology-course-data.js');
+const learningCenterPath = path.join(root, 'assets', 'biology-learning-center.js');
+assert.ok(fs.existsSync(courseDataPath), 'Extracted course data module must exist');
+assert.ok(fs.existsSync(learningCenterPath), 'Extracted learning-center module must exist');
+// Build a source-only audit bundle so integrity checks cover extracted modules
+// without requiring the production page to download them on initial load.
+const html = documentHtml
+  + '\\n<script id="bm-course-data-audit">\\n' + fs.readFileSync(courseDataPath, 'utf8') + '\\n</script>'
+  + '\\n<script id="bm-learning-center-script">\\n' + fs.readFileSync(learningCenterPath, 'utf8') + '\\n</script>';
 
 assert.ok(html.includes('const ambiguousChineseTerms = new Set(["相關","基質","受質","酯鍵"]);'), 'Ambiguous Chinese substrings must not receive misleading glossary labels inside longer words');
 assert.ok(html.includes('const coreSectionTitlesByUnit = {'), 'Core lesson structure must be defined separately from the supplementary reference library');

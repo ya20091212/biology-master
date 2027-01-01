@@ -378,4 +378,17 @@ for (const canonicalIndex of [10,11,18,21,24]) {
   assert.equal(v2RoundTrip[String(canonicalIndex)], 1,
     'V2 backup migration must preserve canonical unit ' + canonicalIndex);
 }
+const inlineSelectionStart = html.indexOf('const inlineVideoSelectionByUnit = ');
+const inlineSelectionEnd = html.indexOf(';\\nfunction bmLessonTopic', inlineSelectionStart);
+assert.ok(inlineSelectionStart >= 0 && inlineSelectionEnd > inlineSelectionStart, 'Every lesson must define a curated inline video selection');
+const inlineSelection = JSON.parse(html.slice(inlineSelectionStart + 'const inlineVideoSelectionByUnit = '.length, inlineSelectionEnd));
+assert.equal(Object.keys(inlineSelection).length, 25, 'Inline video selection must cover all 25 units');
+for (const [unit, indexes] of Object.entries(inlineSelection)) {
+  assert.equal(indexes.length, 3, 'Unit ' + (Number(unit)+1) + ' must show exactly three inline videos');
+  assert.equal(new Set(indexes).size, indexes.length, 'Inline video indexes must not repeat within a unit');
+  assert.ok(indexes.every(index => Number.isInteger(index) && index >= 0 && index < videoRecommendations[unit].length),
+    'Inline video selection contains an invalid source index for unit ' + (Number(unit)+1));
+}
+assert.ok(html.includes('bm-level-button') && html.includes('bm-level-lv1'), 'Progressive learning depth controls must be implemented');
+assert.ok(html.includes('bmSupportFilter') && html.includes('data-topic'), 'Supplementary topic filters must be implemented');
 console.log('Learning-center diagnostic and V2/V3 backup unit mappings verified.');

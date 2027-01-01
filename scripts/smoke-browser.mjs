@@ -321,7 +321,7 @@ try {
       }),
       bottomSection: root.querySelectorAll(".bm-curated-video-study").length
     }));
-    const expectedVideoCount = [11,12,13].includes(unit) ? 6 : 3;
+    const expectedVideoCount = [11,12,13,14,15,17,18].includes(unit) ? 6 : 3;
     if (inlineAudit.count !== expectedVideoCount || !inlineAudit.nested || !inlineAudit.tracksCorrect || inlineAudit.bottomSection) {
       throw new Error("Unit " + (unit + 1) + " inline video placement failed: " + JSON.stringify(inlineAudit));
     }

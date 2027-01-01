@@ -2074,10 +2074,14 @@ else window.addEventListener("bm:course-ready",initWhenCourseReady,{once:true});
     if(options.scroll!==false)window.scrollTo({top:0,behavior:"auto"});
     if(id==="course"&&options.unit){
       const unit=Number(options.unit);
-      requestAnimationFrame(()=>{
-        const chapterButton=document.querySelectorAll("#chapterList .chapter")[unit-1];
-        if(chapterButton)chapterButton.click();
-      });
+      const openRequestedUnit=()=>{
+        requestAnimationFrame(()=>{
+          const chapterButton=document.querySelectorAll("#chapterList .chapter")[unit-1];
+          if(chapterButton)chapterButton.click();
+        });
+      };
+      if(window.BiologyMasterCourseReady)openRequestedUnit();
+      else window.addEventListener("bm:course-ready",openRequestedUnit,{once:true});
     }
     return true;
   }

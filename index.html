@@ -722,7 +722,7 @@ body.bm-dark .bm-reader-progress,body.bm-dark #course .lesson-insight{background
 <link rel="stylesheet" href="assets/biology-interface-v8.css?v=20261231-v8-foundation">
 <link rel="stylesheet" href="assets/homepage-premium-v9.css?v=20261231-premium-v9">
 <link rel="stylesheet" href="assets/biology-interface-v10.css?v=20270101-depth-graph-v3">
-<link rel="stylesheet" href="assets/product-upgrade-v11.css?v=20270101-product-v13">
+<link rel="stylesheet" href="assets/product-upgrade-v11.css?v=20270101-product-v14">
 <style id="bm-depth-upgrade">.bm-level-control{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:18px 0 26px;padding:16px 18px;border:1px solid #dfe4d9;background:#fbfaf6;border-radius:9px}.bm-level-control>div:first-child{display:grid;gap:2px}.bm-level-kicker{font-size:9px;letter-spacing:.16em;color:#829078;font-weight:800}.bm-level-control strong{font-size:14px;color:#304b37}.bm-level-control small{font-size:11px;color:#788276}.bm-level-buttons{display:flex;gap:6px;flex-wrap:wrap}.bm-level-button{border:1px solid #d9dfd4;background:#fff;color:#536451;border-radius:6px;padding:8px 12px;font-size:11px;font-weight:750;cursor:pointer}.bm-level-button.active{background:#31533d;border-color:#31533d;color:#fff}#reader.bm-level-lv1 .lesson-insight{display:none}#reader.bm-level-lv1 .bm-advanced-learning,#reader.bm-level-lv1 .bm-support-sections{display:none}#reader.bm-level-lv3 .bm-support-sections,#reader.bm-level-lv3 .bm-advanced-learning{border-color:#cbd8c5}.bm-support-tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:13px 0 5px}.bm-support-tools label{font-size:11px;font-weight:750;color:#496347}.bm-support-tools select{padding:8px 10px;border:1px solid #d9e2d4;border-radius:6px;background:#fff;color:#415343;font:inherit;font-size:11px}.bm-support-tools span{font-size:10px;color:#899286}.bm-support-content .lesson-section[hidden]{display:none!important}@media(max-width:620px){.bm-level-control{align-items:flex-start;flex-direction:column}.bm-level-buttons{width:100%}.bm-level-button{flex:1;padding:8px 6px}}@media print{.bm-level-control,.bm-support-tools,.bm-inline-video-actions,.bm-reader-print,.bm-global-nav,.bm-floating-tools{display:none!important}.bm-support-sections:not([open])>.bm-support-content{display:block!important}.bm-advanced-learning:not([open])>.bm-advanced-content{display:block!important}.lesson-section,.bm-advanced-content{break-inside:avoid}}</style></head><body>
 <nav class="bm-global-nav" aria-label="主要導覽">
   <a class="bm-nav-brand" href="#bm-home-menu"><span>BM</span> BIOLOGY MASTER</a>
@@ -4130,7 +4130,7 @@ body.bm-dark .bm-lc-wrong-item strong,body.bm-dark .bm-lc-wrong-item p{color:#d1
  unitFilter.addEventListener("change",updateQuestionCount);updateQuestionCount();
  const KEY="bm-learning-center-v5";
  const remapUnitIndexes=source=>Object.fromEntries(Object.entries(source||{}).map(([key,value])=>{const n=Number(key),numeric=Number.isInteger(n)&&String(n)===key;return [numeric?(n<8?n:n+2):key,value]}));
- let data={mastery:{},review:{},quizHistory:[],unitStats:{},wrongQuestions:[]},index=0,flipped=false,quiz=null;
+ let data={mastery:{},review:{},quizHistory:[],unitStats:{},wrongQuestions:[],conceptStats:{}},index=0,flipped=false,quiz=null;
  const levels=["未開始","學習中","熟悉","熟練","精通"];
  try{
   const raw=localStorage.getItem(KEY);
@@ -4160,7 +4160,7 @@ body.bm-dark .bm-lc-wrong-item strong,body.bm-dark .bm-lc-wrong-item p{color:#d1
  }catch(e){}
  data.mastery=migrateIndexed(data.mastery);data.unitStats=migrateIndexed(data.unitStats);
  if(!data.unitStats)data.unitStats={};
- if(!Array.isArray(data.wrongQuestions))data.wrongQuestions=[];
+ if(!Array.isArray(data.wrongQuestions))data.wrongQuestions=[];if(!data.conceptStats||typeof data.conceptStats!=="object")data.conceptStats={};
  function save(){try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){$("bmLcBackupStatus").textContent="瀏覽器儲存空間不足或不可用，請立即匯出備份。"}}
  function dueIndices(){const now=Date.now();return cards.map((c,i)=>i).filter(i=>!data.review[i]||Number(data.review[i].due||0)<=now)}
  function drawCard(){
@@ -4358,13 +4358,60 @@ body.bm-dark .bm-lc-wrong-item strong,body.bm-dark .bm-lc-wrong-item p{color:#d1
    btn.addEventListener("click",()=>answer(i));area.append(btn);
   });
  }
+ const diagnosticRules={
+ 0:[[/carbon|covalent|碳|四價/,"碳骨架與有機分子"],[/water|hydrogen bond|水|氫鍵/,"水的性質與氫鍵"],[/hypothesis|experiment|假說|實驗/,"科學方法與實驗推論"]],
+ 1:[[/mitochond|chloroplast|粒線體|葉綠體/,"能量胞器與內共生"],[/golgi|endoplasmic|ribosom|高基氏|內質網|核糖體/,"蛋白質合成與分泌路徑"],[/prokary|eukary|原核|真核/,"細胞型態與構造"]],
+ 2:[[/osmosis|hypertonic|isotonic|hypotonic|滲透|高張|等張/,"滲透作用與水勢"],[/sodium|potassium|atpase|鈉|鉀|幫浦/,"膜蛋白與主動運輸"],[/fluid mosaic|cholesterol|流動鑲嵌|膽固醇/,"細胞膜結構與流動性"]],
+ 3:[[/activation energy|活化能|enzyme|酵素/,"酵素作用與反應速率"],[/glycolysis|糖解|fermentation|發酵/,"糖解作用與發酵"],[/oxidative phosphorylation|電子傳遞|atp synthase|氧化磷酸化/,"細胞呼吸與 ATP 合成"]],
+ 4:[[/calvin|rubisco|carbon fixation|卡爾文|碳固定/,"碳反應與碳固定"],[/photosystem|light reaction|光系統|光反應/,"光反應與光能轉換"],[/c4|photorespiration|光呼吸|c₄/,"C₃、C₄ 與光呼吸"]],
+ 5:[[/meiosis|crossing over|減數|互換/,"減數分裂與遺傳變異"],[/cell cycle|mitosis|細胞週期|有絲分裂/,"細胞週期與有絲分裂"],[/homologous|sister chromatid|同源染色體|姐妹染色分體/,"染色體行為與分離"]],
+ 6:[[/test cross|測交|monohybrid|單因子/,"孟德爾定律與測交"],[/incomplete dominance|codominance|不完全顯性|共顯性/,"非典型顯性與表現型"],[/linkage|連鎖|recombination|重組率/,"連鎖與基因重組"]],
+ 7:[[/replication|複製|antiparallel|反向平行/,"DNA 結構與複製"],[/transcription|轉錄|rna polymerase|聚合酶/,"轉錄與 RNA 合成"],[/translation|codon|翻譯|密碼子/,"遺傳密碼與轉譯"]],
+ 8:[[/microspore|pollen|小孢子|花粉/,"小孢子與雄配子體"],[/double fertilization|雙重受精|endosperm|胚乳/,"雙重受精與胚乳"],[/embryo sac|胚囊|ovule|胚珠/,"胚珠與雌配子體"]],
+ 9:[[/lac operon|allolactose|乳糖操縱組|異乳糖/,"原核基因調控"],[/histone|acetylation|組蛋白|乙醯化/,"染色質與表觀遺傳"],[/microrna|mirna|小分子核糖核酸/,"非編碼 RNA 調控"]],
+ 10:[[/pcr|primer|引子|聚合酶連鎖/,"PCR 與核酸擴增"],[/electrophoresis|電泳|gel/,"凝膠電泳與片段分析"],[/western|blot|抗體|基因工程/,"生物技術與分子檢測"]],
+ 11:[[/sglt|glut|glucose|葡萄糖|半乳糖/,"醣類消化與吸收"],[/chylomicron|lipid|脂質|乳糜微粒/,"脂質消化與運輸"],[/enzyme|bile|膽汁|胰液|消化酵素/,"消化液與酵素作用"]],
+ 12:[[/partial pressure|分壓|alveol|肺泡/,"氣體交換與分壓梯度"],[/hemoglobin|血紅素|oxygen|氧氣運輸/,"氧氣運輸與血紅素"],[/diaphragm|橫膈|ventilation|通氣/,"呼吸運動與通氣"]],
+ 13:[[/pulmonary|肺循環|systemic|體循環/,"雙循環與血流路徑"],[/ventricle|atrium|心室|心房|valve|瓣膜/,"心臟構造與瓣膜"],[/hemoglobin|platelet|血小板|凝血/,"血液成分與功能"]],
+ 14:[[/insulin|glucagon|胰島素|升糖素/,"血糖恆定與胰島素"],[/thyroid|thyroxine|甲狀腺|甲狀腺素/,"甲狀腺與代謝調節"],[/feedback|負回饋|hormone|荷爾蒙/,"內分泌與回饋調節"]],
+ 15:[[/glomerulus|腎小球|filtration|濾過/,"腎小球濾過"],[/loop of henle|亨利氏環|countercurrent|逆流/,"腎髓質梯度與逆流機制"],[/adh|aldosterone|抗利尿|醛固酮/,"腎小管調節與水鹽平衡"]],
+ 16:[[/action potential|動作電位|threshold|閾值/,"動作電位與離子通道"],[/synapse|突觸|neurotransmitter|神經傳遞物/,"突觸傳遞"],[/resting membrane|靜止膜電位|potassium leak|鉀漏通道/,"靜止膜電位"]],
+ 17:[[/m h c|mhc|抗原呈現|cd8|cd4/,"抗原呈現與 T 細胞"],[/antibody|plasma cell|抗體|漿細胞/,"體液性免疫與抗體"],[/innate|adaptive|先天免疫|後天免疫/,"先天與後天免疫"]],
+ 18:[[/fertilization|受精|oviduct|輸卵管/,"受精與生殖構造"],[/cleavage|卵裂|gastrulation|原腸胚/,"胚胎發育與胚層"],[/placenta|胎盤|implantation|著床/,"著床與胎盤功能"]],
+ 19:[[/xylem|phloem|木質部|韌皮部/,"維管束與物質運輸"],[/casparian|凱氏帶|endodermis|內皮層/,"根部內皮層與選擇性運輸"],[/stomata|guard cell|氣孔|保衛細胞/,"氣孔與蒸散作用"]],
+ 20:[[/auxin|生長素|gibberellin|吉貝素/,"植物激素與生長"],[/phytochrome|光敏素|red light|遠紅光/,"光敏素與光形態發生"],[/photoperiod|光週期|短日|長日/,"光週期與開花調節"]],
+ 21:[[/hardy|哈溫|allele frequency|等位基因頻率/,"哈溫平衡與族群遺傳"],[/genetic drift|基因漂變|bottleneck|瓶頸效應/,"基因漂變與族群效應"],[/natural selection|天擇|fitness|適存度/,"天擇與適存度"]],
+ 22:[[/synapomorphy|共有衍徵|phylogenetic|系統發生/,"親緣關係與系統發生樹"],[/three-domain|三域|archaea|古菌/,"生物分類與三域系統"],[/fungi|真菌|external digestion|胞外消化/,"真菌的構造與營養"]],
+ 23:[[/gpp|npp|初級生產|總初級|淨初級/,"初級生產量與能量固定"],[/carrying capacity|容納量|logistic|羅吉斯蒂/,"族群成長與環境容納量"],[/energy transfer|能量傳遞|trophic|營養階層/,"生態系能量流"]],
+ 24:[[/independent variable|自變因|dependent variable|依變因/,"變因辨識與實驗設計"],[/correlation|causation|相關|因果/,"相關與因果推論"],[/sample|replicate|重複|樣本/,"取樣、重複與證據品質"]]
+ };
+ function classifyConcept(q,unit){
+  const source=String(q.q||"")+" "+String(q.why||"");
+  const rules=diagnosticRules[unit]||[];
+  for(const [pattern,label] of rules)if(pattern.test(source))return label;
+  return units[unit]+"｜單元整合";
+ }
+ function renderDiagnosticInsights(){
+  const host=document.getElementById("bmLcDiagnosticInsights");if(!host)return;
+  const entries=Object.entries(data.conceptStats||{}).map(([key,v])=>({key,...v,attempts:Number(v.attempts)||0,correct:Number(v.correct)||0})).filter(v=>v.attempts>0);
+  host.innerHTML="";
+  if(!entries.length){const p=document.createElement("p");p.className="bm-lc-muted";p.textContent="完成診斷題後，這裡會依實際作答整理概念弱點、正確率與下次複習時間。";host.append(p);return;}
+  const ranked=entries.sort((a,b)=>{const ar=a.correct/a.attempts,br=b.correct/b.attempts;return ar-br||b.attempts-a.attempts;});
+  const summary=document.createElement("p");summary.className="bm-lc-muted";summary.textContent="已分析 "+entries.reduce((n,x)=>n+x.attempts,0)+" 次概念作答，涵蓋 "+entries.length+" 個概念。至少作答 2 次才列入弱點排序。";host.append(summary);
+  const weak=ranked.filter(x=>x.attempts>=2).slice(0,6);
+  if(!weak.length){const p=document.createElement("p");p.textContent="目前每個概念的作答次數仍不足 2 次，繼續完成診斷即可建立可靠分析。";host.append(p);}
+  weak.forEach(item=>{const row=document.createElement("div");row.className="bm-v14-concept-row";const head=document.createElement("div");head.className="bm-v14-concept-head";const name=document.createElement("strong");name.textContent=item.concept;const pct=document.createElement("span");pct.textContent=Math.round(item.correct/item.attempts*100)+"%";head.append(name,pct);const track=document.createElement("div");track.className="bm-v14-track";const fill=document.createElement("span");fill.style.width=Math.round(item.correct/item.attempts*100)+"%";track.append(fill);const meta=document.createElement("small");meta.textContent=item.unitName+" · "+item.correct+"/"+item.attempts+" 題正確 · "+(item.due>Date.now()?"下次複習："+new Date(item.due).toLocaleDateString("zh-TW"):"建議現在複習");const link=document.createElement("a");link.href="?unit="+(item.unit+1)+"#course";link.textContent="回到課程補強";row.append(head,track,meta,link);host.append(row);});
+  const next=ranked.filter(x=>x.due>Date.now()).sort((a,b)=>a.due-b.due)[0];
+  if(next){const p=document.createElement("p");p.className="bm-v14-next-review";p.textContent="最近一次排定複習："+next.concept+" · "+new Date(next.due).toLocaleString("zh-TW");host.append(p);}
+ }
+ window.addEventListener("bm:diagnostic-update",renderDiagnosticInsights);
  function answer(choice){
   if(!quiz||quiz.answered)return;
   const q=questions[quiz.order[quiz.pos]],correct=choice===q.a;quiz.answered=true;
   const questionIndex=quiz.order[quiz.pos];
   if(correct){quiz.correct++;data.wrongQuestions=(data.wrongQuestions||[]).filter(x=>x.questionIndex!==questionIndex);}
-  else{data.wrongQuestions=(data.wrongQuestions||[]).filter(x=>x.questionIndex!==questionIndex);data.wrongQuestions.unshift({questionIndex,chosen:choice,date:new Date().toISOString()});data.wrongQuestions=data.wrongQuestions.slice(0,100);}
-  const mappedUnit=unitMap(q.unit);const old=Math.max(0,Math.min(4,Number(data.mastery[mappedUnit]||0)));
+  else{data.wrongQuestions=(data.wrongQuestions||[]).filter(x=>x.questionIndex!==questionIndex);data.wrongQuestions.unshift({questionIndex,unit:mappedUnit,concept,chosen:choice,date:new Date().toISOString()});data.wrongQuestions=data.wrongQuestions.slice(0,100);}
+  const mappedUnit=unitMap(q.unit),concept=classifyConcept(q,mappedUnit),conceptKey=String(mappedUnit)+"::"+concept;const conceptStat=data.conceptStats[conceptKey]||{concept,unit:mappedUnit,unitName:units[mappedUnit],correct:0,attempts:0,streak:0,due:0};conceptStat.attempts++;if(correct){conceptStat.correct++;conceptStat.streak++;conceptStat.due=Date.now()+(conceptStat.streak>=3?7:conceptStat.streak===2?3:1)*86400000;}else{conceptStat.streak=0;conceptStat.due=Date.now()+86400000;}data.conceptStats[conceptKey]=conceptStat;const old=Math.max(0,Math.min(4,Number(data.mastery[mappedUnit]||0)));
   const stat=data.unitStats[mappedUnit]||{correct:0,attempts:0,streak:0};stat.attempts++;
   if(correct){stat.correct++;stat.streak++;const accuracy=stat.correct/stat.attempts;data.mastery[mappedUnit]=Math.max(old,stat.correct>=5&&accuracy>=.9?4:stat.correct>=3&&accuracy>=.8?3:2);}
   else{stat.streak=0;data.mastery[mappedUnit]=Math.max(1,Math.min(old,2));}
@@ -4373,7 +4420,7 @@ body.bm-dark .bm-lc-wrong-item strong,body.bm-dark .bm-lc-wrong-item p{color:#d1
   buttons.forEach((b,i)=>{b.disabled=true;if(i===q.a)b.classList.add("correct");if(i===choice&&!correct)b.classList.add("wrong")});
   const feedback=document.createElement("div");feedback.className="bm-lc-quiz-feedback";feedback.textContent=(correct?"答對了。":"再釐清一次。")+" "+q.why;area.append(feedback);
   const next=document.createElement("div");next.className="bm-lc-actions";const btn=document.createElement("button");btn.type="button";btn.textContent=quiz.pos===quiz.order.length-1?"查看本回合結果":"下一題";btn.addEventListener("click",nextQuestion);next.append(btn);area.append(next);
-  save();drawOverview();renderLearningPath();drawUnits();renderWrongQuestions();
+  save();drawOverview();renderLearningPath();drawUnits();renderWrongQuestions();renderDiagnosticInsights();
  }
  function nextQuestion(){
   quiz.pos++;quiz.answered=false;
@@ -4417,10 +4464,10 @@ body.bm-dark .bm-lc-wrong-item strong,body.bm-dark .bm-lc-wrong-item p{color:#d1
  $("bmLcImport").addEventListener("change",async e=>{
   const file=e.target.files&&e.target.files[0];if(!file)return;
   try{const parsed=JSON.parse(await file.text()),incoming=parsed.data;if(parsed.product!=="Biology Master"||!incoming||!incoming.mastery||!incoming.review||!Array.isArray(incoming.quizHistory))throw new Error("format");
-   const version=Number(parsed.version||2),legacy=version<3,needsUnitMigration=version<5;data={mastery:needsUnitMigration?migrateIndexed(remapUnitIndexes(incoming.mastery)):incoming.mastery,review:incoming.review,quizHistory:incoming.quizHistory.slice(0,30),unitStats:needsUnitMigration?migrateIndexed(remapUnitIndexes(incoming.unitStats||{})):(incoming.unitStats||{}),wrongQuestions:Array.isArray(incoming.wrongQuestions)?incoming.wrongQuestions:[]};save();drawUnits();drawCard();drawOverview();renderLearningPath();renderWrongQuestions();$("bmLcBackupStatus").textContent="備份還原完成。";
+   const version=Number(parsed.version||2),legacy=version<3,needsUnitMigration=version<5;data={mastery:needsUnitMigration?migrateIndexed(remapUnitIndexes(incoming.mastery)):incoming.mastery,review:incoming.review,quizHistory:incoming.quizHistory.slice(0,30),unitStats:needsUnitMigration?migrateIndexed(remapUnitIndexes(incoming.unitStats||{})):(incoming.unitStats||{}),wrongQuestions:Array.isArray(incoming.wrongQuestions)?incoming.wrongQuestions:[],conceptStats:incoming.conceptStats&&typeof incoming.conceptStats==="object"?incoming.conceptStats:{}};save();drawUnits();drawCard();drawOverview();renderLearningPath();renderWrongQuestions();renderDiagnosticInsights();$("bmLcBackupStatus").textContent="備份還原完成。";
   }catch(err){$("bmLcBackupStatus").textContent="匯入失敗：請選擇 Biology Master 匯出的有效 JSON 備份。"}finally{e.target.value=""}
  });
- drawConceptMap();renderLearningPath();drawUnits();drawCard();drawOverview();renderWrongQuestions();
+ drawConceptMap();renderLearningPath();drawUnits();drawCard();drawOverview();renderWrongQuestions();renderDiagnosticInsights();
  $("bmLcWrongRetry").addEventListener("click",startWrongQuiz);
  $("bmLcWrongClear").addEventListener("click",()=>{data.wrongQuestions=[];save();renderWrongQuestions();$("bmLcQuizStatus").textContent="錯題本已清空。"});
 })();
@@ -4756,7 +4803,7 @@ document.addEventListener('click',event=>{const button=event.target.closest('.bm
 document.addEventListener('change',event=>{if(event.target.id!=='bmSupportFilter')return;const value=event.target.value,root=event.target.closest('.bm-support-content');if(!root)return;if(value==='__expand'){const sections=[...root.querySelectorAll('.lesson-section')],hide=sections.some(section=>!section.hidden);sections.forEach(section=>section.hidden=hide);event.target.value='all';return;}root.querySelectorAll('.lesson-section').forEach(section=>{section.hidden=value!=='all'&&section.dataset.topic!==value;});});
 window.addEventListener('beforeprint',()=>{document.querySelectorAll('#reader .bm-support-sections,#reader .bm-advanced-learning').forEach(item=>{item.dataset.wasOpen=String(item.open);item.open=true;});});window.addEventListener('afterprint',()=>{document.querySelectorAll('#reader .bm-support-sections,#reader .bm-advanced-learning').forEach(item=>{if(item.dataset.wasOpen!==undefined)item.open=item.dataset.wasOpen==='true';delete item.dataset.wasOpen;});});
 </script>
-<script src="assets/product-upgrade-v11.js?v=20270101-product-v13"></script>
+<script src="assets/product-upgrade-v11.js?v=20270101-product-v14"></script>
 <script id="bm-v12-learning-refinement">
 (function(){
  "use strict";
@@ -4809,6 +4856,23 @@ window.addEventListener('beforeprint',()=>{document.querySelectorAll('#reader .b
  new MutationObserver(()=>{if(!result.querySelector(".bm-v13-priority")&&result.querySelector(".bm-path-go-course"))build();}).observe(result,{childList:true,subtree:true});
  if(result.querySelector(".bm-path-go-course"))build();
  window.addEventListener("storage",e=>{if(e.key===KEY)refresh();});
+})();
+</script>
+<script id="bm-v14-diagnostic-engine">
+(function(){
+ "use strict";
+ const center=document.getElementById("bm-learning-center");
+ if(!center||document.getElementById("bmLcDiagnosticInsights"))return;
+ const panel=document.createElement("article");panel.className="bm-lc-card bm-v14-diagnostic";
+ const title=document.createElement("h3");title.textContent="概念弱點診斷｜Concept-level Analytics";
+ const intro=document.createElement("p");intro.className="bm-lc-muted";intro.textContent="不只統計單元分數，而是追蹤具體概念的作答正確率、連續答對情況與下次複習時間。每個概念至少累積 2 次作答才會列入弱點排序。";
+ const host=document.createElement("div");host.id="bmLcDiagnosticInsights";host.setAttribute("aria-live","polite");
+ panel.append(title,intro,host);
+ const daily=center.querySelector("#bmLcTodayTasks");
+ if(daily&&daily.parentNode)daily.parentNode.insertBefore(panel,daily.nextSibling);else center.prepend(panel);
+ window.dispatchEvent(new Event("bm:diagnostic-update"));
+ const key="bm-learning-center-v5";
+ window.addEventListener("storage",e=>{if(e.key===key)window.dispatchEvent(new Event("bm:diagnostic-update"));});
 })();
 </script>
 </body></html>

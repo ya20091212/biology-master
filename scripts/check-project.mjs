@@ -8,6 +8,31 @@ const htmlPath = path.join(root, 'index.html');
 assert.ok(fs.existsSync(htmlPath), 'index.html must exist');
 const html = fs.readFileSync(htmlPath, 'utf8');
 
+const recommendationStart = html.indexOf('const curatedVideoRecommendations = ');
+const comparisonStart = html.indexOf('const crossUnitComparisonData =', recommendationStart);
+assert.ok(recommendationStart >= 0 && comparisonStart > recommendationStart, 'Curated video data must be embedded in the course source');
+const recommendationLiteral = html.slice(recommendationStart + 'const curatedVideoRecommendations = '.length, comparisonStart).trim().replace(/;$/, '');
+const videoRecommendations = JSON.parse(recommendationLiteral);
+assert.equal(Object.keys(videoRecommendations).length, 25, 'Every curriculum unit must have curated video recommendations');
+const recommendedVideoCount = Object.values(videoRecommendations).reduce((total, items) => total + items.length, 0);
+assert.equal(recommendedVideoCount, 75, 'Each of the 25 units must have three curated video recommendations');
+for (const [unit, items] of Object.entries(videoRecommendations)) {
+  assert.ok(Number(unit) >= 0 && Number(unit) < 25, 'Video recommendation maps outside the 25-unit curriculum: ' + unit);
+  for (const [title, videoId, rationale, level] of items) {
+    assert.ok(title && rationale && ['核心','延伸'].includes(level), 'Every video recommendation needs a title, study purpose, and level');
+    assert.match(videoId, /^[A-Za-z0-9_-]{11}$/, 'Invalid YouTube video ID in unit ' + unit + ': ' + videoId);
+  }
+}
+assert.ok(html.includes('https://www.youtube.com/@Captain670321'), 'The official Captain670321 channel must be linked from the course');
+assert.ok(html.includes('https://sites.google.com/msa.hinet.net/captain0321/index'), 'The teacher video index must be linked from the course');
+assert.ok(html.includes('data-bm-video-id'), 'Curated videos must expose an in-page embed control');
+assert.ok(html.includes('youtube-nocookie.com/embed'), 'Curated videos must use privacy-enhanced YouTube embeds');
+assert.ok(html.includes('CROSS-UNIT COMPARISON'), 'Cross-unit comparison cards must be rendered');
+assert.ok(html.includes('Phosphodiester bond'), 'The glossary must define phosphodiester bond distinctly from ester bond');
+assert.ok(!html.includes('磷酸二酯鍵（Ester bond）'), 'Phosphodiester linkage must never be mislabeled as an ester bond');
+assert.ok(!html.includes('胺基可接受質（Substrate）子'), 'The amino-group proton wording must not contain the substrate mistranslation');
+
+
 const interfaceCssPath = path.join(root, 'assets', 'biology-interface-v8.css');
 assert.ok(fs.existsSync(interfaceCssPath), 'V8 interface stylesheet must exist');
 assert.ok(html.includes('biology-interface-v8.css'), 'V8 interface stylesheet must be loaded by the production page');

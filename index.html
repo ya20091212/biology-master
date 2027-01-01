@@ -3660,6 +3660,24 @@ body.bm-dark .bm-lc-wrong-item{background:#202d23;border-color:#334338}
 body.bm-dark .bm-lc-wrong-item strong,body.bm-dark .bm-lc-wrong-item p{color:#d1dfd0}
 @media(max-width:760px){.bm-lc-overview{grid-template-columns:repeat(2,minmax(0,1fr))}.bm-lc-grid{grid-template-columns:1fr}#bm-learning-center .bm-lc-hero{display:block}.bm-lc-unit{grid-template-columns:25px minmax(0,1fr) 105px auto;gap:6px;padding:7px}.bm-lc-open-unit{font-size:10px;padding:4px 6px}.bm-lc-kpi{padding:13px}.bm-lc-kpi strong{font-size:23px}}
 </style>
+<style id="bm-learning-analytics-style">
+.bm-lc-report{margin:0 0 18px;padding:22px 24px;border:1px solid #dce3d8;background:linear-gradient(145deg,#fbfcf8,#f2f5ee);border-radius:18px;color:#263c2c}
+.bm-lc-report-head h3{margin:5px 0 6px;font:600 21px/1.35 "Noto Serif TC",serif}
+.bm-lc-report-head p{margin:0;color:#657466;font-size:13px;line-height:1.7}
+.bm-lc-report-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:18px}
+.bm-lc-report-kpis>div{min-width:0;padding:13px 14px;border:1px solid #e1e7dd;background:#fff;border-radius:12px}
+.bm-lc-report-kpis span{display:block;color:#788477;font-size:11px}
+.bm-lc-report-kpis strong{display:block;margin-top:7px;color:#294c35;font:600 23px/1.25 "DM Sans","Noto Sans TC",sans-serif;overflow-wrap:anywhere}
+.bm-lc-report-detail{margin-top:17px}
+.bm-lc-report-detail h4{margin:0 0 10px;color:#344c38;font-size:13px}
+.bm-lc-insight{display:grid;grid-template-columns:minmax(120px,1.1fr) minmax(80px,2fr) 64px;align-items:center;gap:12px;padding:9px 0;border-top:1px solid #e1e7dd;font-size:12px}
+.bm-lc-insight-name{color:#354b39;font-weight:600}
+.bm-lc-insight-track{height:7px;border-radius:99px;background:#e4e9e0;overflow:hidden}
+.bm-lc-insight-track span{display:block;height:100%;border-radius:99px;background:#779477}
+.bm-lc-insight-meta{text-align:right;color:#6e7a6d;font-variant-numeric:tabular-nums}
+.bm-lc-report-empty{padding:12px 14px;border:1px dashed #d5ded2;border-radius:10px;color:#718071;font-size:12px;line-height:1.7;background:#fff}
+@media(max-width:720px){.bm-lc-report{padding:17px 14px}.bm-lc-report-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.bm-lc-insight{grid-template-columns:minmax(100px,1fr) minmax(60px,1.3fr) 54px;gap:8px}}
+</style>
 <section class="section" id="bm-learning-center">
  <div class="bm-lc-wrap">
   <div class="bm-lc-hero"><div><div class="bm-lc-eyebrow">BIOLOGY MASTER · LEARNING ANALYTICS</div><h2>個人學習中心</h2><p>把閱讀、回想、測驗與修正連成一套學習循環。每一次練習都留下可追蹤的紀錄。</p></div></div>
@@ -3669,6 +3687,16 @@ body.bm-dark .bm-lc-wrong-item strong,body.bm-dark .bm-lc-wrong-item p{color:#d1
    <div class="bm-lc-kpi"><span>待複習單字</span><strong id="bmLcDueCount">20</strong></div>
    <div class="bm-lc-kpi"><span>累積挑戰答對</span><strong id="bmLcCorrect">0</strong></div>
   </div>
+  <section class="bm-lc-report" aria-labelledby="bmLcReportTitle">
+   <div class="bm-lc-report-head"><div><div class="bm-lc-eyebrow">LEARNING PERFORMANCE</div><h3 id="bmLcReportTitle">學習成效分析</h3><p>以實際測驗紀錄觀察學習頻率與單元表現；資料不足時不會假裝已有診斷結果。</p></div></div>
+   <div class="bm-lc-report-kpis">
+    <div><span>近 7 天測驗場次</span><strong id="bmLc7dSessions">0</strong></div>
+    <div><span>最近 30 回合正確率</span><strong id="bmLc30RoundAccuracy">—</strong></div>
+    <div><span>連續學習天數</span><strong id="bmLcStudyStreak">0</strong></div>
+    <div><span>優先補強單元</span><strong id="bmLcWeakUnit">尚待診斷</strong></div>
+   </div>
+   <div class="bm-lc-report-detail"><h4>單元表現觀察</h4><div id="bmLcUnitInsights" aria-live="polite"></div></div>
+  </section>
   <section class="bm-lc-daily" aria-labelledby="bmLcTodayTitle">
    <div class="bm-lc-daily-head"><div><div class="bm-lc-eyebrow">YOUR NEXT BEST ACTION</div><h3 id="bmLcTodayTitle">今日學習任務</h3><p>依照複習到期、錯題紀錄與單元作答表現，整理今天最值得完成的三件事。</p></div><div class="bm-lc-daily-time"><strong>約 20 分鐘</strong><span id="bmLcTodayStatus">正在整理學習任務…</span></div></div>
    <div class="bm-lc-daily-tasks" id="bmLcTodayTasks" aria-live="polite"></div>
@@ -4049,12 +4077,37 @@ body.bm-dark .bm-lc-wrong-item strong,body.bm-dark .bm-lc-wrong-item p{color:#d1
   });
   $("bmLcTodayStatus").textContent=due.length+" 張待複習 · "+wrong.length+" 題待修復";
  }
+ function renderLearningReport(){
+  const history=(Array.isArray(data.quizHistory)?data.quizHistory:[]).map(item=>({...item,time:Date.parse(item.date||"")})).filter(item=>Number.isFinite(item.time));
+  const now=Date.now(),week=history.filter(item=>item.time>=now-7*86400000);
+  const recent=history.slice(0,30);
+  const correct=recent.reduce((sum,item)=>sum+(Number(item.correct)||0),0);
+  const total=recent.reduce((sum,item)=>sum+(Number(item.total)||0),0);
+  $("bmLc7dSessions").textContent=String(week.length);
+  $("bmLc30RoundAccuracy").textContent=total?Math.round(correct/total*100)+"%":"—";
+  const dayStart=value=>{const date=new Date(value);return new Date(date.getFullYear(),date.getMonth(),date.getDate()).getTime();};
+  const today=dayStart(now),days=[...new Set(history.map(item=>dayStart(item.time)))].sort((a,b)=>b-a);
+  let streak=0;
+  if(days.length&&days[0]>=today-86400000){let expected=days[0];for(const day of days){if(day!==expected)break;streak++;expected-=86400000;}}
+  $("bmLcStudyStreak").textContent=String(streak);
+  const ranked=units.map((name,unit)=>{const stat=data.unitStats[unit]||{correct:0,attempts:0};const attempts=Number(stat.attempts)||0,answers=Number(stat.correct)||0;return{name,unit,attempts,accuracy:attempts?answers/attempts:null};}).filter(item=>item.attempts>=3).sort((a,b)=>a.accuracy-b.accuracy);
+  $("bmLcWeakUnit").textContent=ranked.length?ranked[0].name:"尚待診斷";
+  const host=$("bmLcUnitInsights");if(!host)return;host.innerHTML="";
+  if(!ranked.length){const empty=document.createElement("div");empty.className="bm-lc-report-empty";empty.textContent="目前每個單元的作答紀錄仍不足 3 題。完成幾回合單元診斷後，這裡才會顯示可靠的強弱分析。";host.append(empty);return;}
+  ranked.slice(0,5).forEach(item=>{
+   const row=document.createElement("div");row.className="bm-lc-insight";
+   const name=document.createElement("span");name.className="bm-lc-insight-name";name.textContent=item.name;
+   const track=document.createElement("div");track.className="bm-lc-insight-track";const fill=document.createElement("span");fill.style.width=Math.round(item.accuracy*100)+"%";track.append(fill);
+   const meta=document.createElement("span");meta.className="bm-lc-insight-meta";meta.textContent=Math.round(item.accuracy*100)+"% · "+item.attempts+"題";
+   row.append(name,track,meta);host.append(row);
+  });
+ }
  function drawOverview(){
   const vals=units.map((u,i)=>Math.max(0,Math.min(4,Number(data.mastery[i]||0))));
   const sum=vals.reduce((a,b)=>a+b,0),pct=Math.round(sum/(units.length*4)*100),pro=vals.filter(v=>v>=3).length,done=vals.filter(v=>v>0).length;
   $("bmLcMastery").textContent=pct+"%";$("bmLcProficient").textContent=pro+" / "+units.length;$("bmLcCount").textContent=done+" / "+units.length+" 個單元已開始";$("bmLcPercent").textContent=pct+"%";$("bmLcBar").style.width=pct+"%";
   $("bmLcCorrect").textContent=data.quizHistory.reduce((n,x)=>n+(Number(x.correct)||0),0);
-  renderTodayPlan();
+  renderTodayPlan();renderLearningReport();
  }
  function renderWrongQuestions(){
   const host=$("bmLcWrongList");if(!host)return;
@@ -4131,7 +4184,7 @@ body.bm-dark .bm-lc-wrong-item strong,body.bm-dark .bm-lc-wrong-item p{color:#d1
  }
  $("bmLcFlash").addEventListener("click",flip);$("bmLcFlash").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();flip()}});
  $("bmLcFlip").addEventListener("click",flip);$("bmLcAgain").addEventListener("click",()=>grade("again"));$("bmLcHard").addEventListener("click",()=>grade("hard"));$("bmLcGood").addEventListener("click",()=>grade("good"));$("bmLcEasy").addEventListener("click",()=>grade("easy"));$("bmLcQuizStart").addEventListener("click",startQuiz);
- $("bmLcExport").addEventListener("click",()=>{const blob=new Blob([JSON.stringify({product:"Biology Master",version:5,exportedAt:new Date().toISOString(),data},null,2)],{type:"application/json"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="biology-master-learning-backup.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);$("bmLcBackupStatus").textContent="備份檔已建立。"});
+ $("bmLcExport").addEventListener("click",()=>{const blob=new Blob([JSON.stringify({product:"Biology Master",version:6,exportedAt:new Date().toISOString(),data},null,2)],{type:"application/json"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="biology-master-learning-backup.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);$("bmLcBackupStatus").textContent="備份檔已建立。"});
  $("bmLcImportBtn").addEventListener("click",()=>$("bmLcImport").click());
  $("bmLcImport").addEventListener("change",async e=>{
   const file=e.target.files&&e.target.files[0];if(!file)return;

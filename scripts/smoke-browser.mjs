@@ -342,6 +342,10 @@ try {
     throw new Error("Learning-center entry did not open the selected course unit: " + JSON.stringify(directCourse));
   }
 
+  // The previous Olympiad-depth interaction is persisted across unit navigation.
+  // Reset to Lv.2 before checking the default collapsed supplementary state of Unit 12.
+  await page.locator("#reader .bm-level-button[data-level='2']").click();
+  await page.waitForFunction(() => document.querySelector("#reader .bm-support-sections")?.open === false);
   const unitTwelveCoreCards = await page.locator("#reader > .lesson-section").count();
   if (unitTwelveCoreCards !== 10) throw new Error("Unit 12 must show ten consolidated core cards; found " + unitTwelveCoreCards);
   if (await page.locator("#reader .bm-support-sections").count() !== 1) throw new Error("Unit 12 must retain its detailed supplementary content.");

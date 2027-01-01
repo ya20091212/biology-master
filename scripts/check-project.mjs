@@ -40,7 +40,7 @@ const videoRecommendations = JSON.parse(recommendationLiteral);
 assert.equal(Object.keys(videoRecommendations).length, 25, 'Every curriculum unit must have curated video recommendations');
 const recommendedVideoCount = Object.values(videoRecommendations).reduce((total, items) => total + items.length, 0);
 assert.equal(recommendedVideoCount, 185, 'The video-led curriculum must include 185 curated official-catalog videos across all 25 units');
-const expectedVideoCounts = {'0':13,'1':18,'2':4,'3':6,'4':7,'5':8,'6':7,'7':6,'8':6,'9':3,'10':7,'11':6,'12':6,'13':6,'14':6,'15':8,'16':8,'17':8,'18':8,'19':6,'20':8,'21':8,'22':8,'23':7,'24':7,'25':6};
+const expectedVideoCounts = {'0':13,'1':18,'2':4,'3':6,'4':7,'5':8,'6':7,'7':6,'8':6,'9':3,'10':7,'11':6,'12':6,'13':6,'14':8,'15':8,'16':8,'17':8,'18':6,'19':8,'20':8,'21':8,'22':7,'23':7,'24':6};
 for (const [unit, items] of Object.entries(videoRecommendations)) {
   assert.equal(items.length, expectedVideoCounts[unit], 'Unit ' + (Number(unit)+1) + ' has an unexpected video-led curriculum count');
   assert.equal(new Set(items.map(item => item[1])).size, items.length, 'Unit ' + (Number(unit)+1) + ' contains duplicate video IDs');

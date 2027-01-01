@@ -129,7 +129,9 @@
   });
 
   // The exam centre should open the exact unit currently being reviewed.
-  document.getElementById("bmExamOpenCourse")?.addEventListener("click", () => {
+  document.getElementById("bmExamOpenCourse")?.addEventListener("click", event => {
+    event.preventDefault();
+    event.stopImmediatePropagation();
     const select = document.getElementById("bmExamUnit");
     if (!select) return;
     const unit = Number(select.value) + 1;

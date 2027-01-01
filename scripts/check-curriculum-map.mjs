@@ -3,13 +3,15 @@ import assert from 'node:assert/strict';
 
 const curriculum = JSON.parse(fs.readFileSync('data/curriculum-map.json', 'utf8'));
 const html = fs.readFileSync('index.html', 'utf8');
+const courseData = fs.readFileSync('assets/biology-course-data.js', 'utf8');
+const learningScript = fs.readFileSync('assets/biology-learning-center.js', 'utf8');
 assert.equal(curriculum.schemaVersion, 1, 'Unsupported curriculum map schema');
 assert.ok(Array.isArray(curriculum.units) && curriculum.units.length > 0, 'Curriculum units are required');
-const chapterStart = html.indexOf('const chapters = [');
+const chapterStart = courseData.indexOf('const chapters = [');
 assert.ok(chapterStart >= 0, 'Course chapter array was not found');
-const chapterEnd = html.indexOf('\n];', chapterStart);
+const chapterEnd = courseData.indexOf('\n];', chapterStart);
 assert.ok(chapterEnd > chapterStart, 'Course chapter array terminator was not found');
-const chapterSource = html.slice(chapterStart, chapterEnd);
+const chapterSource = courseData.slice(chapterStart, chapterEnd);
 const chapters = [...chapterSource.matchAll(/\{(?:title|"title"):"([^"]+)",(?:en|"en"):"([^"]+)",(?:desc|"desc"):"([^"]+)"/g)];
 assert.equal(curriculum.units.length, 25, 'V8 must expose exactly 25 canonical units');
 assert.equal(curriculum.units.length, chapters.length, 'Curriculum map and course chapter counts differ');
@@ -52,10 +54,7 @@ function visit(id) {
 }
 for (const concept of concepts) visit(concept.id);
 
-const learningScriptStart = html.indexOf('<script id="bm-learning-center-script">');
-const learningScriptEnd = html.indexOf('</script>', learningScriptStart);
-assert.ok(learningScriptStart >= 0 && learningScriptEnd > learningScriptStart, 'Learning center script was not found');
-const learningScript = html.slice(learningScriptStart, learningScriptEnd);
+assert.ok(learningScript.length > 0, 'Extracted learning center module was not found');
 const learningUnitsMatch = learningScript.match(/const units=\[([\s\S]*?)\];/);
 assert.ok(learningUnitsMatch, 'Learning center unit list was not found');
 const learningUnits = [...learningUnitsMatch[1].matchAll(/"([^"]+)"/g)].map(match => match[1]);

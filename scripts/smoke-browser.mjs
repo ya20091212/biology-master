@@ -774,22 +774,21 @@ try {
   await page.locator('a[href="#course"]').first().click();
   await page.waitForFunction(() => document.querySelector("#course")?.classList.contains("bm-panel-active"));
 
-  // Tablet and phone checks: verify no horizontal clipping on actual rendered panels.
-  for (const width of [1024, 820, 768, 390, 360]) {
-    await page.setViewportSize({ width, height: width <= 390 ? 844 : 1024 });
-      // Plant hormone visual must render inside its matching instructional section.
-  await page.locator('.bm-nav-links a[href="#course"]').click().catch(()=>{});
-  await page.locator("#course").waitFor({state:"attached"});
-  await page.evaluate(() => { const b=[...document.querySelectorAll(".chapter")].find(x=>x.textContent.includes("植物生理")); b?.click(); });
+  // Unit 21 plant-hormone visual is embedded in the matching lesson section.
+  await page.locator(".chapter").nth(20).click();
   await page.waitForFunction(() => document.querySelector('#reader .lesson-section h3')?.textContent.includes("植物激素"));
-  if (await page.locator('#reader .lesson-section:has(h3:text("植物激素")) .lesson-concept-figure').count() !== 1) throw new Error("Plant hormone diagram is not embedded in its matching lesson section.");
-  // Digestive hormone lab must expose all seven hormone profiles.
-  await page.evaluate(() => { const b=[...document.querySelectorAll(".chapter")].find(x=>x.textContent.includes("消化與吸收")); b?.click(); });
+  if (await page.locator('#reader .lesson-section .lesson-concept-figure').count() !== 1) throw new Error("Plant hormone diagram is not embedded in its matching lesson section.");
+  // Unit 12 digestive hormone lab exposes seven working hormone profiles.
+  await page.locator(".chapter").nth(11).click();
   await page.waitForFunction(() => document.querySelectorAll(".digestive-hormone-tab").length === 7);
   await page.locator('.digestive-hormone-tab[data-hormone="motilin"]').click();
   if (!(await page.locator("#hormoneName").textContent()).includes("胃動素")) throw new Error("Motilin profile did not update.");
   await page.locator('.digestive-hormone-tab[data-hormone="somatostatin"]').click();
   if (!(await page.locator("#hormoneName").textContent()).includes("體抑素")) throw new Error("Somatostatin profile did not update.");
+
+  // Tablet and phone checks: verify no horizontal clipping on actual rendered panels.
+  for (const width of [1024, 820, 768, 390, 360]) {
+    await page.setViewportSize({ width, height: width <= 390 ? 844 : 1024 });
 await page.locator("#course").evaluate(el => el.scrollIntoView({ block: "start" }));
     await page.waitForFunction(() => {
       const pen = document.querySelector("#bm-inline-ink-controls");

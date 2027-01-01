@@ -264,8 +264,8 @@ try {
   for (const incorrectTerm of ["非血基質（Stroma）鐵","相關（Correlation）路徑","胺基可接受質（Substrate）子"]) {
     if (unitTwelveReaderText.includes(incorrectTerm)) throw new Error("Incorrect bilingual terminology rendered in Unit 12: " + incorrectTerm);
   }
-  if (await page.locator("#reader .bm-inline-video").count() !== 3) {
-    throw new Error("Unit 12 must show three videos embedded in the matching digestion and absorption lessons.");
+  if (await page.locator("#reader .bm-inline-video").count() !== 6) {
+    throw new Error("Unit 12 must show six verified videos embedded in matching digestion and absorption lessons.");
   }
   if (await page.locator("#reader .bm-curated-video-study").count()) {
     throw new Error("Unit 12 must not place its videos in a separate bottom section.");
@@ -303,7 +303,7 @@ try {
   }
   await page.setViewportSize({width:1440,height:1000});
 
-  // Every one of the 25 units must place all three curated videos inside lesson sections.
+  // Every unit must place its full curated video set inside matching lesson sections.
   for (let unit = 0; unit < 25; unit++) {
     await page.locator("#chapterList .chapter").nth(unit).click();
     await page.waitForFunction(() => document.querySelectorAll("#reader .lesson-section").length > 0);
@@ -318,7 +318,8 @@ try {
       }),
       bottomSection: root.querySelectorAll(".bm-curated-video-study").length
     }));
-    if (inlineAudit.count !== 3 || !inlineAudit.nested || !inlineAudit.tracksCorrect || inlineAudit.bottomSection) {
+    const expectedVideoCount = unit === 11 ? 6 : 3;
+    if (inlineAudit.count !== expectedVideoCount || !inlineAudit.nested || !inlineAudit.tracksCorrect || inlineAudit.bottomSection) {
       throw new Error("Unit " + (unit + 1) + " inline video placement failed: " + JSON.stringify(inlineAudit));
     }
   }

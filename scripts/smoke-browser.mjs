@@ -802,13 +802,12 @@ try {
   if (!(await page.locator("#hormoneName").textContent()).includes("胃動素")) throw new Error("Motilin profile did not update.");
   await page.locator('.digestive-hormone-tab[data-hormone="somatostatin"]').click();
   if (!(await page.locator("#hormoneName").textContent()).includes("體抑素")) throw new Error("Somatostatin profile did not update.");
-  // The expanded Units 15, 16, 18 and 19 video sets must render all six
-  // verified teacher-catalog clips inside lesson sections, not in a footer.
+  // Verify expanded endocrine, excretion, immune and reproductive video sequences against the official catalog.
   const auditedVideoSets = [
-    { chapter: 14, ids: ["3T4LsNx6jxs","jtk7fVhH5x0","em1-lHyivZo","wP-AfcWNwvI","VkdyzjrgYHs","hH0Z7QjTVNw"] },
-    { chapter: 15, ids: ["ODwODCTVtjY","LYcKqfxgqIE","kowInt8sP5I","k9W1IU3jfMg","c_vYEyu6dI4","EXOmIYiXpi4"] },
-    { chapter: 17, ids: ["IQejrx786Cg","LQOzuGv0vYQ","KblG1wGVbAI","-xxXXLecDX0","j-ho3CkeaCw","2O4FwV9DJYI"] },
-    { chapter: 18, ids: ["_YgUl1zFBkI","YwjCyjZToL4","oP1mZHc4b4g","AthnEQ9n5PY","NnCw6n97DrA","GLbg7ba_58k"] }
+    { chapter: 14, ids: ["iTqS2721NxI","HsW4eHRKywU","3T4LsNx6jxs","IDLezkXWoXA","wP-AfcWNwvI","VkdyzjrgYHs","em1-lHyivZo","jtk7fVhH5x0"] },
+    { chapter: 15, ids: ["75oSZJ1n9so","Zn2jOMDjmgI","w4CCT-roQ2Q","LXUd1eiKjso","ODwODCTVtjY","LYcKqfxgqIE","kowInt8sP5I","k9W1IU3jfMg"] },
+    { chapter: 17, ids: ["XvvuNnNHItA","hy9spQWT2oI","IQejrx786Cg","-xxXXLecDX0","LQOzuGv0vYQ","cH0IhW3NHHY","yxRseq4CAPM","KblG1wGVbAI"] },
+    { chapter: 18, ids: ["_YgUl1zFBkI","YwjCyjZToL4","mHPECn1xjNk","AthnEQ9n5PY","NnCw6n97DrA","GLbg7ba_58k","oP1mZHc4b4g","FABYK8VboSI"] }
   ];
   for (const set of auditedVideoSets) {
     await page.locator(".chapter").nth(set.chapter).click();
@@ -816,8 +815,8 @@ try {
     const renderedVideoIds = await page.locator("#reader .bm-inline-video .bm-video-play").evaluateAll(buttons =>
       buttons.map(button => button.getAttribute("data-bm-video-id"))
     );
-    if (renderedVideoIds.length !== 6 || set.ids.some(id => !renderedVideoIds.includes(id))) {
-      throw new Error("Unit " + (set.chapter + 1) + " does not render its six verified official-catalog videos: " + JSON.stringify(renderedVideoIds));
+    if (renderedVideoIds.length !== set.ids.length || set.ids.some(id => !renderedVideoIds.includes(id))) {
+      throw new Error("Unit " + (set.chapter + 1) + " does not render its complete audited official-catalog video set: " + JSON.stringify(renderedVideoIds));
     }
     if (await page.locator("#reader .bm-inline-video").evaluateAll(cards => cards.some(card => !card.closest(".lesson-section")))) {
       throw new Error("Unit " + (set.chapter + 1) + " contains a video outside its matching lesson sections.");

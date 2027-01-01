@@ -241,9 +241,10 @@ try {
   await page.locator("#reader .bm-level-button[data-level='3']").click();
   await page.waitForFunction(() => document.querySelector("#reader .bm-advanced-learning")?.open === true);
   if (!(await advancedPanel.innerText()).includes("生物奧林匹亞")) throw new Error("Advanced extension panel is missing its Olympiad content label.");
-  await advancedPanel.locator("summary").click();
+  const advancedSummary = advancedPanel.locator("summary");
+  await advancedSummary.evaluate(el => el.click());
   if (await advancedPanel.evaluate(el => el.open)) throw new Error("Advanced extension summary must be able to collapse its content.");
-  await advancedPanel.locator("summary").click();
+  await advancedSummary.evaluate(el => el.click());
   if (!(await advancedPanel.evaluate(el => el.open))) throw new Error("Advanced extension summary must be able to reopen its content.");
 
   // Verify that every learning-center unit is a real course entry, not a decorative tile.

@@ -238,9 +238,13 @@ try {
   await page.waitForFunction(() => document.querySelector("#reader .bm-advanced-learning")?.open === false);
   const advancedPanel = page.locator("#reader .bm-advanced-learning").first();
   if (await advancedPanel.evaluate(el => el.open)) throw new Error("Advanced content must be collapsed in the default high-school view.");
-  await advancedPanel.locator("summary").click();
-  if (!(await advancedPanel.evaluate(el => el.open))) throw new Error("Advanced extension panel did not expand.");
+  await page.locator("#reader .bm-level-button[data-level='3']").click();
+  await page.waitForFunction(() => document.querySelector("#reader .bm-advanced-learning")?.open === true);
   if (!(await advancedPanel.innerText()).includes("生物奧林匹亞")) throw new Error("Advanced extension panel is missing its Olympiad content label.");
+  await advancedPanel.locator("summary").click();
+  if (await advancedPanel.evaluate(el => el.open)) throw new Error("Advanced extension summary must be able to collapse its content.");
+  await advancedPanel.locator("summary").click();
+  if (!(await advancedPanel.evaluate(el => el.open))) throw new Error("Advanced extension summary must be able to reopen its content.");
 
   // Verify that every learning-center unit is a real course entry, not a decorative tile.
   await page.locator(".bm-nav-home").evaluate(el => el.click());

@@ -260,9 +260,11 @@ try {
     const inlineAudit = await page.locator("#reader").evaluate(root => ({
       count: root.querySelectorAll(".bm-inline-video").length,
       nested: [...root.querySelectorAll(".bm-inline-video")].every(card => !!card.closest(".lesson-section")),
+      inCore: [...root.querySelectorAll(".bm-inline-video")].every(card =>
+        !!card.closest(".lesson-section") && !card.closest(".bm-support-sections") && !card.closest(".bm-advanced-learning")),
       bottomSection: root.querySelectorAll(".bm-curated-video-study").length
     }));
-    if (inlineAudit.count !== 3 || !inlineAudit.nested || inlineAudit.bottomSection) {
+    if (inlineAudit.count !== 3 || !inlineAudit.nested || !inlineAudit.inCore || inlineAudit.bottomSection) {
       throw new Error("Unit " + (unit + 1) + " inline video placement failed: " + JSON.stringify(inlineAudit));
     }
   }

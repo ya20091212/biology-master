@@ -118,8 +118,9 @@ try {
   }
   await levelOne.click();
   if (!(await page.locator("#reader").evaluate(el => el.classList.contains("bm-level-lv1"))) ||
-      await page.locator("#reader .lesson-body:visible").count() !== 0) {
-    throw new Error("Lv.1 must switch to the concise core view.");
+      await page.locator("#reader .lesson-body:visible").count() === 0 ||
+      await page.locator("#reader .lesson-insight:visible").count() !== 0) {
+    throw new Error("Lv.1 must preserve core explanations while hiding advanced exam insights.");
   }
   await levelThree.click();
   if (!(await page.locator("#reader .bm-support-sections").evaluate(el => el.open))) {
@@ -805,6 +806,16 @@ try {
   await page.locator("#termSearch").fill("Hepatic portal vein");
   if (!(await page.locator("#glossaryEnhanced .vocab-card").first().innerText()).includes("肝門靜脈")) {
     throw new Error("The glossary is missing the canonical Hepatic portal vein entry.");
+  }
+  await page.locator("#termSearch").fill("Protein");
+  const proteinCard = page.locator("#glossaryEnhanced .vocab-card").first();
+  if (!(await proteinCard.locator(".vocab-related-link").count())) {
+    throw new Error("The glossary is missing concept relationship links for Protein.");
+  }
+  await proteinCard.locator(".vocab-related-link").filter({hasText:"Enzyme"}).click();
+  if (await page.locator("#termSearch").inputValue() !== "Enzyme" ||
+      !(await page.locator("#glossaryEnhanced .vocab-card").first().innerText()).includes("Enzyme")) {
+    throw new Error("Clicking a related concept must navigate to its glossary definition.");
   }
   await page.locator("#termSearch").fill("");
   await page.locator("#vocabUnit").selectOption("消化與營養吸收");

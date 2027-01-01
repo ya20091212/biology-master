@@ -125,8 +125,21 @@ try {
     throw new Error("Lv.1 must preserve core explanations while hiding advanced exam insights.");
   }
   await levelThree.click();
+  const levelThreeState = await page.evaluate(() => {
+    const reader = document.querySelector("#reader");
+    const support = reader?.querySelector(".bm-support-sections");
+    const advanced = reader?.querySelector(".bm-advanced-learning");
+    const inspect = el => el ? {open:el.open, hidden:el.hidden, display:getComputedStyle(el).display, visibility:getComputedStyle(el).visibility, rect:el.getBoundingClientRect().toJSON()} : null;
+    return {readerClass:reader?.className, level:reader?.dataset.learningLevel,
+      buttons:[...reader.querySelectorAll(".bm-level-button")].map(x=>({level:x.dataset.level,pressed:x.getAttribute("aria-pressed")})),
+      support:inspect(support),advanced:inspect(advanced)};
+  });
+  console.log("Learning depth Lv.3 browser state:", JSON.stringify(levelThreeState));
   if (!(await page.locator("#reader .bm-support-sections").evaluate(el => el.open))) {
     throw new Error("Lv.3 must reveal the supplementary learning layer.");
+  }
+  if (!(await page.locator("#reader .bm-advanced-learning").evaluate(el => el.open))) {
+    throw new Error("Lv.3 must reveal the advanced learning layer.");
   }
   await levelTwo.click();
   if (!(await page.locator("#reader").evaluate(el => el.classList.contains("bm-level-lv2")))) {

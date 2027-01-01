@@ -101,7 +101,7 @@ try {
   await page.waitForFunction(() => document.querySelector("#course")?.classList.contains("bm-panel-active"));
   await page.waitForSelector("#reader .bm-advanced-learning");
   const unitOneCoreCards = await page.locator("#reader > .lesson-section").count();
-  if (unitOneCoreCards !== 9) throw new Error("Unit 1 must follow the expanded video-led sequence in nine core cards; found " + unitOneCoreCards);
+  if (unitOneCoreCards !== 10) throw new Error("Unit 1 must follow the expanded video-led sequence in ten core cards; found " + unitOneCoreCards);
   if (await page.locator("#reader .bm-support-sections").count() !== 1) throw new Error("Unit 1 must preserve supplementary material in a separate reference panel.");
   if (await page.locator("#reader .bm-support-sections").evaluate(el => el.open)) throw new Error("Unit 1 supplementary material must be collapsed by default.");
   const unitOneReaderText = await page.locator("#reader").innerText();
@@ -113,7 +113,7 @@ try {
   if (!(await page.locator("#reader .bm-video-led-banner").innerText()).includes("教師官方影片")) throw new Error("Unit 1 video-led curriculum introduction is missing.");
   await page.waitForSelector("#reader .bm-inline-video");
   const unitOneVideoCards = await page.locator("#reader .bm-inline-video").count();
-  if (unitOneVideoCards !== 13) throw new Error("Unit 1 must show thirteen videos following the teacher official lesson sequence; found " + unitOneVideoCards);
+  if (unitOneVideoCards !== 17) throw new Error("Unit 1 must show seventeen videos following the teacher official lesson sequence; found " + unitOneVideoCards);
   if (await page.locator("#reader .bm-curated-video-study").count()) throw new Error("Unit 1 must not render a separate bottom video section.");
   if (await page.locator("#reader .bm-inline-video").evaluateAll(cards => cards.some(card => !card.closest(".lesson-section")))) {
     throw new Error("Every Unit 1 video must be nested in its matching lesson section.");
@@ -324,7 +324,7 @@ try {
       videoBeforeNotes: [...root.querySelectorAll(".bm-inline-video-group")].every(group => group.nextElementSibling?.classList.contains("bm-lesson-explanation-label")),
       bottomSection: root.querySelectorAll(".bm-curated-video-study").length
     }));
-    const expectedVideoCount = ({0:13,1:18,2:4,3:6,4:7,5:8,6:7,7:6,8:6,9:3,10:7,11:6,12:6,13:6,14:8,15:8,16:8,17:8,18:6,19:8,20:8,21:8,22:7,23:7,24:6})[unit];
+    const expectedVideoCount = ({0:17,1:14,2:4,3:6,4:7,5:8,6:7,7:6,8:6,9:3,10:7,11:6,12:6,13:6,14:8,15:8,16:8,17:8,18:6,19:8,20:8,21:8,22:7,23:7,24:6})[unit];
     const curriculumShell = await page.locator("#reader").evaluate(root => ({banner:!!root.querySelector(".bm-video-led-banner"),catalog:!!root.querySelector(".bm-official-video-index"),unassigned:root.querySelectorAll(".bm-unmapped-video").length,ids:[...root.querySelectorAll(".bm-inline-video [data-bm-video-id]")].map(button=>button.getAttribute("data-bm-video-id"))}));
     if (inlineAudit.count !== expectedVideoCount || !inlineAudit.nested || !inlineAudit.tracksCorrect || !inlineAudit.videoBeforeNotes || inlineAudit.bottomSection || !curriculumShell.banner || !curriculumShell.catalog || curriculumShell.unassigned || new Set(curriculumShell.ids).size !== expectedVideoCount) {
       throw new Error("Unit " + (unit + 1) + " video-led curriculum placement failed: " + JSON.stringify({inlineAudit,curriculumShell,expectedVideoCount}));

@@ -14,8 +14,8 @@ assert.ok(fs.existsSync(learningCenterPath), 'Extracted learning-center module m
 // Build a source-only audit bundle so integrity checks cover extracted modules
 // without requiring the production page to download them on initial load.
 const html = documentHtml
-  + '\\n<script id="bm-course-data-audit">\\n' + fs.readFileSync(courseDataPath, 'utf8') + '\\n</script>'
-  + '\\n<script id="bm-learning-center-script">\\n' + fs.readFileSync(learningCenterPath, 'utf8') + '\\n</script>';
+  + '\n<script id="bm-course-data-audit">\\n' + fs.readFileSync(courseDataPath, 'utf8') + '\\n</script>'
+  + '\n<script id="bm-learning-center-script">\\n' + fs.readFileSync(learningCenterPath, 'utf8') + '\\n</script>';
 
 assert.ok(html.includes('const ambiguousChineseTerms = new Set(["相關","基質","受質","酯鍵"]);'), 'Ambiguous Chinese substrings must not receive misleading glossary labels inside longer words');
 assert.ok(html.includes('const coreSectionTitlesByUnit = {'), 'Core lesson structure must be defined separately from the supplementary reference library');

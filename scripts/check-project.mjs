@@ -59,6 +59,13 @@ for (const [unit, items] of Object.entries(videoRecommendations)) {
   }
 }
 assert.ok(!html.includes('preferred[Math.min(videoIndex'), 'Unmatched videos must not be assigned to arbitrary lesson sections');
+assert.ok(html.includes('const exactMatches=indices.filter(index=>hints.includes(sections[index][0]));'), 'Video placement must prefer exact lesson-title matches over broad keyword matches');
+assert.ok(html.includes('class="bm-lesson-explanation-label"'), 'Each lesson must explicitly introduce the explanation after its matched teacher video');
+const lessonRenderStart = html.indexOf('const renderLessonSection=');
+const lessonRenderEnd = html.indexOf("};let h=", lessonRenderStart);
+const lessonRenderer = html.slice(lessonRenderStart, lessonRenderEnd);
+assert.ok(lessonRenderer.indexOf('bm-inline-video-group') < lessonRenderer.indexOf('bm-lesson-explanation-label') && lessonRenderer.indexOf('bm-lesson-explanation-label') < lessonRenderer.indexOf('lesson-body'), 'The video must precede the explanatory lesson notes');
+
 assert.ok(html.includes('const officialVideoIndexByUnit = {'), 'Every unit must link to the corresponding complete official video index');
 assert.ok(html.includes('class="bm-official-video-index"'), 'The complete video catalog must be visible in each unit reader');
 assert.ok(html.includes('TNrDIujgaaQ') && html.includes('TF50qJpKOQ8') && html.includes('lyidod43fuU'), 'Unit 1 chemistry videos must match the teacher official index');

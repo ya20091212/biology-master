@@ -4,6 +4,10 @@ import fs from "node:fs";
 const browser = await chromium.launch({ headless: true });
 const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
 const pageErrors = [];
+const requestedPaths = new Set();
+page.on("request", request => {
+  try { requestedPaths.add(new URL(request.url()).pathname); } catch (_) {}
+});
 const screenshotDir = "artifacts/interface-review";
 fs.mkdirSync(screenshotDir, { recursive: true });
 page.on("pageerror", error => pageErrors.push(error.message));
@@ -13,6 +17,30 @@ try {
   if (!response?.ok()) throw new Error("Homepage did not return HTTP 200.");
 
   await page.waitForSelector("#bm-home-menu.bm-home-editorial.bm-panel-active");
+  const deferredAtHome = [
+    "assets/biology-course-data.js",
+    "assets/biology-learning-center.js",
+    "assets/biology-real-models.js",
+    "assets/study-workbench.js"
+  ].filter(path => requestedPaths.has("/" + path));
+  if (deferredAtHome.length) {
+    throw new Error("Heavy feature modules must remain deferred on the homepage: " + deferredAtHome.join(", "));
+  }
+  const homepageResourceAudit = await page.evaluate(() => {
+    const entries = performance.getEntriesByType("resource");
+    return {
+      courseModuleRequested: entries.some(entry => entry.name.includes("biology-course-data.js")),
+      learningCenterRequested: entries.some(entry => entry.name.includes("biology-learning-center.js")),
+      realModelsRequested: entries.some(entry => entry.name.includes("biology-real-models.js")),
+      workbenchRequested: entries.some(entry => entry.name.includes("study-workbench.js")),
+      resourceCount: entries.length
+    };
+  });
+  if (homepageResourceAudit.courseModuleRequested || homepageResourceAudit.learningCenterRequested ||
+      homepageResourceAudit.realModelsRequested || homepageResourceAudit.workbenchRequested) {
+    throw new Error("Homepage requested a deferred feature module: " + JSON.stringify(homepageResourceAudit));
+  }
+  console.log("Homepage deferred-resource audit:", JSON.stringify(homepageResourceAudit));
   const structuralAudit = await page.evaluate(() => {
     const ids=[...document.querySelectorAll("[id]")].map(el=>el.id);
     const duplicates=[...new Set(ids.filter((id,index)=>ids.indexOf(id)!==index))];

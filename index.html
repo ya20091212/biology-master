@@ -2981,7 +2981,7 @@ const bridge=coreConceptBridges[current];
 if(bridge){h+='<aside class="bm-core-bridge"><span>CORE CONCEPT BRIDGE · 核心概念銜接</span><p><strong>'+bridge[0]+'</strong>｜'+bridge[2]+'</p><a href="?unit='+bridge[1]+'#course">回到核心主軸：單元 '+String(bridge[1]).padStart(2,"0")+' ↗</a></aside>';}
 const comparison=crossUnitComparisonData[current];
 if(comparison){h+='<section class="bm-cross-unit"><div class="bm-cross-unit-kicker">CROSS-UNIT COMPARISON · 跨單元對照</div><h3>不要只背定義：比較差異與適用情境</h3><p>'+comparison.intro+'</p>';comparison.tables.forEach(table=>{h+='<div class="bm-cross-table"><h4>'+table.title+'</h4><div class="tablewrap"><table><thead><tr>'+table.headers.map(x=>'<th>'+bilingual(x)+'</th>').join("")+'</tr></thead><tbody>'+table.rows.map(row=>'<tr>'+row.map(x=>'<td>'+bilingual(x)+'</td>').join("")+'</tr>').join("")+'</tbody></table></div></div>';});h+='</section>';}
-<div class="chapter-foot"><button class="btn alt" '+(current===0?'disabled':'')+' onclick="go(-1)">← 上一單元</button><button class="btn" '+(current===chapters.length-1?'disabled':'')+' onclick="go(1)">下一單元 →</button></div>';$("#reader").innerHTML=h;
+h+='<div class="chapter-foot"><button class="btn alt" '+(current===0?'disabled':'')+' onclick="go(-1)">← 上一單元</button><button class="btn" '+(current===chapters.length-1?'disabled':'')+' onclick="go(1)">下一單元 →</button></div>';$("#reader").innerHTML=h;
 // Floating writing controls: separate from the lesson flow, like the instant lookup widget.
 document.getElementById("bm-inline-ink-controls")?.remove();
 let inkStyle=document.getElementById("bm-inline-ink-floating-style");

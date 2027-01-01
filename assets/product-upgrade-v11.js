@@ -36,7 +36,8 @@
     const clone = reader.cloneNode(true);
     clone.classList.remove("bm-level-lv1", "bm-level-lv2", "bm-level-lv3");
     clone.removeAttribute("data-learning-level");
-    clone.querySelectorAll(".bm-level-control,.bm-export-actions,.bm-reader-print,.bm-app-back,.bm-support-tools,.bm-video-play,.bm-inline-video-player").forEach(node => node.remove());
+    clone.querySelectorAll(".bm-level-control,.bm-export-actions,.bm-reader-print,.bm-app-back,.bm-support-tools,.bm-inline-video-player,.bm-course-notes,.bm-handwriting,.bm-inline-ink-toolbar").forEach(node => node.remove());
+    clone.querySelectorAll("button,input,select,textarea").forEach(node => node.remove());
     clone.querySelectorAll("details").forEach(node => { node.open = true; });
     clone.querySelectorAll("[hidden]").forEach(node => node.hidden = false);
     clone.querySelectorAll(".bm-inline-video-player").forEach(node => { node.hidden = false; });
@@ -50,7 +51,7 @@
       escapeHTML(title) + '｜Biology Master 講義</title>' + cssLinks +
       '<style>' + inlineStyles + '\n' +
       'body{margin:0;padding:28px 18px;background:#f4f2eb;color:#202a24}#course{display:block!important;max-width:1120px;margin:0 auto;padding:0!important;background:transparent!important}#reader{display:block!important;max-width:100%;margin:0 auto;padding:clamp(18px,4vw,42px);background:#fbfaf6;border:1px solid #deded4;box-shadow:0 10px 34px rgba(30,48,34,.06)}.bm-handout-toolbar{max-width:1120px;margin:0 auto 14px;display:flex;justify-content:space-between;align-items:center;gap:12px;font:12px/1.6 sans-serif;color:#68766a}.bm-handout-toolbar button{border:0;border-radius:4px;padding:10px 14px;background:#294536;color:white;font:inherit;font-weight:700;cursor:pointer}.bm-handout-toolbar a{color:#315b40;text-decoration:underline}@media print{body{padding:0;background:white}#reader{border:0;box-shadow:none;padding:0}.bm-handout-toolbar{display:none!important}@page{margin:12mm}}</style></head><body>' +
-      '<header class="bm-handout-toolbar"><span>Biology Master · 獨立課程講義</span><span><a href="' + location.href.replace(/&/g, "&amp;").replace(/"/g, "&quot;") + '">返回學習平台</a>　<button type="button" onclick="window.print()">列印／另存 PDF</button></span></header>' +
+      '<header class="bm-handout-toolbar"><span>Biology Master · 獨立課程講義（文字與圖表版；互動操作請回網站）</span><span><a href="' + location.href.replace(/&/g, "&amp;").replace(/"/g, "&quot;") + '">返回學習平台</a>　<button type="button" onclick="window.print()">列印／另存 PDF</button></span></header>' +
       '<main id="course">' + clone.outerHTML + '</main></body></html>';
     return { title, html };
   }

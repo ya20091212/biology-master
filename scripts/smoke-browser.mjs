@@ -148,8 +148,8 @@ try {
   }
   await page.locator("#chapterList .chapter").nth(7).click();
   await page.waitForFunction(() => document.querySelector("#reader .bm-cross-unit")?.textContent.includes("變性與水解"));
-  if (await page.locator("#reader .bm-inline-video").count() !== 3) {
-    throw new Error("Unit 8 must show its own three inline concept videos.");
+  if (await page.locator("#reader .bm-inline-video").count() !== 6) {
+    throw new Error("Unit 8 must show its six verified videos in the matching lesson sections.");
   }
   await page.locator("#chapterList .chapter").nth(24).click();
   await page.waitForFunction(() => document.querySelector("#reader .bm-cross-unit")?.textContent.includes("生物重複與技術重複"));

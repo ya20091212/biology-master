@@ -101,7 +101,7 @@ try {
   await page.waitForFunction(() => document.querySelector("#course")?.classList.contains("bm-panel-active"));
   await page.waitForSelector("#reader .bm-advanced-learning");
   const unitOneCoreCards = await page.locator("#reader > .lesson-section").count();
-  if (unitOneCoreCards !== 6) throw new Error("Unit 1 must show six consolidated core cards; found " + unitOneCoreCards);
+  if (unitOneCoreCards !== 9) throw new Error("Unit 1 must follow the expanded video-led sequence in nine core cards; found " + unitOneCoreCards);
   if (await page.locator("#reader .bm-support-sections").count() !== 1) throw new Error("Unit 1 must preserve supplementary material in a separate reference panel.");
   if (await page.locator("#reader .bm-support-sections").evaluate(el => el.open)) throw new Error("Unit 1 supplementary material must be collapsed by default.");
   const unitOneReaderText = await page.locator("#reader").innerText();
@@ -109,6 +109,8 @@ try {
     if (unitOneReaderText.includes(incorrectTerm)) throw new Error("Incorrect bilingual terminology rendered in Unit 1: " + incorrectTerm);
   }
 
+  await page.waitForSelector("#reader .bm-video-led-banner");
+  if (!(await page.locator("#reader .bm-video-led-banner").innerText()).includes("教師官方影片")) throw new Error("Unit 1 video-led curriculum introduction is missing.");
   await page.waitForSelector("#reader .bm-inline-video");
   const unitOneVideoCards = await page.locator("#reader .bm-inline-video").count();
   if (unitOneVideoCards !== 13) throw new Error("Unit 1 must show thirteen videos following the teacher official lesson sequence; found " + unitOneVideoCards);

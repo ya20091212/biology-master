@@ -49,6 +49,9 @@ assert.ok(html.includes('https://sites.google.com/msa.hinet.net/captain0321/inde
 assert.ok(html.includes('data-bm-video-id'), 'Curated videos must expose an in-page embed control');
 assert.ok(html.includes('const inlineVideoSectionHints = {'), 'Every video must have a concept-to-section placement map');
 assert.ok(html.includes('function getInlineVideoSectionIndex('), 'Video placement must resolve against the matching lesson section');
+assert.ok(html.includes('const lessonVisualsByUnit = {'), 'Lesson-specific diagrams must be defined by concept');
+assert.ok(html.includes('lessonVisualsByUnit[current]?.[section[0]]'), 'Lesson diagrams must render inside the matching concept section');
+assert.ok(html.includes('CELL STRUCTURE · 細胞構造比較') && html.includes('FLUID MOSAIC MODEL · 磷脂雙層'), 'Cell and membrane units must include readable concept diagrams');
 assert.ok(html.includes('class="bm-inline-video-group"'), 'Videos must render inside their corresponding lesson sections');
 assert.ok(html.includes('class="bm-inline-video-player"'), 'Each inline video must have its own local player container');
 assert.ok(!html.includes('bm-curated-video-study'), 'A separate bottom-of-chapter video recommendation section must not remain');

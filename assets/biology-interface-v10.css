@@ -208,3 +208,24 @@ body.bm-dark .bm-quick-term-definition p{color:#d2dfd0}
  .bm-quick-term-panel{right:calc(100% + 10px);left:auto;top:auto;bottom:0;transform:none;width:min(390px,calc(100vw - 88px));max-height:72vh}
  .bm-quick-term-left .bm-quick-term-panel{left:calc(100% + 10px);right:auto}
 }
+
+
+/* V10.4 · Teaching figures must be readable at lesson scale */
+#reader .bio-figures{grid-template-columns:minmax(0,1fr);gap:22px;margin:24px auto;max-width:1120px}
+#reader .bio-figure{padding:clamp(14px,2vw,24px);border-radius:14px}
+#reader .bio-figure svg{display:block;width:100%;max-width:100%;height:auto;max-height:none}
+#reader .bio-figure img{display:block;width:100%;max-width:100%;height:auto;max-height:none;object-fit:contain}
+#reader .bio-figure>a{display:block;width:100%;overflow-x:auto}
+#reader .bio-figure figcaption{font-size:clamp(14px,1.15vw,16px);line-height:1.85;margin-top:12px;max-width:88ch}
+#reader .bio-figure .figure-label{font-size:12px;letter-spacing:.06em;padding:5px 10px}
+#reader .digestive-gallery{grid-template-columns:minmax(0,1fr)!important;max-width:1120px}
+#reader .digestive-gallery .bio-figure svg{max-height:none}
+#reader .digestive-gallery figcaption{font-size:15px;line-height:1.85}
+#reader .interactive-intestine .atlas-panel{font-size:16px;line-height:1.85}
+#reader .interactive-intestine .atlas-panel p{font-size:15px;line-height:1.9}
+@media(max-width:640px){
+ #reader .bio-figures{gap:16px;margin:18px 0}
+ #reader .bio-figure{padding:12px}
+ #reader .bio-figure figcaption,#reader .digestive-gallery figcaption{font-size:14px;line-height:1.8}
+ #reader .bio-figure svg{min-width:0}
+}

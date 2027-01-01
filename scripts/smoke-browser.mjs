@@ -123,6 +123,27 @@ try {
   await page.waitForSelector("#reader .bm-inline-video-player iframe");
   const curatedFrame = await page.locator("#reader .bm-inline-video-player iframe").first().getAttribute("src");
   if (!curatedFrame?.includes("L86FMmynek8")) throw new Error("Inline video play button did not load its matching YouTube embed in the same lesson card.");
+  await page.locator("#chapterList .chapter").nth(1).click();
+  await page.waitForFunction(() => document.querySelector("#reader .lesson-concept-figure")?.textContent.includes("CELL STRUCTURE"));
+  const cellDiagramAudit = await page.locator("#reader .lesson-concept-figure").first().evaluate(figure => ({
+    inLesson: !!figure.closest(".lesson-section"),
+    width: figure.getBoundingClientRect().width,
+    svgWidth: figure.querySelector("svg")?.getBoundingClientRect().width || 0,
+    captionFont: parseFloat(getComputedStyle(figure.querySelector("figcaption")).fontSize)
+  }));
+  if (!cellDiagramAudit.inLesson || cellDiagramAudit.width < 650 || cellDiagramAudit.svgWidth < 620 || cellDiagramAudit.captionFont < 14) {
+    throw new Error("Unit 2 cell diagram must be large and embedded in its matching lesson: " + JSON.stringify(cellDiagramAudit));
+  }
+  await page.locator("#chapterList .chapter").nth(2).click();
+  await page.waitForFunction(() => document.querySelector("#reader .lesson-concept-figure")?.textContent.includes("FLUID MOSAIC MODEL"));
+  const membraneDiagramAudit = await page.locator("#reader .lesson-concept-figure").evaluateAll(figures => ({
+    count: figures.length,
+    allInLessons: figures.every(figure => !!figure.closest(".lesson-section")),
+    largestSvg: Math.max(...figures.map(figure => figure.querySelector("svg")?.getBoundingClientRect().width || 0))
+  }));
+  if (membraneDiagramAudit.count < 2 || !membraneDiagramAudit.allInLessons || membraneDiagramAudit.largestSvg < 620) {
+    throw new Error("Unit 3 membrane diagrams must be large and embedded in their matching lessons: " + JSON.stringify(membraneDiagramAudit));
+  }
   await page.locator("#chapterList .chapter").nth(7).click();
   await page.waitForFunction(() => document.querySelector("#reader .bm-cross-unit")?.textContent.includes("變性與水解"));
   if (await page.locator("#reader .bm-inline-video").count() !== 3) {

@@ -2250,7 +2250,7 @@ function ensureLevelOneSummaries(){
 reader.querySelectorAll(".lesson-section").forEach(section=>{
 const body=section.querySelector(".lesson-body");
 if(!body)return;
-const source=(body.innerText||body.textContent||"").replace(/\\s+/g," ").trim();
+const source=(body.innerText||body.textContent||"").replace(/\s+/g," ").trim();
 if(!source)return;
 const match=source.match(/^.*?[。！？!?]/);
 let summary=(match&&match[0])||source.slice(0,100);

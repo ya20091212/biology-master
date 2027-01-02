@@ -391,7 +391,7 @@ try {
   // Reset to Lv.2 before checking the default collapsed supplementary state of Unit 12.
   await page.locator("#reader .bm-level-button[data-level='2']").click();
   await page.waitForFunction(() => document.querySelector("#reader .bm-support-sections")?.open === false);
-  const unitTwelveCoreCards = await page.locator("#reader details.bm-reader-toc > .bm-reader-toc-links > a").count();
+  const unitTwelveLinks = await page.locator("#reader details.bm-reader-toc > .bm-reader-toc-links > a").evaluateAll(nodes => nodes.map(a => ({text:a.innerText.trim(),href:a.getAttribute("href")})));\n  console.log("Unit 12 TOC audit:", JSON.stringify(unitTwelveLinks));\n  const unitTwelveCoreCards = unitTwelveLinks.length;
   if (unitTwelveCoreCards !== 10) throw new Error("Unit 12 must show ten consolidated core cards; found " + unitTwelveCoreCards);
   if (await page.locator("#reader .bm-support-sections").count() !== 1) throw new Error("Unit 12 must retain its detailed supplementary content.");
   if (await page.locator("#reader .bm-support-sections").evaluate(el => el.open)) throw new Error("Unit 12 supplementary material must be collapsed by default.");

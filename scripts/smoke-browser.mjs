@@ -131,7 +131,7 @@ try {
   await page.waitForFunction(() => document.querySelector("#course")?.classList.contains("bm-panel-active"));
   await page.waitForSelector("#reader .bm-advanced-learning", { state: "attached" });
   const unitOneCoreCards = await page.locator("#reader > .lesson-section").count();
-  if (unitOneCoreCards !== 10) throw new Error("Unit 1 must follow the expanded video-led sequence in ten core cards; found " + unitOneCoreCards);
+  if (unitOneCoreCards !== 12) throw new Error("Unit 1 must follow the current expanded video-led sequence in twelve core cards; found " + unitOneCoreCards);
   if (await page.locator("#reader .bm-support-sections").count() !== 1) throw new Error("Unit 1 must preserve supplementary material in a separate reference panel.");
   if (await page.locator("#reader .bm-support-sections").evaluate(el => el.open)) throw new Error("Unit 1 supplementary material must be collapsed by default.");
   const unitOneReaderText = await page.locator("#reader").innerText();
@@ -139,18 +139,28 @@ try {
     if (unitOneReaderText.includes(incorrectTerm)) throw new Error("Incorrect bilingual terminology rendered in Unit 1: " + incorrectTerm);
   }
 
-  // Verify the two-mode high-school / advanced switch and clean collapsible chapter index.
+  // Verify the three-level learning selector and clean collapsible chapter index.
   const levelOne = page.locator("#reader .bm-level-button[data-level='1']");
   const levelTwo = page.locator("#reader .bm-level-button[data-level='2']");
   const levelThree = page.locator("#reader .bm-level-button[data-level='3']");
-  if (await levelOne.count() !== 0 || await levelTwo.count() !== 1 || await levelThree.count() !== 1) {
-    throw new Error("The two-mode high-school / advanced selector must contain only levels 2 and 3.");
+  if (await levelOne.count() !== 1 || await levelTwo.count() !== 1 || await levelThree.count() !== 1) {
+    throw new Error("The learning selector must contain exactly one button for each of Lv.1, Lv.2, and Lv.3.");
   }
   if (!(await page.locator("#reader").evaluate(el => el.classList.contains("bm-level-lv2")))) {
     throw new Error("The high-school core must be the default learning mode.");
   }
   if (await page.locator("#reader .lesson-body:visible").count() === 0) {
     throw new Error("Full high-school lesson explanations must remain visible in the default mode.");
+  }
+  await levelOne.click();
+  if (!(await page.locator("#reader").evaluate(el => el.classList.contains("bm-level-lv1"))) ||
+      !(await page.locator("#reader").evaluate(el => el.dataset.learningLevel === "1"))) {
+    throw new Error("Lv.1 must activate its own simplified learning state.");
+  }
+  await levelTwo.click();
+  if (!(await page.locator("#reader").evaluate(el => el.classList.contains("bm-level-lv2"))) ||
+      !(await page.locator("#reader").evaluate(el => el.dataset.learningLevel === "2"))) {
+    throw new Error("Lv.2 must restore the standard high-school learning state.");
   }
   if (await page.locator("#reader .bm-depth-panel").count() !== 0 ||
       unitOneReaderText.includes("建議整理架構") ||

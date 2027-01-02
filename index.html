@@ -2257,8 +2257,10 @@ let summary=(match&&match[0])||source.slice(0,100);
 if(summary.length>120)summary=summary.slice(0,117)+"…";
 let node=section.querySelector(":scope > .bm-level-summary");
 if(!node){node=document.createElement("div");node.className="bm-level-summary";body.insertAdjacentElement("afterend",node);}
-node.innerHTML='<span class="bm-level-summary-label">QUICK UNDERSTANDING · 快速理解</span>';
-const paragraph=document.createElement("span");paragraph.textContent=summary;node.appendChild(paragraph);
+let paragraph=node.querySelector(".bm-level-summary-text");
+if(paragraph&&paragraph.textContent===summary)return;
+if(!paragraph){node.innerHTML='<span class="bm-level-summary-label">QUICK UNDERSTANDING · 快速理解</span>';paragraph=document.createElement("span");paragraph.className="bm-level-summary-text";node.appendChild(paragraph);}
+paragraph.textContent=summary;
 });
 }
 function apply(level,persist){

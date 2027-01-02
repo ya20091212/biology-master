@@ -162,7 +162,7 @@
       let preferred = 2;
       try {
         const saved = Number(localStorage.getItem("bm-learning-depth-v11"));
-        if ([2, 3].includes(saved)) preferred = saved;
+        if ([1, 2, 3].includes(saved)) preferred = saved;
       } catch (_) {}
       setDepth(preferred);
     }
@@ -179,7 +179,7 @@
     const button = event.target.closest("#reader .bm-level-button");
     if (!button) return;
     const level = Number(button.dataset.level);
-    if (![2, 3].includes(level)) return;
+    if (![1, 2, 3].includes(level)) return;
     setDepth(level);
   });
 
